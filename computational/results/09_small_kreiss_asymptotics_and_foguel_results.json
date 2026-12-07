@@ -1,0 +1,403 @@
+{
+  "task": "companion computation",
+  "source": "arXiv:2608.06272 Theorem 1.6; arXiv:2512.10025 Questions 1, 2, 4",
+  "blocks": {
+    "GRID": {
+      "rows": [
+        {
+          "B": 2,
+          "n": 1,
+          "log3_N": 8,
+          "alternations_all_pi_grid": 0
+        },
+        {
+          "B": 2,
+          "n": 2,
+          "log3_N": 32,
+          "alternations_all_pi_grid": 0
+        },
+        {
+          "B": 2,
+          "n": 3,
+          "log3_N": 128,
+          "alternations_all_pi_grid": 0
+        },
+        {
+          "B": 3,
+          "n": 1,
+          "log3_N": 12,
+          "alternations_all_pi_grid": 0
+        },
+        {
+          "B": 3,
+          "n": 2,
+          "log3_N": 48,
+          "alternations_all_pi_grid": 0
+        },
+        {
+          "B": 3,
+          "n": 3,
+          "log3_N": 192,
+          "alternations_all_pi_grid": 0
+        },
+        {
+          "B": 4,
+          "n": 1,
+          "log3_N": 16,
+          "alternations_all_pi_grid": 0
+        },
+        {
+          "B": 4,
+          "n": 2,
+          "log3_N": 64,
+          "alternations_all_pi_grid": 0
+        },
+        {
+          "B": 4,
+          "n": 3,
+          "log3_N": 256,
+          "alternations_all_pi_grid": 0
+        }
+      ]
+    },
+    "CERT": {
+      "B=2": {
+        "V3": 3.0048321166568774,
+        "abs_xi1": 0.09010872253909279,
+        "m": 0.9996240284587816,
+        "hyp": "True"
+      },
+      "B=3": {
+        "V3": 3.003833265374573,
+        "abs_xi1": 0.08538071885914694,
+        "m": 0.9999953571646693,
+        "hyp": "True"
+      },
+      "B=4": {
+        "V3": 3.003617889337077,
+        "abs_xi1": 0.08486877853077433,
+        "m": 0.9999999426808606,
+        "hyp": "True"
+      },
+      "B=5": {
+        "V3": 3.003592669968679,
+        "abs_xi1": 0.08481205998912719,
+        "m": 0.9999999992923563,
+        "hyp": "True"
+      },
+      "B=6": {
+        "V3": 3.0035898519023623,
+        "abs_xi1": 0.08480575994788167,
+        "m": 0.9999999999912637,
+        "hyp": "True"
+      }
+    },
+    "VAR": {
+      "B=2": {
+        "sup_V": 3.1927243914042354,
+        "r": 5.23145515943532e+60,
+        "psi": 7.700688654594597e-61,
+        "implied_C": 15.963621957021177
+      },
+      "B=3": {
+        "sup_V": 3.1917519946630524,
+        "r": 1.7936351649298975e+91,
+        "psi": 2.461995509199085e-91,
+        "implied_C": 15.958759973315262
+      },
+      "B=4": {
+        "sup_V": 3.192635098253886,
+        "r": 1.5273804379162236e+30,
+        "psi": 3.5099854174825606e-30,
+        "implied_C": 15.96317549126943
+      }
+    },
+    "Q2": {
+      "N=8,jordan,K=1.01": {
+        "eps": 1.1121270745370566,
+        "kreiss": 1.0099999999999687,
+        "max_pow": 2.104170346441491,
+        "log_N": 2.0794415416798357
+      },
+      "N=8,jordan,K=1.05": {
+        "eps": 1.1701078285113908,
+        "kreiss": 1.0499999999989542,
+        "max_pow": 3.0031788363363137,
+        "log_N": 2.0794415416798357
+      },
+      "N=8,jordan,K=1.1": {
+        "eps": 1.2123482790648268,
+        "kreiss": 1.0999999999993797,
+        "max_pow": 3.8493890112253775,
+        "log_N": 2.0794415416798357
+      },
+      "N=8,toeplitz_1/k,K=1.01": {
+        "eps": 0.6094711680052569,
+        "kreiss": 1.0099999999991343,
+        "max_pow": 1.385788431729395,
+        "log_N": 2.0794415416798357
+      },
+      "N=8,toeplitz_1/k,K=1.05": {
+        "eps": 0.6594888178024121,
+        "kreiss": 1.0499999999986975,
+        "max_pow": 1.6225775878958726,
+        "log_N": 2.0794415416798357
+      },
+      "N=8,toeplitz_1/k,K=1.1": {
+        "eps": 0.6970841535039654,
+        "kreiss": 1.0999999999973473,
+        "max_pow": 1.8817873972823211,
+        "log_N": 2.0794415416798357
+      },
+      "N=16,jordan,K=1.01": {
+        "eps": 1.0419720062982378,
+        "kreiss": 1.0099999999992049,
+        "max_pow": 1.85285216781218,
+        "log_N": 2.772588722239781
+      },
+      "N=16,jordan,K=1.05": {
+        "eps": 1.070746947934822,
+        "kreiss": 1.0499999999988943,
+        "max_pow": 2.788063605459558,
+        "log_N": 2.772588722239781
+      },
+      "N=16,jordan,K=1.1": {
+        "eps": 1.0911127626422967,
+        "kreiss": 1.0999999999975003,
+        "max_pow": 3.6986610648183826,
+        "log_N": 2.772588722239781
+      },
+      "N=16,toeplitz_1/k,K=1.01": {
+        "eps": 0.43333677601549425,
+        "kreiss": 1.009999999998776,
+        "max_pow": 1.2645746892990384,
+        "log_N": 2.772588722239781
+      },
+      "N=16,toeplitz_1/k,K=1.05": {
+        "eps": 0.4605829094143701,
+        "kreiss": 1.0499999999984093,
+        "max_pow": 1.505031110536514,
+        "log_N": 2.772588722239781
+      },
+      "N=16,toeplitz_1/k,K=1.1": {
+        "eps": 0.4804277899220324,
+        "kreiss": 1.0999999999960512,
+        "max_pow": 1.708072825751331,
+        "log_N": 2.772588722239781
+      },
+      "N=32,jordan,K=1.01": {
+        "eps": 1.0172613528247894,
+        "kreiss": 1.0099999999992681,
+        "max_pow": 1.6998433717485206,
+        "log_N": 3.4657359027997265
+      },
+      "N=32,jordan,K=1.05": {
+        "eps": 1.0318098878215096,
+        "kreiss": 1.049999999997347,
+        "max_pow": 2.639916845444055,
+        "log_N": 3.4657359027997265
+      },
+      "N=32,jordan,K=1.1": {
+        "eps": 1.0419307813499472,
+        "kreiss": 1.099999999989465,
+        "max_pow": 3.572768862141829,
+        "log_N": 3.4657359027997265
+      },
+      "N=32,toeplitz_1/k,K=1.01": {
+        "eps": 0.3345805221488263,
+        "kreiss": 1.009999999999817,
+        "max_pow": 1.2143962054806425,
+        "log_N": 3.4657359027997265
+      },
+      "N=32,toeplitz_1/k,K=1.05": {
+        "eps": 0.35138031542555836,
+        "kreiss": 1.0499999999993814,
+        "max_pow": 1.4185293153331473,
+        "log_N": 3.4657359027997265
+      },
+      "N=32,toeplitz_1/k,K=1.1": {
+        "eps": 0.36340533371731,
+        "kreiss": 1.0999999999920602,
+        "max_pow": 1.6229075873379826,
+        "log_N": 3.4657359027997265
+      },
+      "status": "OPEN (numerical probe only; says nothing about a uniform delta)"
+    },
+    "FOG": {
+      "beta=0.3333": {
+        "M": 160,
+        "power_formula_residual": 5.551115123125783e-16,
+        "hankel_collapse_residual": 1.6653345369377348e-16,
+        "max_offdiag_k<=120": 7.329781705068817,
+        "max_power_k<=120": 7.463762041875496,
+        "growth_exponent_offdiag_large_truncation": 0.5985645798974053,
+        "k_values": [
+          8,
+          11,
+          17,
+          26,
+          40,
+          59,
+          89,
+          134,
+          200,
+          300
+        ],
+        "offdiag_norms_large_truncation": [
+          3.675238686843062,
+          4.478018926813717,
+          5.888054788332215,
+          7.698801519542166,
+          10.083383406714235,
+          12.80818396170002,
+          16.37750859284237,
+          20.697092316468986,
+          25.663711159231305,
+          31.32284521900888
+        ],
+        "sandwich_m": 40,
+        "similarity_lower_bound": 3.083073781433948,
+        "lyapunov_cond_upper_bound": 16.130370803833696,
+        "lyapunov_contraction_norm": 0.9980764689874501
+      },
+      "beta=0.5000": {
+        "M": 160,
+        "power_formula_residual": 2.498001805406602e-16,
+        "hankel_collapse_residual": 1.1102230246251565e-16,
+        "max_offdiag_k<=120": 3.4182237944340943,
+        "max_power_k<=120": 3.6892789447778043,
+        "growth_exponent_offdiag_large_truncation": 0.4530305489099635,
+        "k_values": [
+          8,
+          11,
+          17,
+          26,
+          40,
+          59,
+          89,
+          134,
+          200,
+          300
+        ],
+        "offdiag_norms_large_truncation": [
+          2.0440856280587014,
+          2.3522182269609946,
+          2.8716208499097697,
+          3.5056232878711717,
+          4.29837837267742,
+          5.160820014443088,
+          6.2377851128369635,
+          7.477819113627745,
+          8.830718723978597,
+          10.282323440887826
+        ],
+        "sandwich_m": 40,
+        "similarity_lower_bound": 1.8192612088327016,
+        "lyapunov_cond_upper_bound": 11.053060056130482,
+        "lyapunov_contraction_norm": 0.9958989374472135
+      },
+      "beta=1.0000": {
+        "M": 160,
+        "power_formula_residual": 2.7755575615628914e-17,
+        "hankel_collapse_residual": 2.7755575615628914e-17,
+        "max_offdiag_k<=120": 1.0905148936545348,
+        "max_power_k<=120": 1.6842507227359191,
+        "growth_exponent_offdiag_large_truncation": -0.036232769709649865,
+        "k_values": [
+          8,
+          11,
+          17,
+          26,
+          40,
+          59,
+          89,
+          134,
+          200,
+          300
+        ],
+        "offdiag_norms_large_truncation": [
+          0.456958800366029,
+          0.4408940186404593,
+          0.42647169042830574,
+          0.4176491054111752,
+          0.4119091338588641,
+          0.4084006895877366,
+          0.40557823655746694,
+          0.4028346212580434,
+          0.3991099808538777,
+          0.3926411578607789
+        ],
+        "sandwich_m": 40,
+        "similarity_lower_bound": 1.0905011313546804,
+        "lyapunov_cond_upper_bound": 6.748635254885724,
+        "lyapunov_contraction_norm": 0.9889606910640439
+      },
+      "status": "Question 4 OPEN (finite truncations are always similar to contractions)"
+    }
+  },
+  "checks": [
+    {
+      "name": "GRID phase locking zeta_j^N = -(-1)^j (exact integers, B=2..4, n=1..3)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GRID all-pi grid has no alternating pair",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CERT three-point value >= 5/2 at the Lean point z (B=2..6)",
+      "pass": true,
+      "detail": "min=3.003590"
+    },
+    {
+      "name": "VAR numerical sup V >= 5/2 (consistent with Lean lower bound)",
+      "pass": true,
+      "detail": "min sup=3.1918"
+    },
+    {
+      "name": "VAR numerical sup V <= 10 (consistent with the paper's upper bound)",
+      "pass": true,
+      "detail": "max sup=3.1927"
+    },
+    {
+      "name": "VAR constant below 2.2 is not attained (sup V > 2.2 for all B)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "VAR sup V does not decrease to 2 as B grows (spread < 0.2)",
+      "pass": true,
+      "detail": "spread=0.0010"
+    },
+    {
+      "name": "Q2 NUMERICAL tuned matrices respect Kreiss-Spijker  max ||T^n|| <= e K N",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FOG exact power formula (offDiag_k = sum_j S*^(k-1-j) G S^j), k <= 120",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FOG Hankel collapse offDiag_k = k S*^(k-1) G",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FOG ||offDiag_k|| <= ||T^k|| (all k, beta)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FOG sandwich max_k ||offDiag_k|| <= cond(S_Lyap), ||S T S^-1|| <= 1",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "nan_count": 0,
+  "runtime_s": 29.695468425750732,
+  "status": "PASS"
+}

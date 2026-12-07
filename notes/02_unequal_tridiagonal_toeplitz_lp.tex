@@ -1,0 +1,144 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={Variational support formulas and chiral four-cycles for unequal tridiagonal Toeplitz operators on lp}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Unequal tridiagonal Toeplitz operators on $\ell_p$]{Variational support formulas and chiral four-cycles for unequal tridiagonal Toeplitz operators on $\ell_p$}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+For tridiagonal Toeplitz operators $T=a_{-1}S_L+a_0I+a_1S_R$ on $\ell_p(\N_0)$ with unequal coefficients we give an exact variational formula for the support function of the set of values $\langle Tx,Jx\rangle$ on finitely supported unit vectors, show that the natural upper-bound set of M\"uller and Tomilov is strictly larger than $\overline{W(T)}$ for the right shift, exhibit points of $\overline{W(T)}$ beyond the spectral ellipse, and prove that two-periodic weights do not realise the support function: an explicit rational four-cycle beats the two-periodic ceiling $3\sqrt2/8$. All statements are machine-checked in Lean~4; the passage from finitely supported vectors to the closure is recorded at the level of the paper.
+\end{abstract}
+\maketitle
+
+\section{Context}
+
+In \S4 of \cite{MT}, M\"uller and Tomilov compute the numerical range of symmetric tridiagonal Toeplitz operators on $\ell_p$ exactly (Theorem~4.5) and give an upper bound for general coefficients (Theorem~4.2) together with the spectral ellipse (Proposition~4.3). Remark~4.8 ends as follows (arXiv:2606.22693, \S4.2):
+\begin{sourcequote}
+Since both the numerical range and the essential numerical range are invariant under the mapping \(T \to D^{-1}TD\),
+ Theorem~[4.5] applies. For general unequal coefficients, however, the alternating-block argument above no longer produces a single local value on every edge, and the exact formula remains open.
+\end{sourcequote}
+We do not give a closed formula; we give an exact \emph{variational} description and several sharp comparisons.
+
+\section{Results}
+
+Write $\alpha=1/p$, $q=p/(p-1)$. For a probability weight $w=(w_n)_{n<N}$ and a direction $\psi$ put
+\[
+F_\psi(w)=\sum_{n}\bigl|e^{-i\psi}a_1\,w_n^{1/p}w_{n+1}^{1-1/p}+e^{i\psi}\overline{a_{-1}}\,w_{n+1}^{1/p}w_n^{1-1/p}\bigr|.
+\]
+
+\begin{theorem}[Variational support formula]\label{thm:support}
+For every $\psi$, $N$ and $c\in\R$: $\Re\bigl(e^{-i\psi}(\langle Tx,Jx\rangle-a_0)\bigr)\le c$ for all unit vectors $x$ supported in $\{0,\dots,N-1\}$ if and only if $F_\psi(w)\le c$ for all probability weights $w$ on $\{0,\dots,N-1\}$.
+\end{theorem}
+
+\begin{theorem}[Strict gap for the shift]\label{thm:gap}
+Let $p\ne2$ and $T=S_R$. All values $\langle S_Rx,Jx\rangle$ lie in the closed unit disc, whereas the upper-bound set of \cite[Theorem~4.2]{MT} contains a point of modulus $2p^{-1/p}(1-1/p)^{1-1/p}>1$.
+\end{theorem}
+
+\begin{theorem}[Thickening beyond the spectral ellipse]\label{thm:thick}
+Let $0\le a_{-1}\le a_1$ be real. If $a_1-a_{-1}<(a_1+a_{-1})\abs{\delta_p(u,v)}$, where $\delta_p(u,v)=v^{1/p}u^{1-1/p}-u^{1/p}v^{1-1/p}$ for some $u,v>0$, $u+v=1$, then $\overline{W(T)}$ contains a point whose imaginary displacement from $a_0$ exceeds that of every point of the spectral ellipse. For every $p\ne2$ the hypothesis is satisfiable.
+\end{theorem}
+
+\begin{theorem}[Two-periodic ceiling and a chiral four-cycle]\label{thm:chiral}
+Let $p=4$, $a_1=1$, $a_{-1}=\tfrac12$, $\psi=\pi/2$, so that the edge term is $f(u,v)=\abs{u^{1/4}v^{3/4}-\tfrac12v^{1/4}u^{3/4}}$.
+\begin{enumerate}[label=(\roman*)]
+\item For $u,v\ge0$, $u+v=1$: $f(u,v)+f(v,u)\le 3\sqrt2/8$.
+\item For $q=(3,4,6,8)$ and weights $w_j=q_j^4/5729$ (so $\sum w_j=1$), the cyclic sum $\sum_j f(w_j,w_{j+1})$ equals $210/337$, and $210/337>3\sqrt2/8$.
+\item The eight-site chain repeating this cycle twice has $F_{\pi/2}=3294/5729>3\sqrt2/8$; hence there is a unit vector $x\in\ell_4$ supported in $\{0,\dots,7\}$ with $\Re(e^{-i\pi/2}(\langle Tx,Jx\rangle-a_0))>3\sqrt2/8$.
+\end{enumerate}
+\end{theorem}
+
+Thus two-periodic test vectors, which suffice in the symmetric case, do not determine the support function for unequal coefficients.
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}}
+\toprule
+Statement & Lean declaration (\lean{OperatorTheoryNotes.LpSpatialNumericalRange})\\
+\midrule
+expansion of $\langle Tx,Jx\rangle$ into edge terms & \lean{tridiagPairing_eq}\\
+Theorem~\ref{thm:support} & \lean{tridiag_support_eq}\\
+Theorem~\ref{thm:gap} & \lean{tridiag_upper_bound_strict_gap}, \lean{two_mul_entropy_gt_one}\\
+two-periodic phase-flipped witness & \lean{pairing_periodicWitness}, \lean{periodic_point_mem_closure}\\
+spectral ellipse bound & \lean{spectralEllipse_im_le}\\
+Theorem~\ref{thm:thick} & \lean{tridiag_strict_thickening_beyond_ellipse}, \lean{thickening_condition_iff}, \lean{tridiag_thickening_nonvacuous}\\
+edge term $f$ & \lean{chiralEdge}, \lean{norm_supportTerm_eq_chiralEdge}\\
+Theorem~\ref{thm:chiral}(i) & \lean{two_periodic_unequal_le}\\
+Theorem~\ref{thm:chiral}(ii) & \lean{chiralWeights_sum}, \lean{chiralEdge_fourth_powers}, \lean{chiral_four_cycle_beats_two_periodic}\\
+Theorem~\ref{thm:chiral}(iii) & \lean{chiralChain_probFin}, \lean{chiral_chain_exceeds_two_periodic}, \lean{exists_unit_pairing_exceeds_two_periodic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proofs}
+
+\emph{Theorem~\ref{thm:support}.} For $x$ supported in $\{0,\dots,N-1\}$ write $x_n=w_n^{1/p}e^{i\phi_n}$ with $w$ a probability weight. Since $(Jx)_n=\overline{x_n}\,\abs{x_n}^{p-2}$ and $\langle y,Jx\rangle=\sum_n y_n(Jx)_n$ (the convention of Note~1), the pairing is $a_0+\sum_n\bigl(a_1w_n^{1/p}w_{n+1}^{1-1/p}e^{i(\phi_n-\phi_{n+1})}+a_{-1}w_{n+1}^{1/p}w_n^{1-1/p}e^{i(\phi_{n+1}-\phi_n)}\bigr)$ (\lean{tridiagPairing_eq}). The edge phases $\theta_n=\phi_n-\phi_{n+1}$ are free, and $\max_\theta\Re(ue^{-i\theta}+ve^{i\theta})=\abs{u+\overline v}$. Maximising each edge separately gives $F_\psi(w)$, and both directions of the equivalence follow.
+
+\emph{Theorem~\ref{thm:gap}.} The numerical radius is at most $\norm{S_R}=1$. On the other hand the upper-bound set is $2\mathcal E_p(1,0)$, whose farthest point has modulus $2p^{-1/p}q^{-1/q}$; this exceeds $1$ for $p\ne2$, which is equivalent to the strict concavity inequality for binary entropy (\lean{two_mul_entropy_gt_one}).
+
+\emph{Theorem~\ref{thm:thick}.} For the two-periodic vectors $x=(u^{1/p},iv^{1/p},u^{1/p},iv^{1/p},\dots)$, normalised over $2M$ sites, the pairing equals $a_0+i(a_1+a_{-1})\delta_p(u,v)$ up to an error $K/M$ (\lean{pairing_periodicWitness}), so the limit point belongs to $\overline{W(T)}$. Every point of the spectral ellipse satisfies $\abs{\Im(z-a_0)}\le a_1-a_{-1}$ (\lean{spectralEllipse_im_le}).
+
+\emph{Theorem~\ref{thm:chiral}.} (i) With $x=u^{1/4}$, $y=v^{1/4}$ and $P=xy$ we have $x^4+y^4=1$ and $f(u,v)+f(v,u)=P\bigl(\abs{y^2-\tfrac12x^2}+\abs{x^2-\tfrac12y^2}\bigr)$. If both brackets are nonnegative the sum is $\tfrac12P(x^2+y^2)=\tfrac12P\sqrt{1+2P^2}$; otherwise it is $\tfrac32P\abs{x^2-y^2}=\tfrac32P\sqrt{1-2P^2}$. The bound $3\sqrt2/8$ is therefore equivalent to $P^2(1+2P^2)\le 9/8$, respectively $P^2(1-2P^2)\le1/8$, both elementary for $0\le P\le2^{-1/2}$. (ii) With $w_j=q_j^4/K$, $K=5729$, the edge terms become $\abs{q_jq_{j+1}^3-\tfrac12q_{j+1}q_j^3}/K$ (\lean{chiralEdge_fourth_powers}); the four numerators are $138, 672, 2208, 552$, summing to $3570=17\cdot210$, and $5729=17\cdot337$. The inequality $210/337>3\sqrt2/8$ is equivalent to $(1680)^2>2\cdot(1011)^2$, i.e.\ $2822400>2044242$. (iii) follows from Theorem~\ref{thm:support}. \qed
+
+\section{Numerical observations}
+
+The companion script \texttt{07} (labelled numerical) computes, for $p=4$, $a_1=1$, $a_{-1}=\tfrac12$, $\psi=\pi/2$: an 80-site chain optimum $0.62498$, a four-periodic value $0.62487$, the two-periodic value $0.53033=3\sqrt2/8$, and the spectral ellipse value $0.5$. In other directions (e.g.\ $\psi\approx1.178$) the chain optimum exceeds both periodic witnesses. No closed formula is claimed.
+
+\section{Status}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:support}--\ref{thm:chiral}, on finitely supported unit vectors.
+\item Paper-level: the density step identifying the closure over finitely supported vectors with $\overline{W(T)}$ (and with $W_e(T)$ where relevant).
+\item Open: a closed formula for the support function, i.e.\ the exact numerical range, for general unequal coefficients.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/07_lp_block_sums_toeplitz_and_lp3_probe.py
+\end{verbatim}
+Module: \lean{OperatorTheoryNotes/LpSpatialNumericalRange.lean}, \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{MT} V.~M\"uller and Y.~Tomilov, \emph{Numerical and essential numerical ranges on $\ell_p$}, arXiv:2606.22693, 2026.
+\end{thebibliography}
+\end{document}

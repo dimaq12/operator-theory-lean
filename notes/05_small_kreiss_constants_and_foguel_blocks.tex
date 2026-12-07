@@ -1,0 +1,149 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={Circular variation bounds for small Kreiss constants and similarity lower bounds for Foguel-type block operators}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Small Kreiss constants and block operators]{Circular variation bounds for small Kreiss constants and similarity lower bounds for Foguel-type block operators}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+We collect machine-checked partial results around the questions of Chalmoukis, Tsikalas and Yakubovich on operators with small Kreiss constants. On a Hilbert space: if $\norm{T^N}\le1$ for some $N\ge1$ then $T$ is similar to a contraction via an explicit Lyapunov operator; Kreiss constant one is equivalent to numerical radius at most one; and the off-diagonal entries of the powers of an upper-triangular block operator bound its similarity constant from below. For the circular-grid operator built on the Toeplitz basis of Lorist, Meyries and Veraar we prove the exponential bound conditional on a variation constant $V$, and we show that every admissible $V$ satisfies $V\ge5/2$. None of the questions is resolved here; one of them was answered by Lorist, Meyries and Veraar.
+\end{abstract}
+\maketitle
+
+\section{The questions}
+
+Let $P(N,K)$ denote the largest power bound $\sup_n\norm{T^n}$ of $N\times N$ matrices with Kreiss constant at most $K$. In \cite[\S6]{CTY} (arXiv:2512.10025) the authors ask:
+\begin{sourcequote}
+Does there exist a strictly increasing function $\alpha(\cdot): (1, \infty)\to (0, 1)$ with $\lim_{K\to 1+}\alpha(K)=0$ and $\lim_{K\to \infty }\alpha(K)=1$ such that 
+\(P(N, K)\gtrsim_K N^{\alpha(K)},\)
+for all $N\ge 1$ and $K>1$?
+\par
+Does there exist a constant $\delta>0$ such that \(P(N, K)\gtrsim_K N^{\delta}, \)
+  for all $N\ge 1$ and $K>1$?
+\par
+Does there exist a continuous function $\eps: (0, \nu]\to (0, \infty)$ such that (eps-resolv-estim) guarantees power-boundedness? What if $\sigma(T)\cap\mathbb{T}=\{1\}?$
+\par
+Does there exist a decreasing positive sequence $\{b_k\}$, tending to zero, such that $\|T^k\|\le 1+b_k$ for all $k$ implies the similarity of $T$ to a contraction?
+\end{sourcequote}
+(The label (eps-resolv-estim) refers to the resolvent condition $\norm{(\lambda-T)^{-1}}\le(1+\eps(\abs\lambda-1))/(\abs\lambda-1)$, $1<\abs\lambda\le1+\nu$, of \cite{CTY}; the four questions are Questions 6.1--6.4 there.) Lorist, Meyries and Veraar \cite{LMV} write (arXiv:2608.06272, \S1.2), with cross-references rendered by their printed numbers:
+\begin{sourcequote}
+Theorem~[1.4(i)] solves [CTY25, Question~6.1].
+\end{sourcequote}
+The first question is therefore answered in \cite{LMV}.
+
+\section{Results}
+
+\begin{theorem}[Finite Lyapunov similarity]\label{thm:lyap}
+Let $T$ be a bounded operator on a complex Hilbert space and $\norm{T^N}\le1$ for some $N\ge1$. Put $Q=\sum_{j<N}(T^j)^*T^j$ and $S=Q^{1/2}$. Then $S$ is invertible, $\norm{S^{-1}}\le1$, $\norm{S}\le(\sum_{j<N}\norm{T^j}^2)^{1/2}$ and $\norm{STS^{-1}}\le1$.
+\end{theorem}
+
+\begin{theorem}[Kreiss constant one]\label{thm:k1}
+For a bounded operator $A$ on a complex Hilbert space, $(\abs z-1)\norm x\le\norm{(z-A)x}$ for all $\abs z>1$ and $x$ if and only if $\abs{\langle Ax,x\rangle}\le\norm x^2$ for all $x$. In that case $\norm A\le2$, and $A=2\,e\otimes f$ ($e\perp f$ unit vectors) shows that $\norm{A}=2$ occurs with $A^2=0$.
+\end{theorem}
+
+\begin{theorem}[Circular grid operator]\label{thm:circ}
+Let $B\ge2$, $n\ge1$, $0\le\alpha<1$, $\theta_j=c_j/3^{B2^j}$ with $c_j=\pi$ for odd $j$ and $2\pi$ for even $j$, and let $T$ act diagonally on the Toeplitz basis $(z_j)$ of \cite[Prop.~2.1]{LMV} by $Tz_j=-e^{-i\theta_j}z_j$. Suppose $V$ bounds the variation $\sum_k\abs{\xi(z,\theta_k)-\xi(z,\theta_{k+1})}$ for all $z\in\C$, where $\xi(z,\theta)=\exp(-ze^{-i\theta}-\abs z)$. Then the eigenvalues are unimodular, $\norm{e^{zT}}\le(1+\tfrac{5\alpha}{1-\alpha}V)e^{\abs z}$ for all $z$, and with $M=3^{B4^n}$: $T^M=-\Delta_\pm$, $\norm{T^M}\ge n^\alpha/2$, $T^{2M}=I$.
+\end{theorem}
+
+\begin{theorem}[No small variation constant]\label{thm:v}
+For $B\ge2$ and $n\ge2$ there is $z$ with variation at least $5/2$. Hence every admissible $V$ in Theorem~\ref{thm:circ} satisfies $V\ge5/2$.
+\end{theorem}
+
+\begin{theorem}[Foguel-type block operators]\label{thm:block}
+For $T=\begin{pmatrix}A&X\\0&D\end{pmatrix}$ on $E\oplus_2E$, $T^k=\begin{pmatrix}A^k&X_k\\0&D^k\end{pmatrix}$ with $X_k=\sum_{j<k}A^{k-1-j}XD^j$. If $\norm{STS^{-1}}\le1$ then $\sup_k\norm{X_k}\le\norm S\norm{S^{-1}}$.
+\end{theorem}
+
+Two further facts: if $b\ge0$ is antitone and $b_K^2\log K$ is unbounded then $\sum_kb_k^2/k=\infty$; and if $\norm{T^n}\le1+b_n$ with $b_n\to0$ then the Abel means $x\sum_nb_n(1+x)^{-n-1}$ tend to $0$ uniformly as $x\downarrow0$, so the resolvent excess over the Kreiss-one bound vanishes at the circle.
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}}
+\toprule
+Statement & Lean (\lean{OperatorTheoryNotes.SmallKreissAndSimilarity})\\
+\midrule
+Theorem~\ref{thm:lyap} & \lean{lyapQ_shift}, \lean{lyapQ_decrease}, \lean{lyapQ_equiv}, \lean{similar_to_contraction_of_pow_norm_le_one}\\
+Theorem~\ref{thm:k1} & \lean{numRadius_le_one_of_kreiss_one}, \lean{kreiss_one_of_numRadius_le_one}, \lean{norm_apply_le_two_of_numRadius_le_one}, \lean{kreiss_one_nilpotent_example}\\
+$\theta_j$, $-e^{-i\theta}$, $\xi(z,\theta)$, $T$ & \lean{lacGrid}, \lean{circPt}, \lean{circXi}, \lean{circOp}\\
+Theorem~\ref{thm:circ} & \lean{circOp_theorem}\\
+Theorem~\ref{thm:v} & \lean{three_point_lower_bound}, \lean{lacGrid_variation_ge}, \lean{lacGrid_admissible_bound_ge}\\
+phases on the all-$\pi$ grid & \lean{circPt_pow_odd_multiple}\\
+Theorem~\ref{thm:block} & \lean{blockOp}, \lean{offDiag}, \lean{blockOp_mul}, \lean{blockOp_pow}, \lean{norm_pow_le_of_similar}, \lean{blockOp_similarity_lower_bound}\\
+sequence facts & \lean{not_summable_of_unbounded_sq_log}, \lean{geom_identity}, \lean{abel_excess_tendsto_zero}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proofs}
+
+\emph{Theorem~\ref{thm:lyap}.} $Q\ge I$ since the $j=0$ term is $I$, and $T^*QT=Q-I+(T^N)^*T^N\le Q$. Hence $\norm{STx}^2=\langle T^*QTx,x\rangle\le\norm{Sx}^2$, i.e.\ $\norm{STS^{-1}}\le1$; $\norm{S^{-1}}\le1$ follows from $Q\ge I$.
+
+\emph{Theorem~\ref{thm:k1}.} If $\abs{\langle Ax,x\rangle}>\norm x^2$ for a unit $x$, take $z=r\langle Ax,x\rangle/\abs{\langle Ax,x\rangle}$ with $r\downarrow1$; expanding $\norm{(z-A)x}^2$ to first order in $r-1$ contradicts the Kreiss bound. Conversely, $\Re\langle (z-A)x,\bar z x/\abs z\rangle\ge(\abs z-1)\norm x^2$ by the numerical radius bound. The bound $\norm A\le2$ is the classical $w(A)\ge\norm A/2$.
+
+\emph{Theorem~\ref{thm:circ}.} $e^{zT}$ is the multiplier with symbol $e^{z\zeta_j}$, $\zeta_j=-e^{-i\theta_j}$; Proposition~2.1 of \cite{LMV} (machine-checked, see Note~4 of this series) bounds a multiplier by $\max\abs{\xi_j}+\frac{5\alpha}{1-\alpha}\sum\abs{\xi_j-\xi_{j+1}}$, applied to $\xi_j=e^{z\zeta_j-\abs z}$. Since $3^{B4^n}\theta_j/\pi$ is an integer of the parity of $j$ for $j\le 2n$, $\zeta_j^M=-(-1)^j$, which gives $T^M=-\Delta_\pm$, and $\norm{\Delta_\pm}\ge n^\alpha/2$ is part of Proposition~2.1.
+
+\emph{Theorem~\ref{thm:v}.} For three consecutive grid angles $\theta_3<\theta_2\le\frac2\pi\theta_1^2$, $\theta_1\le1/16$, choose $z$ of size comparable to $1/\theta_1$ in a direction making $\xi(z,\theta_1)$ nearly $-\xi(z,\theta_2)$ while $\xi(z,\theta_3)\approx\xi(z,\theta_2)$ is near $1$ in modulus; the explicit estimate gives the two-step sum $\ge5/2$.
+
+\emph{Theorem~\ref{thm:block}.} Induction on $k$; then $\norm{T^k}\le\norm{S^{-1}}\norm{STS^{-1}}^k\norm S$ and the $(1,2)$ entry is dominated by the operator norm. \qed
+
+\section{Status}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:lyap}--\ref{thm:block} and the two sequence facts. Theorem~\ref{thm:circ} is conditional on the hypothesis that $V$ bounds the variation.
+\item Paper-level: the equivalence between the exponential bound and the strong Kreiss constant (Hille--Yosida) and an unconditional upper bound for the variation. Numerically the supremum of the variation is about $3.19$ (script \texttt{09}: $3.1918$--$3.1927$ for $B=2,3,4$); \cite{LMV} works with the bound $10$.
+\item Answered elsewhere: the first question, by \cite[Theorem~1.4(i)]{LMV}, at the level of that paper.
+\item Open: the second, third and fourth questions.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/03_small_kreiss_and_similarity.py
+python3 computational/09_small_kreiss_asymptotics_and_foguel.py
+\end{verbatim}
+Module: \lean{SmallKreissAndSimilarity.lean}, \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{CTY} N.~Chalmoukis, G.~Tsikalas and D.~Yakubovich, \emph{Operators with small Kreiss constants}, arXiv:2512.10025, 2025.
+\bibitem{LMV} E.~Lorist, M.~Meyries and M.~Veraar, \emph{A solution to the inverse generator problem and related questions}, arXiv:2608.06272, 2026.
+\end{thebibliography}
+\end{document}

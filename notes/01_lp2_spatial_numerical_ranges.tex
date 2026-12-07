@@ -1,0 +1,160 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={Spatial numerical ranges on lp2 are always star-shaped}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Star-shaped spatial numerical ranges on $\ell_p^2$]{Spatial numerical ranges on $\ell_p^2$ are always star-shaped}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+For $1<p<\infty$ and every operator $T$ on $\ell_p^2$ we show that the spatial numerical range $W(T)$ is star-shaped, with an explicit star centre on the segment joining the diagonal entries. The proof uses the parametrisation of $W(T)$ by a one-parameter family of ellipses due to V.~M\"uller and Y.~Tomilov, together with a concavity property of the semi-axes. We also treat finite $\ell_p$-direct sums of $1\times1$ and $2\times2$ blocks. All statements of this note are machine-checked in Lean~4 with Mathlib.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+In their study of numerical ranges on $\ell_p$, M\"uller and Tomilov \cite{MT} write (arXiv:2606.22693, Introduction):
+\begin{sourcequote}
+It remains open whether \(W(T)\) itself is always star-shaped, even for operators on finite-dimensional \(\ell_p\), \(p\ne 2\).
+\end{sourcequote}
+and, in \S2, after their description of $W(T)$ on $\ell_p^2$ (following Proposition~2.8):
+\begin{sourcequote}
+We do not know whether $W(T)$ is star-shaped for every $T \in \mathcal L(\ell_p^2).$
+\end{sourcequote}
+Here, following \cite[\S1.1]{MT}, $\Pi(X)=\{(x,x^*)\in X\times X^*:\ \norm{x}=\norm{x^*}=1=\langle x,x^*\rangle\}$ and $W(T)=\{\langle Tx,x^*\rangle:(x,x^*)\in\Pi(X)\}$. For $X=\ell_p^2$ with $1<p<\infty$ the norming functional of a unit vector is unique, so $W(T)=\{\langle Tx,Jx\rangle:\norm{x}_p=1\}$ with the duality map $J$, $(Jx)_j=\overline{x_j}\,\abs{x_j}^{p-2}$ (and $(Jx)_j=0$ if $x_j=0$), paired bilinearly by $\langle y,Jx\rangle=\sum_j y_j(Jx)_j$.
+
+The present note answers the question for $\ell_p^2$. The finite-dimensional case $\ell_p^n$, $n\ge3$, and the infinite-dimensional case remain open.
+
+\section{Result}
+
+\begin{theorem}\label{thm:main}
+Let $1<p<\infty$ and $T=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ on $\ell_p^2$. Then $W(T)$ is star-shaped. If $p\ne2$ and $bc\ne0$, a star centre is $z_*=r_*a+(1-r_*)d$ with $r_*=\kappa/(1+\kappa)$ and $\kappa=(\abs c/\abs b)^{p/(p-2)}$; in the remaining cases every point of $[d,a]$ is a star centre.
+\end{theorem}
+
+For the matrix of \cite[Proposition~2.10]{MT} on $\ell_3^2$ one obtains $r_*=216/341$ (Lean: \lean{rStar_paper_example}).
+
+\begin{theorem}\label{thm:blocks}
+Let $1<p<\infty$ and let $T$ act on $\ell_p^n$ as (up to a permutation of coordinates) an $\ell_p$-direct sum of $1\times1$ and $2\times2$ blocks. Then $W(T)$ is star-shaped. More precisely $W(A\oplus_pB)$ is the convex join of $W(A)$ and $W(B)$, and if $a_0$, $b_0$ are star centres of $W(A)$, $W(B)$ then every point of $[a_0,b_0]$ is a star centre of the convex join.
+\end{theorem}
+
+The identity $W(A\oplus_pB)=\operatorname{join}(W(A),W(B))$ generalises the padding identity for adjoining a scalar block in \cite[Remark~2.11]{MT}.
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}}
+\toprule
+Notation of \cite{MT} / this note & Lean declaration (namespace \lean{OperatorTheoryNotes.LpSpatialNumericalRange})\\
+\midrule
+$W(T)$ via $\Pi(X)$, $X$ a Banach space & \lean{lumerNumericalRange}\\
+duality map $J$ on $\ell_p^2$ & \lean{dualityMap}, \lean{eq_dualityMap_of_norming}, \lean{existsUnique_norming_functional}\\
+$W(T)$ from unit vectors of $\ell_p^2$ & \lean{spatialRange}, \lean{mem_spatialRange_iff}\\
+Lumer range equals spatial range & \lean{lumerNumericalRange_eq_spatialRange}\\
+parametrisation $x=(r^{1/p},e^{i\theta}(1-r)^{1/p})$ & \lean{pairing2_param}, \lean{unit_sphere_param}\\
+ellipse slices $E(r)$ & \lean{ellipse_form}, \lean{filled_tube}\\
+$\beta(r)$, $\gamma(r)$ & \lean{betaF}, \lean{gammaF}, \lean{betaF_deriv2}, \lean{gammaF_deriv2}\\
+pinch point $r_*$ & \lean{rStar_mem}, \lean{rStar_pinch}, \lean{pinch_unique}\\
+concavity of the semi-axes & \lean{concaveOn_axisPlus}, \lean{concaveOn_axisMinus_left}, \lean{concaveOn_axisMinus_right}\\
+Theorem~\ref{thm:main} & \lean{muller_tomilov_lp2_always_star_shaped}, \lean{spatialRange_star_shaped}\\
+Theorem~\ref{thm:main}, Mathlib types only & \lean{muller_tomilov_piLp2_lumer_starConvex}\\
+star centres of convex joins & \lean{star_center_convexJoin}\\
+$W(A\oplus_p B)$ & \lean{spatialRangeN_fromBlocks}\\
+Theorem~\ref{thm:blocks} & \lean{lp_block_one_two_always_star_shaped}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The statement \lean{muller_tomilov_piLp2_lumer_starConvex} is formulated purely with Mathlib types: for \lean{T : WithLp p (Fin 2 -> C) ->L[C] WithLp p (Fin 2 -> C)} there is a point $z_0$ of the Lumer range with \lean{StarConvex R z0 (lumerNumericalRange _ T)}.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\emph{Step 1: parametrisation.} Write $\alpha=1/p$, $q=p/(p-1)$, $b=Be^{i\varphi}$, $c=Ce^{i\psi}$ with $B,C\ge0$. Every unit vector of $\ell_p^2$ is, up to a unimodular factor which does not affect $\langle Tx,Jx\rangle$, of the form $x=(r^{1/p},e^{i\theta}(1-r)^{1/p})$ with $r\in[0,1]$. A direct computation (cf. \cite[\S2]{MT}) gives
+\[
+\langle Tx,Jx\rangle = ra+(1-r)d+b\,e^{i\theta}\beta(r)+c\,e^{-i\theta}\gamma(r),\qquad
+\beta(r)=r^{1/q}(1-r)^{1/p},\ \gamma(r)=r^{1/p}(1-r)^{1/q}.
+\]
+For fixed $r$ this traces an ellipse $E(r)$ centred at $c(r)=ra+(1-r)d$, with axis direction $e^{i(\varphi+\psi)/2}$ independent of $r$ and semi-axes $A_+(r)=B\beta(r)+C\gamma(r)$ and $A_-(r)=\abs{B\beta(r)-C\gamma(r)}$.
+
+\emph{Step 2: filled tube.} Varying $\theta$ and the modulus of the second coordinate shows that $W(T)$ is the union over $r\in[0,1]$ of the \emph{filled} ellipses $\widehat E(r)$ (Lean: \lean{filled_tube}, \lean{mem_spatialRange_iff}).
+
+\emph{Step 3: concavity.} A direct differentiation gives
+\[
+\frac{\beta''(r)}{\beta(r)}=\frac{\gamma''(r)}{\gamma(r)}=-\frac{\alpha(1-\alpha)}{r^2(1-r)^2}<0\qquad(0<r<1).
+\]
+Hence every combination $c_1\beta+c_2\gamma$ is concave on each subinterval where it is nonnegative. Consequently $A_+$ is concave on $[0,1]$. If $p\ne2$ and $BC\ne0$, the function $B\beta-C\gamma$ vanishes exactly at $r_*$ (since $\beta/\gamma=(r/(1-r))^{1-2\alpha}$), has constant sign on $[0,r_*]$ and on $[r_*,1]$, and so $A_-$ is concave on each of these intervals, with $A_-(r_*)=0$.
+
+\emph{Step 4: star centre.} Let $z\in\widehat E(r_1)$ and $\lambda\in[0,1]$, and put $r_\lambda=(1-\lambda)r_*+\lambda r_1$. The point $r_\lambda$ lies on the same side of $r_*$ as $r_1$, so concavity and $A_\pm\ge0$ give $A_\pm(r_\lambda)\ge(1-\lambda)A_\pm(r_*)+\lambda A_\pm(r_1)\ge\lambda A_\pm(r_1)$. As the centre $c(r)$ is affine in $r$ and the axis direction is fixed,
+\[
+(1-\lambda)z_*+\lambda z = c(r_\lambda)+\lambda\bigl(z-c(r_1)\bigr)\in\widehat E(r_\lambda)\subseteq W(T),
+\]
+because $\lambda(z-c(r_1))$ lies in the filled ellipse with semi-axes $\lambda A_\pm(r_1)\le A_\pm(r_\lambda)$. Finally $z_*=c(r_*)\in\widehat E(r_*)\subseteq W(T)$.
+
+\emph{Step 5: degenerate cases.} If $b=0$, $c=0$ or $p=2$, then $B\beta-C\gamma$ has constant sign on $[0,1]$, $A_-$ is concave on $[0,1]$, and the same argument works from any point $c(r_0)$, $r_0\in[0,1]$ (Lean: \lean{star_center_of_const_sign}). \qed
+
+\section{Proof of Theorem~\ref{thm:blocks}}
+
+Let $x=(x_1,x_2)$ be a unit vector of $\ell_p(\iota_1\sqcup\iota_2)$ and $s=\norm{x_1}_p^p$. For $0<s<1$ the duality map of $x$ restricts to $s^{1-1/p}\cdot$(duality map of $x_1/\norm{x_1}$) on the first block, and similarly on the second; therefore
+\[
+\langle (A\oplus B)x,Jx\rangle=s\,\langle Ax_1',Jx_1'\rangle+(1-s)\langle Bx_2',Jx_2'\rangle
+\]
+with normalised $x_i'$. This shows $W(A\oplus_pB)=\operatorname{join}(W(A),W(B))$ (\lean{spatialRangeN_fromBlocks}). For star centres $a_0,b_0$ and a point $sa+(1-s)b$ of the join, the segment towards $(1-\mu)a_0+\mu b_0$ can be written blockwise as a convex combination of points of $[a_0,a]\subseteq W(A)$ and $[b_0,b]\subseteq W(B)$ with suitably adjusted weights (\lean{star_center_convexJoin}); no assumption on $W(A)\cap W(B)$ is needed. Induction over the block decomposition and Theorem~\ref{thm:main} for the $2\times2$ blocks give Theorem~\ref{thm:blocks}. \qed
+
+\section{Status}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:main} and~\ref{thm:blocks}, the Lumer bridge, the identification of $W(T)$ with the filled tube, and the example $r_*=216/341$.
+\item Open: star-shapedness of $W(T)$ on $\ell_p^n$ for $n\ge3$ (for operators which are not direct sums of small blocks) and on $\ell_p$. A heuristic raster search over indecomposable $3\times3$ matrices (script \texttt{07}) found no counterexample; this is numerical evidence only.
+\end{itemize}
+
+\section{Reproducibility}
+
+\begin{verbatim}
+lake build
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/01_lp2_numerical_range.py
+python3 computational/07_lp_block_sums_toeplitz_and_lp3_probe.py
+\end{verbatim}
+The audit reports that every theorem depends at most on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Source: \url{https://github.com/dimaq12/operator-theory-lean}, module \lean{OperatorTheoryNotes/LpSpatialNumericalRange.lean}.
+
+\begin{thebibliography}{9}
+\bibitem{MT} V.~M\"uller and Y.~Tomilov, \emph{Numerical and essential numerical ranges on $\ell_p$}, arXiv:2606.22693, 2026.
+\end{thebibliography}
+\end{document}

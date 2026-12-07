@@ -1,0 +1,513 @@
+{
+ "source": "arXiv:2606.22693 (M\u00fcller\u2013Tomilov), Remark 2.11 and Section 4 (Theorem 4.2, Proposition 4.3, Remark 4.8)",
+ "sections": {
+  "S1_block_sums": {
+   "splitting_identity_max_error": 2.288783399261119e-15,
+   "homogeneity_max_error": 5.684341886080801e-13,
+   "star_centre_checks": 360,
+   "max_gauge_of_block_parts": 0.9989792407127273,
+   "convex_combination_identity_max_error": 4.965068306494546e-16,
+   "pass": true
+  },
+  "S2_toeplitz_support": {
+   "edge_expansion_max_error": 3.132816463918267e-15,
+   "max_violation_re_le_F": 0.0,
+   "optimal_phase_equality_max_error": 6.217248937900877e-15,
+   "support_function_cases": [
+    {
+     "p": 4.0,
+     "a1": 1.0,
+     "am1": 0.5,
+     "directions": [
+      {
+       "psi": 0.0,
+       "chain_N80": 1.4991375361642012,
+       "two_periodic": 1.4999999999999998,
+       "four_periodic": 1.5000000000000004,
+       "thm63_upper": 1.527098666704262,
+       "spectral_ellipse": 1.5
+      },
+      {
+       "psi": 0.39269908169872414,
+       "chain_N80": 1.398191213572694,
+       "two_periodic": 1.3989663259659066,
+       "four_periodic": 1.3989663259659069,
+       "thm63_upper": 1.4334456073487951,
+       "spectral_ellipse": 1.3989663210431644
+      },
+      {
+       "psi": 0.7853981633974483,
+       "chain_N80": 1.1175204961722167,
+       "two_periodic": 1.1180339887498947,
+       "four_periodic": 1.1180339887498951,
+       "thm63_upper": 1.1918979415886386,
+       "spectral_ellipse": 1.1180339872691607
+      },
+      {
+       "psi": 1.1780972450961724,
+       "chain_N80": 0.7432246659744961,
+       "two_periodic": 0.7368128791039502,
+       "four_periodic": 0.7368128791039505,
+       "thm63_upper": 0.955004001955626,
+       "spectral_ellipse": 0.7368128789802096
+      },
+      {
+       "psi": 1.5707963267948966,
+       "chain_N80": 0.624975819922224,
+       "two_periodic": 0.5303300838366534,
+       "four_periodic": 0.6248737409213303,
+       "thm63_upper": 0.8727287100611627,
+       "spectral_ellipse": 0.5
+      }
+     ]
+    },
+    {
+     "p": 4.0,
+     "a1": 1.0,
+     "am1": 0.2,
+     "directions": [
+      {
+       "psi": 0.0,
+       "chain_N80": 1.1993152468040775,
+       "two_periodic": 1.2,
+       "four_periodic": 1.2000000000000002,
+       "thm63_upper": 1.281275935768432,
+       "spectral_ellipse": 1.2
+      },
+      {
+       "psi": 0.39269908169872414,
+       "chain_N80": 1.1494963542511005,
+       "two_periodic": 1.1501489957716864,
+       "four_periodic": 1.1501489957716868,
+       "thm63_upper": 1.2421202265824964,
+       "spectral_ellipse": 1.1501489873947737
+      },
+      {
+       "psi": 0.7853981633974483,
+       "chain_N80": 1.0192485806336862,
+       "two_periodic": 1.0198039027185568,
+       "four_periodic": 1.0198039027185573,
+       "thm63_upper": 1.1474631045141572,
+       "spectral_ellipse": 1.0198038972520098
+      },
+      {
+       "psi": 1.1780972450961724,
+       "chain_N80": 0.8696773234297642,
+       "two_periodic": 0.8701478538302446,
+       "four_periodic": 0.870147853830245,
+       "thm63_upper": 1.0550740973209924,
+       "spectral_ellipse": 0.8701478482741529
+      },
+      {
+       "psi": 1.5707963267948966,
+       "chain_N80": 0.7995585164654297,
+       "two_periodic": 0.7999999999999998,
+       "four_periodic": 0.8000000000000002,
+       "thm63_upper": 1.0183165496165054,
+       "spectral_ellipse": 0.8
+      }
+     ]
+    },
+    {
+     "p": 1.3333333333333333,
+     "a1": 1.0,
+     "am1": 0.5,
+     "directions": [
+      {
+       "psi": 0.0,
+       "chain_N80": 1.4991400669919392,
+       "two_periodic": 1.4999999999999998,
+       "four_periodic": 1.5000000000000004,
+       "thm63_upper": 1.527098666704262,
+       "spectral_ellipse": 1.5
+      },
+      {
+       "psi": 0.39269908169872414,
+       "chain_N80": 1.3981944926871253,
+       "two_periodic": 1.3989663259659066,
+       "four_periodic": 1.398966325965907,
+       "thm63_upper": 1.4334456073487951,
+       "spectral_ellipse": 1.3989663210431644
+      },
+      {
+       "psi": 0.7853981633974483,
+       "chain_N80": 1.1175216367204817,
+       "two_periodic": 1.118033988749895,
+       "four_periodic": 1.1180339887498953,
+       "thm63_upper": 1.1918979415886386,
+       "spectral_ellipse": 1.1180339872691607
+      },
+      {
+       "psi": 1.1780972450961724,
+       "chain_N80": 0.7432132105459188,
+       "two_periodic": 0.7368128791039502,
+       "four_periodic": 0.7368128791039505,
+       "thm63_upper": 0.9550040019556258,
+       "spectral_ellipse": 0.7368128789802096
+      },
+      {
+       "psi": 1.5707963267948966,
+       "chain_N80": 0.6249737713984512,
+       "two_periodic": 0.5303300838366534,
+       "four_periodic": 0.6248737409213303,
+       "thm63_upper": 0.8727287100611627,
+       "spectral_ellipse": 0.5
+      }
+     ]
+    },
+    {
+     "p": 1.3333333333333333,
+     "a1": 1.0,
+     "am1": 0.2,
+     "directions": [
+      {
+       "psi": 0.0,
+       "chain_N80": 1.199310404418893,
+       "two_periodic": 1.2,
+       "four_periodic": 1.2000000000000002,
+       "thm63_upper": 1.281275935768432,
+       "spectral_ellipse": 1.2
+      },
+      {
+       "psi": 0.39269908169872414,
+       "chain_N80": 1.1494999911645398,
+       "two_periodic": 1.1501489957716864,
+       "four_periodic": 1.1501489957716866,
+       "thm63_upper": 1.2421202265824967,
+       "spectral_ellipse": 1.1501489873947737
+      },
+      {
+       "psi": 0.7853981633974483,
+       "chain_N80": 1.019245599620024,
+       "two_periodic": 1.019803902718557,
+       "four_periodic": 1.0198039027185573,
+       "thm63_upper": 1.1474631045141575,
+       "spectral_ellipse": 1.0198038972520098
+      },
+      {
+       "psi": 1.1780972450961724,
+       "chain_N80": 0.869679430097785,
+       "two_periodic": 0.8701478538302446,
+       "four_periodic": 0.870147853830245,
+       "thm63_upper": 1.0550740973209924,
+       "spectral_ellipse": 0.8701478482741529
+      },
+      {
+       "psi": 1.5707963267948966,
+       "chain_N80": 0.7995584024454403,
+       "two_periodic": 0.7999999999999998,
+       "four_periodic": 0.8000000000000002,
+       "thm63_upper": 1.0183165496165054,
+       "spectral_ellipse": 0.8
+      }
+     ]
+    }
+   ],
+   "pass": true
+  },
+  "S3_right_shift": {
+   "rows": [
+    {
+     "p": 1.3333333333333333,
+     "max_random_value": 0.9695209197931264,
+     "uniform_N400": 0.9974999999999998,
+     "thm63_radius": 1.139753528477389
+    },
+    {
+     "p": 1.5,
+     "max_random_value": 0.963594353545377,
+     "uniform_N400": 0.9974999999999996,
+     "thm63_radius": 1.0582673679787995
+    },
+    {
+     "p": 3.0,
+     "max_random_value": 0.9652421739722322,
+     "uniform_N400": 0.9974999999999996,
+     "thm63_radius": 1.0582673679787995
+    },
+    {
+     "p": 4.0,
+     "max_random_value": 0.963790798607872,
+     "uniform_N400": 0.9974999999999998,
+     "thm63_radius": 1.139753528477389
+    },
+    {
+     "p": 6.0,
+     "max_random_value": 0.9747398814581306,
+     "uniform_N400": 0.9974999999999996,
+     "thm63_radius": 1.2745408188862166
+    }
+   ],
+   "pass": true
+  },
+  "S4_periodic_witness": {
+   "closed_form_max_error": 2.094764613337708e-15,
+   "rows": [
+    {
+     "p": 1.3333333333333333,
+     "beta_p": 0.3535533905484595,
+     "ratio_threshold": 0.477592250121438,
+     "example_a1": 1.0,
+     "example_am1": 0.738796125060719,
+     "vertical_extent_witness": 0.6147572654877405,
+     "spectral_ellipse_vertical_semiaxis": 0.261203874939281
+    },
+    {
+     "p": 1.5,
+     "beta_p": 0.22708334619625084,
+     "ratio_threshold": 0.6298811374139002,
+     "example_a1": 1.0,
+     "example_am1": 0.8149405687069501,
+     "vertical_extent_witness": 0.4121427774893007,
+     "spectral_ellipse_vertical_semiaxis": 0.18505943129304991
+    },
+    {
+     "p": 3.0,
+     "beta_p": 0.2270833461962509,
+     "ratio_threshold": 0.6298811374139001,
+     "example_a1": 1.0,
+     "example_am1": 0.81494056870695,
+     "vertical_extent_witness": 0.4121427774893008,
+     "spectral_ellipse_vertical_semiaxis": 0.18505943129305003
+    },
+    {
+     "p": 4.0,
+     "beta_p": 0.3535533905484595,
+     "ratio_threshold": 0.477592250121438,
+     "example_a1": 1.0,
+     "example_am1": 0.738796125060719,
+     "vertical_extent_witness": 0.6147572654877405,
+     "spectral_ellipse_vertical_semiaxis": 0.261203874939281
+    },
+    {
+     "p": 6.0,
+     "beta_p": 0.49999999997260214,
+     "ratio_threshold": 0.333333333357687,
+     "example_a1": 1.0,
+     "example_am1": 0.6666666666788434,
+     "vertical_extent_witness": 0.8333333332937586,
+     "spectral_ellipse_vertical_semiaxis": 0.33333333332115656
+    }
+   ],
+   "pass": true
+  },
+  "S5_lp3_probe": {
+   "matrices": 25,
+   "without_raster_star_centre": 0,
+   "rows": [
+    {
+     "raster_star_centres": 447,
+     "candidates": 447,
+     "row_gap_fraction": 0.0011444266422522317,
+     "fill_fraction": 0.19395555555555555,
+     "p": 1.3333333333333333,
+     "kind": "cyclic_adversarial"
+    },
+    {
+     "raster_star_centres": 1149,
+     "candidates": 1149,
+     "row_gap_fraction": 9.359790340696369e-05,
+     "fill_fraction": 0.4748,
+     "p": 1.3333333333333333,
+     "kind": "cyclic_random_0"
+    },
+    {
+     "raster_star_centres": 1231,
+     "candidates": 1231,
+     "row_gap_fraction": 0.0,
+     "fill_fraction": 0.5080444444444444,
+     "p": 1.3333333333333333,
+     "kind": "cyclic_random_1"
+    },
+    {
+     "raster_star_centres": 1448,
+     "candidates": 1505,
+     "row_gap_fraction": 0.00014329727018700295,
+     "fill_fraction": 0.6202222222222222,
+     "p": 1.3333333333333333,
+     "kind": "random_full_0"
+    },
+    {
+     "raster_star_centres": 1225,
+     "candidates": 1225,
+     "row_gap_fraction": 0.0,
+     "fill_fraction": 0.5077333333333334,
+     "p": 1.3333333333333333,
+     "kind": "random_full_1"
+    },
+    {
+     "raster_star_centres": 671,
+     "candidates": 671,
+     "row_gap_fraction": 0.0004706620646375902,
+     "fill_fraction": 0.28315555555555555,
+     "p": 1.5,
+     "kind": "cyclic_adversarial"
+    },
+    {
+     "raster_star_centres": 1380,
+     "candidates": 1380,
+     "row_gap_fraction": 0.0,
+     "fill_fraction": 0.5704444444444444,
+     "p": 1.5,
+     "kind": "cyclic_random_0"
+    },
+    {
+     "raster_star_centres": 1296,
+     "candidates": 1296,
+     "row_gap_fraction": 8.280202036929701e-05,
+     "fill_fraction": 0.5367111111111111,
+     "p": 1.5,
+     "kind": "cyclic_random_1"
+    },
+    {
+     "raster_star_centres": 1059,
+     "candidates": 1080,
+     "row_gap_fraction": 0.0,
+     "fill_fraction": 0.44737777777777776,
+     "p": 1.5,
+     "kind": "random_full_0"
+    },
+    {
+     "raster_star_centres": 924,
+     "candidates": 924,
+     "row_gap_fraction": 0.0,
+     "fill_fraction": 0.38653333333333334,
+     "p": 1.5,
+     "kind": "random_full_1"
+    },
+    {
+     "raster_star_centres": 1266,
+     "candidates": 1266,
+     "row_gap_fraction": 0.00042351346772827374,
+     "fill_fraction": 0.5244888888888889,
+     "p": 3.0,
+     "kind": "cyclic_adversarial"
+    },
+    {
+     "raster_star_centres": 1007,
+     "candidates": 1007,
+     "row_gap_fraction": 0.0005312367190820229,
+     "fill_fraction": 0.4180888888888889,
+     "p": 3.0,
+     "kind": "cyclic_random_0"
+    },
+    {
+     "raster_star_centres": 1330,
+     "candidates": 1330,
+     "row_gap_fraction": 8.08996035919424e-05,
+     "fill_fraction": 0.5493333333333333,
+     "p": 3.0,
+     "kind": "cyclic_random_1"
+    },
+    {
+     "raster_star_centres": 1374,
+     "candidates": 1374,
+     "row_gap_fraction": 0.00031323414252153485,
+     "fill_fraction": 0.5673777777777778,
+     "p": 3.0,
+     "kind": "random_full_0"
+    },
+    {
+     "raster_star_centres": 1356,
+     "candidates": 1356,
+     "row_gap_fraction": 0.0,
+     "fill_fraction": 0.5611555555555555,
+     "p": 3.0,
+     "kind": "random_full_1"
+    },
+    {
+     "raster_star_centres": 1349,
+     "candidates": 1351,
+     "row_gap_fraction": 0.0007937767899666614,
+     "fill_fraction": 0.5594666666666667,
+     "p": 4.0,
+     "kind": "cyclic_adversarial"
+    },
+    {
+     "raster_star_centres": 1275,
+     "candidates": 1275,
+     "row_gap_fraction": 8.435259384226065e-05,
+     "fill_fraction": 0.5268444444444444,
+     "p": 4.0,
+     "kind": "cyclic_random_0"
+    },
+    {
+     "raster_star_centres": 1008,
+     "candidates": 1008,
+     "row_gap_fraction": 0.00010558547143912998,
+     "fill_fraction": 0.42088888888888887,
+     "p": 4.0,
+     "kind": "cyclic_random_1"
+    },
+    {
+     "raster_star_centres": 1177,
+     "candidates": 1177,
+     "row_gap_fraction": 0.0,
+     "fill_fraction": 0.4885777777777778,
+     "p": 4.0,
+     "kind": "random_full_0"
+    },
+    {
+     "raster_star_centres": 1609,
+     "candidates": 1609,
+     "row_gap_fraction": 0.0004023874991616927,
+     "fill_fraction": 0.6624444444444444,
+     "p": 4.0,
+     "kind": "random_full_1"
+    },
+    {
+     "raster_star_centres": 1411,
+     "candidates": 1411,
+     "row_gap_fraction": 0.0017533160542765665,
+     "fill_fraction": 0.582,
+     "p": 6.0,
+     "kind": "cyclic_adversarial"
+    },
+    {
+     "raster_star_centres": 1353,
+     "candidates": 1353,
+     "row_gap_fraction": 0.0008767734736170891,
+     "fill_fraction": 0.5571111111111111,
+     "p": 6.0,
+     "kind": "cyclic_random_0"
+    },
+    {
+     "raster_star_centres": 1698,
+     "candidates": 1698,
+     "row_gap_fraction": 6.345580303318739e-05,
+     "fill_fraction": 0.7003555555555555,
+     "p": 6.0,
+     "kind": "cyclic_random_1"
+    },
+    {
+     "raster_star_centres": 1385,
+     "candidates": 1396,
+     "row_gap_fraction": 0.0004634994206257242,
+     "fill_fraction": 0.5750666666666666,
+     "p": 6.0,
+     "kind": "random_full_0"
+    },
+    {
+     "raster_star_centres": 1237,
+     "candidates": 1237,
+     "row_gap_fraction": 0.0,
+     "fill_fraction": 0.5123555555555556,
+     "p": 6.0,
+     "kind": "random_full_1"
+    }
+   ],
+   "max_row_gap_fraction": 0.0017533160542765665,
+   "note": "raster heuristic; a matrix without raster star centre would only be a candidate requiring exact verification, not a counterexample"
+  }
+ },
+ "checks": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true
+ },
+ "n_nan": 0,
+ "runtime_s": 98.03492474555969,
+ "status": "PASS"
+}

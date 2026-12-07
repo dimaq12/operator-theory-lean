@@ -1,0 +1,372 @@
+{
+  "task": "companion computation",
+  "source": "arXiv:2608.03841 Lemma 1, Remark 2, Sec. 3",
+  "blocks": {
+    "DIL": {
+      "min_eig_P": 0.018236172643989596,
+      "max_err_VstarV_minus_I": 7.35170806322058e-16,
+      "max_err_Q_unitary": 5.773159728050814e-15,
+      "quadrature_change_NQ_to_2NQ": 1.236918882352274e-15
+    },
+    "LEM": {
+      "trials": [
+        {
+          "kappa": 1.2480018598883917,
+          "m1": -0.03137597045462605,
+          "sup_n_le_N_norm_E": 0.12712619705924283,
+          "comm_residual": 1.0485781634823648e-15
+        },
+        {
+          "kappa": 1.4287273744299036,
+          "m1": 0.005297000383333235,
+          "sup_n_le_N_norm_E": 0.06652349582590614,
+          "comm_residual": 1.7442323229308024e-15
+        },
+        {
+          "kappa": 1.3257150787474974,
+          "m1": -0.01904511391946246,
+          "sup_n_le_N_norm_E": 0.15470885771060916,
+          "comm_residual": 7.320454591831524e-16
+        },
+        {
+          "kappa": 1.0189603998745662,
+          "m1": 0.15665514434160596,
+          "sup_n_le_N_norm_E": 0.37350614965806583,
+          "comm_residual": 6.283684054381521e-16
+        },
+        {
+          "kappa": 1.3883976412996133,
+          "m1": -1.3592471349854751e-09,
+          "sup_n_le_N_norm_E": 0.06941593031807655,
+          "comm_residual": 6.138250138845994e-16
+        },
+        {
+          "kappa": 1.4329193766151476,
+          "m1": 0.0020353174365350182,
+          "sup_n_le_N_norm_E": 0.09333734144362793,
+          "comm_residual": 1.1641846319557064e-15
+        },
+        {
+          "kappa": 1.199573624266362,
+          "m1": -0.012735020183037,
+          "sup_n_le_N_norm_E": 0.1822751384006404,
+          "comm_residual": 8.297022658194415e-16
+        },
+        {
+          "kappa": 1.1796975551822764,
+          "m1": 0.007378705570962367,
+          "sup_n_le_N_norm_E": 0.23146421194772152,
+          "comm_residual": 1.1407218553193585e-15
+        },
+        {
+          "kappa": 1.345606757975641,
+          "m1": -0.007654549204042642,
+          "sup_n_le_N_norm_E": 0.10445706732603637,
+          "comm_residual": 1.0885167760422631e-15
+        },
+        {
+          "kappa": 1.230013662413573,
+          "m1": -0.043503979608357536,
+          "sup_n_le_N_norm_E": 0.1956512104048777,
+          "comm_residual": 9.57331965779253e-16
+        },
+        {
+          "kappa": 1.3954800052967198,
+          "m1": -0.0013797570293460192,
+          "sup_n_le_N_norm_E": 0.07529600299480556,
+          "comm_residual": 1.283772656364995e-15
+        },
+        {
+          "kappa": 1.2881703805116265,
+          "m1": -0.020528444228114538,
+          "sup_n_le_N_norm_E": 0.15479444727236064,
+          "comm_residual": 9.441995025739105e-16
+        },
+        {
+          "kappa": 1.5015296901962603,
+          "m1": 6.492016416830004e-06,
+          "sup_n_le_N_norm_E": 0.0389733625955156,
+          "comm_residual": 8.667901010976169e-16
+        },
+        {
+          "kappa": 1.2293686075039827,
+          "m1": 0.019038112229346843,
+          "sup_n_le_N_norm_E": 0.21789775329587707,
+          "comm_residual": 9.59752254927554e-16
+        },
+        {
+          "kappa": 1.3207388428451916,
+          "m1": 0.013108188816422894,
+          "sup_n_le_N_norm_E": 0.17357246394327622,
+          "comm_residual": 1.484276885858987e-15
+        },
+        {
+          "kappa": 1.0584079630700802,
+          "m1": 0.04258794743688767,
+          "sup_n_le_N_norm_E": 0.26527172656086756,
+          "comm_residual": 6.606405899363134e-16
+        },
+        {
+          "kappa": 1.4510275074808103,
+          "m1": -0.005065393110067547,
+          "sup_n_le_N_norm_E": 0.17588890664982626,
+          "comm_residual": 8.388682458505901e-16
+        },
+        {
+          "kappa": 1.113080062519931,
+          "m1": 0.0021338333141553735,
+          "sup_n_le_N_norm_E": 0.2683090826771127,
+          "comm_residual": 5.318451892454106e-16
+        },
+        {
+          "kappa": 1.4589602881293513,
+          "m1": -0.013108359071125073,
+          "sup_n_le_N_norm_E": 0.09016229813053311,
+          "comm_residual": 9.540136936606331e-16
+        },
+        {
+          "kappa": 1.392452257189027,
+          "m1": 0.004818471952911647,
+          "sup_n_le_N_norm_E": 0.1106525660205121,
+          "comm_residual": 1.6784143763988673e-15
+        },
+        {
+          "kappa": 1.3559836786039818,
+          "m1": -0.01873942850810139,
+          "sup_n_le_N_norm_E": 0.15821887830244993,
+          "comm_residual": 1.0186478666869257e-15
+        },
+        {
+          "kappa": 1.2235579319781087,
+          "m1": -0.021978074875370436,
+          "sup_n_le_N_norm_E": 0.24021804072880512,
+          "comm_residual": 9.226941669885253e-16
+        },
+        {
+          "kappa": 1.424364819739192,
+          "m1": 0.012807436096528346,
+          "sup_n_le_N_norm_E": 0.10011817162547168,
+          "comm_residual": 1.1838138107808336e-15
+        },
+        {
+          "kappa": 1.3971954261336137,
+          "m1": 0.004672564426812367,
+          "sup_n_le_N_norm_E": 0.10596418367360697,
+          "comm_residual": 1.5741363427020356e-15
+        },
+        {
+          "kappa": 1.161488568998814,
+          "m1": 0.005777911041413539,
+          "sup_n_le_N_norm_E": 0.19209615338766223,
+          "comm_residual": 8.443882140363084e-16
+        },
+        {
+          "kappa": 1.1940209110023472,
+          "m1": 0.014699357721835171,
+          "sup_n_le_N_norm_E": 0.24218677693132382,
+          "comm_residual": 1.4354521359708958e-15
+        },
+        {
+          "kappa": 1.3518271880940713,
+          "m1": -0.020129081198346336,
+          "sup_n_le_N_norm_E": 0.16626794686203292,
+          "comm_residual": 1.0528443989941857e-15
+        },
+        {
+          "kappa": 1.5935140203039513,
+          "m1": 0.025111666153837087,
+          "sup_n_le_N_norm_E": 0.10228501837331516,
+          "comm_residual": 2.2536523249220403e-15
+        },
+        {
+          "kappa": 1.3022689675170251,
+          "m1": 0.006193685863451733,
+          "sup_n_le_N_norm_E": 0.10793029503393634,
+          "comm_residual": 1.3810248614768074e-15
+        },
+        {
+          "kappa": 1.1637769688748423,
+          "m1": -0.023563142105559744,
+          "sup_n_le_N_norm_E": 0.1915211190219253,
+          "comm_residual": 8.805800536527773e-16
+        },
+        {
+          "kappa": 1.3797311954368974,
+          "m1": -0.006304829283137775,
+          "sup_n_le_N_norm_E": 0.07945709184106033,
+          "comm_residual": 9.249186206699442e-16
+        },
+        {
+          "kappa": 1.3228496040076985,
+          "m1": -0.02327544862137499,
+          "sup_n_le_N_norm_E": 0.14269047959691286,
+          "comm_residual": 1.1487286417457698e-15
+        },
+        {
+          "kappa": 1.4557656852563248,
+          "m1": 0.001737305003394195,
+          "sup_n_le_N_norm_E": 0.0642676787230481,
+          "comm_residual": 1.1716869069743024e-15
+        },
+        {
+          "kappa": 1.1790897925086055,
+          "m1": 0.017863761505210893,
+          "sup_n_le_N_norm_E": 0.2521718432191146,
+          "comm_residual": 7.651992870639917e-16
+        },
+        {
+          "kappa": 1.3499742364182066,
+          "m1": -0.020252582638298346,
+          "sup_n_le_N_norm_E": 0.17537751637834023,
+          "comm_residual": 1.0767211527790647e-15
+        },
+        {
+          "kappa": 1.413755203142742,
+          "m1": 1.602378785214853e-10,
+          "sup_n_le_N_norm_E": 0.08352647012664552,
+          "comm_residual": 7.435484267769337e-16
+        },
+        {
+          "kappa": 1.3322652115825993,
+          "m1": 0.008584116874385306,
+          "sup_n_le_N_norm_E": 0.10390685161630672,
+          "comm_residual": 1.1939471903924184e-15
+        },
+        {
+          "kappa": 1.2156251833182772,
+          "m1": -0.0037106278484043825,
+          "sup_n_le_N_norm_E": 0.14769389570143082,
+          "comm_residual": 6.001227767143001e-16
+        },
+        {
+          "kappa": 1.3019539707285237,
+          "m1": -0.015051498982809407,
+          "sup_n_le_N_norm_E": 0.11206962745307,
+          "comm_residual": 8.982841746044773e-16
+        },
+        {
+          "kappa": 1.336171140658392,
+          "m1": -0.0169989541438079,
+          "sup_n_le_N_norm_E": 0.2097424533617165,
+          "comm_residual": 9.673310989727385e-16
+        }
+      ],
+      "max_norm_T": 1.5935140203039513,
+      "max_rel_commutator": 2.2536523249220403e-15,
+      "max_sup_E": 0.37350614965806583,
+      "n_m1_negative": 20,
+      "n_trials": 40,
+      "m1_min": -0.043503979608357536
+    },
+    "STEP": {
+      "instances_with_kappa_gt_1": 40,
+      "min_step_slack": 1.04904735398498,
+      "min_upper_slack": -1.7763568394002505e-15,
+      "min_telescoped_slack": 2.8566054261829446,
+      "min_final_slack": 2.8566054261829428
+    },
+    "R2I": {
+      "min_slack_one_plus_sqrt": 0.3938503166285525,
+      "min_m1": -0.043503979608357536
+    },
+    "KEY": {
+      "n_tests": 800,
+      "min_value": 46.97342599896558
+    },
+    "R2II": {
+      "bound_at_rho_2": 2.0,
+      "crossing_rho_grid": 1.9969115191986644,
+      "bound_min": 1.158113883008419
+    }
+  },
+  "checks": [
+    {
+      "name": "DIL: double-layer potential P(s) >= 0 on the boundary",
+      "pass": true,
+      "detail": "min eig 1.82e-02"
+    },
+    {
+      "name": "DIL: V*V = Phi(1) = I (discrete isometry)",
+      "pass": true,
+      "detail": "err 7.35e-16"
+    },
+    {
+      "name": "DIL: Q is unitary (|f| = 1 on the circle)",
+      "pass": true,
+      "detail": "err 5.77e-15"
+    },
+    {
+      "name": "DIL: quadrature converged",
+      "pass": true,
+      "detail": "||Phi_NQ(f) - Phi_2NQ(f)|| = 1.24e-15"
+    },
+    {
+      "name": "LEM: E_n commutes with T (n <= N)",
+      "pass": true,
+      "detail": "rel. residual 2.25e-15"
+    },
+    {
+      "name": "LEM: ||T|| <= 2 for all locally extremal f",
+      "pass": true,
+      "detail": "max ||f(A)|| = 1.593514"
+    },
+    {
+      "name": "LEM: sup_n ||E_n|| finite on n <= N",
+      "pass": true,
+      "detail": "max 0.374"
+    },
+    {
+      "name": "LEM: m_1 < 0 occurs (the lemma is needed beyond the first-order case)",
+      "pass": true,
+      "detail": "20/40 instances, min m_1 = -0.0435"
+    },
+    {
+      "name": "STEP: kappa m_n - m_{n+1} >= -||u||^2/(kappa(kappa-1)) for n < N",
+      "pass": true,
+      "detail": "min slack 1.049e+00 (40 instances)"
+    },
+    {
+      "name": "STEP: ||u||^2 <= 2 kappa^2 - kappa m_1 - kappa^3",
+      "pass": true,
+      "detail": "min slack -1.776e-15"
+    },
+    {
+      "name": "STEP: kappa m_1 >= -||u||^2/(kappa-1)^2",
+      "pass": true,
+      "detail": "min slack 2.857e+00"
+    },
+    {
+      "name": "STEP: ||u||^2 (1 - (kappa-1)^-2) <= kappa^2 (2 - kappa)",
+      "pass": true,
+      "detail": "min slack 2.857e+00"
+    },
+    {
+      "name": "R2I: kappa <= 1 + sqrt(1 - m_1)",
+      "pass": true,
+      "detail": "min slack 3.939e-01"
+    },
+    {
+      "name": "R2I: m_1 >= -1 at the computed extremal pairs",
+      "pass": true,
+      "detail": "min m_1 = -0.0435"
+    },
+    {
+      "name": "KEY: single-vector inequality of `key_inequality` (rho = 2)",
+      "pass": true,
+      "detail": "min value 4.697e+01 over 800 tests"
+    },
+    {
+      "name": "R2II: max(rho, 1 + sqrt(rho/2)) = 2 at rho = 2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "R2II: the branches cross at rho = 2",
+      "pass": true,
+      "detail": "grid crossing 1.9969"
+    }
+  ],
+  "nan_count": 0,
+  "runtime_s": 15.689557790756226,
+  "status": "PASS"
+}

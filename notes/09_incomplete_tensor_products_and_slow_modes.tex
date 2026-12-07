@@ -1,0 +1,132 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={Norm models of automatic boundedness on incomplete tensor products and slow-mode spectral gaps}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Incomplete tensor products and slow modes]{Norm models of automatic boundedness on incomplete tensor products and slow-mode spectral gaps}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+We record two small machine-checked contributions. First, for incomplete infinite tensor products of operators we formalize the norm mechanism behind Guichardet-type conditions in a model in which the norm of the image of an elementary tensor is the product of the factor norms: a nonzero bounded image forces bounded partial products of the operator norms, and an explicit diagonal example shows that this fails if the reference sequence is degenerate. The question that motivated this was answered in full by Oliva-Maza and Tomilov in the same preprint, and our model does not construct any infinite tensor product. Second, for the scalar models of the diffusion phenomenon studied by Kr\'ol, Latushkin and Tomilov we prove the gaps $O(1/t)$ and $O(1/t^2)$ between the slow hyperbolic mode and the parabolic mode, uniformly in the parameters.
+\end{abstract}
+\maketitle
+
+\section{Context}
+
+\emph{Tensor products.} In \cite{OT} (arXiv:2606.02807, Section~5.2, following Remark~5.2) Oliva-Maza and Tomilov write, after recalling Guichardet's sufficient conditions for the incomplete tensor product $\otimes^{\mbs y}_nA_n$:
+\begin{sourcequote}
+However, it is not known whether these sufficient conditions are also necessary.
+\end{sourcequote}
+The same preprint answers this: its Theorem~6.2 states that, for a $C_0$-sequence $\mbs y$, the incomplete tensor product is well defined and nonzero if and only if (i) $A_n\ne0$ for all $n$, (ii) $\prod_n\max\{1,\norm{A_n}\}<\infty$, and (iii) $\sum_n\abs{1-\langle A_ny_n,y_n\rangle}<\infty$.
+
+\emph{Diffusion phenomenon.} Kr\'ol, Latushkin and Tomilov \cite{KLT} compare the damped equation $u''+Bu'+Au=0$ with the parabolic equation $Bv'+Av=0$. They write (arXiv:2611.14951, Section~5.2):
+\begin{sourcequote}
+We do not know whether analogous results corresponding to parts~(ii)
+and~(iii) of Theorem~[1.4] hold for general
+$\theta\in(0,1]$. We establish such counterparts only in the case
+$\theta=1$ [\dots]
+\end{sourcequote}
+(Here the reference is to their main diffusion theorem; parts (ii) and (iii) give decay $\lesssim1/t^2$ of $u-v$ under additional assumptions.)
+
+\section{Results}
+
+\begin{theorem}[Norm model]\label{thm:norm}
+Let $A_n\in\mathcal L(H_n)$ and $y_n\in H_n$, and suppose $\prod_{n<N}\norm{A_ny_n}\to P>0$. Put $T_N=\lim_K\prod_{N\le n<K}\norm{A_ny_n}$. If $\bigl(\prod_{n<N}\norm{A_nu_n}\bigr)T_N\le M$ for all $N$ and all $u$ with $\norm{u_n}\le1$, then $\sup_N\prod_{n<N}\norm{A_n}<\infty$.
+\end{theorem}
+
+\begin{theorem}[Degenerate reference sequence]\label{thm:degen}
+Let $D=\operatorname{diag}(1/2,2)$ on $\R^2$ and $e_0=(1,0)$. Then for every $N$ and every $u$ the truncated norms $\prod_{n<N}\norm{Du_n}\cdot(1/2)^{K-N}$ tend to $0$ as $K\to\infty$, $\prod_{n<N}\norm{De_0}\to0$, and $\prod_{n<N}\norm D=2^N$ is unbounded.
+\end{theorem}
+
+\begin{theorem}[Slow-mode gaps]\label{thm:slow}
+Let $a\ge0$, $b>0$, $4a\le b^2$, and let $\lambda_s=\frac{-b+\sqrt{b^2-4a}}2$ be the slow root of $\lambda^2+b\lambda+a=0$. Then for $t\ge0$
+\[\abs{e^{\lambda_st}-e^{-at/b}}\le\frac{4a^2}{b^3}\,t\,e^{-at/b},\]
+and consequently, for $t>0$,
+\[\abs{e^{\lambda_st}-e^{-at/b}}\le\frac{16e^{-2}}{bt},\qquad a\,\abs{e^{\lambda_st}-e^{-at/b}}\le\frac{108e^{-3}}{t^2}.\]
+Moreover $\norm{b/(isb+a)}\le1/\abs s$ for real $a$, $b\ge0$, $s\ne0$.
+\end{theorem}
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}}
+\toprule
+Statement & Lean (\lean{OperatorTheoryNotes.IncompleteTensorProducts})\\
+\midrule
+positivity of factors & \lean{pos_of_tendsto_prod}\\
+tail products & \lean{tendsto_tail_prod}, \lean{prod_bounded_of_tail_bound}\\
+Theorem~\ref{thm:norm} & \lean{guichardet_automatic_bound}\\
+Theorem~\ref{thm:degen} & \lean{norm_D}, \lean{norm_D_e0}, \lean{degenerate_truncated_bound}, \lean{guichardet_degenerate_counterexample}\\
+$\lambda_s$ & \lean{slowRoot}, \lean{slowRoot_is_root}, \lean{slowRoot_le}, \lean{le_slowRoot}\\
+Theorem~\ref{thm:slow} & \lean{slow_mode_gap}, \lean{slow_mode_gap_uniform}, \lean{slow_mode_gap_uniform_range}, \lean{pow_mul_exp_neg_le}, \lean{commuting_pencil_bound}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proofs}
+
+\emph{Theorem~\ref{thm:norm}.} If some factor $\norm{A_my_m}$ vanished, the products would be eventually $0$; hence all factors are positive and $T_N=P/\prod_{n<N}\norm{A_ny_n}$. Choosing $u_n$ almost norming for $A_n$ gives $\prod_{n<N}\norm{A_n}\cdot P\le M'\prod_{n<N}\norm{A_ny_n}$, and the right-hand side is bounded since it converges.
+
+\emph{Theorem~\ref{thm:degen}.} Direct computation: $\norm D=2$, $\norm{De_0}=1/2$, $\norm{Du}\le2$ for $\norm u\le1$, so the truncated norms are at most $2^N(1/2)^{K-N}$.
+
+\emph{Theorem~\ref{thm:slow}.} With $\delta=\lambda_s+a/b$ one has $-4a^2/b^3\le\delta\le0$ (rationalising $\sqrt{b^2-4a}$ and using $4a\le b^2$). Then $\abs{e^{\lambda_st}-e^{-at/b}}=e^{-at/b}(1-e^{\delta t})\le e^{-at/b}\abs\delta t$. With $x=at/b$ the bound reads $\frac4{bt}x^2e^{-x}$, respectively $\frac4{t^2}x^3e^{-x}$ after multiplying by $a$, and $x^ke^{-x}\le k^ke^{-k}$. The pencil bound is $\abs{isb+a}\ge\abs sb$. \qed
+
+\section{Status}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:norm}--\ref{thm:slow}.
+\item Scope: Theorem~\ref{thm:norm} is a statement about a norm model; no infinite tensor product of Hilbert spaces or operators is constructed in Lean. The question raised in Section~5.2 of \cite{OT} is answered in \cite{OT} itself (Theorem~6.2); our results neither extend nor formalize that theorem.
+\item Theorem~\ref{thm:slow} concerns scalar (commuting) models only, where the exponent corresponds to $\theta=1$.
+\item Open, as stated in \cite{KLT}: counterparts of parts (ii) and (iii) of their diffusion theorem for general $\theta\in(0,1)$.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/04_tensor_products_and_diffusion.py
+\end{verbatim}
+Module: \lean{IncompleteTensorProducts.lean}, \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{KLT} S.~Kr\'ol, Y.~Latushkin and Y.~Tomilov, \emph{Diffusion phenomena for evolution equations}, arXiv:2611.14951, 2026.
+\bibitem{OT} J.~Oliva-Maza and Y.~Tomilov, \emph{On similarity to contraction semigroups and tensor products, II: Infinite tensor products}, arXiv:2606.02807, 2026.
+\end{thebibliography}
+\end{document}

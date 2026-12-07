@@ -1,0 +1,156 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={A Lean 4 formalization of the Toeplitz Schauder basis, critical divergence, and residues of diagonal Pade schemes}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Toeplitz bases and diagonal Pad\'e schemes]{A Lean~4 formalization of the Toeplitz Schauder basis, critical $\theta=1/2$ divergence, and residues of diagonal Pad\'e schemes}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+We formalize in Lean~4 the finite-dimensional engine of the counterexamples of Lorist, Meyries and Veraar to the inverse generator and Cayley transform problems: their Proposition~2.1 together with the four lemmas of their Appendix~A. We show that the uniform bound fails at the critical parameter $\theta=1/2$, with a harmonic lower bound. We assemble the finite blocks into Hilbert direct sums, prove the phase-locking identities for the sequence $3^k$, and compute the exact residue $2p(p+1)$ at infinity of every diagonal Pad\'e approximant $(-1)^pr_{[p,p]}$. We state precisely which steps of the infinite-dimensional theorems remain at the level of the paper.
+\end{abstract}
+\maketitle
+
+\section{Context}
+
+Lorist, Meyries and Veraar \cite{LMV} solved the inverse generator problem on Hilbert space. Their construction rests on the following statement (arXiv:2608.06272, \S2, Proposition~2.1):
+\begin{sourcequote}
+Let \(\alpha\in[0,1)\). For each \(n\geq1\), there is a basis \((z_j)_{j=1}^{2n}\) of \(\C^{2n}\) such that
+\begin{itemize}
+    \item The associated partial-sum projections
+\(P_{n,k}\bigl(\sum_{j=1}^{2n}c_jz_j\bigr):=\sum_{j=1}^k c_jz_j\), where \(c_1, \ldots, c_{2n}\in \C\)
+satisfy
+\(\sup_{1\leq k\leq2n}\nrm{P_{n,k}}\leq 1 + \tfrac{5\alpha}{1-\alpha} \leq \tfrac{5}{1-\alpha}.\)
+\item For $\mbs{\xi} = (\xi_1,\ldots,\xi_{2n}) \in \C^{2n}$ the multiplier $\Delta_{\mbs{\xi}}$ defined by $\Delta_{\mbs{\xi}} z_j:=  \xi_jz_j$ for $1\leq j \leq 2n$ satisfies
+\(\nrm{\Delta_{\mbs{\xi}}}\leq  \min \cbraceB{4  n^\alpha \max_{1\leq j\leq 2n} \abs{\xi_j}, \max_{1\leq j\leq 2n} \abs{\xi_j} + \tfrac{5\alpha}{1-\alpha} \sum_{j=1}^{2n-1}\abs{\xi_j-\xi_{j+1}}}.\)
+Moreover, the alternating sign multiplier $\Delta_{\pm}$ defined by $\Delta_{\pm} z_j:=  (-1)^jz_j$ for $1\leq j \leq 2n$ satisfies
+\(\tfrac12 n^\alpha \leq \nrm{\Delta_{\pm}}\leq 2  n^\alpha.\)
+\end{itemize}
+\end{sourcequote}
+(Display environments are rendered inline.) The authors also raise (arXiv:2608.06272, \S1, Problem~1.3):
+\begin{sourcequote}
+Let  $A$ generate an exponentially stable $C_0$-semigroup on a Hilbert space $H$.
+What is the optimal growth bound on the inverse semigroup $(\ee^{tA^{-1}})_{t\geq 0}$?
+\end{sourcequote}
+The authors have themselves formalized their finite-dimensional Theorem~1.1 in Lean~4 \cite{LMVLean} (\url{https://github.com/zoowirt/inverse-generator-lean}); the proof of that theorem relies on Appendix~A and Proposition~2.1. The present module is an independent, self-contained Mathlib~v4.36 formalization of Appendix~A and Proposition~2.1, written so as to interface with the infinite-dimensional $\ell^2$ direct sums $\mathtt{lp}\,E\,2$ and with \lean{circOp_theorem}; it adds the critical-parameter bound $\ge H_k/16$ at $\theta=1/2$ ($\alpha=1$).
+
+\section{Results}
+
+Let $a_r(\theta)=\theta(\theta+1)\cdots(\theta+r-1)/r!$ and let $T_n(\theta)=(I-R_n)^{-\theta}$ be the lower-triangular Toeplitz matrix with entries $a_{i-j}(\theta)$; $\Pi_{n,k}$ is the coordinate projection onto the first $k$ coordinates.
+
+\begin{theorem}[Appendix A and Proposition 2.1 of \cite{LMV}]\label{thm:prop21}
+All four lemmas of Appendix~A and Proposition~2.1 hold with the constants of \cite{LMV}; in particular, for $\abs\theta<1/2$,
+$\norm{T_n(\theta)\Pi_{n,k}T_n(-\theta)-\Pi_{n,k}}\le 6\abs\theta/(1-4\theta^2)$.
+\end{theorem}
+
+\begin{theorem}[Critical parameter]\label{thm:crit}
+For every $k$, $\norm{T_{2k}(1/2)\Pi_{2k,k}T_{2k}(-1/2)-\Pi_{2k,k}}\ge H_k/16$, where $H_k=\sum_{a\le k}1/a$. Hence these norms are unbounded at $\theta=1/2$ (i.e.\ $\alpha=1$).
+\end{theorem}
+
+\begin{theorem}[Direct sums]\label{thm:sum}
+Partial-sum projections and bounded-variation multipliers of the bases of Theorem~\ref{thm:prop21} assemble into bounded operators on the Hilbert direct sum $\bigoplus_i\C^{2n_i}$, with norms at most $5/(1-\alpha)$ and $M+\tfrac{5\alpha}{1-\alpha}V$; the alternating multipliers admit no uniform bound when $\alpha>0$ and $n_i\to\infty$.
+\end{theorem}
+
+\begin{theorem}[Phase locking]\label{thm:phase}
+For every $j$, $\exp(-i\tfrac\pi2 3^j)=-i(-1)^j$. With $\lambda_k=(-1+i3^k)^{-1}$ and $t_n=\tfrac\pi2 3^{2n}$, for $k\le2n$:
+$\abs{e^{t_n\lambda_k}-(-i)(-1)^k}\le 2t_n/9^k$.
+\end{theorem}
+
+\begin{theorem}[Diagonal Pad\'e residues]\label{thm:pade}
+Let $r_{[p,p]}=P_p(z)/P_p(-z)$ with $P_p(z)=\sum_{k\le p}c_kz^k$, $c_k=\frac{(2p-k)!\,p!}{(2p)!\,k!\,(p-k)!}$, $p\ge1$. Then $c_{p-1}=p(p+1)c_p$, $\abs{r_{[p,p]}(i\eta)}=1$, and
+\[(-1)^pr_{[p,p]}(z)=1+\frac{2p(p+1)}{z}+o(z^{-1})\qquad(z\to\infty).\]
+\end{theorem}
+For $p=1$ (Crank--Nicolson) the residue is $4$.
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}}
+\toprule
+\cite{LMV} / this note & Lean (\lean{OperatorTheoryNotes.ToeplitzBasisConstruction} unless stated)\\
+\midrule
+$a_r(\theta)$, $T_n(\theta)$, $\Pi_{n,k}$ & \lean{gb}, \lean{toep}, \lean{proj}\\
+Lemma A.1 & \lean{gb_conv}, \lean{gb_partial_sum}, \lean{gb_partial_conv}\\
+Lemma A.2 & \lean{gb_estimates}\\
+Lemma A.3 & \lean{norm_toep_le}, \lean{norm_toep_ge}, \lean{norm_toep_neg_le}, \lean{toep_mul}\\
+Lemma A.4 & \lean{norm_toep_proj_toep_sub_le}, \lean{schur_test}\\
+Proposition 2.1 & \lean{toeplitz_basis}, \lean{norm_psp_le}, \lean{norm_mult_le_variation}, \lean{norm_mult_alt}\\
+Theorem~\ref{thm:crit} & \lean{toeplitz_critical_half_lower}, \lean{toeplitz_critical_half_divergence}\\
+Theorem~\ref{thm:sum} (\lean{CogeneratorAndDiagonalPade}) & \lean{toeplitzPsp_diagLp_norm_le}, \lean{toeplitzMult_diagLp_norm_le}, \lean{toeplitzAlt_le_norm_diagLp}, \lean{toeplitzAlt_not_uniformly_bounded}, \lean{diagLp_not_powerBounded}\\
+Theorem~\ref{thm:phase} (same module) & \lean{exp_phase_lock}, \lean{phase_lock_estimate}\\
+Theorem~\ref{thm:pade} (same module) & \lean{padeCoeff}, \lean{padeCoeff_ratio}, \lean{padeR}, \lean{hasDerivAt_padeR}, \lean{norm_pade_imag}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Indexing: basis vectors are indexed by \lean{Fin n} $\oplus$ \lean{Fin n}, the paper's $z_{2j-1},z_{2j}$ being \lean{Sum.inl j}, \lean{Sum.inr j}; the matrix \lean{Smat} is $\sqrt2$ times the paper's $S_n$, which affects neither projections nor multipliers.
+
+\section{Proof sketches}
+
+\emph{Theorem~\ref{thm:prop21}.} Lemma~A.1 follows from $(1-x)^{-\theta}(1-x)^{-\eta}=(1-x)^{-\theta-\eta}$ and its partial versions; Lemma~A.2 from comparing $\log a_r(\theta)$ with $\theta\log r$; Lemma~A.3 from the Schur test with the bounds of A.2; Lemma~A.4 from a weighted Schur test with weights $p^{-1/2}$ and $(k-j+1)^{-1/2}$ applied to the explicit entries supplied by the partial convolution identity. The basis is given by the columns of $\bigl(\begin{smallmatrix}T(\alpha/2)&T(\alpha/2)\\T(-\alpha/2)&-T(-\alpha/2)\end{smallmatrix}\bigr)$, and all estimates of Proposition~2.1 follow from A.3 and A.4 by Abel summation; we use the slightly cruder bound $2\alpha/(1-\alpha)$ in one intermediate step, which still gives the final constant $5\alpha/(1-\alpha)$.
+
+\emph{Theorem~\ref{thm:crit}.} Test the operator against the vectors $((k-j)^{-1/2})_{j<k}$ and $((i+1-k)^{-1/2})_{i\ge k}$, use $a_r(1/2)\ge1/(2\sqrt{r+1})$, and the inequality $\sum_{p\le k}H_p/p\ge H_k^2/2$.
+
+\emph{Theorem~\ref{thm:phase}.} $3^j\equiv(-1)^j\pmod4$, so $\tfrac\pi2 3^j\equiv\tfrac\pi2(-1)^j\pmod{2\pi}$. Then $t_n\lambda_k=-\tfrac{t_n}{1+9^k}-i\tfrac{t_n3^k}{1+9^k}$, and comparing with $-i\tfrac\pi2 3^{2n-k}$ gives the estimate.
+
+\emph{Theorem~\ref{thm:pade}.} With $w=1/z$, $(-1)^pr_{[p,p]}(1/w)=q(w)/q(-w)$ for the reversed polynomial $q(w)=\sum c_kw^{p-k}$; its derivative at $0$ is $2c_{p-1}/c_p=2p(p+1)$.\qed
+
+\section{Status and a correction}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:prop21}--\ref{thm:pade}.
+\item Paper-level: the infinite-dimensional Theorems~1.2 and~1.4 and Corollary~1.5 of \cite{LMV} beyond the formalized ingredients (the Hille--Yosida step is not formalized); the instability, in operator norm on Hilbert space, of every diagonal Pad\'e scheme, which follows from Theorem~\ref{thm:pade} by the power lower-bound argument of \cite{LMV}; the blow-up of the direct semigroup for $y_k=3^k$, which combines Theorem~\ref{thm:phase} with Proposition~2.1.
+\item Remark: the exponent $\gamma=2$ in super-lacunary sequences $y_{k+1}\approx y_k^\gamma$ is \emph{not} a critical threshold of the method. For every $\gamma>1$ each transition window contains a bounded number of indices; only exponential (geometric) sequences such as $3^k$ produce unbounded window counts (script \texttt{06}: maximal window counts $8,4,2,1,1$ for $\gamma=1.1,1.25,1.5,2,3$, against $5,46,455$ for $3^k$ at $\log t=10,100,1000$).
+\item Open: Problem~1.3 of \cite{LMV} (the optimal growth bound of the inverse semigroup); the exact growth rate in Theorem~\ref{thm:crit}.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/06_cogenerator_and_diagonal_pade.py
+\end{verbatim}
+Modules: \lean{ToeplitzBasisConstruction.lean}, \lean{CogeneratorAndDiagonalPade.lean}; \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{LMV} E.~Lorist, M.~Meyries and M.~Veraar, \emph{A solution to the inverse generator problem and related questions}, arXiv:2608.06272, 2026.
+\bibitem{LMVLean} E.~Lorist, M.~Meyries and M.~Veraar, \emph{Lean 4 formalization of Theorem 1.1 of ``A solution to the inverse generator problem and related questions''}, \url{https://github.com/zoowirt/inverse-generator-lean}, 2026.
+\end{thebibliography}
+\end{document}

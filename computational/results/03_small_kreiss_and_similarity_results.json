@@ -1,0 +1,429 @@
+{
+  "task": "companion computation",
+  "source": "arXiv:2512.10025 Sec. 6; arXiv:2608.06272",
+  "blocks": {
+    "Q4A_lyapunov_similarity": {
+      "max_norm_STSinv": 1.0000000000000022,
+      "max_cond_over_bound": 1.000000000000001,
+      "max_identity_rel_err": 6.119613496282622e-16,
+      "max_normT": 17.63382917170648,
+      "samples": [
+        {
+          "d": 6,
+          "N": 8,
+          "normT": 9.87329845188626,
+          "normTN": 0.0,
+          "normSTSinv": 0.9999997499326826,
+          "cond": 1414.023293156774,
+          "bound": 1423.4799659654345
+        },
+        {
+          "d": 12,
+          "N": 8,
+          "normT": 1.478262980093494,
+          "normTN": 1.0000000000000009,
+          "normSTSinv": 0.999999999999999,
+          "cond": 3.396046895946554,
+          "bound": 3.634013427934421
+        },
+        {
+          "d": 10,
+          "N": 7,
+          "normT": 4.035591211669482,
+          "normTN": 0.9999999999999996,
+          "normSTSinv": 1.0000000000000016,
+          "cond": 10.953051343002931,
+          "bound": 12.223371719850865
+        },
+        {
+          "d": 11,
+          "N": 6,
+          "normT": 1.5095127365050116,
+          "normTN": 1.0000000000000002,
+          "normSTSinv": 0.9999999999999998,
+          "cond": 3.0449248420931645,
+          "bound": 3.2210376088574617
+        },
+        {
+          "d": 6,
+          "N": 6,
+          "normT": 7.971974675405693,
+          "normTN": 0.0,
+          "normSTSinv": 0.999953545839231,
+          "cond": 103.74752300050335,
+          "bound": 105.47129327408804
+        },
+        {
+          "d": 4,
+          "N": 3,
+          "normT": 1.3125274020402773,
+          "normTN": 1.0000000000000002,
+          "normSTSinv": 1.0,
+          "cond": 1.873194199801788,
+          "bound": 2.021550145222772
+        },
+        {
+          "d": 3,
+          "N": 5,
+          "normT": 2.336928073827343,
+          "normTN": 0.0,
+          "normSTSinv": 0.937669816457361,
+          "cond": 2.8774706994842396,
+          "bound": 3.117315290785004
+        },
+        {
+          "d": 11,
+          "N": 2,
+          "normT": 1.1285606304475386,
+          "normTN": 0.9999999999999998,
+          "normSTSinv": 1.0,
+          "cond": 1.5073071996611056,
+          "bound": 1.50786242628303
+        }
+      ]
+    },
+    "Q4D_diagonal_weights": {
+      "w": "2^-j",
+      "b": "0.1/j",
+      "w0_minus_worstcase": -0.14445184137663936,
+      "note": "Only shows that the bounds ||T^j x|| <= (1+b_j)||x|| alone cannot certify q_w(Tx) <= q_w(x); it does NOT show q_w fails for an actual T (for a contraction it never fails)."
+    },
+    "Q4B_lemma_margin": {
+      "min_lhs_minus_rhs": 0.8378905792782836
+    },
+    "Q4B_pisier_threshold": {
+      "sequences": {
+        "(log k)^(-1/2+0.05)": {
+          "partial_1e5": 2.8416127172086116,
+          "partial_1e7": 3.278524890771767,
+          "growth_1e5_to_1e7": 0.43691217356315537,
+          "b2logk_at_1e7": 1.3204786168878353,
+          "b2logk_at_1e5": 1.2767873444910869,
+          "sum_b2_over_k (integral test)": "diverges",
+          "b2_log_k": "inf"
+        },
+        "(log k)^(-1/2)": {
+          "partial_1e5": 2.516801916984161,
+          "partial_1e7": 2.8532737224140936,
+          "growth_1e5_to_1e7": 0.3364718054299325,
+          "b2logk_at_1e7": 0.9999999999999999,
+          "b2logk_at_1e5": 1.0,
+          "sum_b2_over_k (integral test)": "diverges",
+          "b2_log_k": "bounded"
+        },
+        "(log k loglog k)^(-1/2)": {
+          "partial_1e5": 1.9290208513372038,
+          "partial_1e7": 2.0580315436216923,
+          "growth_1e5_to_1e7": 0.12901069228448847,
+          "b2logk_at_1e7": 0.3597196502300035,
+          "b2logk_at_1e5": 0.40925253802522316,
+          "sum_b2_over_k (integral test)": "diverges",
+          "b2_log_k": "->0"
+        },
+        "(log k)^(-1/2-0.05)": {
+          "partial_1e5": 2.2407621596895857,
+          "partial_1e7": 2.4999079655096437,
+          "growth_1e5_to_1e7": 0.259145805820058,
+          "b2logk_at_1e7": 0.7573011688419805,
+          "b2logk_at_1e5": 0.7832157832035752,
+          "sum_b2_over_k (integral test)": "converges",
+          "b2_log_k": "->0"
+        },
+        "(log k)^(-1)": {
+          "partial_1e5": 0.982199452075686,
+          "partial_1e7": 1.0070162420830047,
+          "growth_1e5_to_1e7": 0.024816790007318623,
+          "b2logk_at_1e7": 0.06204206884332169,
+          "b2logk_at_1e5": 0.08685889638065036,
+          "sum_b2_over_k (integral test)": "converges",
+          "b2_log_k": "->0"
+        },
+        "1/k": {
+          "partial_1e5": 0.07705690310959365,
+          "partial_1e7": 0.07705690315813238,
+          "growth_1e5_to_1e7": 4.853872859200692e-11,
+          "b2logk_at_1e7": 1.6118095650958317e-13,
+          "b2logk_at_1e5": 1.1512925464970231e-09,
+          "sum_b2_over_k (integral test)": "converges",
+          "b2_log_k": "->0"
+        }
+      },
+      "foguel_hankel": {
+        "1/log(n+1)": {
+          "telescoping_rel_err": 3.1717588586162964e-16,
+          "sum_(k+1)^2|a_k|^2 at 1e4": 6.1331757601586485,
+          "at 2e6": 7.081593011042357
+        },
+        "1/log(n+1)^2": {
+          "telescoping_rel_err": 2.6949518344989194e-16,
+          "sum_(k+1)^2|a_k|^2 at 1e4": 4.1345473136038144,
+          "at 2e6": 4.220875465143029
+        }
+      },
+      "conclusion": "Paper Theorem 1.4 (beta=b^2) excludes every antitone b_k->0 with sum b_k^2/k = inf; this includes all b with limsup b_k sqrt(log k) = inf (Lean lemma) and strictly more (e.g. (log k loglog k)^(-1/2)). Q4 remains open exactly for sum b_k^2/k < inf."
+    },
+    "K1_endpoint": {
+      "nilpotent": {
+        "1.0": {
+          "kreiss": 1.0000000000000002,
+          "numrad": 0.5000000000000001,
+          "sup_pow": 1.0
+        },
+        "2.0": {
+          "kreiss": 1.0000000000000002,
+          "numrad": 1.0000000000000002,
+          "sup_pow": 2.0
+        },
+        "2.02": {
+          "kreiss": 1.0000495049504954,
+          "numrad": 1.0100000000000002,
+          "sup_pow": 2.02
+        },
+        "2.2": {
+          "kreiss": 1.0045454545454549,
+          "numrad": 1.1000000000000003,
+          "sup_pow": 2.2
+        },
+        "3.0": {
+          "kreiss": 1.083333333333334,
+          "numrad": 1.5000000000000002,
+          "sup_pow": 3.0
+        }
+      },
+      "random_max_kreiss": 1.0000000005602494,
+      "random_max_pow": 1.9999999999999998,
+      "theorem": "K(A)=1 <=> w(A)<=1 (Lean); ||A||<=2w(A) (Lean); Berger w(A^n)<=w(A)^n (cited) => P(N,1)=2 for N>=2, P(1,1)=1; sharp example [[0,2],[0,0]] (Lean)."
+    },
+    "Q2_small_kreiss_search": {
+      "table": {
+        "0.01": {
+          "2": {
+            "lower_bound_P": 2.3034593887686503,
+            "kreiss_verified": 1.0099944892756578
+          },
+          "3": {
+            "lower_bound_P": 2.43276965725654,
+            "kreiss_verified": 1.0098487378875987
+          },
+          "4": {
+            "lower_bound_P": 2.380842955886258,
+            "kreiss_verified": 1.0097829032456238
+          },
+          "6": {
+            "lower_bound_P": 2.2194433979342088,
+            "kreiss_verified": 1.0096733469578485
+          },
+          "8": {
+            "lower_bound_P": 2.089492628403103,
+            "kreiss_verified": 1.009547444835288
+          },
+          "loglog_slope_N2to8": -0.08068292204686715
+        },
+        "0.02": {
+          "2": {
+            "lower_bound_P": 2.4414107465805834,
+            "kreiss_verified": 1.0199519322454986
+          },
+          "3": {
+            "lower_bound_P": 2.6371834411472865,
+            "kreiss_verified": 1.0198688581108386
+          },
+          "4": {
+            "lower_bound_P": 2.6170855531435646,
+            "kreiss_verified": 1.0197371009623997
+          },
+          "6": {
+            "lower_bound_P": 2.4832095591994565,
+            "kreiss_verified": 1.0195857132881008
+          },
+          "8": {
+            "lower_bound_P": 2.360945877378332,
+            "kreiss_verified": 1.0193297805376416
+          },
+          "loglog_slope_N2to8": -0.03451572325147965
+        },
+        "0.05": {
+          "2": {
+            "lower_bound_P": 2.738699583040952,
+            "kreiss_verified": 1.0498116950617655
+          },
+          "3": {
+            "lower_bound_P": 3.0796673870155478,
+            "kreiss_verified": 1.0496233046008063
+          },
+          "4": {
+            "lower_bound_P": 3.1384695115222754,
+            "kreiss_verified": 1.0495198571613729
+          },
+          "6": {
+            "lower_bound_P": 3.084303236603697,
+            "kreiss_verified": 1.04978063157633
+          },
+          "8": {
+            "lower_bound_P": 2.992962325957426,
+            "kreiss_verified": 1.0495051882200297
+          },
+          "loglog_slope_N2to8": 0.054014729055916276
+        },
+        "0.1": {
+          "2": {
+            "lower_bound_P": 3.1162431319172943,
+            "kreiss_verified": 1.0999600060719528
+          },
+          "3": {
+            "lower_bound_P": 3.6524978945331066,
+            "kreiss_verified": 1.0995557343193247
+          },
+          "4": {
+            "lower_bound_P": 3.824474328657676,
+            "kreiss_verified": 1.0995360518219395
+          },
+          "6": {
+            "lower_bound_P": 3.8797357829792376,
+            "kreiss_verified": 1.0996970309441354
+          },
+          "8": {
+            "lower_bound_P": 3.846782156313861,
+            "kreiss_verified": 1.0998429126211076
+          },
+          "loglog_slope_N2to8": 0.1414335191393727
+        }
+      },
+      "caveat": "Empirical lower bounds only, N<=8, local search; no information on a universal delta. Known: LMV (2608.06272) d^{alpha_K}, alpha_K=(K-1)/(C+K-1) -> 0; Q2 open."
+    },
+    "Q3": {
+      "rotation_residual": 7.015720584648128e-14,
+      "shift_eigen_residuals": [
+        3.723348132507119e-18,
+        7.745295512192845e-17,
+        7.679719374565784e-17,
+        1.9578500886338697e-10
+      ],
+      "abel_eps": {
+        "0.1": 0.7363308077090964,
+        "0.01": 0.5169489768644884,
+        "0.001": 0.40571354656082703,
+        "0.0001": 0.34398429224229676,
+        "1e-05": 0.3042766471944592
+      },
+      "neumann_excess_loglog": {
+        "0.1": 0.1438344587108087,
+        "0.01": 0.46421284086469505,
+        "0.001": 0.8375625822824595,
+        "0.0001": 1.144508641980317,
+        "1e-05": 1.3843929764016223
+      },
+      "conclusion": "Paper's Thm (eps-resolvent, non-power-bounded) example has sigma(Y) \u2287 T; Foguel-Hankel F has sigma(F) = closed disk. Neither has sigma \u2229 T = {1}. Slowly growing ||T^n|| does not by itself give eps(0+)=0 (the Neumann bound diverges). Q3 remains open in both forms."
+    }
+  },
+  "checks": [
+    {
+      "name": "Q4A ||S T S^-1|| <= 1 (60 trials)",
+      "pass": true,
+      "detail": "max=1.000000000000"
+    },
+    {
+      "name": "Q4A cond(S) <= sqrt(sum ||T^j||^2)",
+      "pass": true,
+      "detail": "max ratio=1.000000"
+    },
+    {
+      "name": "Q4A Lyapunov identity q(Tx)+|x|^2 = q(x)+|T^N x|^2",
+      "pass": true,
+      "detail": "max rel err=6.12e-16"
+    },
+    {
+      "name": "Q4A nontrivial (some ||T|| > 1)",
+      "pass": true,
+      "detail": "max ||T||=17.634"
+    },
+    {
+      "name": "Q4D identity sum (w_{j-1}-w_j)(1+b_j)^2 = w_0 + sum (w_{j-1}-w_j)(2b_j+b_j^2) (w_inf=0)",
+      "pass": true,
+      "detail": "diff=2.2e-16"
+    },
+    {
+      "name": "Q4D norm-only certificate is negative (inconclusive, not a disproof)",
+      "pass": true,
+      "detail": "-0.144452"
+    },
+    {
+      "name": "Q4B converse fails: sum diverges (growth) while b^2 log k decreases",
+      "pass": true,
+      "detail": "growth=0.1290, b2logk 1e5->1e7: 0.4093->0.3597"
+    },
+    {
+      "name": "Q4B lemma sum_{k<=K} b_k^2/k >= b_K^2 (log K - log 3) [antitone b]",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Q4B Foguel-Hankel telescoping n^2 sum_{k>=n-1}|a_k|^2 = beta_n",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "K1 A=[[0,2],[0,0]] has Kreiss constant 1",
+      "pass": true,
+      "detail": "K=1.000000000, ||A||=2"
+    },
+    {
+      "name": "K1 a=2.02 exceeds Kreiss 1",
+      "pass": true,
+      "detail": "K=1.000050"
+    },
+    {
+      "name": "K1 exact inequality (r-1)(1+sqrt(1+r^2)) <= r^2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "K1 w(A)=1 => Kreiss <= 1 (40 random)",
+      "pass": true,
+      "detail": "max K=1.0000000"
+    },
+    {
+      "name": "K1 w(A)=1 => sup_n ||A^n|| <= 2 (Berger+polarization)",
+      "pass": true,
+      "detail": "max=2.000000"
+    },
+    {
+      "name": "Q2 all search outputs satisfy K <= 1+eps (refined)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Q2 lower bounds exceed endpoint value 2 for eps>0 somewhere",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Q3a block shift: D X D^-1 = e^{i th} X  => sigma rotation-invariant, hence sigma(Y) contains T",
+      "pass": true,
+      "detail": "residual=7.0e-14"
+    },
+    {
+      "name": "Q3b backward shift: S* v_lambda = lambda v_lambda (|lambda|<1) => sigma(F) = closed disk",
+      "pass": true,
+      "detail": "max trunc residual=2.0e-10"
+    },
+    {
+      "name": "Q3c Abel excess eps(x) decreasing to 0 for b_n=(log n)^-1/2",
+      "pass": true,
+      "detail": "['0.7363', '0.5169', '0.4057', '0.3440', '0.3043']"
+    },
+    {
+      "name": "Q3d Neumann-series excess increases for psi=loglog (tower heuristic gives no eps->0)",
+      "pass": true,
+      "detail": "['0.1438', '0.4642', '0.8376', '1.1445', '1.3844']"
+    }
+  ],
+  "nan_count": 0,
+  "runtime_s": 94.11400747299194,
+  "status": {
+    "Q2": "OPEN (not resolved). Endpoint K=1: P(N,1)=2 (N>=2) proved modulo Berger (cited).",
+    "Q3": "OPEN (not resolved). A tower-horocycle disproof does not work: power growth bounds give no eps->0; known examples have sigma \u2229 T = T.",
+    "Q4": "OPEN (not resolved). Proved: ||T^N||<=1 => similar to contraction (Lean, explicit S). Negative answer known for all antitone b with sum b_k^2/k = inf (paper Theorem 1.4), covering limsup b_k sqrt(log k) = inf (Lean lemma). Open: sum b_k^2/k < inf."
+  },
+  "all_pass": true
+}

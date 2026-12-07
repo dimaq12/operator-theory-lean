@@ -1,0 +1,140 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={Cocycle growth and Domar-type intertwiner bounds for irrational rotation operators}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Irrational rotation operators]{Cocycle growth and Domar-type intertwiner bounds for irrational rotation operators}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+V.~M\"uller and Y.~Tomilov analysed a recent construction of a Hilbert space operator without nontrivial closed hyperinvariant subspaces, given by a continuous field of weighted bilateral shifts over an irrational rotation of the circle. We formalize in Lean~4 the combinatorial and ergodic components of their argument: the infimum cocycle $h_t$ with its recursion, bounds and Lipschitz properties; the sublinear growth $\norm{h_t}_\infty/t\to0$ and the eventual unit increments for irrational rotations; the summability and $\liminf$ hypotheses of Domar's theorem for logarithmic weights $a_n\ge4n$; the telescoping bound for the backward intertwiner; the fibrewise intertwining identity; and the ergodic dichotomy for tail-index sets. Domar's theorem, the measurable fibre decomposition and the final operator assembly are not formalized.
+\end{abstract}
+\maketitle
+
+\section{Context}
+
+The construction in \cite{MT} uses the following theorem of Domar (arXiv:2612.00340, Theorem~1.1):
+\begin{sourcequote}
+Let $A:\ell_2(\mathbb Z)\to\ell_2(\mathbb Z)$ be a weighted bilateral shift with positive weights $\eta_j\quad(j\in\mathbb Z)$. For $k\in\mathbb Z$ let $w_k=\prod_{j=0}^{k-1}\eta_j$ for all $k\ge 1$ and $w_k=\prod_{j=k}^{-1} \eta_j^{-1}$
+for all $k\le 0$. [\dots] Suppose the following conditions are satisfied:
+(i) the sequence $(\log w_k)$ is convex for $k\le 0$ and concave for $k\ge 0$;
+(ii) $\sum_{k\ne 0}w_k^{1/k}<\infty$;
+(iii) $\liminf_{k\to\infty} \frac{\log w_k}{k^2}<-\log 3$.
+Then all subspaces invariant for $A$ are standard.
+\end{sourcequote}
+The central lemma on the cocycle (Lemma~6.1 of \cite{MT}, Section~6) reads:
+\begin{sourcequote}
+For every $t\ge 0,$ the function $h_t$ is continuous on $\mathbb T$, $0\le h_t\le t$, and, if $v\ge t$, then
+\( 0\le h_v(x)-h_t(x)\le v-t, \qquad x\in\T.\)
+Furthermore,
+\( h_t(Rx)=\min\{t g(Rx),1+h_t(x)\},\qquad
+ \frac{\|h_t\|_\infty}{t}\rightarrow0, t\to\infty.\)
+\end{sourcequote}
+Here $R$ is the irrational rotation and $h_t(x)=\inf_{j\ge0}\bigl(j+t\,g(R^{-j}x)\bigr)$ for a continuous $g$ with $0\le g\le1$ vanishing at one point.
+
+\section{Results}
+
+\begin{theorem}[Cocycle, any bijection]\label{thm:cocycle}
+Let $R$ be a bijection of a set $X$, $0\le g\le1$, and $h_t$ as above. Then $0\le h_t\le t$, $h_t$ is nondecreasing and $1$-Lipschitz in $t$, $h_t(Rx)=\min\{tg(Rx),1+h_t(x)\}$, and $h_t$ is Lipschitz in $x$ whenever $g\circ R^{-j}$ are uniformly Lipschitz. The sequences $p_n=h_{\sqrt n}$ and $q_n=\sqrt n-h_{\sqrt n}$ have steps in $[0,\sqrt{n+1}-\sqrt n]$.
+\end{theorem}
+
+\begin{theorem}[Irrational rotation]\label{thm:rot}
+Let $\alpha$ be irrational, $R(y)=y+\alpha$ on $\R$ (periodic model of $\T$), $g(y)=2\operatorname{dist}(y,\Z)$. For every $\varepsilon>0$ there is $J$ with $h_t\le J+\varepsilon t$ for all $t\ge0$; hence $\norm{h_t}_\infty/t\to0$. For every $c>0$ there is $T$ such that $h_t(y+\alpha)=h_t(y)+1$ whenever $t\ge T$ and $g(y+\alpha)\ge c$.
+\end{theorem}
+
+\begin{theorem}[Domar hypotheses for logarithmic weights]\label{thm:domar}
+If $a_j\ge4j$ for all $j$, then $\sum_k\bigl(e^{-\sum_{j\le k}a_j}\bigr)^{1/(k+1)}<\infty$ and, for $k\ge3$, $-\frac1{k^2}\sum_{j<k}a_j\le-\frac43<-\log3$. The weights $a_n=4n+5p_n(x)$ satisfy $a_n\ge4n$ and are nondecreasing in $n$.
+\end{theorem}
+
+\begin{theorem}[Intertwiner and fibres]\label{thm:fibre}
+(a) $\sum_{j<m}\bigl(-1+5(\sqrt{a+j+1}-\sqrt{a+j})\bigr)\le a+\tfrac{25}{4}$ for $a,m\in\N$.
+(b) If $b_{k+1}(x)\beta_k(x)=b_k(x)\beta_{k-1}(\theta x)$ for all $k,x$, then the diagonal operators $V_x$ (weights $b_k(x)$) and the shifts $S_x$ (weights $\beta_k(x)$) satisfy $V_xS_x=S_{\theta x}V_x$.
+(c) Let $\theta$ be ergodic and $(E_c)_{c\in\Z}$ null-measurable with $E_c\subseteq E_{c+1}$ and $E_c\subseteq\theta^{-1}E_{c-1}$. Then either every $E_c$ is null, or every $E_c$ is conull. In particular $\mu(\bigcup_cE_c)=0$ or $\mu((\bigcap_cE_c)^c)=0$.
+\end{theorem}
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}}
+\toprule
+\cite{MT} / this note & Lean (\lean{OperatorTheoryNotes.IrrationalRotationHyperinvariant})\\
+\midrule
+$j+tg(R^{-j}x)$, $h_t$ & \lean{cocycleTerm}, \lean{cocycleH}\\
+Theorem~\ref{thm:cocycle} & \lean{cocycleH_nonneg}, \lean{cocycleH_le_self}, \lean{cocycleH_mono}, \lean{cocycleH_sub_le}, \lean{cocycleH_recursion}, \lean{cocycleH_increment}, \lean{cocycleH_lipschitz}, \lean{p_step}, \lean{q_step}\\
+$g$ for the rotation & \lean{gRot}, \lean{gRot_lipschitz}, \lean{rotation_h_lipschitz}\\
+Theorem~\ref{thm:rot} & \lean{rotation_uniform}, \lean{rotation_sup_div_tendsto_zero}, \lean{rotation_eventual_increment}\\
+Theorem~\ref{thm:domar} & \lean{domar_summable}, \lean{domar_liminf}, \lean{log_three_lt_four_thirds}, \lean{sum_logWeight_ge}, \lean{logWeight_concave}, \lean{rotationLogWeight_props}\\
+Theorem~\ref{thm:fibre}(a) & \lean{sum_sqrt_telescope}, \lean{telescoped_bound}, \lean{positive_step_bound}, \lean{negative_step_bound}\\
+Theorem~\ref{thm:fibre}(b) & \lean{fiber_intertwining}, \lean{fiber_shift_step}\\
+Theorem~\ref{thm:fibre}(c) & \lean{ergodic_tail_dichotomy}, \lean{hyperinvariant_fiber_dichotomy}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proofs}
+
+\emph{Theorem~\ref{thm:cocycle}.} The term $j=0$ gives $h_t\le tg\le t$; nonnegativity is clear. Monotonicity and the Lipschitz bound in $t$ hold termwise since $0\le g\le1$. For the recursion, the terms of $h_t(Rx)$ are $tg(Rx)$ ($j=0$) and $1+(\text{terms of }h_t(x))$ ($j\ge1$), because $R^{-(k+1)}Rx=R^{-k}x$. The steps of $p_n$ follow from monotonicity and the Lipschitz bound with $v-t=\sqrt{n+1}-\sqrt n$.
+
+\emph{Theorem~\ref{thm:rot}.} Given $\varepsilon$, choose $N>2/\varepsilon$. By irrationality and compactness, there is $J$ such that every orbit segment $y,y-\alpha,\dots,y-J\alpha$ comes within $1/N$ of $\Z$, so some $j\le J$ has $g(y-j\alpha)\le2/N<\varepsilon$, whence $h_t(y)\le J+\varepsilon t$. Taking $\varepsilon/2$ and $t\ge2J/\varepsilon$ gives $h_t\le\varepsilon t$. If $g(y+\alpha)\ge c$ and $t$ is large, $tg(y+\alpha)\ge ct>1+h_t(y)$, so the recursion selects $1+h_t(y)$.
+
+\emph{Theorem~\ref{thm:domar}.} $\sum_{j\le k}a_j\ge2k(k+1)$, so the $k$-th term is at most $e^{-2k}$. Similarly $\sum_{j<k}a_j\ge2k(k-1)\ge\frac43k^2$ for $k\ge3$, and $\log3<\frac43$.
+
+\emph{Theorem~\ref{thm:fibre}.} (a) The square roots telescope, and the sum equals $5(\sqrt{a+m}-\sqrt a)-m\le5s-(s^2-a)\le a+\frac{25}4$ with $s=\sqrt{a+m}$, by completing the square. (b) is a coordinatewise identity. (c) The hypotheses give $E_c\subseteq\theta^{-1}E_c$ up to null sets; ergodicity makes each $E_c$ null or conull, and the shift relation forces the same alternative for all $c$. \qed
+
+\section{Status}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:cocycle}--\ref{thm:fibre}.
+\item Paper-level, not formalized: Domar's theorem; the measurable fibre decomposition of $L^\infty$-invariant subspaces of $L^2(\T,\ell_2(\Z))$; the assembly into the operator statement, including its extension to $L^p(\T,\ell_q(\Z))$.
+\item The theorem of \cite{MT} itself (the absence of nontrivial hyperinvariant subspaces for the constructed operator) is therefore not formalized here.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/05_rotation_hyperinvariant.py
+\end{verbatim}
+Module: \lean{IrrationalRotationHyperinvariant.lean}, \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{MT} V.~M\"uller and Y.~Tomilov, \emph{On the AI's solution to the hyperinvariant subspace problem}, arXiv:2612.00340, 2026.
+\end{thebibliography}
+\end{document}

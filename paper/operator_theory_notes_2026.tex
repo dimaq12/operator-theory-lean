@@ -1,0 +1,1037 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={Notes on Horocycle Semigroups, lp2 Spatial Numerical Ranges, Diagonal Pade Schemes, and Transitive Commutants, with Lean 4 Formalizations},
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdfkeywords={numerical range, C0-semigroups, Pade approximants, Kreiss constant, Lean 4},
+  pdfcreator={LaTeX},pdfproducer={LaTeX}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\_\do\.}
+\makeatother
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\sloppy
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\title[Notes on horocycle semigroups and related questions]{Notes on Horocycle Semigroups, $\ell_p^2$ Spatial Numerical Ranges, Diagonal Pad\'e Schemes, and Transitive Commutants, with Lean~4 Formalizations}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+These notes collect a number of small results around several recent preprints in operator
+theory: the solution of the inverse generator problem by Lorist, Meyries and Veraar, a
+subsequent note of Zwart, the work of M\"uller and Tomilov on spatial numerical ranges on
+$\ell_p$ and on the hyperinvariant subspace problem, the study of small Kreiss constants by
+Chalmoukis, Tsikalas and Yakubovich, the solution of the Crouzeix conjecture by Lorist and
+Schwenninger via perturbed dilations, the work of M\"uller and Tomilov on invariant subspaces
+and numerical ranges, and work of Oliva-Maza, Tomilov, Kr\'ol and Latushkin.
+Our main observations are: (i) for every $2\times 2$ matrix acting on $\ell_p^2$, $1<p<\infty$,
+the spatial numerical range is star-shaped, with an explicit star centre on the diagonal
+segment; (ii) under explicitly stated standard hypotheses, neither of Zwart's two candidate
+operators generates a $C_0$-semigroup, for every conditional basis; (iii) the diagonal Pad\'e
+approximants $r_{[p,p]}$ satisfy $(-1)^p r_{[p,p]}(z)=1+2p(p+1)z^{-1}+o(z^{-1})$ at infinity;
+(iv) a two-window lacunarity condition characterizing Zwart's variation bound is equivalent to bounded variation; (v) the
+Toeplitz-basis construction of Lorist, Meyries and Veraar (their Proposition~2.1 and
+Appendix~A), formalized independently of the authors' own Lean~4 formalization of their Theorem~1.1, and the perturbed $\rho$-dilation estimate of Lorist and Schwenninger, the latter
+without ultrapowers, admit complete machine-checked proofs; (vi) in the circular-variation
+argument behind Theorem~1.6 of Lorist, Meyries and Veraar, every admissible variation bound is at
+least $5/2$, and a lacunary grid with a factor $\pi$ at every level cannot work; (vii) under an
+explicit polynomial calculus bound, the invariant-subspace transfer of M\"uller and Tomilov
+extends to uniform limits of polynomials, inverses and resolvents.
+Most statements are accompanied by machine-checked proofs in Lean~4 with Mathlib; we indicate
+carefully which statements are formalized, which are proved only on paper, and which questions
+remain open. We are grateful to the authors of the papers discussed here, on whose ideas
+everything below rests.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+The past year has seen remarkable progress on several classical questions about
+$C_0$-semigroups and their discretisations. Lorist, Meyries and Veraar
+\cite{LMV} solved the inverse generator problem negatively, constructing on a Hilbert space a
+generator $A$ of a bounded $C_0$-semigroup for which $A^{-1}$ does not generate a
+$C_0$-semigroup, and they obtained related results on Cayley transforms (cogenerators) and on
+the Crank--Nicolson scheme. Their construction is based on horocycle-type sequences
+$y_{k+1}=y_k^2+1$ and on conditional Schauder bases. Zwart \cite{Zw} revisited the
+construction and suggested that, for a conditional basis, neither of two natural candidate
+operators generates a $C_0$-semigroup. M\"uller and Tomilov \cite{MT1} developed the theory of
+spatial numerical ranges on $\ell_p$ and asked whether these are always star-shaped; in
+\cite{MT2} they analysed and extended an AI-assisted solution of the hyperinvariant subspace
+problem for a class of weighted shifts over irrational rotations. Chalmoukis, Tsikalas and
+Yakubovich \cite{CTY} studied operators with small Kreiss constants and posed several
+questions, some of which were further discussed in \cite{LMV}. Lorist and Schwenninger
+\cite{LS} showed that a perturbed form of a $\rho$-dilation already implies the norm bound
+$\norm{T}\le2$, and deduced from it Crouzeix's conjecture; a different proof was given
+independently by Jin \cite{Jin}. As they point out, the completely bounded version of the
+conjecture does not follow from either argument \cite[\S3]{LS}. In \cite{MT3} M\"uller and Tomilov proved
+the existence of invariant subspaces for operators whose spectrum contains the boundary of the
+numerical range.
+
+These notes record a number of modest complements to this work. Each section states precisely
+what is proved, with a reference to the corresponding Lean~4 declaration in the accompanying
+library \lean{OperatorTheoryNotes} (Lean~4.36.0, Mathlib~4.36.0). The library contains no
+unproved placeholders and no axioms beyond the three standard ones (\lean{propext},
+\lean{Classical.choice}, \lean{Quot.sound}); an audit file prints the axioms of all
+\(747\) theorems in \(14\) modules (\(735\) of them use exactly the three standard axioms and \(12\) use none). The library is available at \url{https://github.com/dimaq12/operator-theory-lean}. Several statements depend on hypotheses which are standard facts but are not
+re-proved in Lean; these are always displayed in the statements. Numerical companions in
+Python are provided for each section.
+
+\subsection*{Summary of status}
+\begin{center}
+\small
+\begin{tabular}{p{4.2cm}p{4.6cm}p{5.2cm}}
+\toprule
+Topic & Formalized in Lean & Paper level only / open\\
+\midrule
+Star-shapedness of $W(T)$ on $\ell_p^2$ (\S\ref{sec:lp2}) & complete, for $W(T)$ defined from unit vectors & $\ell_p^n$, $n\ge 3$, and $\ell_p$: open \\
+$\ell_p$ block sums, tridiagonal Toeplitz (\S\ref{sec:blocks}) & block sums of $1\times1$ and $2\times2$ blocks; support function on finitely supported vectors & closure step: paper level; $\ell_p^3$ in general: open\\
+Zwart's question (\S\ref{sec:zwart}) & for $C_0$-semigroups and every Schauder basis (Theorem~\ref{thm:zwartC0}) & --- \\
+Window criterion (\S\ref{sec:zwart}) & equivalence (Theorem~\ref{thm:windowiff}) & --- \\
+Toeplitz basis, Prop.~2.1 of \cite{LMV} (\S\ref{sec:toeplitz}) & complete & --- \\
+Diagonal Pad\'e residue (\S\ref{sec:pade}) & residue $2p(p+1)$; $|r_{[p,p]}(i\eta)|=1$ & instability of all $r_{[p,p]}$: paper level \\
+Direct sums, Kreiss identity (\S\ref{sec:pade}) & complete & Theorems 1.2, 1.4 of \cite{LMV}: rely on Theorem 1.1 there, not formalized\\
+Small Kreiss constants (\S\ref{sec:kreiss}) & partial results & Questions 2, 3, 4 of \cite{CTY}: open \\
+Theorem 1.6 of \cite{LMV} (\S\ref{sec:circvar}) & assembly, conditional on a variation bound $V$; $V\ge5/2$ & unconditional $V\le10$, Hille--Yosida step: paper level\\
+Block similarity (\S\ref{sec:circvar}) & power formula; lower bound for similarity constants & Question 4 of \cite{CTY}: open\\
+Invariant subspaces (\S\ref{sec:invariant}) & transfer under a calculus bound (hypothesis); Dini divergence & Theorem 1.3 of \cite{MT3}: not formalized; invariant subspace problem: open\\
+Incomplete tensor products (\S\ref{sec:tensor}) & a norm model & answered in \cite{OMT} itself; question in \S5.2 of \cite{KLT}: open\\
+Irrational rotations (\S\ref{sec:rotation}) & components & Domar's theorem, fibre decomposition: not formalized\\
+Perturbed dilations (\S\ref{sec:crouzeix}) & Lemma~1, Remark~2 of \cite{LS}, ultrapower-free & Stinespring, Arveson, double-layer identity: not formalized\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Spatial numerical ranges on \texorpdfstring{$\ell_p^2$}{lp2}}\label{sec:lp2}
+
+Let $1<p<\infty$, $q=p/(p-1)$, and let $J\colon\ell_p^2\to\ell_q^2$ be the duality map,
+$(Jx)_j=\overline{x_j}\,\abs{x_j}^{p-2}$ (and $(Jx)_j=0$ if $x_j=0$), paired bilinearly by $\langle y,Jx\rangle=\sum_j y_j(Jx)_j$. For $T\in\mathcal L(\ell_p^2)$ the
+\emph{spatial numerical range} is
+\[
+W(T)=\{\langle Tx,Jx\rangle:\ \norm{x}_p=1\}\subset\C .
+\]
+M\"uller and Tomilov \cite[\S2]{MT1} gave a geometric description of $W(T)$ for
+$T=\begin{pmatrix} a&b\\ c&d\end{pmatrix}$ and asked whether spatial numerical ranges on
+$\ell_p$ are always star-shaped. We show that the answer is positive on $\ell_p^2$.
+
+\subsection{The parametrisation}
+Put $\beta(r)=r^{1/q}(1-r)^{1/p}$, $\gamma(r)=r^{1/p}(1-r)^{1/q}$, $0\le r\le1$. For
+$0<r<1$ and $\theta\in\R$ the vector $x=(r^{1/p},e^{i\theta}(1-r)^{1/p})$ is a unit vector and
+\begin{equation}\label{eq:param}
+\langle Tx,Jx\rangle = ar+d(1-r)+b\beta(r)e^{i\theta}+c\gamma(r)e^{-i\theta}
+\end{equation}
+(\lean{pairing2_param}, \lean{unit_sphere_param}). Since $\langle T(ux),J(ux)\rangle=\langle
+Tx,Jx\rangle$ for $\abs u=1$ (\lean{pairing2_unimodular}), every unit vector may be normalised
+so that its first coordinate is non-negative, and one obtains:
+
+\begin{proposition}[\lean{mem_spatialRange_iff}]\label{prop:param}
+For $1<p<\infty$, $z\in W(T)$ if and only if $z$ is of the form \eqref{eq:param} for some
+$r\in[0,1]$ and $\theta\in\R$.
+\end{proposition}
+
+Write $b=Be^{i\varphi}$, $c=Ce^{i\psi}$ with $B,C\ge0$, and put $\sigma=(\varphi+\psi)/2$,
+$\tau=\theta+(\varphi-\psi)/2$. Then
+\[
+b\beta e^{i\theta}+c\gamma e^{-i\theta}=e^{i\sigma}\bigl((B\beta+C\gamma)\cos\tau+i(B\beta-C\gamma)\sin\tau\bigr).
+\]
+Hence the slice $E_r$ of $W(T)$ at level $r$ is an ellipse with centre $c(r)=ar+d(1-r)$,
+semi-axes
+\[
+A_+(r)=B\beta(r)+C\gamma(r),\qquad A_-(r)=\abs{B\beta(r)-C\gamma(r)},
+\]
+and axis direction $e^{i\sigma}$, which does not depend on $r$ (\lean{ellipse_form}). For
+$p\neq2$ and $BC\neq0$ the slice degenerates (i.e.\ $A_-(r)=0$) exactly at
+\[
+r_*=\frac{\kappa}{1+\kappa},\qquad \kappa=(C/B)^{p/(p-2)}
+\]
+(\lean{pinch_iff}, \lean{rStar_pinch}, \lean{pinch_unique}). For the matrix of
+\cite[\S2]{MT1} on $\ell_3^2$ (with $B=1$, $C=6/5$) one finds $r_*=216/341$
+(\lean{rStar_paper_example}).
+
+\begin{lemma}[Filled tube, \lean{filled_tube}]
+For every $r\in[0,1]$ and every $\omega\in\C$ with $\abs\omega\le1$,
+$ar+d(1-r)+b\beta(r)\omega+c\gamma(r)\bar\omega\in W(T)$. Thus $W(T)$ is the union of the
+filled ellipses $K_r$ bounded by the slices $E_r$.
+\end{lemma}
+
+\begin{proof}[Idea of proof]
+For fixed $\theta$ the curve $r\mapsto ar+d(1-r)+b\beta(r)e^{i\theta}+c\gamma(r)e^{-i\theta}$
+connects the two endpoints $d$ and $a$ of the diagonal segment; an intermediate value argument
+in the direction transversal to the axis shows that every point of a filled slice is crossed
+by a hollow slice.
+\end{proof}
+
+\subsection{Concavity of the semi-axes}
+A direct computation gives, for $\alpha=1/p$,
+\begin{equation}\label{eq:secondderivative}
+\frac{\beta''(r)}{\beta(r)}=\frac{\gamma''(r)}{\gamma(r)}=-\frac{\alpha(1-\alpha)}{r^2(1-r)^2},\qquad 0<r<1
+\end{equation}
+(\lean{betaF_deriv2}, \lean{gammaF_deriv2}). Consequently every linear combination
+$f=c_1\beta+c_2\gamma$ satisfies $f''=-\alpha(1-\alpha)r^{-2}(1-r)^{-2}f$, and so $f$ is
+concave on every interval on which it is non-negative
+(\lean{concaveOn_of_pos_comb_beta_gamma}). In particular $A_+$ is concave on $[0,1]$, and
+$A_-$ is concave on $[0,r_*]$ and on $[r_*,1]$, since $B\beta-C\gamma$ has constant sign on each
+of these intervals (\lean{concaveOn_axisPlus}, \lean{concaveOn_axisMinus_left},
+\lean{concaveOn_axisMinus_right}).
+
+\begin{theorem}[\lean{muller_tomilov_lp2_always_star_shaped}, \lean{spatialRange_star_shaped}]\label{thm:star}
+Let $1<p<\infty$ and $T=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. Then $W(T)\subset\C$ is
+star-shaped. If $p\ne2$ and $bc\ne0$, the point $z_*=r_*a+(1-r_*)d$ is a star centre; in the
+remaining cases every point of the segment $[d,a]$ is a star centre.
+\end{theorem}
+
+\begin{proof}
+Assume $p\ne2$, $bc\ne0$, so that $A_-(r_*)=0$ and $z_*=c(r_*)\in W(T)$. Let $z\in W(T)$; by the
+filled tube lemma, $z=c(r_1)+e^{i\sigma}\bigl(A_+(r_1)\xi+i D(r_1)\zeta\bigr)$ with
+$\xi^2+\zeta^2\le1$, where $D=B\beta-C\gamma$. For $\lambda\in[0,1]$ put
+$r_\lambda=(1-\lambda)r_*+\lambda r_1$. Since $c$ is affine,
+\[
+(1-\lambda)z_*+\lambda z = c(r_\lambda)+e^{i\sigma}\bigl(\lambda A_+(r_1)\xi+i\lambda D(r_1)\zeta\bigr).
+\]
+By concavity and non-negativity, $A_+(r_\lambda)\ge(1-\lambda)A_+(r_*)+\lambda A_+(r_1)\ge\lambda
+A_+(r_1)$. Since $r_\lambda$ and $r_1$ lie on the same side of $r_*$, the same argument applied
+to $\abs D$ on that side gives $\abs{D(r_\lambda)}\ge\lambda\abs{D(r_1)}$, and $D(r_\lambda)$,
+$D(r_1)$ have the same sign. Thus the point lies in the filled ellipse $K_{r_\lambda}$, hence
+in $W(T)$ (\lean{star_of_axes_bound}, \lean{star_center_rStar}). If $p=2$, $b=0$ or $c=0$, the
+function $D$ has constant sign on $[0,1]$, and the same argument works for every $r_*\in[0,1]$
+(\lean{star_center_of_const_sign}). Proposition~\ref{prop:param} transfers the statement from
+the parametrised set to $W(T)$ as defined from unit vectors.
+\end{proof}
+
+\begin{remark}
+Star-shapedness of $W(T)$ on $\ell_p^n$ for $n\ge3$ and on $\ell_p$ remains open, as does the
+finite-dimensional Crouzeix-growth question of M\"uller and Tomilov. A random-sampling
+experiment on $\ell_p^3$ and $\ell_p^4$ found star centres in all samples; this is only weak
+numerical evidence. We also record the comparison inequality
+$\sum\abs{x_i}^2\le n^{1-2/p}(\sum\abs{x_i}^p)^{2/p}$, $p>2$ (\lean{sum_sq_le_card_mul_Lp}).
+\end{remark}
+
+\subsection{Direct sums and tridiagonal Toeplitz operators}\label{sec:blocks}
+For a subset $S$ of a real vector space let $\operatorname{ker}_\star S$ denote the set of
+$c\in S$ with respect to which $S$ is star-shaped (\lean{starKernel}).
+
+\begin{proposition}[\lean{star_center_convexJoin}]
+Let $A,B$ be subsets of a real vector space, $a_0\in\operatorname{ker}_\star A$ and
+$b_0\in\operatorname{ker}_\star B$. Then the segment $[a_0,b_0]$ is contained in
+$\operatorname{ker}_\star\operatorname{conv}(A,B)$, where
+$\operatorname{conv}(A,B)=\bigcup_{a\in A,\,b\in B}[a,b]$ is the convex join. No assumption on
+$A\cap B$ is needed.
+\end{proposition}
+
+\begin{proof}
+A point of the convex join is $z=(1-s)a+sb$. For $c=(1-\mu)a_0+\mu b_0$ and $\lambda\in[0,1]$
+one writes $(1-\lambda)c+\lambda z$ as a convex combination of a point of $[a_0,a]\subset A$
+and a point of $[b_0,b]\subset B$, with weights $(1-\lambda)(1-\mu)+\lambda(1-s)$ and
+$(1-\lambda)\mu+\lambda s$.
+\end{proof}
+
+If a unit vector $x=(x_1,x_2)$ of $\ell_p^{m}\oplus_p\ell_p^{n}$ has block mass
+$s=\norm{x_1}_p^p$, then the pairing of $A\oplus B$ with $x$ equals $s\,a+(1-s)\,b$ with
+$a\in W(A)$ and $b\in W(B)$. Hence $W(A\oplus_pB)=\operatorname{conv}(W(A),W(B))$
+(\lean{spatialRangeN_fromBlocks}); Remark~2.11 of \cite{MT1} is the case of a scalar block.
+Together with Theorem~\ref{thm:star} this gives:
+
+\begin{corollary}[\lean{lp_block_one_two_always_star_shaped}]
+Let $1<p<\infty$ and let $T$ be, up to a permutation of coordinates, a finite $\ell_p$-direct
+sum of $1\times1$ and $2\times2$ blocks. Then $W(T)$ is star-shaped.
+\end{corollary}
+
+Next consider the tridiagonal Toeplitz operator $T=a_{-1}S_L+a_0I+a_1S_R$ on $\ell_p(\N)$,
+whose numerical range was studied in \cite[\S4]{MT1}; Remark~4.8 there concerns unequal
+off-diagonal coefficients. For a finitely supported unit vector $x$ the pairing is
+$a_0+\sum_n\mathrm{edge}_n(x)$ (\lean{tridiagPairing_eq}). Optimising the free phases of the
+coordinates, with $\max_\theta\Re(ue^{-i\theta}+ve^{i\theta})=\abs{u+\bar v}$, yields:
+
+\begin{theorem}[\lean{tridiag_support_eq}]
+For every direction $\psi$, support length $N$ and $c\in\R$, the bound
+$\Re\bigl(e^{-i\psi}(\langle Tx,Jx\rangle-a_0)\bigr)\le c$ holds for all unit vectors supported
+in $[0,N)$ if and only if
+\[
+\sum_n\Bigl|e^{-i\psi}a_1\,w_n^{1/p}w_{n+1}^{1-1/p}+e^{i\psi}\bar a_{-1}\,w_{n+1}^{1/p}w_n^{1-1/p}\Bigr|\le c
+\]
+for all probability weights $w$ on $[0,N)$.
+\end{theorem}
+
+\begin{theorem}[\lean{tridiag_upper_bound_strict_gap}, \lean{tridiag_strict_thickening_beyond_ellipse}]
+\textup{(a)} For $p\ne2$ the closure of the values of $S_R$ lies in the closed unit disc, whereas
+the bound set of \cite[Theorem~4.2]{MT1} contains points of modulus strictly larger than $1$.
+\textup{(b)} Let $0\le a_{-1}\le a_1$ be real. If $a_1-a_{-1}<(a_1+a_{-1})\abs{\delta_p(u,v)}$,
+where $\delta_p(u,v)=v^{1/p}u^{1-1/p}-u^{1/p}v^{1-1/p}$, then the closure of the values of $T$
+on the two-periodic vectors $(u^{1/p},iv^{1/p},\dots)$ contains a point whose imaginary
+displacement from $a_0$ exceeds that of every point of the spectral ellipse
+\cite[Proposition~4.3]{MT1}. The hypothesis is satisfiable for every $p\ne2$
+(\lean{tridiag_thickening_nonvacuous}).
+\end{theorem}
+
+Part (a) is elementary, since the numerical radius of $S_R$ is at most $\norm{S_R}=1$; the
+strict inequality for the bound set uses the binary entropy (\lean{two_mul_entropy_gt_one}).
+The statements above concern finitely supported vectors; the passage to the closure of the
+whole range is standard but is carried out on paper only. Numerically, for $p=4$,
+$a_1=1$, $a_{-1}=1/2$, the support function in direction $\pi/2$ is approximately $0.6250$,
+whereas two-periodic vectors give $0.5303$ and the spectral ellipse $0.5$; two-periodic vectors
+are therefore not optimal and we do not claim a closed form of the support function.
+
+\begin{remark}
+A heuristic raster search over $25$ indecomposable $3\times3$ matrices on $\ell_p^3$,
+$p\in\{4/3,3/2,3,4,6\}$, found star centres in every case; the sampled ranges were nearly
+convex. This is not evidence of any strength, and the question on $\ell_p^3$ remains open.
+\end{remark}
+
+\section{Horocycle semigroups on conditional bases}\label{sec:zwart}
+
+Let $(\varphi_k)_{k\ge0}$ be a basis of a complex Banach space $X$. Following \cite{LMV,Zw} we
+consider the sequence $y_0=1$, $y_{k+1}=y_k^2+1$ (the sequence $y_1=1,y_2=2,\dots$ of
+\cite{Zw}, re-indexed from $0$), and $\mu_k=-1+iy_k$. Zwart considered the operators
+$A^{-1}\colon\varphi_k\mapsto\mu_k\varphi_k$ and $A_{cc}^{-1}\colon\varphi_k\mapsto\bar\mu_k\varphi_k$
+and proved that, for a conditional basis, at least one of them is not the generator of a
+$C_0$-semigroup; he suggested that neither is \cite[\S2, Item~4]{Zw}.
+
+We encode the basis assumptions as follows. A \emph{Gr\"unblum bound} with constant $K_b$ is the
+estimate $\norm{\sum_{j\in s,\,j<N}\alpha_j\varphi_j}\le K_b\norm{\sum_{j\in s}\alpha_j\varphi_j}$
+for all finite $s$, scalars $\alpha$ and $N$ (\lean{GrunblumBound}). Every biorthogonal Schauder
+basis of a Banach space satisfies such a bound: the partial-sum projections converge pointwise,
+so they are uniformly bounded by the Banach--Steinhaus theorem (\lean{exists_bound_basisProj},
+\lean{grunblumBound_of_schauder}). The basis is \emph{sign-unconditional} if
+$\norm{\sum\varepsilon_k\alpha_k\varphi_k}\le C\norm{\sum\alpha_k\varphi_k}$ for all signs
+$\varepsilon_k=\pm1$ (\lean{SignUnconditional}); a basis is conditional precisely when this fails.
+
+\begin{theorem}[\lean{zwart_conjecture}, \lean{zwart_conjecture_simultaneous}]\label{thm:zwart}
+Let $(\varphi_k)$ satisfy a Gr\"unblum bound and fail to be sign-unconditional. Let
+$T,T_{cc}\colon[0,\infty)\to\mathcal L(X)$ be any families with
+$T(t)\varphi_k=e^{\mu_kt}\varphi_k$ and $T_{cc}(t)\varphi_k=e^{\bar\mu_kt}\varphi_k$ for all
+$t\ge0$ and $k$. Then for every $t_0>0$ and every $C$ there is $t\in(0,t_0)$ with
+$\norm{T(t)}>C$ and $\norm{T_{cc}(t)}>C$. In particular neither family is strongly continuous on
+$[0,t_0]$, and neither $A^{-1}$ nor $A^{-1}_{cc}$ generates a $C_0$-semigroup.
+\end{theorem}
+
+The final sentence uses the standard fact that a $C_0$-semigroup whose generator has
+$\varphi_k$ as an eigenvector with eigenvalue $\mu_k$ acts on $\varphi_k$ by $e^{\mu_kt}$; in
+the Lean statement this is the hypothesis \lean{hT} (resp.\ \lean{hTcc}).
+
+\begin{proof}
+Three ingredients are used.
+
+\emph{(a) Coefficient bound.} A Gr\"unblum bound gives
+$\norm{\alpha_k\varphi_k}\le2K_b\norm{\sum_{j\in s}\alpha_j\varphi_j}$ for $k\in s$
+(\lean{coeff_bound_of_grunblum}).
+
+\emph{(b) Tails.} Dropping finitely many basis vectors preserves the failure of
+sign-unconditionality (\lean{tail_not_unconditional}). Thus for every $M$ and $k_0$ there are
+a finite set $s\subset[k_0,\infty)$, coefficients $\alpha$ with
+$\norm{\sum_s\alpha_k\varphi_k}\le1$, and signs $\varepsilon_k$ with
+$\norm{\sum_s\varepsilon_k\alpha_k\varphi_k}>M$.
+
+\emph{(c) Nested windows} (\lean{nested_windows}). Because $y$ grows doubly exponentially, for
+every choice of signs $\varepsilon_k$ and every $t_0>0$ there is $t\in(0,t_0)$ such that
+$\abs{e^{iy_kt}-\varepsilon_k}\le4\pi/y_k$ simultaneously for all $k\ge k_0$: the set of $t$
+satisfying the $k$-th condition is a union of intervals of length comparable to $1/y_k$ and
+period $2\pi/y_k$, and each such interval contains a full period of the next condition, since
+$y_{k+1}>y_k^2$. Moreover $\sum_{k\ge k_0}4\pi/y_k\le8\pi/y_{k_0}$.
+
+Since the targets $\varepsilon_k$ are real, the same $t$ works for $e^{-iy_kt}$. Writing
+$x=\sum_s\alpha_k\varphi_k$, (a) and (c) give
+\[
+\Bigl\|e^tT(t)x-\sum_s\varepsilon_k\alpha_k\varphi_k\Bigr\|\le\sum_{k\in s}\abs{e^{iy_kt}-\varepsilon_k}\,2K_b\le\frac{16\pi K_b}{y_{k_0}},
+\]
+and likewise for $T_{cc}$. Choosing $k_0$ large and $M$ large yields the simultaneous blow-up
+(\lean{simultaneous_blowup}). Strong continuity on $[0,t_0]$ would imply uniform boundedness
+there by the Banach--Steinhaus theorem.
+\end{proof}
+
+\begin{remark}
+At $t=\pi$ one has $e^{\pi\mu_k}=e^{\pi\bar\mu_k}=e^{-\pi}(-1)^{k+1}$ (\lean{cexp_mu_pi}), since
+$y_k\equiv k+1\pmod 2$ in the present indexing. We note that no Abel summation is needed in
+the argument above.
+\end{remark}
+
+\subsection{Semigroups and unconditionality}
+The hypothesis \lean{hT} can be derived from the semigroup structure.
+
+\begin{proposition}[\lean{eigen_semigroup_action}, \lean{eigen_action_of_generator}]
+Let $T\colon[0,\infty)\to\mathcal L(X)$ satisfy $T(0)=I$, $T(s+t)=T(s)T(t)$ and be strongly
+continuous, and suppose $h^{-1}(T(h)\varphi-\varphi)\to\mu\varphi$ as $h\downarrow0$. Then
+$T(t)\varphi=e^{\mu t}\varphi$ for all $t\ge0$.
+\end{proposition}
+
+\begin{proof}
+The orbit $u(t)=T(t)\varphi$ has right derivative $T(t)\mu\varphi=\mu u(t)$, so
+$e^{-\mu t}u(t)$ has vanishing right derivative on $[0,\infty)$ and is therefore constant.
+\end{proof}
+
+Call the basis \emph{complex-unconditional} if multipliers $\xi_k\in\C$ with $\abs{\xi_k}\le1$
+are uniformly bounded (\lean{ComplexUnconditional}). A sign bound $C$ extends to real
+multipliers in $[-1,1]$ with the same constant, by convexity over the vertices of the cube
+(\lean{real_multiplier_bound}), and hence to complex multipliers with constant $2C$; thus the two
+notions coincide (\lean{complexUnconditional_iff_signUnconditional}).
+
+\begin{theorem}[\lean{zwart_no_C0_semigroup}, \lean{zwart_no_C0_semigroup_complex}, \lean{zwart_no_C0_semigroup_schauder}]\label{thm:zwartC0}
+Let $X$ be a complex Banach space and $(\varphi_k)$ a sequence satisfying a Gr\"unblum bound
+which is not sign-unconditional (equivalently, not complex-unconditional). Let $c_k=\mu_k$ for
+all $k$, or $c_k=\bar\mu_k$ for all $k$. Then there is no strongly continuous semigroup $T$ on
+$[0,\infty)$ with $T(0)=I$ whose generator satisfies $A\varphi_k=c_k\varphi_k$ in the sense of
+right derivatives at $0$.
+\end{theorem}
+
+In \lean{zwart_no_C0_semigroup_schauder} the Gr\"unblum bound is not assumed: it is derived
+from a biorthogonal Schauder basis as above. For the injective bounded multiplier
+$A\varphi_k=\mu_k^{-1}\varphi_k$ on a Schauder basis, each $\varphi_k$ lies in
+$\operatorname{ran}(A)=D(A^{-1})$ and $A^{-1}\varphi_k=\mu_k\varphi_k$; this is how Zwart's operator
+$A^{-1}$ meets the eigenpair hypothesis of \lean{zwart_no_C0_semigroup_schauder}.
+
+\subsection{A lacunarity criterion}
+Zwart \cite[\S4]{Zw} discussed which sequences $z_k$ lead to bounded variation of
+$t\mapsto(e^{\lambda_kt})_k$, $\lambda_k=(-1+iz_k)^{-1}$. We prove a sufficient condition.
+
+\begin{theorem}[\lean{window_criterion}]
+Let $z_k>0$ with $z_{k+1}\ge z_k+\varepsilon$ for some $\varepsilon>0$, and suppose that every
+window $[\sqrt s,s]$, $s\ge1$, contains at most $W$ of the $z_k$. Then for all $t\ge0$ and $n$,
+\[
+\sum_{k<n}\abs{e^{\lambda_{k+1}t}-e^{\lambda_kt}}\le2\Bigl(\frac2\varepsilon+1\Bigr)+4W+3+\frac1{z_0}.
+\]
+\end{theorem}
+
+The Hadamard-type condition $z_k^2<z_{k+M}$ implies the window condition with $W=M$
+(\lean{window_of_hadamard}); the sequence $y$ satisfies it with $W=1$ (\lean{y_window}), and
+the variation of the corresponding family is bounded (\lean{lmv_variation_bounded}).
+The converse also holds.
+
+\begin{theorem}[\lean{window_of_variation_bounded}, \lean{window_criterion_iff}]\label{thm:windowiff}
+Under the hypotheses on $z$ above, the window condition holds for some $W$ if and only if the
+partial variations $\sum_{k<n}\abs{e^{\lambda_{k+1}t}-e^{\lambda_kt}}$ are bounded uniformly in
+$t\ge0$ and $n$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+For $\Re w\ge0$ one has $\abs{e^w-1}\ge\frac12(1-\cos\Im w)$ (\lean{norm_cexp_sub_one_ge}), and
+$\int_1^2(1-\cos\beta\tau)\,d\tau\ge\min(1/3,2c^2/\pi^2)$ when $\abs\beta\ge c>0$
+(\lean{integral_one_sub_cos_ge}). Averaging the variation over $t=\tau T$, $\tau\in[1,2]$, gives
+a lower bound proportional to the number of indices in a chain whose consecutive imaginary
+parts are separated at scale $T$ (\lean{chain_lower_bound}). A bounded variation therefore
+bounds the number of points in each dyadic shell $[u,2u]$ (\lean{shell_count_bound}) and the
+number of points in $[\sqrt s,s]$ which pairwise differ by a factor at least $2$
+(\lean{doubling_set_bound}); splitting a window into parity classes of dyadic indices yields
+the window bound.
+\end{proof}
+
+\section{Cogenerators, direct sums and diagonal Pad\'e schemes}\label{sec:pade}
+
+\subsection{Direct sums}
+Let $(E_i)$ be Hilbert spaces and $T_i\in\mathcal L(E_i)$ with $\sup_i\norm{T_i}\le M$. The
+block-diagonal operator $\bigoplus_iT_i$ on the $\ell^2$-direct sum is bounded with norm at most
+$M$, dominates each block, and is compatible with powers, products and resolvents
+(\lean{diagLp}, \lean{norm_diagLp_le}, \lean{norm_block_le_norm_diagLp}, \lean{diagLp_pow},
+\lean{diagLp_resolvent}). If the block powers are unbounded, the direct sum is not power bounded
+(\lean{diagLp_not_powerBounded}): indeed $\norm{T_i^{m_i}}\le\norm{(\bigoplus T_j)^{m_i}}$ for
+every $i$. This is the amplification step by which finite-dimensional
+estimates such as \cite[Theorem~1.1]{LMV} yield infinite-dimensional statements; we also verify
+the algebraic Kreiss identity for Cayley transforms in any complex algebra and the
+corresponding estimate (\lean{cayley_resolvent_identity}, \lean{cayley_kreiss_bound}).
+Theorem~1.1 of \cite{LMV} and the Hille--Yosida step are not formalized, so Theorems~1.2 and
+1.4 and Corollary~1.5 of \cite{LMV} are not formalized in full.
+
+\subsection{The Toeplitz basis}\label{sec:toeplitz}
+The finite-dimensional input of \cite{LMV} is their Proposition~2.1, proved in Appendix~A
+there. We have formalized it completely, with the constants of \cite{LMV}. Let
+$a_r(\theta)=\binom{r+\theta-1}{r}$ be the generalized binomial coefficients and $T_n(\theta)$
+the lower-triangular Toeplitz matrix with entries $a_{j-k}(\theta)$ on
+$\C^n$ with the Euclidean norm.
+
+\begin{theorem}[\lean{gb_conv}, \lean{gb_partial_conv}, \lean{gb_estimates}, \lean{norm_toep_le}, \lean{norm_toep_ge}, \lean{norm_toep_proj_toep_sub_le}, \lean{toeplitz_basis}]
+\textup{(i)} $\sum_{s\le r}a_s(\theta)a_{r-s}(\eta)=a_r(\theta+\eta)$, and the partial
+convolution identity and two-sided estimates of \cite[Lemmas~A.1, A.2]{LMV} hold.
+\textup{(ii)} For $0\le\theta<1$: $\tfrac12n^\theta\le\norm{T_n(\theta)}\le2n^\theta$ and
+$\norm{T_n(-\theta)}\le2$.
+\textup{(iii)} For $\abs\theta<\tfrac12$ and the coordinate projections $\Pi_{n,k}$:
+$\norm{T_n(\theta)\Pi_{n,k}T_n(-\theta)-\Pi_{n,k}}\le6\abs\theta/(1-4\theta^2)$.
+\textup{(iv)} For $0\le\alpha<1$ (so $\abs\theta=\alpha/2<\tfrac12$) the vectors of \cite[Proposition~2.1]{LMV} form a basis
+of $\C^{2n}$ whose partial-sum projections satisfy $\norm{P_{n,k}}\le1+5\alpha/(1-\alpha)$, whose
+multipliers satisfy
+$\norm{\Delta_\xi}\le\max\abs{\xi}+\frac{5\alpha}{1-\alpha}\sum\abs{\xi_j-\xi_{j+1}}$, and the
+alternating multipliers satisfy $\tfrac12n^\alpha\le\norm{\Delta_\pm}\le2n^\alpha$.
+\end{theorem}
+
+The proof follows \cite{LMV}: (iii) is a weighted Schur test with weights $p^{-1/2}$ and
+$(k-j+1)^{-1/2}$, and (iv) uses Abel summation for $\Delta_\xi$. In one odd step we use the
+cruder bound $2\alpha/(1-\alpha)$ in place of $\frac{\sqrt{13}}2\alpha/(1-\alpha)$; the final
+constant is unchanged. The blocks are then assembled into $\ell^2$-direct sums: uniformly
+bounded projections and multipliers of bounded variation give bounded direct sums, while the
+alternating multipliers admit no uniform bound when $\alpha>0$ and $n_i\to\infty$
+(\lean{toeplitzPsp_diagLp_norm_le}, \lean{toeplitzMult_diagLp_norm_le},
+\lean{toeplitzAlt_le_norm_diagLp}, \lean{toeplitzAlt_not_uniformly_bounded}). The remaining
+steps of the infinite-dimensional theorems of \cite{LMV} (Theorem~1.1 and the Hille--Yosida
+argument) are not formalized; the paper-level arguments below that rely on
+\cite[Proposition~2.1]{LMV} now rest on a machine-checked version of that proposition. The
+authors of \cite{LMV} have their own Lean~4 formalization of the finite-dimensional Theorem~1.1,
+whose proof relies on Appendix~A and Proposition~2.1; see
+\url{https://github.com/zoowirt/inverse-generator-lean} \cite{LMV26Lean}. Our module
+\lean{ToeplitzBasisConstruction} is an independent, self-contained Mathlib~v4.36 formalization of
+Appendix~A and Proposition~2.1, written to interface with $\ell^2$ direct sums (\lean{lp}) and
+\lean{circOp_theorem}, and it adds the divergence bound $\ge H_k/16$ at the critical parameter
+$\theta=\frac12$ ($\alpha=1$) proved below.
+
+The restriction $\abs\theta<\frac12$ in (iii) cannot be removed. At the critical value
+$\theta=\frac12$, i.e.\ $\alpha=1$, the norms are unbounded: with $H_k=\sum_{a\le k}1/a$,
+\[
+\norm{T_{2k}(\tfrac12)\Pi_{2k,k}T_{2k}(-\tfrac12)-\Pi_{2k,k}}\ge H_k/16
+\]
+(\lean{toeplitz_critical_half_lower}, \lean{toeplitz_critical_half_divergence}). The proof tests
+the matrix of Lemma~A.4 against the vectors $((k-j)^{-1/2})_{j<k}$ and $((i+1-k)^{-1/2})_{k\le
+i<2k}$, using $a_r(\frac12)\ge1/(2\sqrt{r+1})$ and $\sum_{p\le k}H_p/p\ge H_k^2/2$. We do not
+determine the exact growth.
+
+\subsection{Diagonal Pad\'e approximants}
+The diagonal Pad\'e approximant of $e^z$ of degree $p$ is $r_{[p,p]}(z)=P_p(z)/P_p(-z)$ with
+\[
+P_p(z)=\sum_{k=0}^pc_kz^k,\qquad c_k=\frac{(2p-k)!\,p!}{(2p)!\,k!\,(p-k)!}.
+\]
+For $p=1$ this is the Crank--Nicolson function $(1+z/2)/(1-z/2)$.
+
+\begin{theorem}[\lean{padeCoeff_ratio}, \lean{hasDerivAt_padeR}, \lean{norm_pade_imag}]\label{thm:pade}
+For $p\ge1$, $c_{p-1}=p(p+1)c_p$, and
+\[
+(-1)^pr_{[p,p]}(z)=1+\frac{2p(p+1)}{z}+o\Bigl(\frac1z\Bigr)\qquad(z\to\infty).
+\]
+Moreover $\abs{r_{[p,p]}(i\eta)}=1$ for real $\eta$ with $P_p(-i\eta)\ne0$.
+\end{theorem}
+
+\begin{proof}
+Put $R_p(w)=Q_p(w)/Q_p(-w)$ with $Q_p(w)=w^pP_p(1/w)=\sum c_kw^{p-k}$; then
+$P_p(z)/P_p(-z)=(-1)^pR_p(1/z)$ (\lean{padeNum_ratio_eq}). One has $R_p(0)=1$ and
+$R_p'(0)=2c_{p-1}/c_p$, since $Q_p(w)=c_p+c_{p-1}w+O(w^2)$. Finally
+\[
+\frac{c_{p-1}}{c_p}=\frac{(p+1)!\,p!}{(2p)!\,(p-1)!}\cdot\frac{(2p)!}{p!}=\frac{(p+1)!}{(p-1)!}=p(p+1).
+\] The last claim holds because $P_p(-i\eta)=\overline{P_p(i\eta)}$.
+\end{proof}
+
+\begin{remark}
+For $p=1$ the residue equals $4$, in agreement with Crank--Nicolson. On the basis of this
+expansion, the argument of \cite{LMV} for the Crank--Nicolson scheme extends, at the paper level,
+to every diagonal scheme $r_{[p,p]}$, with step sizes adapted to the residue $2p(p+1)$ rather
+than $4$. This extension relies on \cite[Proposition~2.1]{LMV} and is not formalized; numerically
+the ratio of the norms of the discrete and the continuous evolutions is $1\pm10^{-3}$ for
+$1\le p,n\le4$.
+\end{remark}
+
+\subsection{Even tower starts and phase locking}
+For towers $y_1=2B$, $y_{k+1}=y_k^2+1$, the parities alternate for every $B$, and the growth and
+tail estimates needed in a variation bound hold (\lean{tower_parity}, \lean{tower_even_odd},
+\lean{tower_lower}, \lean{tower_recip_sum_le}, \lean{lam_re_tower}). On paper, using
+\cite[Proposition~2.1]{LMV}, this lowers the constant in the semigroup variation estimate of
+\cite[Theorem~1.4(i)]{LMV} from $50$ to $5\pi$, with limit $15.48$ as $B\to\infty$; numerically
+this route cannot go below approximately $15.5$. Only the scalar ingredients are formalized.
+
+For $y_k=3^k$ one has $3^j\equiv(-1)^j\pmod4$ and
+$\norm{e^{t_*\lambda_k}-(-i)(-1)^k}\le2t_*/9^k$ at $t_*=(\pi/2)3^{2n}$
+(\lean{exp_phase_lock}, \lean{phase_lock_estimate}). On paper this shows that, within the method
+of \cite{LMV}, exponential towers make the direct semigroup itself unbounded; it gives no
+information on Problem~1.3 of \cite{LMV}, which remains open. For every polynomial-type growth
+$z_k=k^\gamma$, $\gamma>1$, the transition windows contain a bounded number of indices, so no
+special role is played by $\gamma=2$.
+
+\subsection{A remark on Question 3 of \texorpdfstring{\cite{CTY}}{CTY}}
+Combining radial damping of Kreiss-bounded blocks (\lean{kreiss_radial_damping},
+\lean{kreiss_excess_vanishes}), the elementary bound $(1-1/N)^N\ge e^{-2}$
+(\lean{one_sub_inv_pow_ge}) and a parity-preserving shift of angles
+(\lean{shifted_power_sign}), one obtains at the paper level, again relying on
+\cite[Proposition~2.1]{LMV}, a power-unbounded operator $T$ with $\sigma(T)\cap\T=\{1\}$ whose
+Kreiss excess $\varepsilon(\abs z-1)$ tends to $0$ as $\abs z\downarrow1$. The excess decays
+extremely slowly, roughly like $(\log\log\log(1/x))^{-1/2}$; faster rates, in particular the rate
+$[\log(1/x)]^{-1/2}$ of \cite{CTY}, remain open.
+
+\section{Small Kreiss constants and similarity}\label{sec:kreiss}
+
+Let $H$ be a complex Hilbert space.
+
+\begin{theorem}[\lean{similar_to_contraction_of_pow_norm_le_one}]
+Let $T\in\mathcal L(H)$ and suppose $\norm{T^N}\le1$ for some $N\ge1$. Then $S=(\sum_{j<N}(T^j)^*T^j)^{1/2}$
+is invertible, $\norm{STS^{-1}}\le1$, $\norm{S^{-1}}\le1$ and
+$\norm S\le(\sum_{j<N}\norm{T^j}^2)^{1/2}$.
+\end{theorem}
+
+\begin{proof}
+With $q(x)=\sum_{j<N}\norm{T^jx}^2=\norm{Sx}^2$ one has the identity
+$q(Tx)+\norm x^2=q(x)+\norm{T^Nx}^2$ (\lean{lyapQ_shift}), so $q(Tx)\le q(x)$ and
+$\norm x^2\le q(x)$ (\lean{lyapQ_decrease}, \lean{lyapQ_equiv}). The square root is taken in the
+continuous functional calculus.
+\end{proof}
+
+\begin{theorem}[\lean{numRadius_le_one_of_kreiss_one}, \lean{kreiss_one_of_numRadius_le_one}]
+For $A\in\mathcal L(H)$ the following are equivalent: (i) $(\abs z-1)\norm x\le\norm{(z-A)x}$ for
+all $\abs z>1$ and $x\in H$; (ii) the numerical radius of $A$ is at most $1$. In this case
+$\norm A\le2$ (\lean{norm_apply_le_two_of_numRadius_le_one}), and the operator
+$A=2\langle\cdot,f\rangle e$ with orthonormal $e,f$ shows that the bound is sharp
+(\lean{kreiss_one_nilpotent_example}).
+\end{theorem}
+
+\begin{proof}
+For $\abs z>1$ and $x\in H$,
+$\norm{(z-A)x}^2=\abs z^2\norm x^2-2\Re\bigl(\bar z\langle Ax,x\rangle\bigr)+\norm{Ax}^2$. If (i)
+holds, take $z=se^{i\phi}$ and compare with $(s-1)^2\norm x^2$; dividing by $2s$ and letting
+$s\to\infty$ gives $\Re(e^{-i\phi}\langle Ax,x\rangle)\le\norm x^2$ for all $\phi$, i.e.\
+$\abs{\langle Ax,x\rangle}\le\norm x^2$. Conversely, if (ii) holds and $u=z/\abs z$, then
+\[
+\norm{(z-A)x}\,\norm x\ge\Re\bigl(\bar u\langle(z-A)x,x\rangle\bigr)=\abs z\norm x^2-\Re\bigl(\bar u\langle Ax,x\rangle\bigr)\ge(\abs z-1)\norm x^2 .
+\]
+The bound $\norm A\le2$ follows from the polarisation identity.
+\end{proof}
+
+Together with Berger's power inequality (cited, not formalized) this identifies the extremal
+power growth at Kreiss constant $1$. We also note that for antitone $b_k\ge0$, unboundedness of
+$b_K^2\log K$ forces $\sum b_k^2/k=\infty$ (\lean{not_summable_of_unbounded_sq_log}); such
+sequences are therefore covered by the Pisier-type counterexample of \cite{CTY}, and the
+undecided regime in Question~4 is $\sum b_k^2/k<\infty$. Finally, if $\norm{T^n}\le1+b_n$ with
+$b_n\to0$, the resolvent excess vanishes at the unit circle (\lean{abel_excess_tendsto_zero}).
+Questions~2, 3 and 4 of \cite{CTY} remain open.
+
+
+\subsection{Circular variation and Theorem~1.6 of \texorpdfstring{\cite{LMV}}{LMV}}\label{sec:circvar}
+
+Theorem~1.6 of \cite{LMV} answers Question~1 of \cite{CTY}: it produces operators with strong
+Kreiss constant close to $1$ whose powers are unbounded, with exponent
+$\alpha(K)=(K-1)/(K-1+C)$, where $C=5V$ and $V$ bounds a circular variation. The finite-dimensional
+input is the Toeplitz basis of Proposition~2.1 (\S\ref{sec:toeplitz}). For angles $\theta_j$ put
+$\zeta_j=-e^{-i\theta_j}$ (\lean{circPt}) and let $T=\mathrm{circOp}_n(\alpha,\theta)$ be the multiplier with
+eigenvalues $\zeta_j$ in the Toeplitz basis.
+
+\begin{theorem}[\lean{circOp_theorem}]
+Let $B\ge2$, $n\ge1$, $0\le\alpha<1$, let $\theta=\mathrm{lacGrid}_B$ be the lacunary grid with
+factors $\pi$ and $2\pi$ (\lean{lacGrid}), and suppose $V$ bounds the circular variation
+$\sum_k\abs{\xi_k(z)-\xi_{k+1}(z)}$ for every $z\in\mathbb C$. Then the eigenvalues of $T$ are
+unimodular, $\norm{e^{zT}}\le(1+\tfrac{5\alpha}{1-\alpha}V)e^{\abs z}$ for all $z$, and with
+$N=3^{B\cdot4^n}$ one has $T^N=-\Delta_\pm$, $\norm{T^N}\ge n^\alpha/2$ and $T^{2N}=I$.
+\end{theorem}
+
+The exponential bound is the variation estimate of Proposition~2.1 applied to the multiplier
+$e^{zT}=\mathrm{mult}(e^{z\zeta})$ (\lean{exp_smul_mult}); the identity $T^N=-\Delta_\pm$ is exact
+phase locking $\zeta_j^N=-(-1)^j$ (\lean{circPt_lacGrid_pow}). The statement is conditional on $V$:
+the unconditional bound $V\le10$ of \cite{LMV} and the passage from the exponential bound to the
+strong Kreiss condition (Hille--Yosida) are not formalized. Thus Question~1 of \cite{CTY} is
+answered by \cite{LMV} at paper level, and not yet by a complete machine-checked proof.
+
+Two observations constrain possible improvements of the constant along this route.
+
+\begin{proposition}[\lean{circPt_pow_odd_multiple}, \lean{three_point_lower_bound}, \lean{lacGrid_admissible_bound_ge}]
+(i) If $q$ is odd and $e^{-iN\theta}=\pm1$, then $\zeta_{q\theta}^N=\zeta_\theta^N$; hence a grid
+using the factor $\pi$ at every level never produces alternating signs, and $T^N=-\Delta_\pm$ fails.
+(ii) If $0<\theta_3<\theta_2\le(2/\pi)\theta_1^2$ and $\theta_1\le1/16$, some $z$ gives
+$\abs{\xi_2-\xi_1}+\abs{\xi_3-\xi_2}\ge5/2$. Consequently, for $B\ge2$ and $n\ge2$, every admissible variation bound for
+$\mathrm{lacGrid}_B$ satisfies $V\ge5/2$ (for $n=1$ there is a single summand, at most $2$), and this route gives $C=5V\ge12.5$.
+\end{proposition}
+
+Numerically the supremum of the variation is $3.19$ for $B=2,3,4$ (so $C\approx16$), and it does
+not decrease as $B$ grows; this is a numerical observation only.
+
+For Question~4 of \cite{CTY} we record the power formula for upper-triangular block operators on
+$E\oplus_2E$,
+\[
+\begin{pmatrix}A&X\\0&D\end{pmatrix}^k=\begin{pmatrix}A^k&\sum_{j<k}A^{k-1-j}XD^j\\0&D^k\end{pmatrix}
+\]
+(\lean{blockOp_pow}),
+and the resulting lower bound: if $\norm{S\,T\,S^{-1}}\le1$, then
+$\norm{S^{-1}}\norm S\ge\norm{\sum_{j<k}A^{k-1-j}XD^j}$ for every $k$
+(\lean{blockOp_similarity_lower_bound}). For Foguel--Hankel blocks with coefficients
+$(m+1)^{-1-\beta}$ the off-diagonal entries grow numerically like $k^{1-\beta}$. Questions~2 and 4
+of \cite{CTY} remain open.
+
+\section{Numerical ranges and invariant subspaces}\label{sec:invariant}
+
+M\"uller and Tomilov \cite{MT3} proved that an operator whose spectrum contains the boundary of its
+numerical range has a non-trivial invariant subspace. Their argument transfers invariant subspaces
+along a conformal map using a bounded polynomial calculus on the numerical range. We formalize the
+operator-theoretic part of this mechanism, keeping the calculus bound as a hypothesis.
+
+\begin{theorem}[\lean{selfAdjoint_of_inner_im_eq_zero}, \lean{affine_selfAdjoint_of_numericalRange_collinear}]
+Let $T$ be a bounded operator on a complex Hilbert space. If $\Im\langle Tx,x\rangle=0$ for all
+$x$, then $T$ is self-adjoint. If $W(T)$ lies on a line, then $\eta T+aI$ is self-adjoint for some
+$\abs\eta=1$ and $a\in\mathbb C$.
+\end{theorem}
+
+The proof is complex polarisation. The next statement holds in any complex Banach algebra.
+
+\begin{theorem}[\lean{image_subset_spectrum_of_uniform_limit}, \lean{circle_subset_spectrum_of_uniform_limit}]
+If $q_n(T)\to S$ and $q_n\to\varphi$ uniformly on a set $B\subseteq\sigma(T)$, then
+$\varphi(B)\subseteq\sigma(S)$; in particular $\mathbb T\subseteq\sigma(S)$ whenever
+$\mathbb T\subseteq\varphi(B)$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+If $\varphi(\lambda)\notin\sigma(S)$ for some $\lambda\in B$, then $q_n(T)-q_n(\lambda)$ is close
+to the invertible element $S-\varphi(\lambda)$ and hence invertible for large $n$, by openness of
+the group of units; but $q_n(T)-q_n(\lambda)$ is divisible by $T-\lambda$, which is not invertible.
+\end{proof}
+
+Polynomial hulls of bounded sets lie in every closed convex superset (\lean{polyHull_subset_of_convex}).
+Write $\mathrm{PolyBounded}(T,\Omega,K)$ for the hypothesis $\norm{p(T)}\le K\sup_\Omega\abs p$ for
+all polynomials $p$. For $\Omega=\overline{W(T)}$ this holds with $K=1+\sqrt2$ by the theorem of
+Crouzeix and Palencia, and with $K=2$ by the solution of the Crouzeix conjecture by Lorist and
+Schwenninger \cite{LS} and, independently, Jin \cite{Jin}. Neither result is formalized here, so
+$K$ remains a parameter of our statements.
+
+\begin{theorem}[\lean{invariant_of_conformal_pullback}, \lean{invariant_of_uniform_closure}, \lean{invariant_inverse_of_conformal_pullback}, \lean{invariant_resolvent_outside_disk}]
+Assume $\mathrm{PolyBounded}(T,\Omega,K)$ for a bounded set $\Omega$. Let $q_n\to\varphi$ uniformly
+on $\Omega$, $S=\lim q_n(T)$, and suppose polynomials $p_n$ satisfy $p_n\circ\varphi\to\mathrm{id}$
+uniformly on $\Omega$. Then every closed $S$-invariant subspace $M$ is invariant under $T$, and
+under $g(T)$ for every uniform limit $g$ of polynomials on $\Omega$. If moreover $0\notin\Omega$ and
+polynomials approximate $1/z$ uniformly on $\Omega$, then $M$ is invariant under $T^{-1}$. If
+$z_0$ lies outside a disc containing $\Omega$, then $M$ is invariant under $(z_0-T)^{-1}$.
+\end{theorem}
+
+The polynomial approximation hypotheses would follow from Runge's theorem, and the existence of
+$\varphi$ from the Riemann mapping and Carath\'eodory theorems; these, Mergelyan's theorem and the
+theorem of Ambrozie and M\"uller are not formalized. Accordingly Theorem~1.3 of \cite{MT3} itself is
+not formalized, and the invariant subspace problem on Hilbert space remains open.
+
+Finally, for the symbol modulus $\omega(\delta)=c\,(\log\log(e^e/\delta))^{-1/2}$, $c\ne0$, one has
+for $0<\varepsilon\le\delta_0<1$
+\[
+\int_\varepsilon^{\delta_0}\frac{\omega(\delta)^2}{\delta\log(1/\delta)}\,d\delta
+\ \ge\ c^2\bigl(\log\log(e-\log\varepsilon)-\log\log(e-\log\delta_0)\bigr)
+\]
+(\lean{rough_integral_lower_bound}),
+so the integral diverges and the integrand is not integrable on $(0,\delta_0]$
+(\lean{rough_loglog_dini_integral_diverges}, \lean{rough_loglog_dini_not_integrable}). The proof
+uses the exact antiderivative $-\log\log(e-\log\delta)$ of a minorant.
+
+\section{Incomplete tensor products and slow diffusive modes}\label{sec:tensor}
+
+Oliva-Maza and Tomilov \cite{OMT} asked (\S5.2, following Remark~5.2) whether the Guichardet
+conditions and boundedness on the complete tensor product are necessary for incomplete infinite
+tensor products of operators $\bigotimes^yA_n$. This question is answered in the same preprint
+(Theorem~6.2 of \cite{OMT}). We formalize only the underlying norm
+mechanism in a model, without constructing infinite tensor products.
+
+\begin{proposition}[\lean{guichardet_automatic_bound}]
+Assume that the norm of the image of an elementary tensor is the product of the norms of the
+factor images, that $\prod_{n<N}\norm{A_ny_n}\to P>0$, that the tail products converge to
+$T_N$, and that $(\prod_{n<N}\norm{A_nu_n})T_N\le M$ whenever $\norm{u_n}\le1$. Then
+$\sup_N\prod_{n<N}\norm{A_n}<\infty$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+Since $P>0$, all factors $\norm{A_ny_n}$ are non-zero and $T_N=P/\prod_{n<N}\norm{A_ny_n}$
+(\lean{pos_of_tendsto_prod}, \lean{tendsto_tail_prod}). Choosing almost norming unit vectors
+$u_n$ (\lean{exists_unit_almost_norming}) gives $\prod_{n<N}\norm{A_n}\le(1+\varepsilon)M/T_N
+=(1+\varepsilon)MP^{-1}\prod_{n<N}\norm{A_ny_n}$, and the right-hand side is bounded since the
+products converge (\lean{prod_bounded_of_tail_bound}).
+\end{proof}
+
+For $A_n=\operatorname{diag}(1/2,2)$ on $\R^2$ and $y_n=e_0$, all image norms tend to $0$ while
+$\prod_{n<N}\norm{A_n}=2^N$ (\lean{guichardet_degenerate_counterexample}); thus the
+non-vanishing assumption cannot be dropped.
+
+For the diffusion phenomena of Kr\'ol, Latushkin and Tomilov \cite{KLT} we record the pencil
+bound $\abs{b/(isb+a)}\le1/\abs s$ in commuting non-negative models, which corresponds to the
+exponent $\theta=1$ (\lean{commuting_pencil_bound}), and explicit estimates for the slow root
+$r$ of $r^2+br+a=0$, namely $-a/b-4a^2/b^3\le r\le-a/b$ for $0\le a\le b^2/4$, leading to the gaps
+$\abs{e^{rt}-e^{-at/b}}\le16e^{-2}/(bt)$ and $a\abs{e^{rt}-e^{-at/b}}\le108e^{-3}/t^2$ for $t>0$
+(\lean{slow_mode_gap_uniform}, \lean{slow_mode_gap_uniform_range}). The
+question of the authors for $\theta\in(0,1)$ remains open.
+
+\section{Irrational rotations and transitive commutants}\label{sec:rotation}
+
+M\"uller and Tomilov \cite{MT2} analysed and extended an AI-assisted construction of continuous
+two-sided weighted shifts over an irrational rotation without non-trivial hyperinvariant
+subspaces. We formalize several components of their argument.
+
+For a bijection $R$ of a set $X$ and $0\le g\le1$ put
+$h_t(x)=\inf_{j\ge0}(j+tg(R^{-j}x))$. Then $0\le h_t\le tg$, $t\mapsto h_t$ is monotone and
+$1$-Lipschitz, and
+\[
+h_t(Rx)=\min\bigl(tg(Rx),\,1+h_t(x)\bigr)
+\]
+(\lean{cocycleH_recursion}). Indeed, separating the term $j=0$,
+\[
+h_t(Rx)=\min\Bigl(tg(Rx),\ \inf_{j\ge1}\bigl(j+tg(R^{-(j-1)}x)\bigr)\Bigr)=\min\bigl(tg(Rx),\,1+h_t(x)\bigr).
+\]
+In particular $h_t(Rx)=h_t(x)+1$ whenever $1+h_t(x)<tg(Rx)$ (\lean{cocycleH_increment}), and
+$0\le h_v-h_t\le v-t$ for $t\le v$ (\lean{cocycleH_mono}, \lean{cocycleH_sub_le}). For the rotation $y\mapsto y+\alpha$ with $\alpha$ irrational and
+$g(y)=2\abs{y-\operatorname{round}(y)}$ we prove $h_t\le J+\varepsilon t$, hence
+$\norm{h_t}_\infty/t\to0$, and the eventual increment $h_t(y+\alpha)=h_t(y)+1$ wherever
+$g(y+\alpha)\ge c>0$ (\lean{rotation_uniform}, \lean{rotation_sup_div_tendsto_zero},
+\lean{rotation_eventual_increment}). We further verify Domar-type conditions for logarithmic weights
+$a_n\ge4n$ and for $a_n=4n+5h_{\sqrt n}$ (\lean{domar_summable}, \lean{rotationLogWeight_props}),
+the telescoping bounds for the backward intertwiner (\lean{telescoped_bound}), the fibrewise
+identity $V_xS_x=S_{\theta x}V_x$ (\lean{fiber_intertwining}), and an ergodic dichotomy for
+tail-index sets (\lean{hyperinvariant_fiber_dichotomy}).
+
+Domar's theorem, the measurable fibre decomposition of $L^\infty$-invariant subspaces, and the
+assembly of these ingredients into the operator statement are not formalized. On the basis of
+these ingredients one expects the construction to extend to the spaces $L^p(\T,\ell_q(\Z))$,
+$1\le p,q<\infty$; we regard this extension as a paper-level argument only. In the course of the
+computations we noticed that the bound $\sup_x\norm{V_x}\le\norm g_\infty$ requires the
+normalising weight $b_0$ to depend on $x$. The question of Lorist, van Neerven, Veraar and Weis \cite{LvNVW} on
+maximal regularity on $\ell^1$ remains open; our numerics only show that diagonal operators
+cannot provide counterexamples.
+
+\section{Classical calculus modules}\label{sec:classical}
+
+The library also contains several self-contained modules on functional calculi, which we
+describe briefly.
+
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Riesz--Dunford calculus} (\lean{RieszDunfordMultiplicative}). For $a$ in a complex
+Banach algebra, $\norm a<R<R'$ and $f,g$ holomorphic on the closed disc of radius $R'$,
+$\operatorname{rd}(fg)=\operatorname{rd}(f)\operatorname{rd}(g)$, where $\operatorname{rd}$ is the
+contour integral over $\abs z=R$ (\lean{rdCalculus_mul}). The proof proceeds by
+Hahn--Banach separation, the first resolvent identity on two contours, a Fubini argument and two
+Cauchy evaluations.
+\item \emph{Analytic Besov algebra} (\lean{AnalyticBesovCalculus}). Following Batty, Gomilko and Tomilov \cite{BGT1} and Gomilko and
+Tomilov \cite{BGT2} we prove submultiplicativity and dilation invariance of the Besov norm
+on the right half-plane, and construct a bounded Hilbert-space calculus by Riesz representation
+from a reproducing form satisfying the quadratic estimate $\norm{\mathrm{form}\,f}\le C_A\norm
+f_B$. This estimate is a hypothesis; \lean{ofInfiniteDimDiagonalLp} verifies it for accretive diagonal multipliers on
+$\ell^2(\N;\C)$ with $C_A=1$, using $\norm f_\infty\le\norm f_B$; its derivation for general generators is not formalized. The submultiplicativity \lean{bNorm_mul_le} assumes integrability of the column suprema of $fg$, the dilation statement \lean{bNorm_dilation} assumes dilation invariance of the supremum norm, and completeness of the Besov space is not formalized.
+\item \emph{Extremal constants} (\lean{BesovExtremalConstants}). For
+$C_n=n\sqrt{(n-1)^{n-1}/(n+1)^{n+1}}$: $C_{n+1}<C_n$ for $n\ge2$,
+$e^{-1}<C_n<e^{-1}(1+1/(2(n^2-1)))$, and $C_n\to e^{-1}$; also $\sup_{u>0}ue^{-u}=e^{-1}$,
+attained only at $u=1$.
+\item \emph{Block divided differences} (\lean{BlockDividedDifferences}). Exact powers of
+upper-triangular $2\times2$ block matrices over any semiring and the divided-difference identities
+for Cayley transforms and inverses, e.g.\ $(\lambda+1)(\mu+1)(V(\lambda)-V(\mu))=2(\lambda-\mu)$.
+\item \emph{Subdiagonal Pad\'e approximants} (\lean{SubdiagonalPadeWronskian}). The Pad\'e polynomials are defined by their explicit factorial formula. The Pad\'e--Wronskian
+identity for all $(p,q)$ via Frobenius recurrences, the identity
+$P_1'Q_3-P_1Q_3'+P_1Q_3=-\tfrac1{96}z^4$ for $r_{[1,3]}$, A-stability of $r_{[1,2]}$ and $r_{[1,3]}$ ($\abs{Q(it)}^2-\abs{P(it)}^2$ equals $t^4/36$, resp.\ $t^6/576$; not a statement for all $n$ on the first two subdiagonals), and its failure for
+$r_{[0,3]}$, where $\abs{Q(it)}^2-\abs{P(it)}^2=-t^4/12+t^6/36$, although the real pole lies in
+$(-2,-1)$.
+\end{itemize}
+
+\section{Perturbed dilations and the Crouzeix bound}\label{sec:crouzeix}
+Let $H,K$ be complex Hilbert spaces, $T\in\mathcal L(H)$, $Q\in\mathcal L(K)$ with
+$\norm Q\le1$, $V\colon H\to K$ an isometry and $\rho>0$. Following Lorist and Schwenninger
+\cite{LS} put
+\[
+E_n=\rho\,V^*(Q^*)^nV-(T^*)^n\qquad(n\ge1)
+\]
+(\lean{perturbation}). If $E_n=0$ for all $n$, then $T$ has a $\rho$-dilation in the classical
+sense. The following is Lemma~1 and Remark~2(ii) of \cite{LS}; there the proof passes to an
+ultrapower in order to have an exact singular vector.
+
+\begin{theorem}[\lean{crouzeix_perturbed_rho_dilation}, \lean{crouzeix_perturbed_two_dilation}]
+Suppose $\sup_{n\ge1}\norm{E_n}<\infty$ and $E_nT=TE_n$ for all $n\ge1$. Then
+$\norm T\le\max\{\rho,1+\sqrt{\rho/2}\}$. In particular $\norm T\le2$ when $\rho=2$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Let $\kappa>1$ with $\rho/2\le(\kappa-1)^2$ and let $x$ be a unit vector with small defect
+$r=T^*Tx-\kappa^2x$; such vectors exist when $\kappa$ is close to $\norm T$ from below
+(\lean{exists_unit_almost_norming}), and $\norm r^2\le\kappa^2(\kappa^2-\norm{Tx}^2)$
+(\lean{norm_defect_sq_le}). Put $m_n=\Re\langle E_nT^nx,x\rangle=\Re\langle E_nx,(T^*)^nx\rangle$, a bounded sequence. A one-step
+estimate gives $\kappa m_n-m_{n+1}\ge-c$, whence $m_1\ge-c/(\kappa-1)$ by telescoping
+(\lean{telescoping_lower_bound}); the error terms involve $\norm r$ multiplied by a convergent
+geometric series in $\kappa^{-1}$. Combined with the first-order estimate
+(\lean{first_order_estimate}) this yields the single-vector inequality
+\lean{key_inequality}, and letting the defect tend to $0$ gives the bound on $\kappa$.
+\end{proof}
+
+\begin{proposition}[\lean{crouzeix_first_order_bound}, \lean{crouzeix_first_order_one_add_sqrt_two}, \lean{crouzeix_first_order_two}]
+Without any commutation hypothesis: if $\Re\langle E_1Tx,x\rangle\ge-c$ along almost norming
+unit vectors and $1+c\ge0$, then $\norm T\le1+\sqrt{1+c}$. In particular $c=1$ gives
+$1+\sqrt2$ and $c=0$ gives $2$ \textup{(}Remark~2(i) of \cite{LS}\textup{)}.
+\end{proposition}
+
+In \cite{LS} the condition is imposed at an extremal vector; without ultrapowers it has to be
+assumed along a sequence of almost extremal vectors. Finally, \lean{abstract_dilation_bound}
+treats a multiplicative map $\theta$ on a commutative normed algebra which, together with a
+contractive representation $\pi$ and an isometry $V$, satisfies
+$V^*\pi(g)V=\frac12(\theta(g)+\theta(\alpha(g))^*)$; then $\norm{\theta(f)}\le2$ whenever
+$\norm f\le1$. In \cite[\S3]{LS} the dilation is obtained from the theorems of Arveson and
+Stinespring applied to a completely positive map built from the double-layer potential; these
+ingredients are not formalized, and the dilation enters our statement as a hypothesis. In
+particular our Lean code does not prove the Crouzeix conjecture; for its proof see \cite{LS} and
+\cite{Jin}.
+
+Two further statements concern the commutation hypothesis, which according to \cite[\S3]{LS}
+is the obstruction to the completely bounded case. First, the identity for $n=1$ alone gives
+$1+\sqrt2$ without commutation (\cite[\S3]{LS}): if
+$\norm{T^*TE_1T}\le\norm T^2$ for $\rho=2$, then
+$\norm T\le1+\sqrt2$ (\lean{cb_dilation_one_add_sqrt_two}). Second, the commutation can be
+weakened to a defect: if $\sup_{n\ge1}\norm{E_n}<\infty$ and
+$\abs{\Re\langle(TE_{n+1}-E_{n+1}T)y,(T^*)^ny\rangle}\le\eta\norm y^2$ for all $n\ge0$ and
+$y\in H$, then $\norm T\le(3+\sqrt{1+4\eta})/2\le2+\eta$ for $\rho=2$
+(\lean{perturbed_two_dilation_commutator_defect}). Neither statement addresses the completely
+bounded conjecture itself.
+
+\section{Computational companions}\label{sec:numerics}
+
+The directory \texttt{computational/} contains ten Python scripts and a driver
+\texttt{run\_all\_checks.py}; all run on a CPU in a few minutes and report no non-finite values.
+Some representative outputs:
+\begin{itemize}[leftmargin=1.5em]
+\item $\ell_p^2$: no violation of the axis inequality on $1000$ random and adversarial matrices
+(maximal violation $3.6\cdot10^{-16}$), and $15000$ points of segments $[z_*,z]$ tested for
+membership without failure.
+\item Conditional bases: in an $n$-dimensional section of the summing basis of $c_0$ with
+$n=6$, $\norm{T(t_*)x}=\norm{T_{cc}(t_*)x}=5.9999$ for $\norm x=1$ at a common time $t_*$; the
+nested windows are verified in exact rational arithmetic.
+\item Small Kreiss constants: $\max\norm{STS^{-1}}=1$ to machine precision over $60$ random matrices
+with $\norm{T^N}=1$.
+\item Irrational rotations: the cocycle recursion holds to $1.8\cdot10^{-13}$ and
+$\sup h_t/t$ decays approximately like $t^{-1/2}$.
+\item Diagonal Pad\'e schemes: the coefficient ratio $c_{p-1}/c_p=p(p+1)$ is confirmed in exact
+arithmetic for $p\le12$.
+\item Block sums and Toeplitz operators: the block splitting identity holds to $2\cdot10^{-15}$;
+$360$ constructive star-centre checks succeed; the support-function inequality has no
+violation, with equality at the optimal phase to $6\cdot10^{-15}$.
+\item Perturbed dilations: for $40$ upper-triangular $3\times3$ matrices, with functions
+locally maximising $\norm{f(A)}$ on discs slightly larger than $W(A)$, the commutation of $E_n$
+with $T$ holds to $2\cdot10^{-15}$, $\max\norm{f(A)}=1.5935$, and the bound $\norm T\le2$ is
+confirmed in all $20$ instances with $m_1<0$.
+\item Circular variation: phase locking holds in exact integer arithmetic; the numerical supremum
+of the variation is $3.19$ for $B=2,3,4$, consistent with the proved lower bound $5/2$.
+\item Numerical ranges: for truncated shifts the sampled ratio $\norm{p(T)}/\max_{W(T)}\abs p$ stays
+below $1.27$; the Dini-logarithmic integral grows like $\log\log\log(1/\varepsilon)$ (value $7.28$
+at $\log(1/\varepsilon)=10^{300}$).
+\end{itemize}
+
+\section{Open problems}
+We list the questions touched upon above which remain open to our knowledge.
+\begin{enumerate}[leftmargin=1.8em]
+\item Is the spatial numerical range star-shaped for every operator on $\ell_p^n$, $n\ge3$, and on
+$\ell_p$, beyond direct sums of $1\times1$ and $2\times2$ blocks? Is there a closed form of the
+support function of unequal tridiagonal Toeplitz operators? What is the growth of the constants
+$C^V_{n,p}$ \cite{MT1}?
+\item Problem~1.3 of \cite{LMV}.
+\item Questions~2, 3 and 4 of \cite{CTY}; in particular the regime $\sum b_k^2/k<\infty$ in Question~4,
+and faster decay rates of the Kreiss excess in Question~3.
+\item An unconditional machine-checked proof of the variation bound in Theorem~1.6 of \cite{LMV};
+the optimal constant along this route (between $12.5$ and about $16$).
+\item The invariant subspace problem on Hilbert space; the completely bounded version of the
+Crouzeix conjecture (see \cite[\S3]{LS}).
+\item The case $\theta\in(0,1)$ in \cite{KLT}.
+\item Maximal regularity versus $R$-sectoriality on $\ell^1$ (Lorist, van Neerven, Veraar, Weis \cite{LvNVW}).
+\end{enumerate}
+
+\section*{Acknowledgements and disclosure}
+We thank the authors of \cite{LMV,LS,Zw,MT1,MT2,MT3,CTY,OMT,KLT,BGT1,BGT2} for their beautiful work.
+The formal proofs and the numerical experiments were prepared with substantial assistance from
+AI-based tools. Every formal statement has been checked by Lean, and the status of every
+informal statement is indicated in the text.
+
+\appendix
+\section{Correspondence with the Lean library}
+All identifiers live in the namespace \lean{OperatorTheoryNotes.<Module>}.
+\begin{center}
+\small
+\begin{longtable}{p{6.3cm}p{7.6cm}}
+\toprule
+Statement & Lean identifier\\
+\midrule
+\endhead
+Proposition~\ref{prop:param} & \lean{LpSpatialNumericalRange.mem_spatialRange_iff}\\
+Filled tube & \lean{LpSpatialNumericalRange.filled_tube}\\
+Identity \eqref{eq:secondderivative} & \lean{LpSpatialNumericalRange.betaF_deriv2}, \lean{gammaF_deriv2}\\
+Theorem~\ref{thm:star} & \lean{LpSpatialNumericalRange.spatialRange_star_shaped}, \lean{muller_tomilov_lp2_always_star_shaped}\\
+$r_*=216/341$ & \lean{LpSpatialNumericalRange.rStar_paper_example}\\
+Theorem~\ref{thm:zwart} & \lean{HorocycleConditionalBasis.zwart_conjecture}, \lean{zwart_conjecture_simultaneous}\\
+Nested windows & \lean{HorocycleConditionalBasis.nested_windows}\\
+Parity at $t=\pi$ & \lean{HorocycleConditionalBasis.cexp_mu_pi}\\
+Lacunarity criterion & \lean{HorocycleConditionalBasis.window_criterion}\\
+Theorem~\ref{thm:windowiff} & \lean{HorocycleConditionalBasis.window_criterion_iff}, \lean{window_of_variation_bounded}\\
+Eigenvector orbits & \lean{HorocycleConditionalBasis.eigen_action_of_generator}\\
+Unconditionality & \lean{HorocycleConditionalBasis.complexUnconditional_iff_signUnconditional}\\
+Theorem~\ref{thm:zwartC0} & \lean{HorocycleConditionalBasis.zwart_no_C0_semigroup}\\
+Convex joins & \lean{LpSpatialNumericalRange.star_center_convexJoin}, \lean{spatialRangeN_fromBlocks}\\
+Block sums & \lean{LpSpatialNumericalRange.lp_block_one_two_always_star_shaped}\\
+Toeplitz support function & \lean{LpSpatialNumericalRange.tridiag_support_eq}\\
+Toeplitz separation & \lean{LpSpatialNumericalRange.tridiag_upper_bound_strict_gap}, \lean{tridiag_strict_thickening_beyond_ellipse}\\
+Lemma A.1 of \cite{LMV} & \lean{ToeplitzBasisConstruction.gb_conv}, \lean{gb_partial_sum}, \lean{gb_partial_conv}\\
+Lemma A.2 of \cite{LMV} & \lean{ToeplitzBasisConstruction.gb_estimates}\\
+Lemma A.3 of \cite{LMV} & \lean{ToeplitzBasisConstruction.norm_toep_le}, \lean{norm_toep_ge}, \lean{norm_toep_neg_le}\\
+Lemma A.4 of \cite{LMV} & \lean{ToeplitzBasisConstruction.norm_toep_proj_toep_sub_le}\\
+Proposition 2.1 of \cite{LMV} & \lean{ToeplitzBasisConstruction.toeplitz_basis}\\
+Toeplitz direct sums & \lean{CogeneratorAndDiagonalPade.toeplitzAlt_not_uniformly_bounded}\\
+Lemma 1 of \cite{LS} & \lean{CrouzeixPerturbedDilation.crouzeix_perturbed_two_dilation}\\
+Remark 2(ii) of \cite{LS} & \lean{CrouzeixPerturbedDilation.crouzeix_perturbed_rho_dilation}\\
+Remark 2(i) of \cite{LS} & \lean{CrouzeixPerturbedDilation.crouzeix_first_order_one_add_sqrt_two}\\
+Abstract dilation & \lean{CrouzeixPerturbedDilation.abstract_dilation_bound}\\
+Direct sums & \lean{CogeneratorAndDiagonalPade.diagLp_not_powerBounded}, \lean{diagLp_resolvent}\\
+Kreiss identity & \lean{CogeneratorAndDiagonalPade.cayley_resolvent_identity}\\
+Theorem~\ref{thm:pade} & \lean{CogeneratorAndDiagonalPade.hasDerivAt_padeR}, \lean{padeCoeff_ratio}\\
+Phase locking & \lean{CogeneratorAndDiagonalPade.phase_lock_estimate}\\
+Radial damping & \lean{CogeneratorAndDiagonalPade.kreiss_excess_vanishes}\\
+Similarity to a contraction & \lean{SmallKreissAndSimilarity.similar_to_contraction_of_pow_norm_le_one}\\
+Kreiss constant $1$ & \lean{SmallKreissAndSimilarity.kreiss_one_of_numRadius_le_one}\\
+Theorem 1.6 of \cite{LMV}, assembly & \lean{SmallKreissAndSimilarity.circOp_theorem}\\
+Grid obstruction & \lean{SmallKreissAndSimilarity.circPt_pow_odd_multiple}\\
+Variation lower bound & \lean{SmallKreissAndSimilarity.three_point_lower_bound}, \lean{lacGrid_admissible_bound_ge}\\
+Block powers & \lean{SmallKreissAndSimilarity.blockOp_pow}\\
+Similarity lower bound & \lean{SmallKreissAndSimilarity.blockOp_similarity_lower_bound}\\
+Real numerical range & \lean{NumericalRangeInvariantSubspaces.selfAdjoint_of_inner_im_eq_zero}\\
+Collinear numerical range & \lean{NumericalRangeInvariantSubspaces.affine_selfAdjoint_of_numericalRange_collinear}\\
+Spectral transfer & \lean{NumericalRangeInvariantSubspaces.circle_subset_spectrum_of_uniform_limit}\\
+Polynomial hulls & \lean{NumericalRangeInvariantSubspaces.polyHull_subset_of_convex}\\
+Invariant subspace transfer & \lean{NumericalRangeInvariantSubspaces.invariant_of_conformal_pullback}, \lean{invariant_of_uniform_closure}\\
+Inverses and resolvents & \lean{NumericalRangeInvariantSubspaces.invariant_inverse_of_conformal_pullback}, \lean{invariant_resolvent_outside_disk}\\
+Dini divergence & \lean{NumericalRangeInvariantSubspaces.rough_loglog_dini_integral_diverges}\\
+Tensor model & \lean{IncompleteTensorProducts.guichardet_automatic_bound}\\
+Degenerate example & \lean{IncompleteTensorProducts.guichardet_degenerate_counterexample}\\
+Cocycle recursion & \lean{IrrationalRotationHyperinvariant.cocycleH_recursion}\\
+Ergodic dichotomy & \lean{IrrationalRotationHyperinvariant.hyperinvariant_fiber_dichotomy}\\
+Riesz--Dunford & \lean{RieszDunfordMultiplicative.rdCalculus_mul}\\
+Besov algebra & \lean{AnalyticBesovCalculus.bNorm_mul_le}\\
+$C_n\to e^{-1}$ & \lean{BesovExtremalConstants.tendsto_Cn_inv_e}\\
+Block identity & \lean{BlockDividedDifferences.cayley_divided_difference_cancel}\\
+Pad\'e--Wronskian & \lean{SubdiagonalPadeWronskian.pade_wronskian_scaled}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{BGT1} C.~J.~K.~Batty, A.~Gomilko, Y.~Tomilov, \emph{A Besov algebra calculus for generators of
+operator semigroups and related norm-estimates}, Math.\ Ann.\ 379 (2021), no.~1--2, 23--93; arXiv:1810.11799.
+\bibitem{BGT2} A.~Gomilko, Y.~Tomilov, \emph{Rational approximation of operator semigroups via the $\mathcal B$-calculus}, preprint, arXiv:2403.14411.
+\bibitem{CTY} N.~Chalmoukis, G.~Tsikalas, D.~Yakubovich, \emph{Operators with small Kreiss
+constants}, preprint, arXiv:2512.10025.
+\bibitem{KLT} S.~Kr\'ol, Y.~Latushkin, Y.~Tomilov, \emph{Diffusion phenomena for evolution
+equations}, preprint, arXiv:2611.14951.
+\bibitem{LMV} E.~Lorist, M.~Meyries, M.~Veraar, \emph{A solution to the inverse generator problem
+and related questions}, preprint, arXiv:2608.06272.
+\bibitem{LvNVW} E.~Lorist, J.~van Neerven, M.~Veraar, L.~Weis, \emph{Necessary conditions for deterministic and stochastic maximal regularity}, preprint, arXiv:2608.20266, 2026.
+\bibitem{LS} E.~Lorist, F.~L.~Schwenninger, \emph{A solution to Crouzeix's conjecture},
+preprint, arXiv:2608.03841.
+\bibitem{Jin} S.~Jin, \emph{The numerical range is a 2-spectral set}, Preprints.org, 2026.
+\bibitem{LMV26Lean} E.~Lorist, M.~Meyries, M.~Veraar, \emph{Lean 4 formalization of Theorem 1.1
+of ``A solution to the inverse generator problem and related questions''}, GitHub repository,
+\url{https://github.com/zoowirt/inverse-generator-lean}, 2026.
+\bibitem{MT1} V.~M\"uller, Y.~Tomilov, \emph{Numerical and essential numerical ranges on
+$\ell_p$}, preprint, arXiv:2606.22693.
+\bibitem{MT2} V.~M\"uller, Y.~Tomilov, \emph{On the AI's solution to the hyperinvariant subspace
+problem}, preprint, arXiv:2612.00340.
+\bibitem{MT3} V.~M\"uller, Y.~Tomilov, \emph{Invariant subspaces for operators with spectrum
+containing the boundary of the numerical range}, preprint, arXiv:2606.22715.
+\bibitem{OMT} J.~Oliva-Maza, Y.~Tomilov, \emph{On similarity to contraction semigroups and tensor
+products, II: Infinite tensor products}, preprint, arXiv:2606.02807.
+\bibitem{Zw} H.~Zwart, \emph{A note on a recent result by Lorist, Meyries, and Veraar, or the
+counterexample which I missed}, preprint, arXiv:2611.25759.
+\end{thebibliography}
+
+\end{document}

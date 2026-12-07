@@ -1,0 +1,139 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={Simultaneous blow-up of conjugate inverse generators on conditional Schauder bases}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Conjugate inverse generators on conditional bases]{Simultaneous blow-up of conjugate inverse generators on conditional Schauder bases and a two-window lacunarity equivalence}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+Following H.~Zwart's direct version of the counterexample of Lorist, Meyries and Veraar to the inverse generator problem, we consider the diagonal operators $\phi_k\mapsto\mu_k\phi_k$ and $\phi_k\mapsto\overline{\mu_k}\phi_k$ with $\mu_k=-1+iy_k$, $y_{k+1}=y_k^2+1$, on a Banach space with a conditional Schauder basis. We prove that neither generates a $C_0$-semigroup; in fact the candidate semigroups have norms exceeding any bound at a \emph{common} time arbitrarily close to $0$. We also prove that, for positive separated sequences, a two-window lacunarity condition characterizing Zwart's variation bound is \emph{equivalent} to the uniform boundedness of the variation which governs the bounded case. Everything is machine-checked in Lean~4; the precise hypotheses are listed in \S5.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+H.~Zwart \cite{Z} gives a direct construction based on \cite{LMV}. With $y_1=1$, $y_{k+1}=y_k^2+1$, $\mu_k=-1+iy_k$ and a conditional basis $(\phi_k)$, the candidate semigroup is $S(t)\phi_k=e^{\mu_kt}\phi_k$; $A_{cc}$ denotes the analogous operator with $\overline{\mu_k}$. The closing remarks of \S2 of \cite{Z} (arXiv:2611.25759, \S2) read:
+\begin{sourcequote}
+Using the conditional basis of [LoMV26], we find that $S(\pi)$ is an unbounded operator. Since $S(\pi) = S(\pi/n)^n$, $n \in {\mathbb N}$, we have that for that basis $S(\pi/n)$ is an unbounded operator for all $n \in {\mathbb N}.$
+\par
+I think that both $A^{-1}$ and $A_{cc}^{-1}$ do not generate a $C_0$-semigroup on $X$.
+\end{sourcequote}
+In the section ``More on the eigenvalues'' (\S4) Zwart studies general positive sequences $z_k$ with $z_{k+1}>z_k+\varepsilon$, $\lambda_k=(-1+iz_k)^{-1}$, and notes that for a bounded semigroup it is sufficient to show
+\begin{sourcequote}
+\(\displaystyle \sup_{t\geq 0} \sum_{k=1}^{\infty} \left| e^{\lambda_{k+1} t} -  e^{\lambda_{k} t}\right| < \infty.\)
+\end{sourcequote}
+
+\section{Results}
+
+\begin{theorem}\label{thm:zwart}
+Let $X$ be a complex Banach space with a Schauder basis $(\phi_k)$ (biorthogonal functionals, convergent expansions) which is not unconditional. Then there is no family $(T(t))_{t\ge0}$ of bounded operators with $T(0)=I$, $T(s+t)=T(s)T(t)$, $t\mapsto T(t)x$ continuous on $[0,\infty)$ for all $x$, and $\frac{d}{dh}\big|_{h=0^+}T(h)\phi_k=\mu_k\phi_k$ for all $k$. The same holds with $\overline{\mu_k}$ in place of $\mu_k$.
+\end{theorem}
+
+\begin{theorem}\label{thm:simul}
+Under the same assumptions on the basis, let $T(t)$, $T_{cc}(t)$ be any bounded operators acting on the basis vectors by $e^{\mu_kt}$ and $e^{\overline{\mu_k}t}$. For every $t_0>0$ and $C$ there is $t\in(0,t_0)$ with $\norm{T(t)}>C$ and $\norm{T_{cc}(t)}>C$.
+\end{theorem}
+
+\begin{theorem}\label{thm:window}
+Let $z_0>0$, $z_{k+1}\ge z_k+\varepsilon$ and $\lambda_k=(-1+iz_k)^{-1}$. The following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+\item there is $W$ with $\#\{k:\sqrt s\le z_k\le s\}\le W$ for all $s\ge1$;
+\item $\sup_{t\ge0}\sum_k\abs{e^{\lambda_{k+1}t}-e^{\lambda_kt}}<\infty$.
+\end{enumerate}
+In particular (b) holds for Zwart's $y_k$ (one point per window) and for every sequence with $z_k^2<z_{k+M}$.
+\end{theorem}
+
+We also record the parity fact behind the unboundedness of $S(\pi)$: in the $0$-indexing of the Lean code ($y_0=1$) one has $e^{\pi\mu_k}=e^{\pi\overline{\mu_k}}=e^{-\pi}(-1)^{k+1}$ (\lean{cexp_mu_pi}), which is $e^{-\pi}(-1)^k$ in Zwart's $1$-indexing ($y_1=1$).
+
+For the injective bounded multiplier $A\phi_k=\mu_k^{-1}\phi_k$ on the Schauder basis, each $\phi_k$ lies in $\operatorname{ran}(A)=D(A^{-1})$ and $A^{-1}\phi_k=\mu_k\phi_k$; a $C_0$-semigroup generated by $A^{-1}$ would therefore satisfy the eigenpair hypothesis $\frac{d}{dh}\big|_{h=0^+}T(h)\phi_k=\mu_k\phi_k$ of Theorem~\ref{thm:zwart} (Lean: \lean{zwart_no_C0_semigroup_schauder}).
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}}
+\toprule
+Notation of \cite{Z} / this note & Lean (\lean{OperatorTheoryNotes.HorocycleConditionalBasis})\\
+\midrule
+$y_k$, $\mu_k$ (0-indexed, $y_0=1$) & \lean{y}, \lean{yN}, and the constant named $\mu$\\
+$\lambda_k=(-1+iz_k)^{-1}$ & \lean{lam}, \lean{varTerm}\\
+$e^{\pi\mu_k}=e^{-\pi}(-1)^{k+1}$ ($0$-indexed) & \lean{cexp_mu_pi}\\
+Schauder basis, projections & \lean{IsSchauderBasis}, \lean{basisProj}, \lean{exists_bound_basisProj}\\
+Gr\"unblum bound & \lean{GrunblumBound}, \lean{grunblumBound_of_schauder}\\
+unconditional basis & \lean{SignUnconditional}, \lean{ComplexUnconditional}, \lean{complexUnconditional_iff_signUnconditional}\\
+orbit of an eigenvector & \lean{eigen_action_of_generator}, \lean{eigen_semigroup_action}\\
+simultaneous phase windows & \lean{nested_windows}\\
+Theorem~\ref{thm:simul} & \lean{simultaneous_blowup}, \lean{zwart_conjecture_simultaneous}, \lean{zwart_not_locally_bounded}\\
+Theorem~\ref{thm:zwart} & \lean{zwart_no_C0_semigroup_schauder}, \lean{zwart_no_C0_semigroup}, \lean{zwart_no_C0_semigroup_complex}, \lean{zwart_conjecture}\\
+Theorem~\ref{thm:window}, (a)$\Rightarrow$(b) & \lean{window_criterion}, \lean{window_of_hadamard}, \lean{y_window}, \lean{lmv_variation_bounded}\\
+Theorem~\ref{thm:window}, (b)$\Rightarrow$(a) & \lean{window_of_variation_bounded}, \lean{norm_cexp_sub_one_ge}, \lean{integral_one_sub_cos_ge}, \lean{shell_count_bound}, \lean{doubling_set_bound}\\
+Theorem~\ref{thm:window} & \lean{window_criterion_iff}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proofs}
+
+\emph{Theorem~\ref{thm:simul}.} Since the basis is not (sign-)unconditional, for any $M$ there are a finite $s$, coefficients $\alpha$ and signs $\varepsilon_k$ with $\norm{\sum_{k\in s}\varepsilon_k\alpha_k\phi_k}>M\norm{\sum_{k\in s}\alpha_k\phi_k}$, and this persists after discarding finitely many indices (\lean{tail_not_unconditional}). The doubly exponential growth of $y_k$ allows one to choose a single $t\in(0,t_0)$ such that $e^{iy_kt}$ lies within $4\pi/y_k$ of the prescribed sign $\varepsilon_k$ for all $k$ in the chosen block simultaneously (\lean{nested_windows}): the admissible $t$ form nested intervals, each of length comparable to $1/y_k$, and $y_{k+1}\approx y_k^2$ leaves room for the next window inside the previous one. As $e^{-iy_kt}=\overline{e^{iy_kt}}$ and the signs are real, the same $t$ works for $\overline{\mu_k}$. The Gr\"unblum bound gives $\norm{\alpha_k\phi_k}\le2K_b\norm{x}$, so the accumulated phase errors are controlled by $\sum4\pi/y_k$, and $\norm{T(t)x}$, $\norm{T_{cc}(t)x}$ are both at least $e^{-t_0}M\norm x$ minus a bounded error.
+
+\emph{Theorem~\ref{thm:zwart}.} For a $C_0$-semigroup whose generator has the eigenpair $(\phi_k,\mu_k)$, the function $t\mapsto e^{-\mu_kt}T(t)\phi_k$ has zero right derivative and value $\phi_k$ at $0$, hence $T(t)\phi_k=e^{\mu_kt}\phi_k$ (\lean{eigen_action_of_generator}). Strong continuity on $[0,t_0]$ yields a uniform bound (Banach--Steinhaus), contradicting Theorem~\ref{thm:simul}. For a Schauder basis the partial-sum projections are uniformly bounded, again by Banach--Steinhaus, which gives the Gr\"unblum bound (\lean{grunblumBound_of_schauder}).
+
+\emph{Theorem~\ref{thm:window}.} (a)$\Rightarrow$(b): split the sum at the index where $\Re(\lambda_kt)=-t/(1+z_k^2)$ crosses $-1$; the terms with strongly damped exponentials are summed geometrically, and the remaining ones by $\abs{\lambda_{k+1}-\lambda_k}t$; the window condition bounds the number of indices in the transition zone. The resulting bound is $2(2/\varepsilon+1)+4W+3+1/z_0$. (b)$\Rightarrow$(a): for $\Re w\ge0$, $\abs{e^w-1}\ge\tfrac12(1-\cos\Im w)$, and for $\abs\beta\ge c>0$, $\int_1^2(1-\cos\beta\tau)\,d\tau\ge\min(1/3,2c^2/\pi^2)$. Averaging the variation over $t=\tau T$, $\tau\in[1,2]$, shows that a chain of $m$ indices with suitably separated imaginary parts contributes at least a fixed multiple of $m$. Applying this to the points in a dyadic shell (\lean{shell_count_bound}) and to a set of points with mutual ratio at least two inside $[\sqrt s,s]$ (\lean{doubling_set_bound}) bounds the window count. \qed
+
+\section{Hypotheses and status}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Encoding of ``conditional''.} The Lean statements use \lean{SignUnconditional} (uniform boundedness of sign changes on finite expansions); its negation is the hypothesis. The equivalence with complex multipliers of modulus at most one is proved. The equivalence of sign-unconditionality with unconditional convergence of all basis expansions is the standard characterisation and is not formalized.
+\item \emph{Semigroup hypotheses.} Theorem~\ref{thm:zwart} assumes $T(0)=I$, the semigroup law on $[0,\infty)$, strong continuity on $[0,\infty)$ and the right derivative at $0$ on each basis vector; no further property of the generator is used.
+\item Machine-checked: Theorems~\ref{thm:zwart}--\ref{thm:window} as stated above.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/02_horocycle_conditional_basis.py
+\end{verbatim}
+Module: \lean{OperatorTheoryNotes/HorocycleConditionalBasis.lean}, \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{LMV} E.~Lorist, M.~Meyries and M.~Veraar, \emph{A solution to the inverse generator problem and related questions}, arXiv:2608.06272, 2026.
+\bibitem{Z} H.~Zwart, \emph{A note on a recent result by Lorist, Meyries, and Veraar, or the counterexample which I missed}, arXiv:2611.25759, 2026.
+\end{thebibliography}
+\end{document}

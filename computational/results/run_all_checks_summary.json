@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "script": "01_lp2_numerical_range",
+      "title": "Spatial numerical ranges on l_p^2 (M\u00fcller\u2013Tomilov)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 191.1
+    },
+    {
+      "script": "02_horocycle_conditional_basis",
+      "title": "Horocycle semigroups on conditional bases (Zwart)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 19.3
+    },
+    {
+      "script": "03_small_kreiss_and_similarity",
+      "title": "Small Kreiss constants (Chalmoukis-Tsikalas-Yakubovich)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 94.6
+    },
+    {
+      "script": "04_tensor_products_and_diffusion",
+      "title": "Incomplete tensor products; slow diffusive modes",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 0.5
+    },
+    {
+      "script": "05_rotation_hyperinvariant",
+      "title": "Irrational rotation cocycle (M\u00fcller\u2013Tomilov)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 2.2
+    },
+    {
+      "script": "06_cogenerator_and_diagonal_pade",
+      "title": "Cogenerators and diagonal Pad\u00e9 schemes (Lorist-Meyries-Veraar)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 68.3
+    },
+    {
+      "script": "07_lp_block_sums_toeplitz_and_lp3_probe",
+      "title": "l_p block sums, tridiagonal Toeplitz operators, l_p^3 probe (M\u00fcller\u2013Tomilov)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 98.4
+    },
+    {
+      "script": "08_crouzeix_perturbed_dilation",
+      "title": "Perturbed rho-dilations and the Crouzeix bound (Lorist-Schwenninger)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 16.1
+    },
+    {
+      "script": "09_small_kreiss_asymptotics_and_foguel",
+      "title": "Circular variation constants and block similarity bounds (Chalmoukis-Tsikalas-Yakubovich)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 29.8
+    },
+    {
+      "script": "10_invariant_subspaces_crouzeix2_and_toeplitz",
+      "title": "Numerical ranges, polynomial hulls and invariant subspaces (M\u00fcller\u2013Tomilov)",
+      "exit": 0,
+      "pass": true,
+      "no_fail_or_traceback": true,
+      "json_pass_flag": true,
+      "report_written": true,
+      "non_finite_values": 0,
+      "seconds": 28.4
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "non_finite_values": 0,
+  "seconds": 548.7
+}

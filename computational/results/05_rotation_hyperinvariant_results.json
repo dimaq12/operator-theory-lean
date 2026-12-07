@@ -1,0 +1,124 @@
+{
+  "sup_h_over_t_fitted_exponent": -0.47883120564478926,
+  "sup_h_over_t": {
+    "10.0": 0.5318640450004205,
+    "100.0": 0.18481572999747697,
+    "1000.0": 0.06064045000420435,
+    "5000.0": 0.027129215011339216
+  },
+  "increment_threshold_t": {
+    "0.5": 5.0,
+    "0.2": 50.0,
+    "0.1": 200.0
+  },
+  "C_near_lambda_inv": [
+    [
+      0.002537857017862244,
+      132107.55723021005
+    ],
+    [
+      0.0034500947893669753,
+      132215.8820193994
+    ],
+    [
+      0.008525808825091019,
+      127421.98033456573
+    ],
+    [
+      0.00943804659659575,
+      128883.27011301373
+    ],
+    [
+      0.014513760632319794,
+      122551.84334117756
+    ]
+  ],
+  "C_away_max": 3599.77831575751,
+  "dmr_l1_probe": {
+    "diag_N4": {
+      "M": 1.0000365708017531
+    },
+    "diag_N8": {
+      "M": 1.0000365708019263
+    },
+    "diag_N16": {
+      "M": 1.0000394550539442
+    },
+    "k0.5_N4": {
+      "M": 1.8463652594622761,
+      "sect": 0.9999603881956824,
+      "R_lb": 0.9999603881956824,
+      "M_over_Rlb": 1.84643840021887
+    },
+    "k0.5_N8": {
+      "M": 1.9530703733761892,
+      "sect": 0.9999999999999644,
+      "R_lb": 0.9999999999999644,
+      "M_over_Rlb": 1.9530703733762587
+    },
+    "k0.5_N12": {
+      "M": 1.9597346681300463,
+      "sect": 1.0000000000000002,
+      "R_lb": 1.0000000000000002,
+      "M_over_Rlb": 1.9597346681300458
+    },
+    "k0.5_N16": {
+      "M": 1.960151196656377,
+      "sect": 1.0000000000000002,
+      "R_lb": 1.0000000000000002,
+      "M_over_Rlb": 1.9601511966563765
+    },
+    "k1.0_N4": {
+      "M": 3.8423774952949863,
+      "sect": 1.4057593663758123,
+      "R_lb": 1.4057593663758123,
+      "M_over_Rlb": 2.7333109685770887
+    },
+    "k1.0_N8": {
+      "M": 7.483458539595866,
+      "sect": 2.1943399606266203,
+      "R_lb": 2.1943399606266203,
+      "M_over_Rlb": 3.4103460146890248
+    },
+    "k1.0_N12": {
+      "M": 11.123082094616393,
+      "sect": 3.0353055306215846,
+      "R_lb": 3.0353055306215846,
+      "M_over_Rlb": 3.6645675311435797
+    },
+    "k1.0_N16": {
+      "M": 14.7627659787691,
+      "sect": 3.9079000343718002,
+      "R_lb": 3.9079000343718002,
+      "M_over_Rlb": 3.777672368516006
+    }
+  },
+  "checks": {
+    "cocycle recursion h_t(Rx)=min(t g(Rx),1+h_t(x))": true,
+    "0 <= h_t <= t g": true,
+    "monotone in t and h_v-h_t <= v-t": true,
+    "h_t is 2t-Lipschitz in x": true,
+    "||h_t||_inf / t decreasing to 0": true,
+    "eventual increment h_t(Rx)=h_t(x)+1 on {g(Rx)>=c}": true,
+    "0 <= p_n - p_{n-1}, q_n - q_{n-1} <= sqrt n - sqrt(n-1)": true,
+    "Domar (i): log v_k concave k>=0, convex k<=0, every fiber": true,
+    "Domar (ii): sum_k v_k^{1/k} finite (uniform in x)": true,
+    "Domar (iii): log v_k/k^2 <= -4/3 < -log 3 for k>=3": true,
+    "sup_k log b~_k finite and attained inside window on {g(Rx)>=1/4}": true,
+    "tails of log b~_k decrease with slope ~ -1 on {g(Rx)>=1/4}": true,
+    "normalised b_k(x) <= g(Rx) <= 1 on {g(Rx)>=1/4}": true,
+    "C(x) blows up near lambda^{-1} (needs x-dependent b_0)": true,
+    "weight recursion b_{k+1}beta_k(x) = b_k beta_{k-1}(Rx)": true,
+    "fiber intertwining V_x S_x = S_{Rx} V_x (interior of window)": true,
+    "||V_x||_{l_q} = sup_k b_k(x) for q=1,2,inf (Riesz-Thorin: all q)": true,
+    "integral of c(Rx)-c(x) = 0 for bounded c (so c(Rx)<=c(x)-1 is impossible)": true,
+    "diagonal positive A on l^1: L^1-DMR constant M = 1": true,
+    "probe family D(I+kS): all constants finite, no NaN": true,
+    "0 NaN in all reported quantities": true
+  },
+  "alpha": 0.6180339887498949,
+  "runtime_s": 1.95,
+  "pass": "21/21",
+  "all_pass": true,
+  "status": "PASS"
+}

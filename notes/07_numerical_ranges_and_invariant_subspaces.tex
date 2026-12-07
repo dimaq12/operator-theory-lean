@@ -1,0 +1,137 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={Collinear numerical ranges, spectral boundary transfer, and Dini-logarithmic divergence for rough Toeplitz symbols}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Numerical ranges and invariant subspaces]{Collinear numerical ranges, spectral boundary transfer, and Dini--logarithmic divergence for rough Toeplitz symbols}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+M\"uller and Tomilov proved that a Hilbert space operator $T$ with $\partial W(T)\subseteq\sigma(T)$ has a nontrivial invariant subspace. Their proof combines complex analysis (Riemann mapping, Carath\'eodory, Mergelyan, Runge), the spectral-set constant of the numerical range, and a theorem of Ambrozie and M\"uller, with a number of purely operator-theoretic steps. We give machine-checked proofs of these operator-theoretic steps, with the polynomial calculus bound kept as an explicit hypothesis, and of the divergence of the square Dini-log integral in their Example~3.3. We do not formalize the theorem itself.
+\end{abstract}
+\maketitle
+
+\section{Context}
+
+The main result of \cite{MT} (arXiv:2606.22715, Theorem~1.3):
+\begin{sourcequote}
+Let $T\in\mathcal B(H)$. Suppose that $\sigma(T)\supset\partial W(T)$. Then $T$ has a nontrivial invariant subspace.
+\end{sourcequote}
+In Example~3.3 they write: ``The same ellipse gives rough continuous symbols to which Corollary~[3.1] applies, although the Dini-log conditions above fail.'' and: ``Thus the square Dini-log condition~[(3.4)] fails.'' (Corollary~3.1 of \cite{MT} concerns Toeplitz operators $T_\varphi$ with $S(T_\varphi)\subset\sigma(T_\varphi)$, and (3.4) is their square Dini-log condition.)
+
+\section{Results}
+
+Let $E$ be a complex Banach space and $\Omega\subset\C$ bounded. We say that $T\in\mathcal L(E)$ has a \emph{$K$-bounded polynomial calculus on $\Omega$} if $\norm{p(T)}\le K\sup_\Omega\abs p$ for all polynomials $p$.
+
+\begin{theorem}[Degenerate case]\label{thm:line}
+If $W(T)$ lies on a straight line, then $\eta T+aI$ is self-adjoint for some $\abs\eta=1$, $a\in\C$.
+\end{theorem}
+
+\begin{theorem}[Spectral step]\label{thm:spec}
+In a complex Banach algebra, if $q_n(T)\to S$ and $q_n\to\varphi$ uniformly on $B\subseteq\sigma(T)$, then $\varphi(B)\subseteq\sigma(S)$. In particular $\T\subseteq\varphi(B)$ implies $\T\subseteq\sigma(S)$.
+\end{theorem}
+
+\begin{theorem}[Invariance transfer]\label{thm:inv}
+Let $T$ have a $K$-bounded polynomial calculus on $\Omega$, let $q_n\to\varphi$ uniformly on $\Omega$, $S=\lim q_n(T)$, and let polynomials $p_n$ satisfy $p_n\circ\varphi\to\mathrm{id}$ uniformly on $\Omega$. Then every closed $S$-invariant subspace is invariant under $T$, under $g(T)$ for every uniform limit $g$ of polynomials on $\Omega$, and hence under $T^{-1}$ and $(z_0-T)^{-1}$ when polynomial approximations of $1/z$ and $1/(z_0-z)$ on $\Omega$ are supplied.
+\end{theorem}
+
+\begin{theorem}[Resolvents outside a disc]\label{thm:disc}
+If $T$ has a $K$-bounded polynomial calculus on $\Omega\subseteq\overline{D(c,R)}$ and $\abs{z_0-c}>R$, then $(z_0-T)^{-1}$ exists and leaves every closed $T$-invariant subspace invariant.
+\end{theorem}
+
+\begin{theorem}[Example 3.3 of \cite{MT}]\label{thm:dini}
+For $\omega(\delta)=c\,(\log\log(e^e/\delta))^{-1/2}$, $c\ne0$, and every $\delta_0\in(0,1)$,
+\[\int_\varepsilon^{\delta_0}\frac{\omega(\delta)^2}{\delta\log(1/\delta)}\,d\delta\ \ge\ c^2\bigl(\log\log(e-\log\varepsilon)-\log\log(e-\log\delta_0)\bigr)\to\infty\quad(\varepsilon\downarrow0).\]
+\end{theorem}
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}}
+\toprule
+\cite{MT} / this note & Lean (\lean{OperatorTheoryNotes.NumericalRangeInvariantSubspaces})\\
+\midrule
+$W(T)$ & \lean{numRange}\\
+Theorem~\ref{thm:line} & \lean{selfAdjoint_of_inner_im_eq_zero}, \lean{affine_selfAdjoint_of_numericalRange}, \lean{affine_selfAdjoint_of_numericalRange_collinear}\\
+Theorem~\ref{thm:spec} & \lean{mem_spectrum_of_tendsto_aeval}, \lean{image_subset_spectrum_of_uniform_limit}, \lean{circle_subset_spectrum_of_uniform_limit}\\
+polynomial hull (one inclusion of Lemma~1.4) & \lean{polyHull}, \lean{polyHull_subset_of_convex}\\
+$K$-bounded calculus (hypothesis) & \lean{PolyBounded}\\
+Theorem~\ref{thm:inv} & \lean{exists_tendsto_aeval_of_uniform}, \lean{invariant_of_conformal_pullback}, \lean{invariant_of_uniform_closure}, \lean{invariant_inverse_of_conformal_pullback}, \lean{invariant_resolvent_of_conformal_pullback}\\
+Theorem~\ref{thm:disc} & \lean{geomPoly_tendstoUniformlyOn}, \lean{invariant_resolvent_outside_disk}\\
+Theorem~\ref{thm:dini} & \lean{rough_integral_lower_bound}, \lean{rough_loglog_dini_integral_diverges}, \lean{rough_loglog_dini_not_integrable}, \lean{dini_log_sq_not_integrable_of_lower_bound}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Convention: Mathlib's inner product is conjugate-linear in the first argument, so the paper's $\langle Tx,x\rangle$ is \lean{inner x (T x)} in Lean.
+
+\section{Proofs}
+
+\emph{Theorem~\ref{thm:line}.} After a rotation and translation, all values $\langle Tx,x\rangle$ are real; complex polarization then gives $\langle Tx,y\rangle=\overline{\langle Ty,x\rangle}$.
+
+\emph{Theorem~\ref{thm:spec}.} If $\lambda=\varphi(\mu)\notin\sigma(S)$ with $\mu\in B$, then $q_n(\mu)-q_n(T)\to\lambda-S$, which is invertible; the group of units is open, so $q_n(\mu)-q_n(T)$ is invertible for large $n$. But $\mu\in\sigma(T)$ implies $q_n(\mu)\in\sigma(q_n(T))$ by the polynomial spectral mapping theorem, a contradiction.
+
+\emph{Theorem~\ref{thm:inv}.} The calculus bound makes $(q_n(T))$ Cauchy whenever $(q_n)$ is uniformly Cauchy on $\Omega$, so uniform limits of polynomials define operators $g(T)$, and the map $g\mapsto g(T)$ is $K$-Lipschitz. The polynomials $p_n\circ q_m$ converge uniformly on $\Omega$ to $\mathrm{id}$ (double limit, using uniform continuity of $p_n$ on bounded sets), so $T=\lim p_n(S)$ in operator norm. Closed $S$-invariant subspaces are invariant under every $p_n(S)$ and, by closedness of the set of operators leaving $M$ invariant, under $T$; the same argument applies to $g(T)$. If $g=1/z$ on $\Omega$ is a uniform limit of polynomials, then $g(T)T=I$ by continuity of the calculus, which gives $T^{-1}$.
+
+\emph{Theorem~\ref{thm:disc}.} $\sum_{k<n}(z-c)^k/(z_0-c)^{k+1}\to1/(z_0-z)$ uniformly on $\overline{D(c,R)}$; apply the previous argument with $S=T$.
+
+\emph{Theorem~\ref{thm:dini}.} Substituting $u=\log(1/\delta)$ and then $v=\log(e+u)$ turns the integrand into one that dominates $c^2/(v\log v)\cdot dv$, up to the bounded factor coming from $\log(e^e/\delta)=e+u$; integrating gives the stated $\log\log$ lower bound. \qed
+
+\section{Status}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:line}--\ref{thm:dini}.
+\item Hypothesis, not proved in Lean: $K$-bounded polynomial calculus. For $\Omega=\overline{W(T)}$ this holds with $K=1+\sqrt2$ (Crouzeix--Palencia) and with $K=2$ (Lorist--Schwenninger; Jin); none of these is formalized here.
+\item Not formalized: the Riemann mapping and Carath\'eodory theorems, Mergelyan's and Runge's theorems, and the theorem of Ambrozie and M\"uller on polynomially bounded operators $S$ with $\T\subseteq\sigma(S)$. Consequently Theorem~1.3 of \cite{MT} itself is not formalized.
+\item Open: the invariant subspace problem for general operators on Hilbert space.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/10_invariant_subspaces_crouzeix2_and_toeplitz.py
+\end{verbatim}
+Module: \lean{NumericalRangeInvariantSubspaces.lean}, \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{MT} V.~M\"uller and Y.~Tomilov, \emph{Invariant subspaces for operators with spectrum containing the boundary of the numerical range}, arXiv:2606.22715, 2026.
+\end{thebibliography}
+\end{document}

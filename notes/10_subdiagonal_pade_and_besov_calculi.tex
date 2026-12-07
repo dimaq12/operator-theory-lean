@@ -1,0 +1,153 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={Subdiagonal Pade Wronskian identities, extremal Besov-Cayley constants, and multiplicative functional calculi}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Subdiagonal Pad\'e approximants and Besov calculi]{Subdiagonal Pad\'e Wronskian identities, extremal Besov--Cayley constants, and multiplicative functional calculi}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+We collect exact, machine-checked facts that support the $\mathcal B$-calculus approach to rational approximation of operator semigroups developed by Batty, Gomilko and Tomilov and by Gomilko and Tomilov. These are: the Pad\'e--Wronskian identity $P'Q-PQ'+PQ=(-1)^p\frac{p!\,q!}{((p+q)!)^2}z^{p+q}$ for all Pad\'e approximants $P_{p,q}/Q_{p,q}$ of $e^{-z}$; the monomial form of $\abs{Q(it)}^2-\abs{P(it)}^2$ for the first two subdiagonals and its failure for $r_{[0,3]}$; monotonicity and the limit $e^{-1}$ of the constants $C_n=n\sqrt{(n-1)^{n-1}/(n+1)^{n+1}}$; submultiplicativity and dilation invariance of the analytic Besov norm, together with a Hilbert space Besov calculus in which the quadratic estimate is an explicit hypothesis; multiplicativity of the Riesz--Dunford calculus; and the divided-difference algebra of upper-triangular block operators.
+\end{abstract}
+\maketitle
+
+\section{Context}
+
+Batty, Gomilko and Tomilov \cite{BGT} write in the abstract (arXiv:1810.11799; Math.\ Ann.\ 379 (2021), 23--93):
+\begin{sourcequote}
+We construct a new bounded functional calculus for the generators of bounded semigroups on Hilbert spaces
+and generators of bounded holomorphic semigroups on Banach spaces.
+\end{sourcequote}
+Gomilko and Tomilov \cite{GT} recall (arXiv:2403.14411):
+\begin{sourcequote}
+By a famous result proved in \cite{Ehle} and \cite{Wanner}, see e.g. 
+\cite[Theorem 4.12]{Hairer}, the approximations $r_{[m,n]}$ are $\mathcal A$-stable if and only if $m \le n \le m+2.$ 
+Thus, the diagonal,  the first subdiagonal, and the second subdiagonal 
+Pad\'e approximations $r_{[n,n]}, r_{[n, n+1]}$ and $r_{[n, n+2]},$ $n \in \N,$ 
+are of primary interest from the point of view of numerical methods.
+\end{sourcequote}
+(The cited works are Ehle's and Wanner's papers and the monograph of Hairer and Wanner.) The facts below are exact algebraic or elementary analytic statements that enter such estimates; none of them is new as mathematics, but they are machine-checked.
+
+\section{Results}
+
+Write $P_{p,q}(z)=\frac1{(p+q)!}\sum_{j\le p}(-1)^j\binom pj(p+q-j)!\,z^j$ and $Q_{p,q}(z)=P_{q,p}(-z)$, so that $r_{[p,q]}=P_{p,q}/Q_{p,q}$ is the Pad\'e approximant of $e^{-z}$.
+
+\begin{theorem}[Pad\'e--Wronskian]\label{thm:wr}
+For all $p,q\in\N$:
+$P_{p,q}'Q_{p,q}-P_{p,q}Q_{p,q}'+P_{p,q}Q_{p,q}=(-1)^p\frac{p!\,q!}{((p+q)!)^2}\,z^{p+q}$.
+For $(p,q)=(1,3)$ the right-hand side is $-z^4/96$.
+\end{theorem}
+
+\begin{theorem}[Imaginary axis]\label{thm:ast}
+$\abs{Q_{1,2}(it)}^2-\abs{P_{1,2}(it)}^2=t^4/36$ and $\abs{Q_{1,3}(it)}^2-\abs{P_{1,3}(it)}^2=t^6/576$; hence $\abs{r_{[1,2]}(it)}\le1$ and $\abs{r_{[1,3]}(it)}\le1$. For $r_{[0,3]}$: $\abs{Q_{0,3}(it)}^2-\abs{P_{0,3}(it)}^2=-t^4/12+t^6/36$, which equals $-1/18<0$ at $t=1$, while $Q_{0,3}$ has a real zero in $(-2,-1)$.
+\end{theorem}
+Thus the failure of A-stability of $r_{[0,3]}$ is visible on the imaginary axis and not caused by a pole in the right half-plane.
+
+\begin{theorem}[Extremal constants]\label{thm:cn}
+For $n\ge2$: $C_{n+1}<C_n$ and $e^{-1}<C_n<e^{-1}\bigl(1+\frac1{2(n^2-1)}\bigr)$; hence $C_n\to e^{-1}$. Also $\sup_{u>0}ue^{-u}=e^{-1}$, attained only at $u=1$, and $R_k=2\bigl(\frac{k+2}4\bigr)^{(k+2)/2}e^{-(k+2)/2}$ gives $R_1=\frac{3\sqrt3}{4e^{3/2}}$, $R_2=2e^{-2}$.
+\end{theorem}
+
+\begin{theorem}[Analytic Besov norm and a Hilbert space calculus]\label{thm:besov}
+For $f$ holomorphic on $\C_+$ put $\norm f_{\mathcal B}=\sup_{\C_+}\abs f+\int_0^\infty\sup_{\beta\in\R}\abs{f'(\alpha+i\beta)}\,d\alpha$. Then $\norm{fg}_{\mathcal B}\le\norm f_{\mathcal B}\norm g_{\mathcal B}$ (under the hypothesis that the column suprema of $fg$ are integrable, \lean{bNorm_mul_le}), $\norm{f(t\cdot)}_{\mathcal B}=\norm f_{\mathcal B}$ for $t>0$ (under the hypothesis that the supremum norm is dilation invariant, \lean{bNorm_dilation}), and $\norm c_{\mathcal B}=\abs c$. If a family of bounded sesquilinear forms $B_f$ on a Hilbert space satisfies $\norm{B_f}\le C_A\norm f_{\mathcal B}$, the associated operators satisfy $\norm{f(A)}\le C_A\norm f_{\mathcal B}$; \lean{ofInfiniteDimDiagonalLp} verifies the structure on $\ell^2(\N)$ for accretive diagonal multipliers with $C_A=1$, using $\norm f_\infty\le\norm f_{\mathcal B}$.
+\end{theorem}
+
+\begin{theorem}[Exponentials, resolvents, Riesz--Dunford]\label{thm:rd}
+In a complex Banach algebra with $\norm1=1$: $e^{a+b}=e^ae^b$ for commuting $a,b$; $e^ae^{-a}=1$; $\norm{e^a}\le e^{\norm a}$; $R(z)-R(w)=(w-z)R(z)R(w)$ for $R(\zeta)=(\zeta-a)^{-1}$; and for $f,g$ holomorphic on a neighbourhood of $\overline{D(0,R')}$, $\norm a<R<R'$, the calculus $f(a)=\frac1{2\pi i}\oint_{\abs z=R}f(z)(z-a)^{-1}dz$ satisfies $(fg)(a)=f(a)g(a)$.
+\end{theorem}
+
+\begin{theorem}[Block divided differences]\label{thm:block}
+With $V(z)=(z-1)/(z+1)$: $(\lambda+1)(\mu+1)(V(\lambda)-V(\mu))=2(\lambda-\mu)$ and $\lambda\mu(\lambda^{-1}-\mu^{-1})=-(\lambda-\mu)$; $(\sum_{m<n}a^{n-1-m}b^m)(a-b)=a^n-b^n$; and the powers of $\begin{pmatrix}a&k\\0&d\end{pmatrix}$ over any semiring have off-diagonal entry $\sum_{m<n}a^{n-1-m}kd^m$.
+\end{theorem}
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}}
+\toprule
+Statement & Lean (all under \lean{OperatorTheoryNotes})\\
+\midrule
+$P_{p,q}$, $Q_{p,q}$ & \lean{SubdiagonalPadeWronskian.SubPadeComplete.padeP}, \lean{...padeQ}, \lean{...Ppade}, \lean{...Qpade}\\
+Theorem~\ref{thm:wr} & \lean{...SubPadeComplete.pade_wronskian_scaled}, \lean{...pade_wronskian_normalized}, \lean{...pade_wronskian_deriv_eval}, \lean{SubdiagonalPadeWronskian.pade_wronskian_k2_n1}\\
+Theorem~\ref{thm:ast} & \lean{pade_k1_n1_Astable_monomial}, \lean{pade_k2_n1_Astable_monomial}, \lean{pade_k3_n0_defect}, \lean{pade_k3_n0_not_Astable}, \lean{Q03_pole_in_left_halfplane}\\
+Theorem~\ref{thm:cn} & \lean{BesovExtremalConstants.Cn}, \lean{Cn_succ_lt}, \lean{Cn_sandwich}, \lean{tendsto_Cn_inv_e}, \lean{isGreatest_u_exp_neg_u}, \lean{u_exp_neg_u_eq_iff}, \lean{ridge_R1}, \lean{ridge_R2}\\
+Theorem~\ref{thm:besov} & \lean{AnalyticBesovCalculus.bNorm}, \lean{MemBesov}, \lean{bNorm_mul_le}, \lean{bNorm_dilation}, \lean{bNorm_const}, \lean{HilbertBesovGenerator}, \lean{bCalculus}, \lean{norm_bCalculus_le}, \lean{ofInfiniteDimDiagonalLp}\\
+Theorem~\ref{thm:rd} & \lean{RieszDunfordMultiplicative}: \lean{lie_trotter_commute}, \lean{exp_neg_inv}, \lean{norm_exp_le}, \lean{first_resolvent_identity}, \lean{rdCalculus}, \lean{rdCalculus_mul}\\
+Theorem~\ref{thm:block} & \lean{BlockDividedDifferences}: \lean{cayley_divided_difference_cancel}, \lean{inv_divided_difference_cancel}, \lean{inverse_schur_scalar_collapse}, \lean{geom_telescope}, \lean{UT.npow_a}, \lean{UT.npow_k}, \lean{UT.npow_d}, \lean{cayley_schur_symbol}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{Proofs}
+
+\emph{Theorem~\ref{thm:wr}.} For the unnormalised polynomials $\tilde P_{p,q}=\sum_j(-1)^j\binom pj(p+q-j)!z^j$, $\tilde Q_{p,q}(z)=\tilde P_{q,p}(-z)$, one has the derivative relations $\tilde P_{p,q}'=-p\tilde P_{p-1,q}$ and $\tilde Q_{p,q}'=q\tilde Q_{p,q-1}$, and the Frobenius-type contiguity relations between neighbouring entries of the Pad\'e table. With $W_{p,q}=\tilde P'\tilde Q-\tilde P\tilde Q'+\tilde P\tilde Q$, these give, for $p,q\ge1$, the recursion $W_{p,q}=-p\,z\,W_{p-1,q}$ (Lean: \lean{WtRec}). Together with $W_{0,q}=q!\,z^q$ and $W_{p,0}=(-1)^pp!\,z^p$ this yields $W_{p,q}=(-1)^pp!\,q!\,z^{p+q}$. Dividing by $((p+q)!)^2$ gives the claim. The case $(1,3)$ is a direct polynomial identity.
+
+\emph{Theorem~\ref{thm:ast}.} Direct expansion of $\abs{Q(it)}^2-\abs{P(it)}^2$ with exact rational coefficients. The real zero of $Q_{0,3}=1+z+z^2/2+z^3/6$ comes from $Q_{0,3}(-2)=-1/3<0<1/3=Q_{0,3}(-1)$ and the intermediate value theorem.
+
+\emph{Theorem~\ref{thm:cn}.} With $F(x)=\log x+\frac{x-1}2\log(x-1)-\frac{x+1}2\log(x+1)$ one has $2\log C_n=F(n)$ and $F'(x)=\frac1x+\frac12\log\frac{x-1}{x+1}<0$ for $x>1$, which gives monotonicity (\lean{Fc_strictAntiOn}), since $\log\frac{x+1}{x-1}>\frac2x$. The sandwich follows from elementary two-sided bounds for $\log\frac{x+1}{x-1}$ (\lean{log_ratio_gt}, \lean{two_mul_lt_log_sub}), and the limit by squeezing.
+
+\emph{Theorem~\ref{thm:besov}.} $(fg)'=f'g+fg'$ and the bounds $\abs f\le\sup\abs f$, $\abs g\le\sup\abs g$ give $\norm{fg}_{\mathcal B_0}\le\norm f_\infty\norm g_{\mathcal B_0}+\norm f_{\mathcal B_0}\norm g_\infty$, whence submultiplicativity. Dilation is the substitution $\alpha\mapsto t\alpha$. The calculus is defined by the Riesz representation of $B_f$.
+
+\emph{Theorems~\ref{thm:rd} and~\ref{thm:block}.} Standard power-series and resolvent algebra; the multiplicativity of the Riesz--Dunford calculus uses two radii $R<R'$, Fubini for the double contour integral, the first resolvent identity, and Cauchy's theorem for the inner integral. The block identities are field identities and induction. \qed
+
+\section{Status}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:wr}--\ref{thm:block}.
+\item Hypothesis, not proved in Lean: the quadratic estimate $\norm{B_f}\le C_A\norm f_{\mathcal B}$ for a general generator of a bounded semigroup on Hilbert space. The accretive diagonal instance satisfies it with $C_A=1$ because the diagonal operator norm is bounded by $\sup\abs f\le\norm f_{\mathcal B}$; completeness of the Besov space is not formalized; this is not a formalization of the calculus of \cite{BGT}.
+\item Pad\'e polynomials are defined by their explicit factorial formula. A-stability ($\abs{Q(it)}^2-\abs{P(it)}^2\ge0$) is verified for $r_{[1,2]}$ and $r_{[1,3]}$, and its failure for $r_{[0,3]}$; it is not proved for all $n$ on the first two subdiagonals.
+\item Not formalized: the ridge limit for $\sup_y\abs{r'_{[n,n+k]}(x+iy)}$ (a saddle-point asymptotic), which is the context in which the constants $R_k$ appear; the optimality of the constants on Hilbert space.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+\end{verbatim}
+This note has no numerical companion script; all statements are exact. Modules: \lean{SubdiagonalPadeWronskian.lean}, \lean{BesovExtremalConstants.lean}, \lean{AnalyticBesovCalculus.lean}, \lean{RieszDunfordMultiplicative.lean}, \lean{BlockDividedDifferences.lean}; \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{BGT} C.~J.~K.~Batty, A.~Gomilko and Y.~Tomilov, \emph{A Besov algebra calculus for generators of operator semigroups and related norm-estimates}, Math.\ Ann.\ 379 (2021), no.~1--2, 23--93; arXiv:1810.11799.
+\bibitem{Ehle} B.~L.~Ehle, \emph{A-stable methods and Pad\'e approximations to the exponential}, SIAM J. Math. Anal.~4 (1973).
+\bibitem{GT} A.~Gomilko and Y.~Tomilov, \emph{Rational approximation of operator semigroups via the $\mathcal B$-calculus}, arXiv:2403.14411.
+\bibitem{Hairer} E.~Hairer and G.~Wanner, \emph{Solving Ordinary Differential Equations II}, Springer.
+\bibitem{Wanner} G.~Wanner, E.~Hairer and S.~P.~N{\o}rsett, \emph{Order stars and stability theorems}, BIT~18 (1978).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,137 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdfauthor={Dmitry Serikov},pdfsubject={Operator theory},pdftitle={An ultrapower-free Hilbert-space proof of perturbed rho-dilations for Crouzeix's theorem with commutator defect}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cbrace}[1]{\{#1\}}
+\newcommand{\cbraceB}[1]{\Bigl\{#1\Bigr\}}
+\newcommand{\mbs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ee}{\mathrm{e}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Lp}{\mathcal{L}}
+\setlength{\emergencystretch}{3em}
+\newenvironment{sourcequote}{\begin{quote}\small}{\end{quote}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Perturbed $\rho$-dilations without ultrapowers]{An ultrapower-free Hilbert-space proof of perturbed $\rho$-dilations for Crouzeix's theorem with commutator defect}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/operator-theory-lean}
+\date{December 2026}
+\begin{abstract}
+E.~Lorist and F.~L.~Schwenninger proved that the numerical range of a Hilbert space operator is a $2$-spectral set, deducing it from an operator-theoretic lemma on perturbed $2$-dilations. We give a machine-checked proof of that lemma, and of its variant with a general dilation factor $\rho$, which avoids the ultrapower used in the published argument: the proof works with almost norming unit vectors and an explicit defect term. We also formalize the abstract reduction of their Section~3, the first-order bounds $1+\sqrt2$ and $2$, and a version in which the commutation hypothesis is replaced by a quantitative commutator defect $\eta$, with bound $(3+\sqrt{1+4\eta})/2\le2+\eta$. The Lean development does not prove Crouzeix's conjecture: the dilation and the double-layer potential identity are taken from the literature.
+\end{abstract}
+\maketitle
+
+\section{Context}
+
+The key lemma of \cite{LS} (arXiv:2608.03841, Lemma~1 in Section~2) reads:
+\begin{sourcequote}
+Let $H$ be a Hilbert space and $T\in \mathcal{L}(H)$. Suppose that there exists a Hilbert space $K$, a contraction $Q\in\mathcal{L}(K)$  and an isometry $V\in\mathcal{L}(H,K)$ such that the operators 
+\(E_{n}:=2V^*Q^{*n}V-T^{*n}, \qquad n\in \mathbb{N},\)
+are uniformly bounded and commute with $T$. Then $\|T\|\leq 2$.
+\end{sourcequote}
+The proof in \cite{LS} begins: ``For infinite-dimensional $H$, we can simultaneously pass to an ultrapower of $H$ and $K$, which preserves all assumptions of the lemma and the norm of $T$ and makes the operator $T^*T$ norm-attaining.'' The paper then states, before Theorem~3: ``The following result shows that Crouzeix's conjecture is true.'' An independent proof is due to S.~Jin \cite{Jin}. Concerning the completely bounded version, \cite{LS} write in Section~3:
+\begin{sourcequote}
+We point out that neither our proof nor Jin's proof \cite{Jin} can be used in a direct way to derive the completely bounded case of Crouzeix's conjecture. [\dots] In our argument, the obstruction is reflected by the commutativity assumption in Lemma~[1], which is not available after matrix amplification.
+\end{sourcequote}
+
+\section{Results}
+
+Throughout, $T\in\mathcal L(H)$, $Q\in\mathcal L(K)$ with $\norm Q\le1$, $V\colon H\to K$ an isometry, $\rho>0$, and $E_n=\rho V^*Q^{*n}V-T^{*n}$.
+
+\begin{theorem}[Lemma~1 and Remark~2(ii) of \cite{LS}]\label{thm:rho}
+If $\sup_{n\ge1}\norm{E_n}<\infty$ and $E_nT=TE_n$ for all $n\ge1$, then $\norm T\le\max\{\rho,1+\sqrt{\rho/2}\}$. For $\rho=2$: $\norm T\le2$.
+\end{theorem}
+
+\begin{theorem}[First-order bounds, Remark~2(i) of \cite{LS}]\label{thm:first}
+For $\rho=2$, if $\Re\langle E_1Tx,x\rangle\ge-c$ (with $1+c\ge0$) along a sequence of almost norming unit vectors, then $\norm T\le1+\sqrt{1+c}$. In particular $c=1$ gives $1+\sqrt2$ and $c=0$ gives $2$.
+\end{theorem}
+
+\begin{theorem}[Without commutation]\label{thm:cb}
+For $\rho=2$, if $\norm{T^*TE_1T}\le\norm T^2$ then $\norm T\le1+\sqrt2$.
+\end{theorem}
+
+\begin{theorem}[Abstract reduction, \S3 of \cite{LS}]\label{thm:abs}
+Let $\mathcal A$ be a commutative normed ring, $\theta\colon\mathcal A\to\mathcal L(H)$, $\pi\colon\mathcal A\to\mathcal L(K)$ multiplicative, $\norm{\pi(g)}\le\norm g$, $\theta$ and $\alpha\colon\mathcal A\to\mathcal A$ bounded, and $V^*\pi(g)V=\frac12(\theta(g)+\theta(\alpha g)^*)$. Then $\norm{\theta(f)}\le2$ whenever $\norm f\le1$.
+\end{theorem}
+
+\begin{theorem}[Commutator defect]\label{thm:defect}
+For $\rho=2$, if $\sup_n\norm{E_n}<\infty$ and $\abs{\Re\langle (TE_{n+1}-E_{n+1}T)y,T^{*n}y\rangle}\le\eta\norm y^2$ for all $n\ge0$ and $y$, with $\eta\ge0$, then $\norm T\le(3+\sqrt{1+4\eta})/2\le2+\eta$.
+\end{theorem}
+
+\section{Paper-to-Lean dictionary}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}}
+\toprule
+\cite{LS} / this note & Lean (\lean{OperatorTheoryNotes.CrouzeixPerturbedDilation})\\
+\midrule
+$E_n$ (with $\dagger$ for the adjoint) & \lean{perturbation}\\
+telescoping bound for the sequence $m_n$ & \lean{telescoping_lower_bound}\\
+estimate at one unit vector & \lean{key_inequality}\\
+Theorem~\ref{thm:rho} & \lean{crouzeix_perturbed_rho_dilation}, \lean{crouzeix_perturbed_two_dilation}\\
+Theorem~\ref{thm:first} & \lean{crouzeix_first_order_bound}, \lean{crouzeix_first_order_one_add_sqrt_two}, \lean{crouzeix_first_order_two}\\
+Theorem~\ref{thm:cb} & \lean{cb_dilation_one_add_sqrt_two}\\
+Theorem~\ref{thm:abs} & \lean{abstract_dilation_bound}\\
+Theorem~\ref{thm:defect} & \lean{key_inequality_defect}, \lean{perturbed_two_dilation_commutator_defect}, \lean{perturbed_two_dilation_commutator_defect'}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proof of Theorem~\ref{thm:rho} without ultrapowers}
+
+Let $\kappa=\norm T>1$, $\rho/2\le(\kappa-1)^2$ (otherwise the bound holds trivially), $M=\sup\norm{E_n}$, and let $x$ be any unit vector. Put $r=T^*Tx-\kappa^2x$; since $\norm{T^*T}=\kappa^2$,
+\[\norm r^2=\norm{T^*Tx}^2-2\kappa^2\norm{Tx}^2+\kappa^4\le\kappa^2(\kappa^2-\norm{Tx}^2).\]
+Put $m_n=\Re\langle E_nx,T^{*n}x\rangle$. Then $\abs{m_n}\le M(\rho+M)$, and the commutation $E_nT=TE_n$ gives the recursion $\kappa m_n-m_{n+1}\ge-c$, where $c$ contains, besides the terms of \cite{LS}, an additional term proportional to $(\rho+M)^2\norm r$, which accounts for replacing $T^*Tx$ by $\kappa^2x$. The elementary lemma (\lean{telescoping_lower_bound}): if $\abs{m_n}\le B$ and $\kappa m_n-m_{n+1}\ge-c$ for $n\ge1$, then $m_1\ge-c/(\kappa-1)$. Combining it with the upper bound for $m_1$ obtained from $\norm{Q^*VTx-\kappa Vx}^2\ge0$ yields, for every unit vector $x$,
+\[0\le(\kappa-1)\bigl(\rho\kappa^2+\rho\norm{Tx}^2-2\kappa\norm{Tx}^2\bigr)+2\kappa(\rho+M)^2\norm{T^*Tx-\kappa^2x}\]
+(\lean{key_inequality}). Now let $x_j$ be unit vectors with $\norm{Tx_j}\to\kappa$. Then $\norm{r_j}\to0$ by the estimate above, and in the limit $0\le(\kappa-1)\kappa^2(2\rho-2\kappa)$, i.e.\ $\kappa\le\rho$. This proves $\norm T\le\max\{\rho,1+\sqrt{\rho/2}\}$; for $\rho=2$ both terms equal $2$. No ultrapower, and no norm attainment, is needed. \qed
+
+The other theorems follow the same pattern: Theorem~\ref{thm:first} uses only the $n=1$ identity; Theorem~\ref{thm:cb} uses the identity $(T^*T)^2=2T^*TV^*Q^*VT-T^*TE_1T$; Theorem~\ref{thm:abs} applies Theorem~\ref{thm:rho} with $T=\theta(f)$, $Q=\pi(f)$, where $E_n=\theta(\alpha(f^n))$ is automatically bounded and commutes with $T$ because $\mathcal A$ is commutative; in Theorem~\ref{thm:defect} the defect enters the recursion as an extra $\eta$ term, and the limit inequality becomes $\kappa^2-3\kappa+2-\eta\le0$.
+
+\section{Status}
+
+\begin{itemize}[leftmargin=*]
+\item Machine-checked: Theorems~\ref{thm:rho}--\ref{thm:defect}. Theorem~\ref{thm:cb} holds under its stated hypothesis $\norm{T^*TE_1T}\le\norm T^2$.
+\item Not formalized (taken from the literature): Arveson's extension theorem, Stinespring's dilation theorem and the double-layer potential identity, which turn Theorem~\ref{thm:rho} into Crouzeix's conjecture. Our Lean development therefore does \emph{not} prove Crouzeix's conjecture; the conjecture was proved by Lorist--Schwenninger \cite{LS} and independently by Jin \cite{Jin}.
+\item Open, as stated in \cite{LS}: the completely bounded version of Crouzeix's conjecture. Theorem~\ref{thm:defect} quantifies how the bound degrades when commutation fails, but it does not address matrix amplifications.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{verbatim}
+lake env lean OperatorTheoryNotes/AxiomAudit.lean
+python3 computational/08_crouzeix_perturbed_dilation.py
+\end{verbatim}
+Module: \lean{CrouzeixPerturbedDilation.lean}, \url{https://github.com/dimaq12/operator-theory-lean}.
+
+\begin{thebibliography}{9}
+\bibitem{Jin} S.~Jin, \emph{The numerical range is a $2$-spectral set}, Preprints.org, 2026.
+\bibitem{LS} E.~Lorist and F.~L.~Schwenninger, \emph{A solution to Crouzeix's conjecture}, arXiv:2608.03841, 2026.
+\end{thebibliography}
+\end{document}

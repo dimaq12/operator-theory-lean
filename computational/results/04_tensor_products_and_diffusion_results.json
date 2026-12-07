@@ -1,0 +1,92 @@
+{
+  "G0_kron_norm_identity_relerr": 0.0,
+  "G0_elementary_multiplicativity_relerr": 7.443274159344942e-16,
+  "G1_conv_sum_c": 0.8223420490478113,
+  "G1_conv_sup_partial_prod_max1norm": 1.5113159240021663,
+  "G1_conv_bound_exp_sum_c": 2.275823691444917,
+  "G1_conv_prod_diag_limit_proxy": 0.7908598885051684,
+  "G1_conv_min_abs_partial_prod_diag": 0.7800485842221887,
+  "G1_conv_lower_bound_exp_minus_2sum_c": 0.19307354546168035,
+  "G1_conv_guichardet_sum": 0.34485702785946204,
+  "G1_conv_cauchy_rel_increment": {
+    "250": 6.616449060740726e-06,
+    "500": 6.086163512274305e-06,
+    "1000": 7.5967513500745785e-06,
+    "2000": 1.0093728154670105e-06
+  },
+  "G1_conv_cauchy_rel_bound": {
+    "250": 0.0037490520942735518,
+    "500": 0.0017495612802888546,
+    "1000": 0.0007498123829267451,
+    "2000": 0.00024993749740201697
+  },
+  "G1_div_partial_prod_max1norm": {
+    "10": 1024.0,
+    "20": 1048576.0,
+    "40": 1099511627776.0,
+    "60": 1.152921504606847e+18
+  },
+  "G1_div_partial_prod_diag": {
+    "10": 0.0009765625,
+    "20": 9.5367431640625e-07,
+    "40": 9.094947017729282e-13,
+    "60": 8.673617379884035e-19
+  },
+  "G1_div_guichardet_sum": {
+    "10": 5.0,
+    "20": 10.0,
+    "40": 20.0,
+    "60": 30.0
+  },
+  "G1_convergent_pass": true,
+  "G1_divergent_pass": true,
+  "G2_normD": 2.0,
+  "G2_norm_D_e0": 0.5,
+  "G2_prod_norm_N60": 1.152921504606847e+18,
+  "G2_truncated_image_norms": {
+    "0": [
+      0.03125,
+      9.5367431640625e-07,
+      8.673617379884035e-19
+    ],
+    "3": [
+      0.25,
+      7.62939453125e-06,
+      6.938893903907228e-18
+    ],
+    "10": [
+      32.0,
+      0.0009765625,
+      8.881784197001252e-16
+    ]
+  },
+  "G2_explicit_kron_relerr": 0.0,
+  "D1_commuting_sup_s_times_RDB": 1.0,
+  "D1b_exponent_d_nonzero": 0.9999991865119616,
+  "D1b_exponent_d_zero": 3.69017695730222e-18,
+  "D2_root_residual_max": 4.163336342344337e-17,
+  "D2_upper_violation": 0.0,
+  "D2_lower_violation": 0.0,
+  "D2_sup_t_gap": 1.0339195489820698,
+  "D2_bound_16e-2": 2.1653645317858032,
+  "D2_sup_t2_weighted_gap": 1.8836762906203335,
+  "D2_bound_108e-3": 5.377003383729306,
+  "D3_sup_a_t_times_diff_max": 0.4072854097654268,
+  "D3_L2_slopes": {
+    "v": -0.49515585386537364,
+    "diff": -1.5011719386522762,
+    "diff_rangeA": -2.500420823729576
+  },
+  "nan_count": 0,
+  "checks": {
+    "G0": true,
+    "G1": true,
+    "G2": true,
+    "D1": true,
+    "D1b": true,
+    "D2": true,
+    "D3": true
+  },
+  "status": "PASS",
+  "all_pass": true
+}

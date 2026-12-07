@@ -1,0 +1,189 @@
+{
+  "task": "companion computation",
+  "source": "arXiv:2611.25759 (Zwart), arXiv:2608.06272 (LMV)",
+  "blocks": {
+    "PAR": {
+      "pass": true,
+      "checked_k": 14,
+      "y_mod_2_first": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "statement": "S(pi) = S_cc(pi) = e^{-pi} diag((-1)^k), k 1-indexed",
+      "seconds": 0.0
+    },
+    "KRO": {
+      "pass": true,
+      "trials": 18,
+      "sample": [
+        {
+          "k0_0idx": 4,
+          "depth": 6,
+          "t_star": 0.0046473061461788975,
+          "window_ok": true,
+          "t_in_(0,6pi/y_k0]": true,
+          "max_ratio_residual_over_tol": 0.5,
+          "y_max_digits": 182
+        },
+        {
+          "k0_0idx": 4,
+          "depth": 6,
+          "t_star": 0.009294612292357795,
+          "window_ok": true,
+          "t_in_(0,6pi/y_k0]": true,
+          "max_ratio_residual_over_tol": 0.5,
+          "y_max_digits": 182
+        },
+        {
+          "k0_0idx": 4,
+          "depth": 6,
+          "t_star": 0.00928775785853593,
+          "window_ok": true,
+          "t_in_(0,6pi/y_k0]": true,
+          "max_ratio_residual_over_tol": 0.5,
+          "y_max_digits": 182
+        },
+        {
+          "k0_0idx": 4,
+          "depth": 6,
+          "t_star": 0.004647306161134134,
+          "window_ok": true,
+          "t_in_(0,6pi/y_k0]": true,
+          "max_ratio_residual_over_tol": 0.5,
+          "y_max_digits": 182
+        }
+      ],
+      "worst_ratio": 0.5,
+      "pi_enclosure_digits": 1500,
+      "seconds": 0.06
+    },
+    "C0": {
+      "pass": true,
+      "space": "c_0 (n-dim section), summing basis",
+      "runs": [
+        {
+          "k0_0idx": 5,
+          "n": 6,
+          "t_star": 1.3708882598964715e-05,
+          "x_norm": 1.0,
+          "x_eps_norm": 6.0,
+          "S_norm": 5.999917747248628,
+          "Scc_norm": 5.999917747248628,
+          "lower_bound": 5.999698408392814,
+          "error_bound": 0.00021934188230068592,
+          "generic_time_S_norm": 3.603652281891233,
+          "pass": true
+        },
+        {
+          "k0_0idx": 6,
+          "n": 5,
+          "t_star": 2.991047420801658e-11,
+          "x_norm": 1.0,
+          "x_eps_norm": 5.0,
+          "S_norm": 4.999999999850448,
+          "Scc_norm": 4.999999999850448,
+          "lower_bound": 4.99999999937188,
+          "error_bound": 4.785675873271263e-10,
+          "generic_time_S_norm": 2.5694415502092847,
+          "pass": true
+        }
+      ],
+      "seconds": 0.006
+    },
+    "LAC": {
+      "pass": true,
+      "sequences": {
+        "LMV y_{k+1}=y_k^2+1": {
+          "sup_V_on_grid": 3.0923480136010357,
+          "V_at_t_min": 0.6503796177405086,
+          "V_at_t_max": 2.3501268256741996,
+          "t_max": 100000000000000.0,
+          "slope_dV_dlogt_upper_half": 0.002964416061999255,
+          "power_fit_exponent": 0.0014445305130628304,
+          "max_window_count": 1,
+          "max_tail_bound": 5.135393423024195e-32,
+          "n_terms": 9,
+          "lean_window_bound_C": 14.0
+        },
+        "z_{k+1}=z_k^1.5, z_1=e": {
+          "sup_V_on_grid": 4.986670313692243,
+          "V_at_t_min": 0.33737507962517327,
+          "V_at_t_max": 1.9835229489944473,
+          "t_max": 100000000000000.0,
+          "slope_dV_dlogt_upper_half": 0.02105359270082949,
+          "power_fit_exponent": 0.0062856762769681945,
+          "max_window_count": 2,
+          "max_tail_bound": 9.044649390919254e-12,
+          "n_terms": 11,
+          "lean_window_bound_C": 15.636215367782333
+        },
+        "log z_k = k^2": {
+          "sup_V_on_grid": 4.9818866326212605,
+          "V_at_t_min": 0.3262721912345156,
+          "V_at_t_max": 1.2824377121683133,
+          "t_max": 100000000000000.0,
+          "slope_dV_dlogt_upper_half": 0.04646818755431292,
+          "power_fit_exponent": 0.015815316633516478,
+          "max_window_count": 2,
+          "max_tail_bound": 1.603810890548638e-14,
+          "n_terms": 8
+        },
+        "log z_k = k^1.5": {
+          "sup_V_on_grid": 8.113618640023851,
+          "V_at_t_min": 0.33033692322361974,
+          "V_at_t_max": 8.113618640023851,
+          "t_max": 100000000000000.0,
+          "slope_dV_dlogt_upper_half": 0.11260660504838377,
+          "power_fit_exponent": 0.0239337974653757,
+          "max_window_count": 4,
+          "max_tail_bound": 5.885326532526261e-12,
+          "n_terms": 15
+        },
+        "z_k = 2^k": {
+          "sup_V_on_grid": 35.6292252151073,
+          "V_at_t_min": 0.43005617526303425,
+          "V_at_t_max": 32.35369981651127,
+          "t_max": 100000000000000.0,
+          "slope_dV_dlogt_upper_half": 0.9329293895331049,
+          "power_fit_exponent": 0.04169411199019992,
+          "max_window_count": 23,
+          "max_tail_bound": 6.617444900424221e-10,
+          "n_terms": 77
+        },
+        "z_k = e^{k/2}": {
+          "sup_V_on_grid": 49.88353043748016,
+          "V_at_t_min": 0.49553561489348774,
+          "V_at_t_max": 42.45059481690337,
+          "t_max": 100000000000000.0,
+          "slope_dV_dlogt_upper_half": 1.296568963052531,
+          "power_fit_exponent": 0.042433753872811564,
+          "max_window_count": 32,
+          "max_tail_bound": 9.602680054508676e-10,
+          "n_terms": 106
+        },
+        "z_k = k^2": {
+          "sup_V_on_grid": 929.8947327232592,
+          "V_at_t_min": 0.6304409908506675,
+          "V_at_t_max": 929.8947327232592,
+          "t_max": 100000000.0,
+          "slope_dV_dlogt_upper_half": 84.04368485514055,
+          "power_fit_exponent": 0.35592998347572613,
+          "max_window_count": 9901,
+          "max_tail_bound": 0.000625,
+          "n_terms": 400000
+        }
+      },
+      "note": "necessity of the window condition and Theta((log t)^{1/beta}) growth are numerical observations only, not theorems of the Lean module",
+      "seconds": 19.126
+    }
+  },
+  "nan_count": 0,
+  "all_pass": true,
+  "seconds_total": 19.194
+}
