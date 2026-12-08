@@ -1,5 +1,7 @@
 # Operator Theory Notes 2026
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24958343.svg)](https://doi.org/10.5281/zenodo.24958343)
+
 Notes on horocycle semigroups, spatial numerical ranges on `ℓ_p^2`, diagonal Padé schemes,
 small Kreiss constants, numerical ranges and invariant subspaces, and transitive commutants, with Lean 4 formalizations and numerical companions.
 
@@ -10,7 +12,7 @@ Chalmoukis–Tsikalas–Yakubovich (arXiv:2512.10025), Oliva-Maza–Tomilov (arX
 Król–Latushkin–Tomilov (arXiv:2611.14951), Batty–Gomilko–Tomilov (Math. Ann. 379 (2021), 23–93; arXiv:1810.11799) and
 Gomilko–Tomilov (arXiv:2403.14411). We are grateful to these authors; everything here builds on their ideas.
 
-Author: Dmitry Serikov (dmitry.serikoff@gmail.com). Repository: https://github.com/dimaq12/operator-theory-lean
+Author: Dmitry Serikov (dmitry.serikoff@gmail.com). Repository: https://github.com/dimaq12/operator-theory-lean · Zenodo archive: https://doi.org/10.5281/zenodo.24958343
 
 ## Contents
 
