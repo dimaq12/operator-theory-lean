@@ -60,7 +60,8 @@ definition with strict contractions; a norm bound for polynomials of square-zero
 asymptotic constant $\lim_n n^{-\abs{1/p-1/2}}\mathcal C^W(S_n)=1$ for the truncated shift on
 $\ell_p^n$; the positivity of products of generalized Cauchy transforms at all even pairs of
 exponents; and the critical exponent $3$ for the integrability of $(1-z)(1-F(z))^{-1}$ on the
-circle, together with the uniform bound $8\arctan(\eps/(2-\eps))$ for its near-resonance sets.
+circle, together with the uniform bound $8\arctan(\eps/(2-\eps))$, $0<\eps<2$, for its
+near-resonance sets.
 For every statement we say whether it is formalized in Lean, proved on paper, computer-assisted,
 or supported only by numerical evidence.
 \end{abstract}
@@ -156,8 +157,12 @@ decimal form $12.11$ that of
 \lean{OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_triOp_le_improved_numeric}, and the
 supremum may be taken over the open tridisc
 (\lean{OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_triOp_le_improved_of_openTridisk}).
+For homogeneous elements $p$ of the Mathlib polynomial ring $\C[z_1,z_2,z_3]$ and commuting
+contractions on a complex Hilbert space, the bound $\norm{p(T)}\le12.11\sup_{\D^3}\abs p$ is
+\lean{OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_commEval_le_improved_numeric_of_isHomogeneous}.
 An earlier, simpler choice of cutoffs gives $22951233041/2^{30}<21.38$
-(\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le}). At any fixed moderate degree,
+(\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le} and, in decimal form,
+\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le_numeric}). At any fixed moderate degree,
 the logarithmic estimate $C(3,d)\le2+\ln(d+1)/\pi$ following from \cite[Thm.~2.8 and proof of
 Prop.~3.1]{Hartz2025vonNeumann} gives a tighter upper bound for all $d\lesssim6.1\cdot10^{13}$.
 \end{enumerate}
@@ -191,16 +196,19 @@ natural stratified family of commuting nilpotent triples.
 
 \begin{problem}[Waring-rank stratification of the tridisc constant]\label{prob:1}
 For integers $d,r\ge1$, define $C_{\mathrm{War}}(3;d,r)$ as the supremum of
-$\norm{p(T)}/\norm p_{\infty,\T^3}$ over nonzero homogeneous polynomials $p$ of degree $d$, ternary
-forms $F$ of degree $d$ with $\underline{\mathrm R}(F)\le r$, and inner products on $A_F$ making
+$\norm{p(T)}/\norm p_{\infty,\T^3}$ over nonzero homogeneous polynomials $p$ of degree $d$, nonzero
+ternary forms $F$ of degree $d$ with $\underline{\mathrm R}(F)\le r$, and inner products on $A_F$ making
 each multiplication operator $T_i=M_{z_i}$ a contraction. One has $C_{\mathrm{War}}(3;d,1)=1$
 trivially and $C_{\mathrm{War}}(3;d,r)\le C(3,d)<12.11$ by Theorem~\ref{thm:C3}(c).
 \begin{enumerate}[label=(\alph*)]
 \item Establish an explicit uniform upper bound for $\sup_dC_{\mathrm{War}}(3;d,2)$ substantially
 below $12.11$, and decide whether $\sup_dC_{\mathrm{War}}(3;d,2)<\sup_dC_{\mathrm{War}}(3;d,3)$.
 \item \emph{(Rank-three sufficiency.)} Does equality $C_{\mathrm{War}}(3;d,3)=C(3,d)$ hold for every
-degree $d\ge 1$? If not, find the smallest degree $d$ at which
-$C_{\mathrm{War}}(3;d,4)>C_{\mathrm{War}}(3;d,3)$.
+degree $d\ge 1$? If not, find the smallest degree $d$ with $C_{\mathrm{War}}(3;d,3)<C(3,d)$.
+Independently of the answer, decide rigorously whether the strict inequality
+$C_{\mathrm{War}}(3;3,4)>C_{\mathrm{War}}(3;3,3)$, suggested by the floating-point computations
+below, holds; since $C_{\mathrm{War}}(3;3,4)\le C(3,3)$, an affirmative answer would show that
+rank-three sufficiency fails in some degree $d\le3$.
 \item In the quadratic case $d=2$, does $C(3,2)$ already coincide with $C_{\mathrm{War}}(3;2,2)$, so
 that the quadratic tridisc constant is attained on four-dimensional graded models with Hilbert
 function $(1,2,1)$?
@@ -440,17 +448,18 @@ Varga \cite{SaffVarga1975zeros}. Their Pad\'e polynomials for $e^z$ satisfy
 $Q_{n,\nu}(z)=P_{\nu,n}(-z)$, and $r_{[n,n+k]}(z)=P_{n,n+k}(-z)/Q_{n,n+k}(-z)$. By
 \cite[Thm.~2.2]{SaffVarga1975zeros}, $P_{n+k,n}$ has all its zeros in $\{\Real z<0\}$ whenever
 $k\le4$; hence for $1\le k\le4$ and every $n\ge0$ all poles of $r_{[n,n+k]}$ lie in
-$\{\Real z<0\}$, and the example $P_{5,0}$ shows that $k\le 4$ is sharp. For every offset $k\ge1$,
-\cite[Thm.~2.3]{SaffVarga1975zeros} yields an integer $n_*(k)\ge0$ such that $r_{[n,n+k]}$ has no
-poles in $\overline{\C_+}$ for all $n>n_*(k)$. Exact Routh--Hurwitz tests, run by computer and
+$\{\Real z<0\}$, and the example $P_{5,0}$ shows that $k\le 4$ is sharp. For every offset $k\ge5$,
+\cite[Thm.~2.3]{SaffVarga1975zeros} yields a threshold beyond which $r_{[n,n+k]}$ has no poles in
+$\overline{\C_+}$. Let $n_*(k)\ge-1$ denote the smallest integer such that $r_{[n,n+k]}$ has no
+poles in $\overline{\C_+}$ for all $n>n_*(k)$; thus $n_*(k)=-1$ for $1\le k\le4$, so that
+$n>n_*(k)$ means $n\ge0$, including $n=0$. Exact Routh--Hurwitz tests, run by computer and
 offered as numerical evidence only, indicate that for $5\le k\le 14$ right half-plane poles occur
 exactly for $n\le n_*(k)$, with observed thresholds
 $n_*(5),\dots,n_*(14)=0,2,6,10,16,24,33,44,58,74$ over the tested range.
 
 \begin{problem}[Uniform $\mathcal B_0$-bounds for subdiagonal Pad\'e sequences]\label{prob:4}
-Fix an integer offset $k\ge1$, and let $n_*(k)\ge 0$ be such that $r_{[n,n+k]}$ has no poles in
-$\overline{\C_+}$ for all $n>n_*(k)$ (by Saff and Varga one may take $n_*(k)=0$ for
-$1\le k\le 4$).
+Fix an integer offset $k\ge1$ and let $n_*(k)\ge-1$ be the pole threshold defined above (by
+\cite[Thm.~2.2]{SaffVarga1975zeros}, $n_*(k)=-1$ for $1\le k\le4$).
 \begin{enumerate}[label=(\alph*)]
 \item Prove that the analytic Besov norms remain uniformly bounded as the degree grows:
 \[
@@ -520,6 +529,9 @@ is computer-assisted: the nonnegativity of the Hankel forms and the deduction of
 from the sign of the form for the explicit data are formalized in Lean
 (\lean{OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hankelFunctional_nonneg} and
 \lean{OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.not_hasLaplaceBernsteinRep_powerSubst_of_certificate}),
+together with the smoothness of $T_\alpha(1-e^{-z})$ on $(0,\infty)$, which makes the Lean
+derivatives the classical ones
+(\lean{OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hasDerivAt_iteratedDeriv_powerSubst}),
 Bernstein's theorem is quoted, and the sign itself, the enclosure
 $\Phi_{m,q}\in-1.9194\cdot10^{52}\pm2\cdot10^{40}$, is established in the midpoint-radius interval
 arithmetic of Arb \cite{Johansson2017Arb} and checked independently with the interval arithmetic of
@@ -531,10 +543,9 @@ open (cf.\ \cite[Remark~2.14]{KhorLi2026Bernstein}).
 One has $1/2\le\alpha_*<1$, and $961/1000$ does not belong to the set
 $\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$ (computer-assisted).
 \begin{enumerate}[label=(\roman*)]
-\item Find an explicit $\alpha_1<1$ such that $T_\alpha(1-e^{-z})\notin\BF$ for all
-$\alpha\in(\alpha_1,1)$, and prove $T_{961/1000}(1-e^{-z})\notin\BF$ (or a similar statement for
-some $\alpha<0.97$) without the help of a computer; conversely, prove that
-$T_\alpha(1-e^{-z})\in\BF$ for some explicit $\alpha\in(1/2,0.96]$.
+\item Give a computer-free proof that $T_{961/1000}(1-e^{-z})\notin\BF$ (or establish an explicit
+$\alpha_1\le0.97$ such that $T_\alpha(1-e^{-z})\notin\BF$ for all $\alpha\in(\alpha_1,1)$);
+conversely, prove that $T_\alpha(1-e^{-z})\in\BF$ for some explicit $\alpha\in(1/2,0.96]$.
 \item Prove that $T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1/2+\eps)$ for some $\eps>0$, or
 else prove that $\alpha_*=1/2$.
 \end{enumerate}
@@ -556,8 +567,10 @@ For $\alpha>0$, let $\mathcal M^+_\alpha$ denote the cone of positive Borel meas
 satisfying $\int_\R(1+\abs t)^{-\alpha}\,d\mu(t)<\infty$, and define the generalized
 Cauchy--Stieltjes transform of order $\alpha$ on the upper half-plane $\{\Imag z>0\}$ by
 \[
-C_\alpha[\mu](z)=\int_\R(z+t)^{-\alpha}\,d\mu(t).
+C_\alpha[\mu](z)=\int_\R(z+t)^{-\alpha}\,d\mu(t),
 \]
+where, for non-integer $\alpha$, $(z+t)^{-\alpha}=\exp(-\alpha\operatorname{Log}(z+t))$ with the
+principal branch $\operatorname{Log}$ of the logarithm (note that $z+t\in\{\Imag w>0\}$).
 Following the closing discussion of Gomilko and Tomilov \cite{GomilkoTomilov2025Stieltjes}, call a
 pair of exponents $(\alpha_1,\alpha_2)\in(0,\infty)^2$ \emph{universal} if for every
 $\mu_1\in\mathcal M^+_{\alpha_1}$ and $\mu_2\in\mathcal M^+_{\alpha_2}$ there exists a positive
@@ -644,7 +657,7 @@ renewal sequence satisfies $\sum_k\abs{b_{k+1}-b_k}^q=\infty$ for every $q\in(0,
 paper.
 \item For every $F$ as above, aperiodic or not, $\meas(E_\eps)\le8\arctan\frac{\eps}{2-\eps}$ for
 $0<\eps<2$; hence $\meas(E_\eps)\le8\eps^\alpha$ for all $\eps>0$ and $\alpha\in[0,1]$, while
-$F(z)=z$ gives $\meas(E_\eps)\ge2\eps$. This is formalized in Lean
+$F(z)=z$ gives $\meas(E_\eps)\ge2\eps$ for $0<\eps\le2$. This is formalized in Lean
 (\lean{OperatorTheoryNotes.RenewalSublevelEndpointAndAperiodicity.volume_norm_one_sub_le_eight_arctan}
 and
 \lean{OperatorTheoryNotes.RenewalSublevelEndpointAndAperiodicity.volume_norm_one_sub_exp_ge_two_eps}).
@@ -662,25 +675,43 @@ linear bound $\meas(E_\eps)\le C\eps$ also follows from Kolmogorov's weak type $
 \cite{Kolmogorov1925} applied to $(1-F)^{-1}$; part~(b) supplies an explicit constant, obtained from
 a harmonic majorant of Kolmogorov type in the right half-plane. Since
 $8\arctan\frac{\eps}{2-\eps}=4\eps+O(\eps^2)$ and $\meas(E_\eps)=4\arcsin(\eps/2)$ for $F(z)=z$, the
+ratio $\eps^{-1}\meas(E_\eps)$ is asymptotically between $2$ and $4$ in these extremal cases. For
+each fixed $F$, $\lim_{\eps\downarrow0}\eps^{-1}\meas(E_\eps)=2\ell/\mu(F)$, where
+$\ell=\gcd\{k:a_k>0\}$ and $\mu(F)=\sum_kka_k\in[1,\infty]$ (with $2\ell/\infty=0$), so that
+$\sup_F\lim_{\eps\downarrow0}\eps^{-1}\meas(E_\eps)=2$, attained only by $F(z)=z^\ell$. The uniform
 constant
-$\kappa=\sup_F\limsup_{\eps\downarrow0}\eps^{-1}\meas(E_\eps)$ lies in $[2,4]$. For $d>0$ the
+\[
+\kappa_{\mathrm{unif}}=\limsup_{\eps\downarrow0}\ \sup_{F}\ \eps^{-1}\meas(E_\eps(F)),
+\]
+where $F$ ranges over all power series as above, satisfies $2.5213<\kappa_{\mathrm{unif}}\le4$: the
+lower bound comes from the two-term family $(1-w)z+wz^{\lfloor1.2/w\rfloor}$ at $\eps=3.35w$,
+$w\downarrow0$. Both statements are proved on paper. For $d>0$ the
 function $d/\Phi$ in~(c) is the Laplace transform of a standard $p$-function in the sense of
 \cite[Section~6]{GomilkoTomilov2021ErdosKingman}, with Laplace exponent
-$\Phi/d=z+\int_{(0,\infty)}(1-e^{-zt})\,\nu(dt)$ and a finite discrete measure $\nu$.
+$\Phi/d=z+\int_{(0,\infty)}(1-e^{-zu})\,\nu(du)$ and a finite discrete measure $\nu$. The weak $L^3$
+bound near $0$ in~(c) holds for every exponent
+$\varphi(z)=dz+\int_{(0,\infty)}(1-e^{-zu})\,\nu(du)$ with $d\ge0$ and a nonzero measure $\nu$ on
+$(0,\infty)$ satisfying $\int\min(1,u)\,\nu(du)<\infty$, possibly infinite or not purely atomic
+(proved on paper; the Lean proof covers finite atomic $\nu$); then $t/\varphi(-it)$ is also in
+$L^p$ near $0$ for every $p<3$.
 
 \begin{problem}[Renewal reciprocals beyond the discrete case]\label{prob:6}
 \begin{enumerate}[label=(\alph*)]
-\item Let $\varphi(z)=z+\int_{(0,\infty)}(1-e^{-zt})\,\nu(dt)$ be the Laplace exponent of a standard
-$p$-function with $c=0$ \cite[Section~6]{GomilkoTomilov2021ErdosKingman}, where $\nu$ may be infinite
-or non-discrete. Is $t/\varphi(-it)$ always in weak $L^3$, and in $L^p$ for every $p<3$, near $t=0$?
-\item Determine $\kappa\in[2,4]$. Is it attained by $F(z)=z$, that is, is $\kappa=2$?
+\item Find a necessary and sufficient condition on the coefficients of an aperiodic $F$ for
+$\widetilde R\in L^3(-\pi,\pi)$, and on $(d,\nu)$ for $t/\varphi(-it)\in L^3$ near $0$, where
+$\varphi(z)=dz+\int_{(0,\infty)}(1-e^{-zu})\,\nu(du)$, $d\ge0$, $\nu\ne0$,
+$\int\min(1,u)\,\nu(du)<\infty$.
+\item Determine $\kappa_{\mathrm{unif}}\in(2.5213,4]$.
 \item For which $q\in(3/2,2)$ does $\sum_k\abs{b_{k+1}-b_k}^q<\infty$ hold for every aperiodic $F$?
 \end{enumerate}
 \end{problem}
 
-\noindent Theorem~\ref{thm:renewal}(c) answers~(a) for finite discrete $\nu$. The proof splits the
-frequencies of $\nu$ into a low and a high part, which makes sense for every $\nu$, but the
-remaining estimates have not been checked for infinite $\nu$. In~(c), the integrability results
+\noindent In~(a), weak $L^3$ always holds, and $L^3$ fails for some $F$ and, for every $d\ge0$, for
+some $\nu$ (Theorem~\ref{thm:renewal}); if $\mu(F)<\infty$, then $\widetilde R$ is bounded. A
+sufficient condition on the coefficients, valid for every $p>2$, is
+\cite[Cor.~5.11]{GomilkoTomilov2021ErdosKingman}; we do not know whether a condition of this type is
+also necessary. In~(b), the difficulty lies entirely in the lack of uniformity in $F$, since each
+fixed $F$ has limit at most $2$. In~(c), the integrability results
 of Theorem~\ref{thm:renewal}(a) concern exponents $p>2$ and give no $\ell^q$ information for
 $q<2$ through the Hausdorff--Young inequality.
 

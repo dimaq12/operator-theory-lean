@@ -30,9 +30,11 @@ range (`spatialRangeN`). For a window `j, j+1, …, j+k` (`j + k < n`) put
   (`SingleEigenvaluePolynomialGrowth.sum_norm_hasseDeriv_mul_pow_le`).
 
 This extends the constant-weight case `SingleEigenvaluePolynomialGrowth.norm_aeval_lpShift_le`
-to arbitrary nonnegative weights. Whether the growth `√n` can be improved to `n^{|1/p - 1/2|}`
-for weighted shifts (Müller–Tomilov, Question 4.18, restricted to this class) is not addressed
-here and remains OPEN.
+to arbitrary nonnegative weights. The growth `√n` obtained here is not the sharp one: the bound
+`e n^{|1/p - 1/2|}` for weighted shifts with arbitrary complex weights (Müller–Tomilov,
+Question 4.18, restricted to this class) is proved in `ComplexShiftSharpEulerBound`
+(`complexWeightedShift_hasWBoundFor_euler`, `complexWeightedShift_growth_two_sided_euler`), by
+the diagonal similarity on `ℓ_2^n` followed by the `ℓ_p`–`ℓ_2` norm comparison.
 -/
 
 open Real Complex Set Polynomial

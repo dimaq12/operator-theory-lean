@@ -68,7 +68,7 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 8705 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 8735 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 The certificate modules `TridiskQuarticRecord`, `TridiskQuinticRecord`, `TridiskSexticRecord`
@@ -82,6 +82,7 @@ rest of the library.
 | `OperatorTheoryNotes/` | Lean 4 library, 290 modules (namespace `OperatorTheoryNotes`); certificate modules are split into part files in subdirectories of the same name |
 | `OperatorTheoryNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
+| `scripts/` | Python scripts reproducing the numerical experiments of the papers (see `scripts/README.md`) |
 | `papers/` | the five papers and the list of open problems (`.tex`, `.pdf`, `.bib`) |
 
 ## License

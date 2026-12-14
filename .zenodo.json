@@ -1,5 +1,5 @@
 {
-  "title": "Operator Theory in Lean 4: papers, open problems, and formalisations on polydisc von Neumann constants, l_p spatial numerical ranges, Padé semigroup approximations, and Bernstein functions",
+  "title": "Operator Theory in Lean 4: papers, open problems, and formalisations on polydisc von Neumann constants, l_p spatial numerical ranges, Padé semigroup approximations, Bernstein functions, and renewal series",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
@@ -22,11 +22,16 @@
     "Lean 4",
     "Mathlib"
   ],
-  "description": "The Lean 4 library OperatorTheoryNotes (290 modules) with five papers and a note on six open problems: lower bounds for the tridisc von Neumann constant via graded Gorenstein models; spatial numerical ranges and Crouzeix-type constants on l_p^n; instability of diagonal Padé approximants of bounded semigroups and non-generation on conditional Schauder bases; power conjugations of Bernstein functions and products of generalised Stieltjes transforms; renewal reciprocals, the critical exponent three, and sublevel sets for the Erdős-de Bruijn-Kingman problem. Each paper states which results are formalised in Lean, which are proved on paper, which are computer-assisted and which are numerical. The notes, summary paper and numerical checks of the first release (8 December 2026) are preserved in the repository. The Lean 4 sources build with Mathlib v4.36.0; an axiom audit (AxiomAudit.lean) checks that every audited declaration depends at most on the standard axioms propext, Classical.choice and Quot.sound, with no sorry and no native_decide.",
+  "description": "The Lean 4 library OperatorTheoryNotes (290 Lean files, including split certificate part-files) with five papers and a note on six open problems: lower bounds for the tridisc von Neumann constant via graded Gorenstein models; spatial numerical ranges and Crouzeix-type constants on l_p^n; instability of diagonal Padé approximants of bounded semigroups and non-generation on conditional Schauder bases; power conjugations of Bernstein functions and products of generalised Stieltjes transforms; renewal reciprocals, the critical exponent three, and sublevel sets for the Erdős-de Bruijn-Kingman problem. Each paper states which results are formalised in Lean, which are proved on paper, which are computer-assisted and which are numerical. The notes, summary paper and numerical checks of the first release (8 December 2026) are preserved in the repository. The Lean 4 sources build with Mathlib v4.36.0; an axiom audit (AxiomAudit.lean) checks that every audited declaration depends at most on the standard axioms propext, Classical.choice and Quot.sound, with no sorry and no native_decide.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/dimaq12/operator-theory-lean",
       "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/dimaq12/renewal-critical-exponent-lean",
+      "relation": "hasPart",
       "scheme": "url"
     },
     {

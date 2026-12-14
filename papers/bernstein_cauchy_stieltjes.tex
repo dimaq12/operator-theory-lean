@@ -179,7 +179,8 @@ define the \emph{generalised Cauchy transform} of order $\alpha$ by
 where $(z+t)^\alpha$ is defined via the principal branch of the power function on
 $\C\setminus(-\infty,0]$. When $\mu$ is supported in $[0,\infty)$, the same integral converges
 for all $z\in\C\setminus(-\infty,0]$ and is the generalised Stieltjes transform of order $\alpha$ of
-$\mu$; thus $\cC_\alpha$ is its extension to measures on the whole line, which for general
+$\mu$ (Sokal \cite{Sokal2010} characterises these functions on $(0,\infty)$ by inequalities for
+their derivatives); thus $\cC_\alpha$ is its extension to measures on the whole line, which for general
 $\mu\in\cM^+_\alpha(\R)$ is holomorphic on the upper half-plane $\C^+$ (where $z+t\notin(-\infty,0]$
 for every $t\in\R$). We use the terms generalised Cauchy transform and generalised Cauchy--Stieltjes
 transform interchangeably, and the generalised Stieltjes transforms of the title are the special
@@ -281,10 +282,16 @@ does not define the class $\BF$ or formalise Bernstein's theorem; for Theorems~\
 and~\ref{thm:geom} the explicit analytical inequalities, the coefficient identities behind the
 atomic series expansions and the oscillation bounds of Lemma~\ref{lem:geom} are formalised in
 Lean~4, while the perturbation step at $\alpha=1$ and the continuous integral in
-Lemma~\ref{lem:Phig} are proved on paper below. For Theorem~\ref{thm:fixed} the positivity of
+Lemma~\ref{lem:Phig} are proved on paper below. For Theorem~\ref{thm:fixed} the split is as follows. Formalised in Lean are the positivity of
 the Hankel functionals (Proposition~\ref{prop:hankel}, including differentiation under the integral
-sign) and the resulting deduction are formalised, whereas the sign of the explicit functional is
-certified by interval arithmetic outside Lean, so that this theorem is computer-assisted. The
+sign), the smoothness of $T_{\alpha_0}\psi$ on $(0,\infty)$ together with the fact that Lean's
+iterated derivatives at $m_0$ are the classical derivatives entering $\Phi_{m_0,q}$, the
+identification of the certificate vector with the stored integers, and the deduction of
+$T_{961/1000}\psi\notin\BF$ (via Bernstein's theorem) from the inequality
+$\Phi_{m_0,q}(T_{961/1000}\psi)<0$. That inequality itself, i.e.\ the numerical values of
+$g^{(k)}(m_0)$ for $k\le151$, is certified outside Lean by ball arithmetic in Arb, cross-checked by
+interval arithmetic in \texttt{mpmath}; it enters the Lean theorem as an explicit hypothesis, so
+that Theorem~\ref{thm:fixed} is computer-assisted. The
 Banach-space sectoriality results are
 quoted from \cite{BattyGomilkoTomilov2017Resolvent} without formalisation. By contrast,
 Theorem~\ref{thm:even} on even-order generalised Cauchy transforms is formalised completely at the
@@ -569,8 +576,13 @@ Lean~4 for functions whose derivative has the Laplace representation above (Bern
 itself, which identifies this class with $\BF$, is not formalised), and so is the deduction of
 $T_{961/1000}\psi$ failing to have such a representation from the inequality
 $\Phi_{m_0,q}(T_{961/1000}\psi)<0$ for the explicit data. The inequality itself is established
-only by the interval computation described above, and the identification of the derivatives in
-Lean with the Taylor coefficients computed by Arb is a standard fact which is not formalised. The
+only by the interval computation described above. On the Lean side it is also checked that
+$T_{961/1000}\psi$ is $C^\infty$ on $(0,\infty)$ and that each iterated derivative used in
+$\Phi_{m_0,q}$ is differentiable at every point of $(0,\infty)$ with derivative the next one, so
+that no default value of an undefined derivative can enter the functional. The remaining link,
+namely that the coefficients enclosed by Arb are $g^{(k)}(m_0)/k!$, is the standard fact that the
+Taylor coefficients of a composition of analytic functions are obtained by composing their
+truncated power series; it is not formalised. The
 verification script runs in about two seconds; see the repository for instructions.
 
 Theorem~\ref{thm:fixed} excludes the single exponent $961/1000$ from the set
@@ -918,8 +930,22 @@ $\cC_\alpha[\mu_1]\cC_{1-\alpha}[\mu_2]=\cC_1[\mu]$.
 \subsection{Integer orders with an odd entry}\label{ssec:odd}
 We now show that Theorem~\ref{thm:even} describes all positive integer pairs in $\mathcal U$. The
 first ingredient is a uniqueness statement. By a \emph{real measure of class $\cM_N(\R)$} we mean a
-difference $\sigma=\sigma_+-\sigma_-$ of two measures $\sigma_\pm\in\cM^+_N(\R)$; then
-$\cC_N[\sigma]:=\cC_N[\sigma_+]-\cC_N[\sigma_-]$ is well defined on $\C^+$.
+pair of measures $\sigma_\pm\in\cM^+_N(\R)$, written formally as $\sigma=\sigma_+-\sigma_-$. Since
+$\sigma_+$ and $\sigma_-$ may both have infinite mass, the difference is not taken on arbitrary Borel
+sets, where it could be of the form $\infty-\infty$. Instead we use the finite signed Borel measure
+\[
+\tilde\sigma(dt):=(1+|t|)^{-N}\sigma_+(dt)-(1+|t|)^{-N}\sigma_-(dt),
+\]
+which is the difference of two finite measures, and the positive measure
+$|\sigma|:=\sigma_++\sigma_-$ (which satisfies $(1+|t|)^{-N}|\sigma|(dt)\ge|\tilde\sigma|(dt)$). On every
+bounded Borel set $E\subseteq[-A,A]$ both $\sigma_\pm(E)\le(1+A)^N\int(1+|t|)^{-N}\sigma_\pm(dt)$ are
+finite, and $\sigma(E):=\sigma_+(E)-\sigma_-(E)=\int_E(1+|t|)^N\,\tilde\sigma(dt)$; thus the
+restriction of $\sigma$ to each compact interval $[-A,A]$ is a finite signed measure, recovered from
+$\tilde\sigma$. For a Borel function $h$ with $\int|h|\,d|\sigma|<\infty$ we put
+$\int h\,d\sigma:=\int h\,d\sigma_+-\int h\,d\sigma_-=\int h(t)(1+|t|)^N\,\tilde\sigma(dt)$; in
+particular $\cC_N[\sigma]:=\cC_N[\sigma_+]-\cC_N[\sigma_-]$ is well defined on $\C^+$. An identity
+$\sigma(dt)=P(t)\,dt$ with a polynomial $P$ means $\sigma_+(E)-\sigma_-(E)=\int_EP(t)\,dt$ for every
+bounded Borel set $E$, i.e.\ $\tilde\sigma(dt)=(1+|t|)^{-N}P(t)\,dt$.
 
 \begin{lemma}\label{lem:uniq}
 Let $N\ge2$ be an integer and let $\sigma$ be a real measure of class $\cM_N(\R)$ such that
@@ -997,8 +1023,11 @@ uniformly in $x$ and $\eta$; a second application of dominated convergence, now 
 $\int\varphi(x)\Im F_\infty(x+i\eta)\,dx\to0$.
 
 Comparing the two computations, $\int\varphi\,d\sigma=\int\varphi(x)P(x)\,dx$ for every real
-$\varphi\in C_c((-A,A))$. Since $A$ is arbitrary and $P$ does not depend on $A$, we conclude that
-$\sigma(dt)=P(t)\,dt$.
+$\varphi\in C_c((-A,A))$. On $[-A,A]$ both sides are finite signed measures, so the Riesz
+representation theorem gives $\sigma_+(E)-\sigma_-(E)=\int_EP(t)\,dt$ for every Borel set
+$E\subseteq(-A,A)$. Since $A$ is arbitrary and $P$ does not depend on $A$, this holds for every
+bounded Borel set $E$, that is, $\sigma(dt)=P(t)\,dt$ in the sense fixed above, or equivalently
+$\tilde\sigma(dt)=(1+|t|)^{-N}P(t)\,dt$ as finite signed measures on $\R$.
 \end{proof}
 
 The second ingredient is the exterior representation of Lemma~\ref{lem:feyn} for arbitrary parity.
@@ -1047,7 +1076,7 @@ renormalised profile of order $d$; it arises when the Feynman densities of lacun
 opposite atoms are corrected by polynomials of degree at most $d$, which are annihilated by
 $(z+\tau)^{-N}$ when $d\le N-2$ (Lemma~\ref{lem:annih}). At integer orders and $d:=N-2$ the
 profile collapses: $T_dg=g$,
-since $g$ is a polynomial of degree $D$; hence the profile
+since $g$ is a polynomial of degree $d$; hence the profile
 $H_{a,b}:=g\mathbf 1_{[-1,1]}-T_dg$ vanishes on $[-1,1]$, equals $-g$ outside, and
 $e_{-R,R}(Rx)=2^{1-N}c_{a,b}R^{-1}H_{a,b}(x)$ for $|x|>1$. In particular, $H_{a,b}<0$ on
 $(1,\infty)$ if $a$ is odd, $H_{a,b}<0$ on $(-\infty,-1)$ if $b$ is odd, and $H_{a,b}\ge0$ on
@@ -1182,10 +1211,9 @@ Define $\alpha_*:=\sup\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$. By
 one has $1/2\le\alpha_*<1$, and $961/1000$ does not belong to the set
 $\{\alpha:T_\alpha(\BF)\subseteq\BF\}$ by the computer-assisted Theorem~\ref{thm:fixed}.
 \begin{enumerate}[(i)]
-\item Find an explicit $\alpha_1<1$ such that $T_\alpha(1-e^{-z})\notin\BF$ for all
-$\alpha\in(\alpha_1,1)$, and give a proof of Theorem~\ref{thm:fixed} (or of a similar statement for
-some $\alpha<0.97$) that does not rely on a computer; conversely, prove that
-$T_\alpha(1-e^{-z})\in\BF$ for some explicit $\alpha\in(1/2,0.96]$.
+\item Give a computer-free proof of Theorem~\ref{thm:fixed} (or establish an explicit
+$\alpha_1\le0.97$ such that $T_\alpha(1-e^{-z})\notin\BF$ for all $\alpha\in(\alpha_1,1)$);
+conversely, prove that $T_\alpha(1-e^{-z})\in\BF$ for some explicit $\alpha\in(1/2,0.96]$.
 \item Prove that $T_\alpha(\BF)\subseteq\BF$ on $(1/2,1/2+\ep)$ for some $\ep>0$, or else prove
 that $\alpha_*=1/2$.
 \end{enumerate}
@@ -1245,6 +1273,7 @@ Lemma~\ref{lem:Phig} (atoms) & \lean{BernsteinPowerSubstitutionCounterexample.at
 Theorem~\ref{thm:bf} (last step) & \lean{BernsteinPowerSubstitutionCounterexample.first_order_coefficient_pos}\\
 Proposition~\ref{prop:hankel} & \lean{BernsteinExplicitRationalAlphaBound.HasLaplaceBernsteinRep}, \lean{BernsteinExplicitRationalAlphaBound.hasDerivAt_signedMoment}, \lean{BernsteinExplicitRationalAlphaBound.iteratedDeriv_succ_eq_moment}, \lean{BernsteinExplicitRationalAlphaBound.hankelFunctional_eq_integral}, \lean{BernsteinExplicitRationalAlphaBound.hankelFunctional_nonneg}, \lean{BernsteinExplicitRationalAlphaBound.not_hasLaplaceBernsteinRep_of_hankelFunctional_neg}\\
 Theorem~\ref{thm:fixed} (deduction from the certified sign) & \lean{BernsteinExplicitRationalAlphaBound.powerSubst}, \lean{BernsteinExplicitRationalAlphaBound.qCert}, \lean{BernsteinExplicitRationalAlphaBound.not_hasLaplaceBernsteinRep_powerSubst_of_certificate}\\
+Theorem~\ref{thm:fixed} (classical derivatives, certificate data) & \lean{BernsteinExplicitRationalAlphaBound.contDiffOn_powerSubst}, \lean{BernsteinExplicitRationalAlphaBound.contDiffAt_powerSubst_cert}, \lean{BernsteinExplicitRationalAlphaBound.hasDerivAt_iteratedDeriv_powerSubst}, \lean{BernsteinExplicitRationalAlphaBound.iteratedDeriv_powerSubst_eq_within}, \lean{BernsteinExplicitRationalAlphaBound.qCert_eq_list}, \lean{BernsteinExplicitRationalAlphaBound.qCert_eq_zero_of_lt}\\
 Remarks~\ref{rem:binom}, \ref{rem:sbf} & \lean{BernsteinPowerSubstitutionCounterexample.binomCoeff_neg}, \lean{BernsteinPhaseAndSectorialMean.oneMinusExp_not_special_bernstein}, \lean{BernsteinPhaseAndSectorialMean.taylor_b2}\\
 Lemma~\ref{lem:geom} & \lean{SectorialGeometricMeanCounterexample.geometric_mean_npPlus_without_limit}, \lean{SectorialGeometricMeanCounterexample.fC_mem_sector}, \lean{SectorialGeometricMeanCounterexample.ratio_lower_even}, \lean{SectorialGeometricMeanCounterexample.ratio_upper_odd}, \lean{SectorialGeometricMeanCounterexample.psi_no_limit_at_top}\\
 Remark~\ref{rem:prop46} & \lean{SectorialGeometricMeanCounterexample.exists_levels_exp_neg_psi}, \lean{SectorialGeometricMeanCounterexample.unbounded_multiplier_of_unbounded_signs}\\
@@ -1266,8 +1295,9 @@ the class $\BF$ and Bernstein's theorem; the continuous-integral evaluation of $
 Lemma~\ref{lem:Phig} and the differentiability step at $\alpha=1$ in Theorem~\ref{thm:bf} (only the
 atomic weights, Lemma~\ref{lem:cert} and the positivity of the resulting lower bound are formalised);
 the sign of the explicit Hankel functional in Theorem~\ref{thm:fixed}, which is certified by
-interval arithmetic, and the identification of the derivatives used there with the Taylor
-coefficients computed in that certificate;
+interval arithmetic, and the identification of the classical derivatives used there with the
+Taylor coefficients computed in that certificate (that Lean's iterated derivatives are the
+classical ones is formalised);
 the operator-theoretic inclusion $\CBF\subseteq\cF_X$ and
 \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent}; the representation theorem
 \cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} used at the end of Proposition~\ref{prop:triangle};

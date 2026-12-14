@@ -34,6 +34,9 @@ implication is quoted, not formalised.
 * `not_hasLaplaceBernsteinRep_powerSubst_of_certificate` : the specialisation to
   `g(x) = (1 - e^{-x^{α₀}})^{1/α₀}` with the explicit rational data `α₀ = 961/1000`, `m₀ = 75`,
   and the integer coefficient vector `qCert` of degree `75` (entries with at most 101 decimal digits).
+* `contDiffOn_powerSubst`, `hasDerivAt_iteratedDeriv_powerSubst` : `g` is `C^n` on `(0, ∞)` and
+  its Lean iterated derivatives there are the classical ones; `qCert_eq_list` identifies `qCert`
+  with the stored integer vector.
 
 ## What is not proved in Lean
 
@@ -41,8 +44,13 @@ The sign `Φ_{m₀,q}(g) < 0` for the explicit data is the hypothesis of the las
 established outside Lean by a validated interval (ball) arithmetic computation of the Taylor
 coefficients of `g` at `m₀` (Arb, via python-flint, cross-checked with mpmath interval
 arithmetic); see the script `scripts/exp_bernstein_critical_alpha.py` in the accompanying
-repository.  Lean's `iteratedDeriv` of `g` at `m₀` coincides with the classical derivatives
-used there because `g` is real analytic near `m₀`; this identification is also not formalised.
+repository.  That the quantity computed there is the one appearing in the hypothesis is
+formalised: `g` is `C^n` on `(0, ∞)` for every `n` (`contDiffOn_powerSubst`,
+`contDiffAt_powerSubst_cert`), each `iteratedDeriv k g` has derivative `iteratedDeriv (k+1) g` at
+every `x > 0` (`hasDerivAt_iteratedDeriv_powerSubst`), so Lean's iterated derivatives at `m₀` are
+the classical ones, and `qCert` is the integer vector `qCertList` (`qCert_eq_list`,
+`qCert_eq_zero_of_lt`).  The numerical value of the derivatives, i.e. the sign itself, is not
+proved in Lean.
 -/
 
 namespace OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound
@@ -356,5 +364,76 @@ theorem not_hasLaplaceBernsteinRep_powerSubst_of_certificate
     ¬ HasLaplaceBernsteinRep (powerSubst alpha0) :=
   not_hasLaplaceBernsteinRep_of_hankelFunctional_neg (h := powerSubst alpha0) (m := m0)
     (d := dCert) (q := qCert) m0_pos hcert
+
+/-! ## Smoothness of the power substitution on `(0, ∞)`
+
+For `x > 0` the map `x ↦ x^α` is smooth, `u ↦ 1 - e^{-u}` is smooth and positive for `u > 0`, and
+`v ↦ v^{1/α}` is smooth on `(0, ∞)`. Hence `powerSubst α` is `C^n` on `(0, ∞)` for every `n` and
+every real `α`, and Lean's `iteratedDeriv k (powerSubst α) x` at `x > 0` is the classical `k`-th
+derivative: each iterated derivative has a genuine derivative at `x`, equal to the next one, so
+Mathlib's junk value `0` for non-differentiable functions never enters the Hankel functional. -/
+
+/-- `powerSubst α` is `C^n` at every `x > 0`, for every order `n` and every real `α`. -/
+theorem contDiffAt_powerSubst (α : ℝ) {n : WithTop ℕ∞} {x : ℝ} (hx : 0 < x) :
+    ContDiffAt ℝ n (powerSubst α) x := by
+  have h1 : ContDiffAt ℝ n (fun y : ℝ => y ^ α) x := Real.contDiffAt_rpow_const_of_ne hx.ne'
+  have h2 : ContDiffAt ℝ n (fun y : ℝ => 1 - Real.exp (-(y ^ α))) x :=
+    contDiffAt_const.sub (Real.contDiff_exp.contDiffAt.comp x h1.neg)
+  have hpos : 0 < 1 - Real.exp (-(x ^ α)) := by
+    have hxa : 0 < x ^ α := Real.rpow_pos_of_pos hx α
+    have : Real.exp (-(x ^ α)) < 1 := by
+      simpa using Real.exp_lt_exp.mpr (show -(x ^ α) < 0 by linarith)
+    linarith
+  exact (Real.contDiffAt_rpow_const_of_ne (p := 1 / α) hpos.ne').comp x h2
+
+/-- `powerSubst α` is `C^n` on `(0, ∞)`, for every order `n` and every real `α`. -/
+theorem contDiffOn_powerSubst (α : ℝ) {n : WithTop ℕ∞} :
+    ContDiffOn ℝ n (powerSubst α) (Ioi 0) :=
+  fun _ hx => (contDiffAt_powerSubst α hx).contDiffWithinAt
+
+/-- The regularity actually needed by the certificate: `powerSubst α₀` is `C^{2d+1}` at `m₀`,
+`d = dCert`, so all derivatives of order `≤ 2 d + 1 = 151` entering `Φ_{m₀,q}` are classical. -/
+theorem contDiffAt_powerSubst_cert :
+    ContDiffAt ℝ ((2 * dCert + 1 : ℕ) : WithTop ℕ∞) (powerSubst alpha0) m0 :=
+  contDiffAt_powerSubst alpha0 m0_pos
+
+/-- On `(0, ∞)` the global iterated derivative of `powerSubst α` coincides with the iterated
+derivative computed inside `(0, ∞)`. -/
+theorem iteratedDeriv_powerSubst_eq_within (α : ℝ) (k : ℕ) {x : ℝ} (hx : 0 < x) :
+    iteratedDeriv k (powerSubst α) x = iteratedDerivWithin k (powerSubst α) (Ioi 0) x :=
+  (iteratedDerivWithin_of_isOpen isOpen_Ioi hx).symm
+
+/-- Each iterated derivative of `powerSubst α` is differentiable at every `x > 0`, with derivative
+the next iterated derivative: `iteratedDeriv k (powerSubst α)` is the classical `k`-th
+derivative on `(0, ∞)`. -/
+theorem hasDerivAt_iteratedDeriv_powerSubst (α : ℝ) (k : ℕ) {x : ℝ} (hx : 0 < x) :
+    HasDerivAt (iteratedDeriv k (powerSubst α)) (iteratedDeriv (k + 1) (powerSubst α) x) x := by
+  have hdiffW : DifferentiableOn ℝ (iteratedDerivWithin k (powerSubst α) (Ioi 0)) (Ioi 0) :=
+    (contDiffOn_powerSubst α (n := ((k + 1 : ℕ) : WithTop ℕ∞))).differentiableOn_iteratedDerivWithin
+      (by exact_mod_cast Nat.lt_succ_self k) (isOpen_Ioi.uniqueDiffOn)
+  have hev : iteratedDerivWithin k (powerSubst α) (Ioi 0) =ᶠ[𝓝 x] iteratedDeriv k (powerSubst α) :=
+    Filter.eventually_of_mem (Ioi_mem_nhds hx) fun y hy => iteratedDerivWithin_of_isOpen isOpen_Ioi hy
+  have hdiff : DifferentiableAt ℝ (iteratedDeriv k (powerSubst α)) x :=
+    ((hdiffW x hx).differentiableAt (Ioi_mem_nhds hx)).congr_of_eventuallyEq hev.symm
+  rw [iteratedDeriv_succ]
+  exact hdiff.hasDerivAt
+
+/-! ## The certificate vector -/
+
+/-- `qCert` is exactly the integer vector `qCertList`: entry `i` for `i ≤ dCert`. -/
+theorem qCert_eq_list (i : ℕ) (hi : i < qCertList.length) :
+    qCert i = ((qCertList.get ⟨i, hi⟩ : ℤ) : ℝ) := by
+  simp [qCert, List.getElem?_eq_getElem hi]
+
+/-- `qCert` vanishes beyond the degree `dCert`. -/
+theorem qCert_eq_zero_of_lt {i : ℕ} (hi : dCert < i) : qCert i = 0 := by
+  have : qCertList.length ≤ i := by rw [qCertList_length]; omega
+  simp [qCert, List.getElem?_eq_none this]
+
+/-- The leading coefficient of the certificate polynomial is the integer stored last. -/
+theorem qCert_dCert :
+    qCert dCert = 89386577748940534964534109295424014405079853095379167075379166087125180 := by
+  rw [qCert_eq_list dCert (by rw [qCertList_length]; omega)]
+  norm_num [qCertList, dCert]
 
 end OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound

@@ -29,7 +29,8 @@ Main statements (all machine-checked):
 * `upperOnes_not_lower_growth`: for `p ≠ 2` no lower bound `c n^{|1/p-1/2|}` holds for the optimal
   constant of `U_n`; the exponent of the upper bound is not sharp for this matrix.
 
-The constants are far from optimal (for `p = 4` the bound is about `e^{29}`; numerically the best
+The constants are far from optimal (for `p = 4` the bound `κ_p/δ · e^{2/δ}` is about `e^{30.7}`, i.e.
+roughly `e^{31}`; numerically the best
 two-block circles give margins `≈ 0.10 n, 0.18 n, 0.45 n` for `p = 3, 4, 10`). Odd `n` is not
 treated here (the same argument with blocks of lengths `⌊n/2⌋, ⌈n/2⌉` applies); the exact
 asymptotic value of the optimal constant is not determined.

@@ -57,8 +57,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.AcyclicStarShaped.tri_two
 #print axioms OperatorTheoryNotes.AcyclicStarShaped.triple_sum
 
--- AnalyticBesovCalculus (55 declarations)
+-- AnalyticBesovCalculus (66 declarations)
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.Cplus
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.HilbertBesovGenerator
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.HilbertBesovGenerator.C_A_nonneg
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.HilbertBesovGenerator.bCalculus
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.HilbertBesovGenerator.bCalculus_diagonal_apply
@@ -74,11 +75,15 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.HilbertBesovGenerator.norm_bCalculus_dilation_uniform
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.HilbertBesovGenerator.norm_bCalculus_le
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.HilbertBesovGenerator.norm_bCalculus_uniform
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.MemBesov
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.MemBesov.bddCol
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.MemBesov.bddSup
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.MemBesov.diff
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.MemBesov.dilation
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.MemBesov.integ
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.MemBesov.mul
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.MemBesov_const
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.aestronglyMeasurable_colSup_Ioi
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.b0Seminorm
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.b0Seminorm_const
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.b0Seminorm_dilation
@@ -93,8 +98,11 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.colSup
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.colSup_const
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.colSup_dilation
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.colSup_eq_iSup_ratOrdinate
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.colSup_mul_le
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.colSup_nonneg
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.cplusDilation
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.deriv_dilation
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.diagMult
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.diag_memℓp
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.instNonemptyElemComplexCplus
@@ -105,12 +113,15 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.lpDiag_apply
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.lpDiag_norm_le
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.mem_Cplus_of_pos
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.mul_mem_Cplus
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.norm_continuousLinearMapOfBilin_le
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.norm_deriv_mul_le
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.norm_diagMult_le
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.norm_le_supNorm
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.ofInfiniteDimDiagonalLp
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.supNorm
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.supNorm_const
+#print axioms OperatorTheoryNotes.AnalyticBesovCalculus.supNorm_dilation
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.supNorm_mul_le
 #print axioms OperatorTheoryNotes.AnalyticBesovCalculus.supNorm_nonneg
 
@@ -302,16 +313,21 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.BanachMazurSimilarityReduction.sum_lpN_two_sq_signVec
 #print axioms OperatorTheoryNotes.BanachMazurSimilarityReduction.sum_signVec_mul
 
--- BernsteinExplicitRationalAlphaBound (22 declarations)
+-- BernsteinExplicitRationalAlphaBound (30 declarations)
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.HasLaplaceBernsteinRep
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.alpha0
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.contDiffAt_powerSubst
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.contDiffAt_powerSubst_cert
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.contDiffOn_powerSubst
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.dCert
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hankelFunctional
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hankelFunctional_eq_integral
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hankelFunctional_nonneg
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hasDerivAt_iteratedDeriv_powerSubst
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hasDerivAt_signedMoment
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.integrable_abs_pow_mul_exp
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.integrable_of_le_abs_pow_mul_exp
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.iteratedDeriv_powerSubst_eq_within
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.iteratedDeriv_succ_eq_moment
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.m0
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.m0_pos
@@ -324,6 +340,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCert
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCertList
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCertList_length
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCert_dCert
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCert_eq_list
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCert_eq_zero_of_lt
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.signedMoment
 
 -- BernsteinPhaseAndSectorialMean (11 declarations)
@@ -7140,10 +7159,17 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.TridiskHomogeneousVonNeumann.truncConv_eq_sum_le
 #print axioms OperatorTheoryNotes.TridiskHomogeneousVonNeumann.truncConv_hh
 
--- TridiskImprovedConstantAndBridge (18 declarations)
+-- TridiskImprovedConstantAndBridge (29 declarations)
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.aeval_eq_sum_of_isHomogeneous
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.cbc_succ
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.commEval_eq_triOp_of_isHomogeneous
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.continuous_triSum
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.eval_eq_triSum_of_isHomogeneous
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.homCoeff
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.homCoeff_eq_zero
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.isMultiplier_dlvp_ratio
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_commEval_le_improved_numeric_of_isHomogeneous
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_commEval_le_improved_of_isHomogeneous
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_le_closedPolydisk_of_openPolydisk
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_triOp_le_improved
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_triOp_le_improved_numeric
@@ -7154,11 +7180,15 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.sum_sq_cbc_four
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.sup_openPolydisk_le_iff_closedPolydisk
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.sup_openTridisk_le_iff_closedTridisk
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.triExp
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.triExp_apply
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.tridiskConstantImproved
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.tridiskConstantImproved_eq
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.tridiskConstantImproved_lt
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.tridiskConstantImproved_lt_25_div_2
 #print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.tridiskConstantImproved_lt_tridiskConstant
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.vonNeumannConstantHilbert_eq_iSup_openPolydisk
+#print axioms OperatorTheoryNotes.TridiskImprovedConstantAndBridge.vonNeumannRatiosHilbert_eq_openPolydisk
 
 -- TridiskInhomogeneousBesovAndFoguel (74 declarations)
 #print axioms OperatorTheoryNotes.TridiskInhomogeneousBesovAndFoguel.IsBlockContraction

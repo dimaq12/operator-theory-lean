@@ -45,8 +45,10 @@ Main statements (all machine-checked):
 Scope. The hub condition is essential for the argument: a matrix with both an off-diagonal row
 and column entry outside a common hub (for instance the full `2 × 2` matrix of
 arXiv:2606.22693, Proposition 2.10, on `ℓ_3^2`) produces two-parameter slices that are not
-teardrops. Star-shapedness of `W(T)` for general operators on `ℓ_p^n`, `n ≥ 2`, `p ≠ 2`, and on
-`ℓ_p`, remains open.
+teardrops. That matrix is nevertheless covered by the general `2 × 2` theorem: `W(T)` is
+star-shaped for every `T` on `ℓ_p^2`, `1 < p < ∞`
+(`LpSpatialNumericalRange.spatialRange_star_shaped`, proved by a different argument). Star-shapedness
+of `W(T)` for general operators on `ℓ_p^n`, `n ≥ 3`, `p ≠ 2`, and on `ℓ_p`, remains open.
 -/
 
 open Real Complex Set

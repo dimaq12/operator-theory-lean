@@ -41,7 +41,10 @@ Main statements (all machine-checked):
   `cyclicShift_crouzeix_upper` (Proposition 4.17, upper half):
   `‖f(U_{n,p})‖ ≤ n^{α_p} sup_{W(U_{n,p})} |f|`.
 
-The algebra numerical range `V(T)` and the constant `C^V_{n,p}` are not formalized. The question
+The algebra numerical range `V(T)` is not used in this file. It is defined in
+`BoundarySemisimplicityAndAlgebraRange` (`algebraNumericalRange`, for operators on a Banach space),
+and finiteness of `C^V_{n,p}` for every fixed `n` (Kania's theorem) is formalized in
+`LpAlgebraRangeAllDimComplete` (`crouzeix_algebraRange_lp_finite_all_dim`). The question
 of Müller and Tomilov (Question 4.18) whether `C^V_{n,p} ≤ C_p n^{α_p}`, or
 `C^W_{n,p} ≤ C'_p n^{α_p}`, for all `n` remains open. Finiteness of `C^W_{n,p}` for every fixed `n`
 was proved later in `LpSpatialRangeAllDimComplete` (`crouzeix_spatialRange_lp_finite_all_dim`);

@@ -51,7 +51,12 @@ Scope (NUMERICAL, computed outside this library, not proved here):
   same happens for the matrix of arXiv:2606.22693, Proposition 2.10, on `ℓ_3^2` at both diagonal
   entries, and for bidirected tridiagonal `4 × 4` matrices at an end vertex;
 * acyclic support that is not a forest (e.g. full upper triangular `3 × 3`) can have non-convex
-  `W(T)`; nevertheless no failure of star-shapedness about interior diagonal entries was found.
+  `W(T)`, and it can also destroy the star-centre at the middle diagonal entry: the
+  `3 × 3` transitive tournament recorded in the scope note of `AcyclicStarShaped` (on `ℓ_10^3`)
+  has `W(T)` not star-shaped about its middle entry `0`. That example is numerical as well; what
+  `AcyclicStarShaped` proves is the reduction of every such failure to a `3 × 3` upper triangular
+  compression (`exists_upperTriangular_compression`) and the positive cut-vertex theorem
+  (`starConvex_spatialRangeN_of_cut`).
 Whether `W(T)` is always star-shaped on `ℓ_p^n`, `p ≠ 2`, remains open.
 -/
 
