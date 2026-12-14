@@ -36,7 +36,7 @@ This is the provable core of the question; the `1/x` integral really diverges.
 
 Remark: the BGT theorem `M(B₀) = B` (so there is *no* strict lower
 separation `B ⊊ M(B₀)`) needs the `B`-space Fatou lemma and is **not** formalized
-here; see the `-- TODO` at the end.  Only `M(B₀) ⊊ H^∞` is established.
+here; see the note at the end.  Only `M(B₀) ⊊ H^∞` is established.
 -/
 
 namespace OperatorTheoryNotes.MultB0
@@ -125,15 +125,10 @@ theorem exp_neg_inv_mem_Hinfty {z : ℂ} (hz : 0 < z.re) :
         apply Real.exp_le_exp.mpr; linarith
     _ = 1 := Real.exp_zero
 
-/- TODO (open / hard part, honestly left unformalized): the full BGT theorem
+/- Not formalized: the full BGT theorem
 `M(B₀) = B` (equivalently, there is NO strict separation `B ⊊ M(B₀)`) via the
 `B`-space Fatou lemma applied to `n·rₙ`, `rₙ(z)=(n+z)⁻¹`, with `‖n rₙ‖_{B₀}=1`.
 Formalizing it requires the `B`/`B₀` function spaces themselves, which are not
 available in Mathlib. Only `M(B₀) ⊊ H^∞` is established above. -/
 
 end OperatorTheoryNotes.MultB0
-
--- Axiom audit (in-file trio): standard axioms only, 0 sorry, 0 custom axioms.
-#print axioms OperatorTheoryNotes.MultB0.ridgeModulus_ge
-#print axioms OperatorTheoryNotes.MultB0.ridge_lower_integral_atTop
-#print axioms OperatorTheoryNotes.MultB0.exp_neg_inv_mem_Hinfty

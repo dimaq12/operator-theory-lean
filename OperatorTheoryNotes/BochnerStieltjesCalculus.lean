@@ -207,9 +207,9 @@ multiplication); no product-measure Fubini is required.
 Off the diagonal `μ₁ ≠ μ₂` the inner integrand `R_{μ₁} R_{μ₂}` is the partial fraction
 `(μ₂ − μ₁)⁻¹ • (R_{μ₁} − R_{μ₂})` of `resolvent_mul_of_ne`, the Stieltjes product mechanism of
 arXiv:2210.03474.
--- TODO: the single-product-measure form `∫_{(0,∞)²} R_{μ₁} R_{μ₂} d(ν₁ ⊗ ν₂)` via `integral_prod`
--- plus the explicit diagonal term requires the product-measure Bochner–Fubini layer and is left
--- as an honest follow-up (the iterated form proved here is equal to it when Fubini applies). -/
+Not formalized: the single-product-measure form `∫_{(0,∞)²} R_{μ₁} R_{μ₂} d(ν₁ ⊗ ν₂)` (via
+`integral_prod`, with the explicit diagonal term), which needs a product-measure Bochner–Fubini
+layer; the iterated form proved here equals it whenever Fubini applies. -/
 public theorem stieltjesBochner_mul {ν₁ ν₂ : Measure ℝ}
     (hν₁ : IntegrableOn (fun μ : ℝ => 1 / μ) (Set.Ioi 0) ν₁)
     (hν₂ : IntegrableOn (fun μ : ℝ => 1 / μ) (Set.Ioi 0) ν₂) :
@@ -233,12 +233,3 @@ public theorem stieltjesBochner_mul {ν₁ ν₂ : Measure ℝ}
   exact integral_congr_ae (ae_of_all _ step2)
 
 end OperatorTheoryNotes
-
-#print axioms OperatorTheoryNotes.continuousOn_resolventFun
-#print axioms OperatorTheoryNotes.aestronglyMeasurable_resolventFun
-#print axioms OperatorTheoryNotes.integrableOn_resolventFun
-#print axioms OperatorTheoryNotes.norm_stieltjesBochner_le
-#print axioms OperatorTheoryNotes.resolventFun_operator_comm
-#print axioms OperatorTheoryNotes.operator_comm_stieltjesBochner
-#print axioms OperatorTheoryNotes.stieltjesBochner_dirac_eq_stieltjesSum
-#print axioms OperatorTheoryNotes.stieltjesBochner_mul

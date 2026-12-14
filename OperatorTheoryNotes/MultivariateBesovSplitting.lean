@@ -217,22 +217,4 @@ boundary mode `lam = 0` equals `|c|` for *every* `t`: no decay is possible. -/
 theorem kt_necessity (c t : ℝ) :
     |Real.exp (-(t * 0)) * c| = |c| := by simp
 
-/-! ## Axiom audit — `#print axioms` per theorem (trio = propext/Classical.choice/Quot.sound) -/
-
--- Part 1 (splitting telescope)
-#print axioms norm_listProd_le_one
-#print axioms norm_listProd_sub
-#print axioms norm_pow_sub_pow_le
-#print axioms norm_adi_splitting_le
--- Part 2 (B^d multiplicativity & (log n)^d barrier)
-#print axioms besov_tensor_multiplicative
-#print axioms besov_tensor_bounded
-#print axioms besov_cayley_barrier_tendsto
--- Part 3 (Katznelson–Tzafriri)
-#print axioms kt_gap_pointwise
-#print axioms kt_gap_decay
-#print axioms kt_nogap_opt
-#print axioms kt_nogap_rate
-#print axioms kt_necessity
-
 end OperatorTheoryNotes

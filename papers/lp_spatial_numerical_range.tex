@@ -106,7 +106,7 @@ Whether $W(T)$ is star-shaped for every $T\in\cL(\ell_p^n)$ when $n\ge3$ and $p\
 Let $1<p<\infty$ and $T\in\cL(\ell_p^n)$.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item If $T_{ji_0}=0$ for all $j\ne i_0$, or $T_{i_0k}=0$ for all $k\ne i_0$, then $W(T)$ is star-shaped with respect to $T_{i_0i_0}$.
-\item If the undirected support graph of $T$ is a forest and no edge carries both $T_{jk}$ and $T_{kj}$, then $W(T)$ is convex.
+\item If the undirected support graph of $T$ is a forest and no edge carries both $T_{jk}$ and $T_{kj}$ (equivalently, the support admits a rooted forest orientation as described after Theorem~\ref{thm:forest}), then $W(T)$ is convex.
 \item If $T=d_0I+H$, where $H$ has no entries inside the two classes of a partition of the index set, then $W(T)$ is star-shaped with respect to $d_0$.
 \item If every arc of the support digraph meeting both $A$ and $D$ passes through $i$, in the sense of Theorem~\ref{thm:cut}, then $W(T)$ is star-shaped with respect to $T_{ii}$.
 \end{enumerate}
@@ -114,22 +114,23 @@ Let $1<p<\infty$ and $T\in\cL(\ell_p^n)$.
 
 In particular, item~(ii) shows that oriented forests allow simultaneous phase alignment of all off-diagonal terms in the spatial pairing, extending the $2\times2$ triangular convexity theorem of Mandal, Bhanja, Bag and Paul \cite[Corollary~2.6.1]{Mandal2022numerical} to bidiagonal matrices, one-directional row or column hubs, and general oriented trees of any size.
 
-The second part of the paper turns to finite-dimensional Crouzeix-type inequalities on $\ell_p^n$. For a compact set $E\subset\C$ and a polynomial $f$, put $\|f\|_E=\sup_{z\in E}|f(z)|$. Following \cite[Section~4.6]{MullerTomilov2026lp}, we consider the spatial and algebraic spectral constants
+The second part of the paper turns to finite-dimensional Crouzeix-type inequalities on $\ell_p^n$. For a compact set $E\subset\C$ and a polynomial $f$, put $\|f\|_E=\sup_{z\in E}|f(z)|$. Following \cite[Section~4.6]{MullerTomilov2026lp}, we consider, for an individual operator $T\in\cL(\ell_p^n)$, the spatial and algebraic spectral constants
+\begin{equation}\label{eq:CT}
+\begin{aligned}
+\CW(T)&=\inf\bigl\{C\ge0:\ \|f(T)\|_{p\to p}\le C\,\|f\|_{W(T)}\ \text{for every polynomial }f\bigr\},\\
+\CV(T)&=\inf\bigl\{C\ge0:\ \|f(T)\|_{p\to p}\le C\,\|f\|_{V(T)}\ \text{for every polynomial }f\bigr\},
+\end{aligned}
+\end{equation}
+with $\inf\emptyset=\infty$, together with the dimensional constants
 \[
-\CW_{n,p}=\sup_{T\in\cL(\ell_p^n)}\sup_{f\ne0}\frac{\|f(T)\|}{\|f\|_{W(T)}},\qquad
-\CV_{n,p}=\sup_{T\in\cL(\ell_p^n)}\sup_{f\ne0}\frac{\|f(T)\|}{\|f\|_{V(T)}},
-\]
-where $V(T)=V(T,\cL(\ell_p^n))$ denotes the algebraic numerical range in $\cL(\ell_p^n)$. Because the bilateral shift on $\ell_p(\mathbb Z)$ ($p\ne2$) is not polynomially bounded, no dimension-free Crouzeix inequality can hold on $\ell_p$ \cite[Proposition~4.15]{MullerTomilov2026lp} (compare \cite[Theorem~6.1]{Blazhko2025algebraic}), so $\CV_{n,p}$ and $\CW_{n,p}$ necessarily diverge as $n\to\infty$ when $p\ne2$. Since $W(T)\subset V(T)$, one always has $\CV_{n,p}\le\CW_{n,p}$. For fixed dimension $n$, finiteness of $\CV_{n,p}$ was recently proved by Kania \cite[Theorem~A]{Kania2026spectral} for every unital submultiplicative norm on a matrix algebra, answering a question posed in \cite{Blazhko2025algebraic}. Because $W(T)$ need not be convex when $p\ne2$, the supremum $\|f\|_{W(T)}$ can be strictly smaller than $\|f\|_{\conv W(T)}$, and hence strictly smaller than $\|f\|_{V(T)}$, so finiteness of $\CW_{n,p}$ cannot be deduced from Kania's theorem. Using a compactness and degree-induction scheme in which convex-hull arguments near a coalescing eigenvalue are replaced by small closed curves in $W(T)$ winding around that eigenvalue, we prove that $\CW_{n,p}$ is nonetheless finite.
+\CW_{n,p}=\sup_{T\in\cL(\ell_p^n)}\CW(T),\qquad\CV_{n,p}=\sup_{T\in\cL(\ell_p^n)}\CV(T).
+\] Here $V(T)=V(T,\cL(\ell_p^n))$ denotes the algebraic numerical range in $\cL(\ell_p^n)$. This matches the formulation of \cite[Section~4.6]{MullerTomilov2026lp} in terms of admissible constants in Crouzeix-type estimates; in contrast with a supremum of quotients $\|f(T)\|/\|f\|_{W(T)}$ over $f\ne0$, it involves no division by $\|f\|_{W(T)}$, which vanishes for nonzero $f$ when $W(T)$ is finite (for instance, $\CW(cI)=1$ although $f(z)=z-c$ vanishes on $W(cI)=\{c\}$). Because the bilateral shift on $\ell_p(\mathbb Z)$ ($p\ne2$) is not polynomially bounded, no dimension-free Crouzeix inequality can hold on $\ell_p$ \cite[Proposition~4.15]{MullerTomilov2026lp} (compare \cite[Theorem~6.1]{Blazhko2025algebraic}), so $\CV_{n,p}$ and $\CW_{n,p}$ necessarily diverge as $n\to\infty$ when $p\ne2$. Since $W(T)\subset V(T)$, one always has $\CV_{n,p}\le\CW_{n,p}$. For fixed dimension $n$, finiteness of $\CV_{n,p}$ was recently proved by Kania \cite[Theorem~A]{Kania2026spectral} for every unital submultiplicative norm on a matrix algebra, answering a question posed in \cite{Blazhko2025algebraic}. Because $W(T)$ need not be convex when $p\ne2$, the supremum $\|f\|_{W(T)}$ can be strictly smaller than $\|f\|_{\conv W(T)}$, and hence strictly smaller than $\|f\|_{V(T)}$, so finiteness of $\CW_{n,p}$ cannot be deduced from Kania's theorem. Using a compactness and degree-induction scheme in which convex-hull arguments near a coalescing eigenvalue are replaced by small closed curves in $W(T)$ winding around that eigenvalue, we prove that $\CW_{n,p}$ is nonetheless finite.
 
 \begin{theoremC}[Theorem~\ref{thm:finite}]
 For every $n\in\N$ and $1<p<\infty$ the constant $\CW_{n,p}$ is finite.
 \end{theoremC}
 
-As with the contradiction argument in \cite{Kania2026spectral}, Theorem~C is qualitative and yields no explicit dependence on $n$ or $p$. This brings us to the quantitative growth problem formulated by M\"uller and Tomilov. Put $\alpha_p=|1/p-1/2|$ and, for an individual operator $T\in\cL(\ell_p^n)$, write
-\[
-\CW(T)=\sup_{f\ne0}\frac{\|f(T)\|}{\|f\|_{W(T)}}.
-\]
-Testing the truncated shift $S_n$ on flat unimodular vectors and Rudin--Shapiro polynomials, M\"uller and Tomilov proved the two-sided estimate $c\,n^{\alpha_p}\le\CW(S_n)\le e\,n^{\alpha_p}$ \cite[Proposition~4.16]{MullerTomilov2026lp} and asked in \cite[Question~4.18]{MullerTomilov2026lp} whether there exists a constant $C'_p>0$ such that $\CW_{n,p}\le C'_pn^{\alpha_p}$ for all $n\in\N$. While Question~4.18 in full generality remains open, our fourth main theorem determines the behaviour of $\CW(T)$ across four structured families of matrices.
+As with the contradiction argument in \cite{Kania2026spectral}, Theorem~C is qualitative and yields no explicit dependence on $n$ or $p$. This brings us to the quantitative growth problem formulated by M\"uller and Tomilov. Put $\alpha_p=|1/p-1/2|$ and recall the individual constant $\CW(T)$ from \eqref{eq:CT}. Testing the truncated shift $S_n$ on flat unimodular vectors and Rudin--Shapiro polynomials, M\"uller and Tomilov proved the two-sided estimate $c\,n^{\alpha_p}\le\CW(S_n)\le e\,n^{\alpha_p}$ \cite[Proposition~4.16]{MullerTomilov2026lp} and asked in \cite[Question~4.18]{MullerTomilov2026lp} whether there exists a constant $C'_p>0$ such that $\CW_{n,p}\le C'_pn^{\alpha_p}$ for all $n\in\N$. While Question~4.18 in full generality remains open, our fourth main theorem determines the behaviour of $\CW(T)$ across four structured families of matrices.
 
 \begin{theoremD}[Theorems~\ref{thm:wshift}, \ref{thm:trunc-upper}, \ref{thm:trunc-lower}, \ref{thm:bidiag}, \ref{thm:upperones}]
 Let $1<p<\infty$.
@@ -140,7 +141,7 @@ Let $1<p<\infty$.
 \CW(S_n)\le\Bigl(\cos\frac{\pi}{n+1}\Bigr)^{-(n-1)}n^{\alpha_p}=(1+O(n^{-1}))\,n^{\alpha_p};
 \]
 and, combined with Kahane's ultraflat polynomials, $n^{-\alpha_p}\CW(S_n)\to1$ as $n\to\infty$.
-\item For $T=\diag(d)+S_w$ with $w\ge0$ and $n\max_{i,l}|d_i-d_l|$ bounded by the largest window mean of the weights, $\CW(T)\le e^2(1+\sqrt2)\,n^{\alpha_p}$.
+\item For $n\ge2$ and $T=\diag(d)+S_w$ with $w\ge0$ and $n\max_{i,l}|d_i-d_l|$ bounded by the largest mean of the weights over a window of positive length, $\CW(T)\le e^2(1+\sqrt2)\,n^{\alpha_p}$.
 \item If $p\ne2$, the strictly upper triangular all-ones matrix $U_n$ satisfies $\sup_{n\ge1}\CW(U_n)<\infty$.
 \end{enumerate}
 \end{theoremD}
@@ -186,7 +187,7 @@ For (a), H\"older's inequality yields $|\ip{Tx}{J(x)}|\le\|Tx\|_p\|J(x)\|_q\le\|
 \[
 \ip{UTU^*(Ux)}{J(Ux)}=\ip{UTx}{UJ(x)}=\ip{Tx}{J(x)}.
 \]
-Since $f(UTU^*)=Uf(T)U^*$ and $\|Uf(T)U^*\|_{p\to p}=\|f(T)\|_{p\to p}$ for every polynomial $f$, equality of the Crouzeix constants follows. To check (d), note that on the support of each $u_j$ we have $x=v_ju_j$ and $J(x)=J(v_j)J(u_j)$ with $J(v_j)=\overline{v_j}|v_j|^{p-2}$, while disjointness of the supports ensures $\sum_l|x_l|^p=\sum_k|v_k|^p$. Expanding \eqref{eq:pairing} therefore yields
+Since $f(UTU^*)=Uf(T)U^*$ and $\|Uf(T)U^*\|_{p\to p}=\|f(T)\|_{p\to p}$ for every polynomial $f$, equality of the Crouzeix constants follows. To check (d), note that on the support of each $u_j$ we have $x=v_ju_j$ and $J(x)=J(v_j)J(u_j)$ with $J(v_j)=v_j|v_j|^{p-2}$, while disjointness of the supports ensures $\sum_l|x_l|^p=\sum_k|v_k|^p$. Expanding \eqref{eq:pairing} therefore yields
 \[
 \ip{Tx}{J(x)}=\sum_{j,k}v_k\,\overline{v_j}|v_j|^{p-2}\ip{Tu_k}{J(u_j)}=\ip{Sv}{J(v)}.\qedhere
 \]
@@ -363,7 +364,7 @@ For $T_1\in\cL(\ell_p^{n_1})$ and $T_2\in\cL(\ell_p^{n_2})$, write $T_1\oplus T_
 
 \begin{proposition}\label{prop:blocks}
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item For any $T_1\in\cL(\ell_p^{n_1})$ and $T_2\in\cL(\ell_p^{n_2})$, $W(T_1\oplus T_2)$ is the convex join of $W(T_1)$ and $W(T_2)$.
+\item For any $n_1,n_2\ge1$, $T_1\in\cL(\ell_p^{n_1})$ and $T_2\in\cL(\ell_p^{n_2})$, $W(T_1\oplus T_2)$ is the convex join of $W(T_1)$ and $W(T_2)$.
 \item If $K_1\subset\C$ is star-shaped with respect to $z_1\in K_1$ and $K_2\subset\C$ is star-shaped with respect to $z_2\in K_2$, then every point of the segment $[z_1,z_2]$ is a star-centre of the convex join of $K_1$ and $K_2$.
 \item If $T\in\cL(\ell_p^n)$ is, up to a permutation of the standard basis, an $\ell_p$-direct sum of $1\times1$ and $2\times2$ blocks, then $W(T)$ is star-shaped with respect to one of its points.
 \end{enumerate}
@@ -450,6 +451,8 @@ To prove (b), fix $t\in\Delta$ and $\omega\in\T$, and choose $u_0,\dots,u_{n-1}\
 For (c), we may assign phases independently on each tree component of the support forest. Fix a root $r$ of a tree component and put $u_r=1$. Proceeding outward from the root along the unique path to each vertex, suppose $u_j$ has been defined at the parent $j$ of $k$: if $T_{jk}\ne0$ (so $T_{kj}=0$ by hypothesis), set $u_k=u_j\,\omega\,\overline{T_{jk}}/|T_{jk}|$; if $T_{kj}\ne0$, set $u_k=u_j\,\overline\omega\,T_{kj}/|T_{kj}|$; and if both vanish, set $u_k=u_j$. This recursive definition satisfies $T_{jk}u_k\overline{u_j}=|T_{jk}|\omega$ across every edge of the forest, so $T$ is phase-alignable and (b) applies.
 \end{proof}
 
+In the formalisation, the forest hypothesis of Theorem~\ref{thm:forest}(c) is supplied as a rooted forest orientation $(\mathrm{parent},\mathrm{depth})$: a map $\mathrm{parent}$ of the index set into itself and a function $\mathrm{depth}$ with values in $\{0,1,2,\dots\}$ such that $\mathrm{depth}(\mathrm{parent}(k))+1=\mathrm{depth}(k)$ whenever $\mathrm{depth}(k)\ne0$, and such that every nonzero off-diagonal entry $T_{jk}$ satisfies $T_{kj}=0$ and lies on an edge joining a non-root vertex to its parent, that is, $j=\mathrm{parent}(k)$ with $\mathrm{depth}(k)\ne0$, or $k=\mathrm{parent}(j)$ with $\mathrm{depth}(j)\ne0$. Every forest admits such an orientation: choose a root in each component and let $\mathrm{depth}$ be the graph distance to it.
+
 When $n=2$ and $T$ is upper or lower triangular, Theorem~\ref{thm:forest}(c) recovers the convexity theorem of Mandal, Bhanja, Bag and Paul \cite[Corollary~2.6.1]{Mandal2022numerical}. In higher dimensions it covers bidiagonal matrices, tridiagonal matrices with at most one nonzero entry in each off-diagonal pair $\{T_{k,k+1},T_{k+1,k}\}$, and row or column hubs and arrowhead matrices with one-directional spokes; for all such operators every point of $W(T)$, and in particular every diagonal entry, serves as a star-centre.
 
 \subsection{Bipartite operators}
@@ -458,7 +461,7 @@ Bidirectional edges destroy phase-alignability, as Example~\ref{ex:mt-matrix} al
 Specifically, given a partition $\{0,\dots,n-1\}=I_0\sqcup I_1$, we call a matrix $H\in\cL(\ell_p^n)$ \emph{bipartite} if $H_{jk}=0$ whenever $j$ and $k$ belong to the same class; for instance, every tridiagonal matrix with zero diagonal is bipartite with respect to the even--odd index partition.
 
 \begin{theorem}\label{thm:bipartite}
-If $H\in\cL(\ell_p^n)$ is bipartite and $d_0\in\C$, then $W(d_0I+H)$ is star-shaped with respect to $d_0$, and $d_0\in W(d_0I+H)$. In particular, $W(T)$ is star-shaped with respect to $d_0$ for every tridiagonal matrix $T\in\cL(\ell_p^n)$ with constant diagonal $d_0$.
+Let $n\ge1$. If $H\in\cL(\ell_p^n)$ is bipartite and $d_0\in\C$, then $W(d_0I+H)$ is star-shaped with respect to $d_0$, and $d_0\in W(d_0I+H)$. In particular, $W(T)$ is star-shaped with respect to $d_0$ for every tridiagonal matrix $T\in\cL(\ell_p^n)$ with constant diagonal $d_0$.
 \end{theorem}
 
 \begin{proof}
@@ -533,7 +536,7 @@ Fix $z\in\C$ with $|z-\mu|\le t/4$. The straight-line homotopy $\gamma_s(\theta)
 In the Lean formalisation, Lemma~\ref{lem:loop} is proved without appealing to general winding-number machinery: one approximates $\gamma$ by an inscribed polygon, integrates $(h(w)^N-h(z)^N)/(w-z)$ explicitly along each edge using the principal logarithm, and lets $N\to\infty$ after taking $N$-th roots.
 
 \begin{lemma}\label{lem:taylor}
-Let $A$ be a bounded operator on a normed space with $\|A\|\le2$, let $0<\rho\le1$, and suppose that $A^d=\sum_{i<d}b_iA^i$ with $\sum_{i<d}|b_i|\rho^{i-d}\le1$. Then $\|A^j\|\le(2/\rho)^d\rho^j$ for every integer $j\ge0$.
+Let $A$ be a bounded operator on a normed space with $\|A\|\le2$, let $d\ge1$ and $0<\rho\le1$, and suppose that $A^d=\sum_{i<d}b_iA^i$ with $\sum_{i<d}|b_i|\rho^{i-d}\le1$. Then $\|A^j\|\le(2/\rho)^d\rho^j$ for every integer $j\ge0$.
 \end{lemma}
 
 \begin{proof}
@@ -717,18 +720,18 @@ whereas $\|f_n\|_{V_{n,p}(S_n)}\le\|f_n\|_{\overline\D}\le(1+\e_n)\sqrt n$ becau
 In particular, both the lower constant $c$ and the upper constant $e$ in \cite[Proposition~4.16]{MullerTomilov2026lp} can be taken asymptotically equal to $1$.
 
 \subsection{Bidiagonal matrices}
-We next extend the weighted-shift bound to upper bidiagonal operators $T=\diag(d)+S_w$, where $d=(d_0,\dots,d_{n-1})\in\C^n$ and $w_j\ge0$, provided the oscillation of the diagonal entries does not exceed $1/n$ times the maximal window mean $R=\max_{j,k}\rho_{j,k}$ of the superdiagonal weights. Geometrically, modulating the flat window vector of Lemma~\ref{lem:window}(a) inscribes a circle $|z-c|=R$ in $W(T)$ centred at a convex combination $c$ of the diagonal entries, while running the diagonal similarity of Theorem~\ref{thm:wshift} at the slightly smaller threshold $R'=R(1-1/n)$ pays an extra factor of $e$ in condition number in exchange for a radial margin $R-R'=R/n$ wide enough to absorb the diagonal spread inside $W_2(\Delta^{-1}T\Delta)$.
+We next extend the weighted-shift bound to lower bidiagonal operators $T=\diag(d)+S_w$ (recall that $S_we_j=w_je_{j+1}$, so the weights occupy the subdiagonal), where $n\ge2$, $d=(d_0,\dots,d_{n-1})\in\C^n$ and $w_j\ge0$, provided the oscillation of the diagonal entries does not exceed $1/n$ times the maximal window mean $R=\max_{j,k}\rho_{j,k}$ of the subdiagonal weights, taken over windows of positive length $k\ge1$. Geometrically, modulating the flat window vector of Lemma~\ref{lem:window}(a) inscribes a circle $|z-c|=R$ in $W(T)$ centred at a convex combination $c$ of the diagonal entries, while running the diagonal similarity of Theorem~\ref{thm:wshift} at the slightly smaller threshold $R'=R(1-1/n)$ pays an extra factor of $e$ in condition number in exchange for a radial margin $R-R'=R/n$ wide enough to absorb the diagonal spread inside $W_2(\Delta^{-1}T\Delta)$.
 
 \begin{theorem}\label{thm:bidiag}
-Let $T=\diag(d)+S_w\in\cL(\ell_p^n)$ with $w_j\ge0$. Suppose $\delta\ge0$ satisfies $|d_i-d_l|\le\delta$ for all $i,l$, and that $n\delta\le\rho_{j,k}$ for at least one window. Then
+Let $n\ge2$ and $T=\diag(d)+S_w\in\cL(\ell_p^n)$ with $w_j\ge0$. Suppose $\delta\ge0$ satisfies $|d_i-d_l|\le\delta$ for all $i,l$, and that $n\delta\le\rho_{j,k}$ for at least one window $j,\dots,j+k$ with $k\ge1$ and $j+k\le n-1$. Then
 \[
 \|f(T)\|_{p\to p}\le e^2(1+\sqrt2)\,n^{\alpha_p}\,\|f\|_{W(T)}\qquad\text{for every polynomial }f.
 \]
-Conversely, for fixed $n\ge1$, every constant admissible for all such bidiagonal matrices $T$ is at least $n^{\alpha_p}/2$.
+Conversely, for fixed $n\ge2$, every constant admissible for all such bidiagonal matrices $T$ is at least $n^{\alpha_p}/2$.
 \end{theorem}
 
 \begin{proof}
-The lower bound is immediate from Proposition~\ref{prop:lower-half} by setting $d=0$ and $w\equiv1$. For the upper bound we may assume $n\ge2$ and set $R=\max_{j,k}\rho_{j,k}\ge n\delta$. If $R=0$, then $S_w=0$ and $\delta=0$, so $T=d_0I$ and $\|f(T)\|_{p\to p}=|f(d_0)|\le\|f\|_{W(T)}$. Assume henceforth that $R>0$.
+The lower bound is immediate from Proposition~\ref{prop:lower-half} by setting $d=0$ and $w\equiv1$, which is admissible with $\delta=0$ and the window $j=0$, $k=1$ (here $n\ge2$ is used); the resulting matrix is the truncated shift $S_n$. For the upper bound set $R=\max_{j,k}\rho_{j,k}\ge n\delta$. If $R=0$, then $S_w=0$ and $\delta=0$, so $T=d_0I$ and $\|f(T)\|_{p\to p}=|f(d_0)|\le\|f\|_{W(T)}$. Assume henceforth that $R>0$.
 
 First, given any unit vector $x\in\ell_p^n$ and $u\in\T$, let $x^u$ be the modulated unit vector with coordinates $x^u_m=u^mx_m$. A direct check with \eqref{eq:pairing} shows that
 \[
@@ -828,7 +831,7 @@ We stress once more that finiteness of $\Lambda(p)$ is \cite[Question~4.18]{Mull
 \section{Formalised statements}\label{app:lean}
 
 \begingroup\sloppy
-Every Lean declaration listed below resides in the namespace \lean{OperatorTheoryNotes}, with its first dotted component indicating the enclosing Lean module. Depending on context, the formalised statements represent $W(T)$ either through the coordinate pairing \eqref{eq:pairing}, using \lean{spatialRangeN}, \lean{spatialRange} and \lean{lpSpatialRange}, or in Lumer's Banach-space formulation, using \lean{lumerNumericalRange} and \lean{spatialNumericalRange}, and express the Crouzeix bound \eqref{eq:WK} either directly in terms of operator norms or in the equivalent $p$-th power form \lean{HasWBoundFor} (whose equivalence with the operator-norm inequality is recorded as \lean{TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm}).
+Every Lean declaration listed below resides in the namespace \lean{OperatorTheoryNotes}, with its first dotted component indicating the enclosing Lean module. Depending on context, the formalised statements represent $W(T)$ either through the coordinate pairing \eqref{eq:pairing}, using \lean{LpSpatialNumericalRange.spatialRangeN}, \lean{LpSpatialNumericalRange.spatialRange} and \lean{BipartiteAndTridiagonalStarShaped.lpSpatialRange}, or in Lumer's Banach-space formulation, using \lean{LpSpatialNumericalRange.lumerNumericalRange} and \lean{BoundarySemisimplicityAndAlgebraRange.spatialNumericalRange}, and express the Crouzeix bound \eqref{eq:WK} either directly in terms of operator norms or in the equivalent $p$-th power form \lean{LpCrouzeixAndHermitianRigidity.HasWBoundFor} (whose equivalence with the operator-norm inequality is recorded as \lean{TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm}). Thus $\CW(T)$ in \eqref{eq:CT} is the infimum of the constants $K$ for which \lean{LpCrouzeixAndHermitianRigidity.HasWBoundFor}~$p$~$T$~$K$ holds. In Theorem~\ref{thm:forest}(c), the formal statement \lean{TreeGraphStarShaped.convex_spatialRangeN_of_forest} takes the rooted forest orientation $(\mathrm{parent},\mathrm{depth})$ described after Theorem~\ref{thm:forest} as its input. For Lemma~\ref{lem:taylor}, the formal proof of Theorem~\ref{thm:finite} uses the following variant: if $d\ge1$, $\|A\|\le L\rho$ with $L\ge1$ and $\|A^d\|\le\rho^d$, then $\|A^j\|\le L^d\rho^j$ for all $j\ge0$; in the single-cluster case it is applied with $\|A_k^d\|\to0$, which follows from $(S_0-\mu)^d=0$ on $P_0E$.
 \par\endgroup
 
 {\footnotesize
@@ -853,20 +856,21 @@ Example~\ref{ex:mt-matrix} & \lean{LpSpatialNumericalRange.rStar_paper_example}\
 Proposition~\ref{prop:blocks} & \lean{LpSpatialNumericalRange.spatialRangeN_fromBlocks},\newline \lean{LpSpatialNumericalRange.lp_block_one_two_always_star_shaped}\\
 Lemma~\ref{lem:teardrop} & \lean{UnequalDiagonalStarShaped.convex_teardrop}\\
 Theorem~\ref{thm:source-sink} & \lean{TreeGraphStarShaped.starConvex_spatialRangeN_of_isSource},\newline \lean{TreeGraphStarShaped.starConvex_spatialRangeN_of_isSink}\\
-Theorem~\ref{thm:forest} & \lean{TreeGraphStarShaped.spatialRangeN_eq_diskHull},\newline \lean{TreeGraphStarShaped.convex_spatialRangeN_of_forest}\\
+Theorem~\ref{thm:forest} & \lean{TreeGraphStarShaped.spatialRangeN_eq_diskHull},\newline \lean{TreeGraphStarShaped.convex_spatialRangeN_of_forest} (forest given by $(\mathrm{parent},\mathrm{depth})$)\\
 Theorem~\ref{thm:bipartite} & \lean{BipartiteAndTridiagonalStarShaped.starConvex_of_isBipartite}\\
 Theorem~\ref{thm:cut} & \lean{AcyclicStarShaped.starConvex_spatialRangeN_of_cut}\\
 Infinite index sets & \lean{TreeGraphStarShaped.starConvex_lpSpatialRange_of_source},\newline \lean{TreeGraphStarShaped.starConvex_lpSpatialRange_of_sink},\newline \lean{BipartiteAndTridiagonalStarShaped.starConvex_lpSpatialRange}\\
 Theorem~\ref{thm:finite} & \lean{LpSpatialRangeAllDimComplete.crouzeix_spatialRange_lp_finite_all_dim}\\
 Lemma~\ref{lem:loop} & \lean{LpSpatialRangeAllDimComplete.norm_eval_le_of_near_circle}\\
+Lemma~\ref{lem:taylor} ($d\ge1$), variant & \lean{LpAlgebraRangeAllDimComplete.norm_pow_le_of_norm_pow_le},\newline \lean{LpAlgebraRangeAllDimComplete.norm_aeval_le_of_coeff_le}\\
 $\CV_{n,p}<\infty$ \cite{Kania2026spectral} & \lean{LpAlgebraRangeAllDimComplete.crouzeix_algebraRange_lp_finite_all_dim}\\
 Proposition~\ref{prop:lower-half} & \lean{LpCrouzeixAndHermitianRigidity.truncShift_crouzeix_ge_half_n_pow_alpha}\\
 Lemma~\ref{lem:window} & \lean{WeightedShiftUniformBound.sphere_windowMean_subset_spatialRangeN},\newline \lean{WeightedShiftUniformBound.windowProd_le_exp_mul_windowMean_pow}\\
 Theorem~\ref{thm:wshift} & \lean{ComplexShiftSharpEulerBound.complexWeightedShift_growth_two_sided_euler}\\
 Lemma~\ref{lem:sine-circle} & \lean{TruncatedShiftAsymptoticOne.sineValue_mul_mem_spatialRangeN},\newline \lean{TruncatedShiftAsymptoticOne.cos_le_sineValue}\\
-Theorem~\ref{thm:trunc-upper} & \lean{TruncatedShiftAsymptoticOne.truncShift_hasWBoundFor_cos},\newline \lean{TruncatedShiftAsymptoticOne.tendsto_cos_inv_pow_one}\\
+Theorem~\ref{thm:trunc-upper} & \lean{TruncatedShiftAsymptoticOne.truncShift_hasWBoundFor_cos},\newline \lean{TruncatedShiftAsymptoticOne.tendsto_cos_inv_pow_one},\newline \lean{TruncatedShiftAsymptoticOne.cos_inv_pow_le_explicit} (explicit bound, $n\ge4$)\\
 Theorem~\ref{thm:trunc-lower} & not formalised (uses \cite{LpKahane1980ultraflat})\\
-Theorem~\ref{thm:bidiag} & \lean{BidiagonalLpGrowth.bidiag_growth_two_sided}\\
+Theorem~\ref{thm:bidiag} & \lean{BidiagonalLpGrowth.bidiag_growth_two_sided_pos_window} ($n\ge2$, windows with $k\ge1$),\newline \lean{BidiagonalLpGrowth.bidiag_growth_two_sided} (also admits windows with $k=0$)\\
 Lemma~\ref{lem:circle-upper} & \lean{UpperOnesGrowthSharp.upperOnes_hasWBoundFor_of_blocks}\\
 Theorem~\ref{thm:upperones} & \lean{ComplexShiftAndUpperOnesComplete.upperOnes_hasWBoundFor_uniform},\newline \lean{UpperOnesGrowthSharp.upperOnes_not_lower_growth}\\
 Banach--Mazur & \lean{BanachMazurSimilarityReduction.card_rpow_le_mixed_condition}\\

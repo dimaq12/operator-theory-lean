@@ -247,8 +247,4 @@ public theorem backward_euler_global
   rw [NNReal.coe_div, NNReal.coe_natCast]
   field_simp
 
-#print axioms single_step_defect
-#print axioms backward_euler_telescope
-#print axioms backward_euler_global
-
 end OperatorTheoryNotes

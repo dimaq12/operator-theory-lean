@@ -160,16 +160,4 @@ theorem rankOne_projector_norm_ge_one
   nlinarith [hlow, hcs, hψn, hφn, hovn, hPnn,
     mul_le_mul_of_nonneg_left hcs hPnn]
 
-/-! ## Axiom audit — every theorem depends only on the standard trio
-`[propext, Classical.choice, Quot.sound]` (0 sorry, 0 custom axiom). -/
-
-#print axioms degenerate_det_reduction
-#print axioms free_degenerate_det_eq_one
-#print axioms free_degenerate_no_eigenvalue
-#print axioms norm_exp_neg_I_mul
-#print axioms im_eq_log_norm_exp_neg_I_mul
-#print axioms log_curve_im
-#print axioms rankOne_projector_norm_lower
-#print axioms rankOne_projector_norm_ge_one
-
 end OperatorTheoryNotes

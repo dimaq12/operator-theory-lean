@@ -150,10 +150,4 @@ numerically-isospectral gauge kernel in the local two-spectra linearization).
 -- (cf. Malamud, Funct. Anal. Appl. 33 (1999); Clark–Gesztesy, TAMS 354 (2002)).
 -/
 
-/-! ## Axiom audit (trio per headline theorem) -/
-
-#print axioms dirac_wronskian_lagrange_identity
-#print axioms borgMarchenko_boundary_form
-#print axioms bariKrein_p2_phase_transition
-
 end OperatorTheoryNotes

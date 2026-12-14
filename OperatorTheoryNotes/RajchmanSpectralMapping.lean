@@ -327,16 +327,3 @@ theorem multivariate_spectral_mapping {d : ℕ} (A : Fin d → 𝔸)
 end Multivariate
 
 end OperatorTheoryNotes
-
--- Axiom audit (expect the standard trio: propext, Classical.choice, Quot.sound)
-#print axioms OperatorTheoryNotes.character_value_mem_spectrum
-#print axioms OperatorTheoryNotes.wienerPitt_hidden_character_spectral_point
-#print axioms OperatorTheoryNotes.beurling_symbol_on_unit_circle
-#print axioms OperatorTheoryNotes.beurling_hidden_character_value
-#print axioms OperatorTheoryNotes.beurling_wiener_pitt_witness
-#print axioms OperatorTheoryNotes.Cbeurling_wpVec
-#print axioms OperatorTheoryNotes.mem_spectrum_of_hasEigenvector
-#print axioms OperatorTheoryNotes.beurling_wiener_pitt_operator_spectrum
-#print axioms OperatorTheoryNotes.beurling_wiener_pitt_operator_witness
-#print axioms OperatorTheoryNotes.jointCharSpectrum_coord_mem_spectrum
-#print axioms OperatorTheoryNotes.multivariate_spectral_mapping

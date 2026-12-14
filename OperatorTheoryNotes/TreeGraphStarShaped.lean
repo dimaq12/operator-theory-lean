@@ -45,7 +45,7 @@ Mechanism of Theorem A (as for hubs). Write a unit vector as `x = x_{i₀} e_{i�
 `d₀ |α|^p + α β^{p-1} B + β^p E`: in both cases a convex teardrop containing `d₀ = T i₀ i₀`,
 whatever `E` is.
 
-Scope (NUMERICAL, stand `g79_tree_graph_star_shaped_lp.py`, not proved here):
+Scope (NUMERICAL, computed outside this library, not proved here):
 * both orientations on one edge destroy the diagonal centres: for `T = [[-4, 2], [2, 6]]` on
   `ℓ_4^2` neither `-4` nor `6` is a star-centre (`W(T)` still appears star-shaped about `1`); the
   same happens for the matrix of arXiv:2606.22693, Proposition 2.10, on `ℓ_3^2` at both diagonal

@@ -33,7 +33,10 @@ Let `S_w e_j = w_j e_{j+1}` be the weighted shift with weights `w_j ≥ 0`
   `ℓ_p^n`, `1 ≤ p` (resp. `1 < p`).
 * `bidiag_growth_two_sided`: on the class of these bidiagonal matrices the constant
   `e² (1 + √2) n^{α_p}` is admissible and every admissible constant `K` satisfies
-  `n^{α_p} ≤ 2 K`.
+  `n^{α_p} ≤ 2 K`. Its window condition allows one-point windows `k = 0`.
+* `bidiag_growth_two_sided_pos_window`: the same two-sided statement for `n ≥ 2` on the
+  subclass with a window of positive length (`PosWindow`: `1 ≤ k`, `j + k < n`); the lower
+  bound is again witnessed by the truncated shift `S_n` (window `j = 0`, `k = 1`).
 * Corollaries: `bidiag_hasWBoundFor_const` (constant diagonal, all weights),
   `bidiag_hasWBoundFor_of_weight` (`2 n |d_i - d_l| ≤ w_j` for one weight `w_j`),
   `bidiag_hasWBoundFor_unit_weights` (unit weights, `|d_i - d_l| ≤ 1/(2n)`) and the concrete
@@ -468,6 +471,46 @@ theorem bidiag_growth_two_sided {p : ℝ} (hp : 1 < p) {n : ℕ} (hn : 1 ≤ n) 
     simp
   rw [hT] at h1
   exact truncShift_crouzeix_ge_half_n_pow_alpha hp hn hK h1
+
+/-- The **positive-length window condition** for `diag(d) + S_w` on `ℓ_p^n`: some window
+`j, …, j + k` of positive length (`1 ≤ k`, `j + k < n`, so it contains at least one weight)
+has mean `ρ_{j,k} ≥ n δ`. It can only hold for `n ≥ 2`, and it excludes the degenerate
+one-point windows `k = 0` (with `ρ_{j,0} = 0`) used in `bidiag_growth_two_sided`. -/
+def PosWindow (n : ℕ) (w : ℕ → ℝ) (δ : ℝ) : Prop :=
+  ∃ j k, 1 ≤ k ∧ j + k < n ∧ (n : ℝ) * δ ≤ windowMean w j k
+
+/-- A positive-length window forces `n ≥ 2`. -/
+theorem two_le_of_posWindow {n : ℕ} {w : ℕ → ℝ} {δ : ℝ} (h : PosWindow n w δ) : 2 ≤ n := by
+  obtain ⟨j, k, hk, hjk, -⟩ := h
+  omega
+
+/-- **Two-sided growth on the class with a positive-length window.** For `1 < p` and `n ≥ 2`,
+the constant `e² (1 + √2) n^{α_p}` is admissible for every `diag(d) + S_w` with `w ≥ 0`,
+`|d_i - d_l| ≤ δ` and a window of positive length `1 ≤ k`, `j + k < n`, with `n δ ≤ ρ_{j,k}`;
+and every constant `K ≥ 0` admissible for all of them satisfies `n^{α_p} ≤ 2 K`. The lower
+bound is witnessed by the truncated shift `S_n` itself (`d = 0`, `w = 1`, window `j = 0`,
+`k = 1`, `ρ_{0,1} = 1/2 ≥ n · 0`). -/
+theorem bidiag_growth_two_sided_pos_window {p : ℝ} (hp : 1 < p) {n : ℕ} (hn : 2 ≤ n) :
+    (∀ (d : ℕ → ℂ) (w : ℕ → ℝ) (δ : ℝ), (∀ i, 0 ≤ w i) → (∀ i l : Fin n, ‖d i - d l‖ ≤ δ) →
+      PosWindow n w δ →
+      HasWBoundFor p (bidiag n d w) (Real.exp 1 ^ 2 * (1 + √2) * (n : ℝ) ^ |1 / p - 1 / 2|)) ∧
+    ∀ K : ℝ, 0 ≤ K →
+      (∀ (d : ℕ → ℂ) (w : ℕ → ℝ) (δ : ℝ), (∀ i, 0 ≤ w i) → (∀ i l : Fin n, ‖d i - d l‖ ≤ δ) →
+        PosWindow n w δ → HasWBoundFor p (bidiag n d w) K) →
+      (n : ℝ) ^ |1 / p - 1 / 2| ≤ 2 * K := by
+  refine ⟨fun d w δ hw hδ hwin => ?_, fun K hK h => ?_⟩
+  · obtain ⟨j, k, -, hjk, hρ⟩ := hwin
+    exact bidiag_hasWBoundFor hp d w hw hδ ⟨j, k, hjk, hρ⟩
+  · have hwin : PosWindow n (fun _ => 1) 0 := by
+      refine ⟨0, 1, le_rfl, by omega, ?_⟩
+      rw [mul_zero]
+      exact windowMean_nonneg (fun _ => zero_le_one) 0 1
+    have h1 := h (fun _ => 0) (fun _ => 1) 0 (fun _ => zero_le_one) (fun i l => by simp) hwin
+    have hT : bidiag n (fun _ => 0) (fun _ => 1) = truncShift n := by
+      rw [bidiag, ← weightedShift_one_eq_truncShift]
+      simp
+    rw [hT] at h1
+    exact truncShift_crouzeix_ge_half_n_pow_alpha hp (by omega) hK h1
 
 /-- A concrete instance with a non-constant diagonal: `n = 3`, unit weights,
 `d = (0, 1/6, 0)`. -/

@@ -5,7 +5,7 @@ import Mathlib
 
 Algebraic core for the two open questions of A. Gomilko:
 
-* **1408.1417 (Gomilko–Tomilov, Adv. Math. 283 (2015) 155–194), Appendix ("Stat1").** For `ψ = 1 - e^{-z}` the special-Bernstein
+* **1408.1417 (Gomilko–Tomilov, Adv. Math. 283 (2015) 155–194), Appendix, question on `[ψ(z^α)]^{1/α}`.** For `ψ = 1 - e^{-z}` the special-Bernstein
   route to `[ψ(z^α)]^{1/α} ∈ BF` for all `α ∈ (0,1)` is unavailable, because
   `ψ ∉ SBF`: `z/ψ(z) = z/(1-e^{-z})` is not a Bernstein function.  Every Bernstein
   function is concave (`h'' ≤ 0`), so its 2nd Taylor coefficient is `≤ 0`; but the
@@ -32,12 +32,13 @@ def d (k : ℕ) : ℚ := (-1) ^ k / (k + 1).factorial
 @[simp] lemma d1 : d 1 = -1 / 2 := by norm_num [d, Nat.factorial]
 @[simp] lemma d2 : d 2 = 1 / 6 := by norm_num [d, Nat.factorial]
 
-/-- The concavity necessary condition for a (real-analytic) Bernstein function:
-its derivative is completely monotone, hence nonincreasing, hence `h'' ≤ 0`,
-i.e. the second Taylor coefficient `c 2 = h''(0)/2 ≤ 0`.
-This structure is a surrogate given by the sign of a Taylor coefficient. It is not the
-definition of a Bernstein function: `¬ IsBernsteinSeries c` rules out membership in BF only
-through this necessary condition. -/
+/-- A necessary condition, on a sequence `c` of Taylor coefficients at `0`, for the function
+`h(z) = ∑ c k z^k` (assumed real-analytic at `0`) to be a Bernstein function: `h'` is completely
+monotone, hence nonincreasing, so `h'' ≤ 0` and `c 2 = h''(0)/2 ≤ 0`.
+Despite its name, `IsBernsteinSeries c` records only this one inequality `c 2 ≤ 0`; it is not
+the definition of a Bernstein function.  Every Bernstein function analytic at `0` has Taylor
+coefficients satisfying it, so `¬ IsBernsteinSeries c` excludes membership in BF, but
+`IsBernsteinSeries c` by itself implies nothing about membership. -/
 structure IsBernsteinSeries (c : ℕ → ℚ) : Prop where
   concave_at_zero : c 2 ≤ 0
 
@@ -59,9 +60,9 @@ theorem taylor_b2
 
 /-- **`1 - e^{-z}` is not a special Bernstein function.** The 2nd Taylor coefficient
 `1/12 > 0` of `z/(1-e^{-z})` violates the concavity condition that every Bernstein
-function satisfies.  Hence the SBF-route (Lemma `genG` of 1408.1417) that would give
+function satisfies.  Hence the SBF route of 1408.1417 (Appendix) that would give
 `[ψ(z^α)]^{1/α} ∈ BF` for all `α ∈ (0,1)` is unavailable for `ψ = 1 - e^{-z}` — which
-is exactly why Stat1 is open on `(1/2,1)` for this extremal ray. -/
+is why the question on `[ψ(z^α)]^{1/α}` stays open on `(1/2,1)` for this extremal ray. -/
 theorem oneMinusExp_not_special_bernstein
     (b : ℕ → ℚ) (h0 : b 0 = 1)
     (h1 : ∑ k ∈ Finset.range 2, d k * b (1 - k) = 0)

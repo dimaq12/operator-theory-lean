@@ -218,9 +218,4 @@ theorem logCoeff_hasSum {x : ℝ} (h : |x| < 1) :
   rw [hfun]
   exact Real.hasSum_pow_div_log_of_abs_lt_one h
 
-/-! ## Axiom audit (trio): standard axioms only, 0 sorry, 0 custom axiom. -/
-#print axioms Salpha_hankel_psd
-#print axioms stieltjes_shift_psd
-#print axioms comb_neg
-
 end OperatorTheoryNotes.KolmogorovLevySokal

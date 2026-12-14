@@ -31,8 +31,10 @@ This file proves the answer is positive at `(α₁, α₂) = (2,2)`, completely 
   (`feynman_norm_integral_le`, `outer_piece_le`, using `outer_mass_le_weight`), which justifies
   Fubini; `hybridMeasure_integrable_weightFour` gives `ν ∈ M⁺₄`.
 
-## Not formalized (open in this library)
-The negative side above `α₁ + α₂ > 3` (lacunary atomic obstruction off the even lattice) needs
+## Open
+Uniqueness of representing measures and the exclusion of non-even pairs with
+`α₁ + α₂ ≥ 1` are open questions, not proved facts.  The negative side (homogeneous and
+lacunary atomic obstructions off the even lattice) needs
 uniqueness of representing measures modulo polynomial densities of degree `< α - 1` (a
 Stieltjes–Perron type inversion for `C_α`) and the scale asymptotics of the renormalized
 Feynman sums; neither is formalized here.  The kernel identity

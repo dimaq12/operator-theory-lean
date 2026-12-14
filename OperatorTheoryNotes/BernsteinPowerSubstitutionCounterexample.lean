@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # A first-order obstruction for `[ψ(z^α)]^{1/α}` to be a Bernstein function
 
-Gomilko–Tomilov (Adv. Math. 283 (2015) 155–194; arXiv 1408.1417, Appendix, display "Stat1") and Batty–Gomilko–Tomilov
+Gomilko–Tomilov (Adv. Math. 283 (2015) 155–194; arXiv 1408.1417, Appendix) and Batty–Gomilko–Tomilov
 (Adv. Math. 308 (2017) 896–940; arXiv 1602.00494, paragraph following Proposition 3.3 (before Example 3.4), and Example 3.10;
 arXiv v2 numbering) ask whether
 `ψ ∈ BF` implies `h_α(z) := [ψ(z^α)]^{1/α} ∈ BF` for `α ∈ (1/2, 1)`

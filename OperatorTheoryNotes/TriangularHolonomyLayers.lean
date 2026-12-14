@@ -23,7 +23,7 @@ Let `1 < p < ∞`, `1/p + 1/q = 1`, and let
   `A(t), B(t), C(t)` satisfy the triangle inequalities.
 
 Scope: these are exact identities. The dependence of star-shapedness of `W_p(S)` about `d₁` on
-`Φ` is studied only numerically (stand `g98_triangular_holonomy_scan.py`); no criterion is proved
+`Φ` is studied only numerically (outside this library); no criterion is proved
 here.
 -/
 

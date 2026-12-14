@@ -1,19 +1,24 @@
+# Lake build directory and Lean build artefacts
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+*.c
 audit.log
+
+# LaTeX artefacts
 *.aux
+*.log
+*.out
 *.bbl
 *.blg
-build/
-*.c
-.DS_Store
-*.fdb_latexmk
-*.fls
-*.ilean
-.lake/
-*.log
-*.olean
-*.out
-*.pyc
-__pycache__/
-*.synctex.gz
 *.toc
-*.trace
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Misc
+__pycache__/
+*.pyc
+.DS_Store

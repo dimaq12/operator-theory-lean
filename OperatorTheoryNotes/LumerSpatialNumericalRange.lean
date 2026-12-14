@@ -232,12 +232,4 @@ theorem kreiss_neumann_majorant {M : ℝ} {r : ℝ} (hr : 1 < r)
 
 end Kreiss
 
-/-! ## Axiom audit (in-file trio per theorem) -/
-
-#print axioms lumer_phillips_resolvent_bound
-#print axioms resolvent_injective_of_pos_dist
-#print axioms diagonal_compression_continuous
-#print axioms kreiss_neumann_geometric
-#print axioms kreiss_neumann_majorant
-
 end OperatorTheoryNotes.NumRange

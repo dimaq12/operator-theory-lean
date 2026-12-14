@@ -394,9 +394,4 @@ theorem no_universal_set_for_all_spikes :
 
 end Obstruction
 
--- Axiom audit for the trio (expect: propext, Classical.choice, Quot.sound only).
-#print axioms countable_diagonal_universal_descent
-#print axioms exists_sparse_spike_log
-#print axioms no_universal_set_for_all_spikes
-
 end OperatorTheoryNotes.ComplexityDichotomyDescent

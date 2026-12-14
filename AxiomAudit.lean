@@ -370,10 +370,12 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.MultB0.ridge_lower_integral_atTop
 #print axioms OperatorTheoryNotes.MultB0.ridge_lower_integral_eq
 
--- BidiagonalLpGrowth (25 declarations)
+-- BidiagonalLpGrowth (28 declarations)
+#print axioms OperatorTheoryNotes.BidiagonalLpGrowth.PosWindow
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.aeval_bidiag_mul_diagonal
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.bidiag
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.bidiag_growth_two_sided
+#print axioms OperatorTheoryNotes.BidiagonalLpGrowth.bidiag_growth_two_sided_pos_window
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.bidiag_hasWBoundFor
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.bidiag_hasWBoundFor_const
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.bidiag_hasWBoundFor_of_weight
@@ -396,6 +398,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.pow_le_exp_mul_pow_shrink
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.rotate
 #print axioms OperatorTheoryNotes.BidiagonalLpGrowth.sum_rotate_rpow
+#print axioms OperatorTheoryNotes.BidiagonalLpGrowth.two_le_of_posWindow
 
 -- BipartiteAndTridiagonalStarShaped (62 declarations)
 #print axioms OperatorTheoryNotes.BipartiteAndTridiagonalStarShaped.IsBipartite
@@ -8723,8 +8726,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.TridiskSexticRecord.sexticMv
 #print axioms OperatorTheoryNotes.TridiskSexticRecord.sexticMv_isHomogeneous
 
--- TruncatedShiftAsymptoticOne (26 declarations)
+-- TruncatedShiftAsymptoticOne (29 declarations)
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.closedBall_cos_subset_convexHull
+#print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.cos_inv_pow_le_explicit
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.cos_le_sineValue
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.cos_pi_div_pos
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm
@@ -8735,6 +8739,8 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.norm_lpOp_aeval_truncShift_le
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.norm_toLp_ofReal
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.one_le_cos_inv_pow
+#print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.one_sub_le_cos_pow
+#print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.one_sub_pi_sq_div_pos
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.pairTerm
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.simWeight_one_eq
 #print axioms OperatorTheoryNotes.TruncatedShiftAsymptoticOne.sinePow

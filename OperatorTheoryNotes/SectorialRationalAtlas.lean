@@ -127,17 +127,3 @@ theorem critical_tail_not_summable : ¬ Summable (fun n : ℕ => 1 / (n : ℝ)) 
   norm_num
 
 end OperatorTheoryNotes.SectorialRationalAtlas
-
-/-! ## Axiom audit (per-theorem trio = `[propext, Classical.choice, Quot.sound]`). -/
-
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.dissipative_tendsto_zero
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.dissipative_summable
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.dissipative_tsum
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.critical_not_summable
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.sectorial_arctan_mem
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.sectorial_arctan_lt
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.Awedge_nested
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.E_positive_monomial_nonneg
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.pade_k3_witness_neg
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.logfree_tail_summable
-#print axioms OperatorTheoryNotes.SectorialRationalAtlas.critical_tail_not_summable

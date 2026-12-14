@@ -20,7 +20,7 @@ complex weighted shifts is at least `n^{|1/p-1/2|}/2`.
 * Diagonal similarity: for `w ≥ 0` there is `R ≥ 0` with the circle `|z| = R` inside
   `W_p(S_w)` and window products `≤ e R^k`; the scaling `D = diag(simWeight w R)`,
   `1 ≤ d_j ≤ e`, gives `S_w D = D S_{w'}` with `0 ≤ w'_j ≤ R`. This calibration is the
-  construction of M.-D. Choi (Linear Algebra Appl. 438 (2013), Thm 4) and of M. Crouzeix and
+  construction of D. Choi (Linear Algebra Appl. 438 (2013), Thm 4) and of M. Crouzeix and
   A. Greenbaum (arXiv:2508.12768, Lemma 1).
 * von Neumann instead of Crouzeix–Palencia: `‖S_{w'}‖_{2→2} ≤ R`, so for `R > 0` the matrix
   `R^{-1} S_{w'}` is a Hilbert-space contraction, and von Neumann's inequality (the one-variable

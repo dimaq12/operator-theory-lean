@@ -35,8 +35,8 @@ Notation: `Φ_p(m, θ) = massPairing p T m θ` is the mass–phase form of the s
   (`W_p` is the triangle with vertices `1, ω, ω²`).
 
 Scope. Star-shapedness of `W_p(z3Mat a b)` for `(a, b) ≠ (0, 0)`, `p ≠ 2`, is OPEN here: the
-existence of edge paths is not proved. NUMERICAL evidence (stand
-`g108_cyclic_z3_star_proof_checks.py`): on grids of the mass–phase space the superlevel set
+existence of edge paths is not proved. NUMERICAL evidence (a grid scan
+outside this library): on grids of the mass–phase space the superlevel set
 `{Re(ν̄ (Φ_p - z₀)) ≥ 0}` connects `(m, θ)` to `(sh m, sh θ)` in every tested case, whereas the
 naive path that moves the masses linearly to the uniform vector does not keep the slice
 `s z₀` reachable in general.

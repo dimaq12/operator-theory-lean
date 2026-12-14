@@ -152,11 +152,3 @@ theorem cesaro_mean_tendsto_zero (u : ℕ → ℂ)
   simpa using this
 
 end OperatorTheoryNotes.TotallyAperiodicFurstenberg
-
--- Axiom audit : each theorem uses only the standard axioms (the trio
--- `propext`, `Classical.choice`, `Quot.sound`); 0 custom axioms, 0 sorry.
-#print axioms OperatorTheoryNotes.TotallyAperiodicFurstenberg.sum_mul_periodic_eq
-#print axioms OperatorTheoryNotes.TotallyAperiodicFurstenberg.cesaro_orthogonal_of_periodic
-#print axioms OperatorTheoryNotes.TotallyAperiodicFurstenberg.addChar_periodic
-#print axioms OperatorTheoryNotes.TotallyAperiodicFurstenberg.cesaro_orthogonal_additiveChar
-#print axioms OperatorTheoryNotes.TotallyAperiodicFurstenberg.cesaro_mean_tendsto_zero

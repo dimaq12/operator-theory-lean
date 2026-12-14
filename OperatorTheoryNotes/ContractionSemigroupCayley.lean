@@ -129,10 +129,4 @@ public theorem cayley_pow_opNorm_le_one (S : StronglyContinuousContractionSemigr
       _ ≤ 1 * 1 := mul_le_mul ih (cayley_opNorm_le_one S) (norm_nonneg _) zero_le_one
       _ = 1 := mul_one 1
 
-#print axioms lumer_phillips_dissipative
-#print axioms cayley_apply_sub_generator
-#print axioms cayley_norm_apply_le
-#print axioms cayley_opNorm_le_one
-#print axioms cayley_pow_opNorm_le_one
-
 end OperatorTheoryNotes

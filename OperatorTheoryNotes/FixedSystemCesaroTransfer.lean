@@ -355,19 +355,4 @@ theorem riesz_cond_tendsto_atTop :
     linarith
   exact tendsto_atTop_mono' _ hmono hinv
 
-#print axioms markov_weighted_tail
-#print axioms transfer_density_tendsto_zero
-#print axioms weightedMean_tendsto_zero_of_bounded
-#print axioms cesaroEnd_eq
-#print axioms cesaroEnd_even_tendsto
-#print axioms cesaroEnd_odd_tendsto
-#print axioms cesaro_blockends_not_convergent
-#print axioms charEq_factor
-#print axioms kirchhoff_mode_is_root
-#print axioms energy_imag_identity
-#print axioms dissipative_of_imag_alpha_nonneg
-#print axioms imag_mu_nonneg_of_imag_sq
-#print axioms riesz_cond_ge_one
-#print axioms riesz_cond_tendsto_atTop
-
 end OperatorTheoryNotes.FixedSystemCesaroTransfer

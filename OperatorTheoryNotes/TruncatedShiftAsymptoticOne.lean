@@ -349,7 +349,8 @@ theorem truncShift_hasWBoundFor_cos (n : ℕ) (hn : 2 ≤ n) (p : ℝ) (hp : 1 <
     _ = _ := by ring
 
 /-- **The constant tends to `1`:** `(cos (π/(n+1)))^{-(n-1)} → 1`; indeed
-`1 ≤ (cos (π/(n+1)))^{-(n-1)} ≤ (1 - π²/(2(n+1)))⁻¹` for `n ≥ 2`. -/
+`1 ≤ (cos (π/(n+1)))^{-(n-1)}` for `n ≥ 2` (`one_le_cos_inv_pow`) and
+`(cos (π/(n+1)))^{-(n-1)} ≤ (1 - π²/(2(n+1)))⁻¹` for `n ≥ 4` (`cos_inv_pow_le_explicit`). -/
 theorem tendsto_cos_inv_pow_one :
     Tendsto (fun n : ℕ => ((Real.cos (π / ((n : ℝ) + 1)))⁻¹) ^ (n - 1)) atTop (𝓝 1) := by
   have hlow : Tendsto (fun n : ℕ => 1 - π ^ 2 / 2 * (1 / ((n : ℝ) + 1))) atTop (𝓝 1) := by
@@ -395,6 +396,53 @@ theorem tendsto_cos_inv_pow_one :
 theorem one_le_cos_inv_pow {n : ℕ} (hn : 2 ≤ n) :
     1 ≤ ((Real.cos (π / ((n : ℝ) + 1)))⁻¹) ^ (n - 1) :=
   one_le_pow₀ ((one_le_inv₀ (cos_pi_div_pos hn)).2 (Real.cos_le_one _))
+
+/-- `1 - π²/(2(n+1)) ≤ (cos (π/(n+1)))^{n-1}` for `n ≥ 2` (Bernoulli's inequality applied to
+`cos θ ≥ 1 - θ²/2 ≥ 0`, `θ = π/(n+1)`). -/
+theorem one_sub_le_cos_pow {n : ℕ} (hn : 2 ≤ n) :
+    1 - π ^ 2 / (2 * ((n : ℝ) + 1)) ≤ Real.cos (π / ((n : ℝ) + 1)) ^ (n - 1) := by
+  set θ := π / ((n : ℝ) + 1) with hθ
+  have hN : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hθ0 : 0 ≤ θ := by positivity
+  have hθ3 : θ ≤ π / 3 := by
+    rw [hθ]; exact div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) (by linarith)
+  have hθsq : θ ^ 2 / 2 ≤ 1 := by
+    have : θ ≤ 4 / 3 := by linarith [Real.pi_lt_four]
+    nlinarith
+  have hbase : 0 ≤ 1 - θ ^ 2 / 2 := by linarith
+  have hk : ((n - 1 : ℕ) : ℝ) ≤ (n : ℝ) + 1 := by
+    have : ((n - 1 : ℕ) : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : n - 1 ≤ n + 1)
+    simpa using this
+  have hbern := one_add_mul_le_pow (a := -(θ ^ 2 / 2)) (by linarith) (n - 1)
+  have hcmp : ((n - 1 : ℕ) : ℝ) * (θ ^ 2 / 2) ≤ π ^ 2 / (2 * ((n : ℝ) + 1)) := by
+    have e : ((n - 1 : ℕ) : ℝ) * (θ ^ 2 / 2)
+        = ((n - 1 : ℕ) : ℝ) / ((n : ℝ) + 1) * (π ^ 2 / (2 * ((n : ℝ) + 1))) := by
+      rw [hθ]; field_simp
+    rw [e]
+    have hq : ((n - 1 : ℕ) : ℝ) / ((n : ℝ) + 1) ≤ 1 := (div_le_one hN).2 hk
+    have hpos : 0 ≤ π ^ 2 / (2 * ((n : ℝ) + 1)) := by positivity
+    nlinarith
+  calc 1 - π ^ 2 / (2 * ((n : ℝ) + 1)) ≤ 1 + ((n - 1 : ℕ) : ℝ) * -(θ ^ 2 / 2) := by
+        linarith
+    _ ≤ (1 + -(θ ^ 2 / 2)) ^ (n - 1) := hbern
+    _ = (1 - θ ^ 2 / 2) ^ (n - 1) := by ring
+    _ ≤ Real.cos θ ^ (n - 1) := pow_le_pow_left₀ hbase Real.one_sub_sq_div_two_le_cos _
+
+/-- `0 < 1 - π²/(2(n+1))` for `n ≥ 4` (since `π² < 10`). -/
+theorem one_sub_pi_sq_div_pos {n : ℕ} (hn : 4 ≤ n) : 0 < 1 - π ^ 2 / (2 * ((n : ℝ) + 1)) := by
+  have hn' : (4 : ℝ) ≤ n := by exact_mod_cast hn
+  have hN : (0 : ℝ) < 2 * ((n : ℝ) + 1) := by positivity
+  have hpi : π ^ 2 < 10 := by nlinarith [Real.pi_lt_d2, Real.pi_pos]
+  rw [sub_pos, div_lt_one hN]
+  linarith
+
+/-- **Explicit bound for the constant.** For `n ≥ 4`,
+`(cos (π/(n+1)))^{-(n-1)} ≤ (1 - π²/(2(n+1)))⁻¹`. -/
+theorem cos_inv_pow_le_explicit {n : ℕ} (hn : 4 ≤ n) :
+    ((Real.cos (π / ((n : ℝ) + 1)))⁻¹) ^ (n - 1) ≤ (1 - π ^ 2 / (2 * ((n : ℝ) + 1)))⁻¹ := by
+  rw [inv_pow]
+  exact inv_anti₀ (one_sub_pi_sq_div_pos hn) (one_sub_le_cos_pow (by omega))
 
 /-! ## The operator-norm form of `HasWBoundFor` -/
 

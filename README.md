@@ -60,7 +60,7 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 8433 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 8439 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 The certificate modules `TridiskQuarticRecord`, `TridiskQuinticRecord`, `TridiskSexticRecord`
@@ -79,7 +79,6 @@ rest of the library.
 ## License
 
 Apache License 2.0, see `LICENSE`.
-
 
 ## Earlier material (release of 8 December 2026)
 

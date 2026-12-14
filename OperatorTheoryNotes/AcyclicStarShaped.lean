@@ -28,7 +28,7 @@ contain cycles). This contains the source (`D = ∅`) and sink (`A = ∅`) theor
 `TreeGraphStarShaped`. Corollary for acyclic support with a strict rank function `r`: if no arc
 jumps over the level of `i` (`starConvex_spatialRangeN_of_rank_cut`).
 
-Scope (NUMERICAL, stand `g83_acyclic_star_shaped_every_vertex.py`, not proved here): acyclic support
+Scope (NUMERICAL, computed outside this library, not proved here): acyclic support
 alone does not suffice. The transitive tournament
 `S = [[-4+i, 0.7, -1.6i], [0, 0, 1.7], [0, 0, -1+4i]]` on `ℓ_10^3` (also on `ℓ_6^3`) has `W(S)` not
 star-shaped about its middle diagonal entry `0`: a point of a segment `[0, w]`, `w ∈ W(S)`, lies at

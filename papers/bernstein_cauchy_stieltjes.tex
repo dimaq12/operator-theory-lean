@@ -109,7 +109,8 @@ only if it admits the Stieltjes representation
 $\psi(z)=a+bz+\int_{(0,\infty)}\frac{z}{z+s}\,\sigma(ds)$ for $a,b\ge0$ and a positive Borel
 measure $\sigma$ on $(0,\infty)$ satisfying $\int_{(0,\infty)}(1+s)^{-1}\sigma(ds)<\infty$
 \cite[Theorem~6.2]{SchillingSongVondracek2012}, in which case $\psi$ extends holomorphically to
-$\C\setminus(-\infty,0]$ and preserves the upper half-plane. Intermediate between $\CBF$ and $\BF$
+$\C\setminus(-\infty,0]$ and satisfies $\psi(\C^+)\subseteq\overline{\C^+}$ on the upper half-plane
+$\C^+:=\{w\in\C:\Im w>0\}$ (with $\psi(\C^+)\subseteq\C^+$ unless $\psi$ is constant). Intermediate between $\CBF$ and $\BF$
 is the class $\SBF$ of \emph{special Bernstein functions}, comprising those non-zero $\psi\in\BF$
 for which the conjugate function $z/\psi(z)$ also belongs to $\BF$.
 
@@ -146,11 +147,14 @@ holomorphic $C_0$-semigroup on $X$ of angle $\pi/2-\omega$.
 Following Batty, Gomilko and Tomilov \cite{BattyGomilkoTomilov2017Resolvent}, we write $\NPp$ for
 the class of \emph{positive Nevanlinna--Pick functions}, namely those holomorphic functions on
 $\C_+$ that map $\C_+$ into $\C_+$ and $(0,\infty)$ into $(0,\infty)$, or equivalently preserve
-every sector $\Sigma_\theta$ with $\theta\in[0,\pi/2)$. A central object of
+every sector $\Sigma_\theta$ with $\theta\in[0,\pi/2)$. Every nonzero Bernstein function has this
+property by \eqref{LK}, since $\Re(1-e^{-tz})>0$ for $t>0$ and $z\in\C_+$, so that
+$\BF\setminus\{0\}\subseteq\NPp$ (the zero function is excluded because it does not map $(0,\infty)$
+into $(0,\infty)$). A central object of
 \cite[Section~4]{BattyGomilkoTomilov2017Resolvent} is the subclass $\cF_X\subseteq\NPp$ consisting
 of all $f\in\NPp$ such that $f(A)\in\Sect_X(\omega)$ whenever $\omega\in[0,\pi/2)$ and
 $A\in\Sect_X(\omega)$ has dense range in $X$. It was shown in
-\cite{BattyGomilkoTomilov2017Resolvent} that $\cF_X$ contains $\BF$ as well as geometric means of
+\cite{BattyGomilkoTomilov2017Resolvent} that $\cF_X$ contains $\BF\setminus\{0\}$ as well as geometric means of
 Bernstein functions on any Banach space $X$, while algebraically $\cF_X$ is closed under reciprocals
 $f\mapsto1/f$, sums and compositions \cite[Proposition~4.4]{BattyGomilkoTomilov2017Resolvent}. In
 \cite[Remark~4.5(1)]{BattyGomilkoTomilov2017Resolvent} the authors observed, however, that ``we do
@@ -167,10 +171,16 @@ this framework to measures on the whole real line reveals markedly different beh
 positive Borel measures $\mu$ on $\R$ satisfying $\int_\R(1+|t|)^{-\alpha}\mu(dt)<\infty$, and
 define the \emph{generalised Cauchy transform} of order $\alpha$ by
 \[
-\cC_\alpha[\mu](z):=\int_\R\frac{\mu(dt)}{(z+t)^\alpha},\qquad z\in\C^+:=\{w\in\C:\Im w>0\},
+\cC_\alpha[\mu](z):=\int_\R\frac{\mu(dt)}{(z+t)^\alpha},\qquad z\in\C^+,
 \]
 where $(z+t)^\alpha$ is defined via the principal branch of the power function on
-$\C\setminus(-\infty,0]$. Although the product $\cC_{\alpha_1}[\mu_1]\cC_{\alpha_2}[\mu_2]$ can
+$\C\setminus(-\infty,0]$. When $\mu$ is supported in $[0,\infty)$, the same integral converges
+for all $z\in\C\setminus(-\infty,0]$ and is the generalised Stieltjes transform of order $\alpha$ of
+$\mu$; thus $\cC_\alpha$ is its extension to measures on the whole line, which for general
+$\mu\in\cM^+_\alpha(\R)$ is holomorphic on the upper half-plane $\C^+$ (where $z+t\notin(-\infty,0]$
+for every $t\in\R$). We use the terms generalised Cauchy transform and generalised Cauchy--Stieltjes
+transform interchangeably, and the generalised Stieltjes transforms of the title are the special
+case of measures on $[0,\infty)$. Although the product $\cC_{\alpha_1}[\mu_1]\cC_{\alpha_2}[\mu_2]$ can
 always be represented as $\cC_{\alpha_1+\alpha_2}[\mu]$ for a complex Radon measure $\mu$
 \cite[Theorem~7.6]{GomilkoTomilov2025Stieltjes}, positivity is no longer automatic when $\mu_1$ and $\mu_2$ carry mass on opposite half-axes. In
 \cite[Section~8.2]{GomilkoTomilov2025Stieltjes}, Gomilko and Tomilov observed that for general
@@ -214,7 +224,7 @@ as Stieltjes series supported on alternating super-exponential scales $S_j=2^{4^
 ratio $f(t)/h(t)$ to oscillate unboundedly between $0$ and $\infty$ along $(0,\infty)$, so that
 $\psi_\star(t)$ has no limit in $[0,\infty]$ as $t\to\infty$ (Lemma~\ref{lem:geom}). Whenever $X$
 admits a conditional basis---which holds in particular for $X=\ell^2$, and indeed for every
-infinite-dimensional Banach space with a basis \cite{Singer1970Bases}---\cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent}
+infinite-dimensional Banach space with a basis \cite{PelczynskiSinger1964,Singer1970Bases}---\cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent}
 supplies an operator $A\in\Sect_X(0)$ with dense range for which $-\psi_\star(A)$ fails to generate
 a $C_0$-semigroup. Consequently $\psi_\star\notin\cF_X$, showing that $\cF_X$ is not closed under
 geometric means on any Banach space with a conditional basis (Theorem~\ref{thm:geom}).
@@ -247,9 +257,8 @@ transforms in Section~\ref{sec:open}.
 A substantial part of the finite, function-theoretic and measure-theoretic arguments in this paper
 has been formalised in the Lean~4 theorem prover (version 4.36.0) \cite{deMouraUllrich2021P34}
 using Mathlib \cite{Mathlib2020P34}. To keep the mathematical exposition uncluttered, all Lean
-module and declaration names are collected in Appendix~\ref{app:lean}; every identifier lives in the
-namespace \lean{OperatorTheoryNotes.<Module>}, except \lean{lkarp_real_phase_eq_one_iff_even_int},
-which lives directly in \lean{OperatorTheoryNotes}. Let us indicate clearly
+module and declaration names are collected in Appendix~\ref{app:lean}; every identifier is listed there by its full name below the root namespace
+\lean{OperatorTheoryNotes}. Let us indicate clearly
 the division of labour between the machine-checked proofs and the paper arguments. The formalisation
 does not define the class $\BF$ or formalise Bernstein's theorem; for Theorems~\ref{thm:bf}
 and~\ref{thm:geom} the explicit analytical inequalities, the coefficient identities behind the
@@ -265,7 +274,7 @@ level of Borel measures on $\R$. The Lean sources are available at
 
 Throughout this section we fix the exponential Bernstein function $\psi(z):=1-e^{-z}$, which has
 L\'evy--Khintchine representation \eqref{LK} with $a=b=0$ and L\'evy measure $\nu=\delta_1$. Since
-$\psi\in\BF\subseteq\NPp$, its power conjugation $T_\alpha\psi$ belongs to $\NPp$ for every
+$\psi\in\BF\setminus\{0\}\subseteq\NPp$, its power conjugation $T_\alpha\psi$ belongs to $\NPp$ for every
 $\alpha\in(0,1)$ by \cite[Proposition~2.1(2)]{BattyGomilkoTomilov2017Resolvent}; our goal is to
 show that $(T_\alpha\psi)'$ fails to be completely monotone when $\alpha<1$ is close to $1$.
 
@@ -522,7 +531,7 @@ $\psi_\star\in\NPp$ while $\psi_\star(\infty)$ fails to exist in $[0,\infty]$. A
 dense range such that $-\psi_\star(A)$ does not generate a $C_0$-semigroup. If $\psi_\star(A)$
 belonged to $\Sect_X(0)$, then $-\psi_\star(A)$ would generate a bounded holomorphic semigroup, a
 contradiction. Hence $\psi_\star\notin\cF_X$. Finally, every infinite-dimensional Banach space with
-a basis admits a conditional basis \cite{Singer1970Bases}; in particular $\ell^2$ does.
+a basis admits a conditional basis \cite{PelczynskiSinger1964,Singer1970Bases}; in particular $\ell^2$ does.
 \end{proof}
 
 \begin{rem}\label{rem:prop46}
@@ -532,10 +541,15 @@ Appendix~\ref{app:lean}): the selection of a strictly increasing sequence $t_n\t
 $e^{-\psi_\star(t_n)}$ prescribed in $\{2c_1,2c_2\}$, and the operator identity
 $g(A)=(c_1+c_2)I+(c_2-c_1)B$ transferring the unboundedness of a sign multiplier $B$ to the
 diagonal operator $g(A)$. By contrast, the inclusion $\CBF\subseteq\cF_X$ and the Banach-space
-statement of \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} are not formalised. Note also
-that Theorem~\ref{thm:geom} is an application of that proposition; it does not settle
-\cite[Remark~4.5(1)]{BattyGomilkoTomilov2017Resolvent} for Banach spaces in which every basis is
-unconditional, or for spaces without a basis.
+statement of \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} are not formalised. Since,
+by a theorem of Pe{\l}czy{\'n}ski and Singer \cite{PelczynskiSinger1964}, every
+infinite-dimensional Banach space with a Schauder basis also has a conditional basis,
+Theorem~\ref{thm:geom} answers \cite[Remark~4.5(1)]{BattyGomilkoTomilov2017Resolvent} in the
+negative for every infinite-dimensional complex Banach space with a Schauder basis. The question
+remains open for infinite-dimensional Banach spaces without a Schauder basis (for instance,
+non-separable spaces, or separable spaces failing the approximation property), and more generally
+it remains open to classify the infinite-dimensional Banach spaces $X$ for which $\cF_X$ is closed
+under geometric means.
 \end{rem}
 
 \section{Products of generalised Cauchy transforms}\label{sec:cauchy}
@@ -630,7 +644,7 @@ Set $w(\tau):=(1+|\tau|)^{-1}$ for $\tau\in\R$.
 \end{align*}
 and the symmetric bounds hold when $s>1$ and $t<-1$.
 \item For every $z\in\C^+$ and $\tau\in\R$, one has $1+|\tau|\le\kappa(z)|z+\tau|$ with
-$\kappa(z):=1+(1+|\Re z|)/\Im z$.
+$\kappa(z):=1+(1+|\Re z|)/\Im z$; the constant depends on $z$ and is unbounded as $\Im z\to0$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -668,7 +682,8 @@ Applying this definition to $\varphi=w^N$ and using Lemma~\ref{lem:mass}(i) on $
 Lemma~\ref{lem:mass}(ii) on $D^c$ yields
 $\int_\R w^N\,d\nu\le C_{p,q}\bigl(\int_\R w^a\,d\mu_1\bigr)\bigl(\int_\R w^b\,d\mu_2\bigr)<\infty$,
 so that $\nu\in\cM^+_N(\R)$. Furthermore, for any fixed $z\in\C^+$, Lemma~\ref{lem:mass}(iii) gives
-$|z+\tau|^{-N}\le\kappa(z)^Nw(\tau)^N$, ensuring absolute convergence of all iterated integrals when
+$|z+\tau|^{-N}\le\kappa(z)^Nw(\tau)^N$ with a constant $\kappa(z)^N$ that depends on $z$ but not
+on $\tau$ (which suffices, since $z$ is fixed), ensuring absolute convergence of all iterated integrals when
 we substitute \eqref{feyn} on $D$ and \eqref{outer} on $D^c$ into
 \[
 \cC_a[\mu_1](z)\,\cC_b[\mu_2](z)=\iint_{\R^2}(z+s)^{-a}(z+t)^{-b}\,\mu_1(ds)\mu_2(dt).
@@ -843,27 +858,27 @@ also open.
 \appendix
 \section{Formalised statements}\label{app:lean}
 
-All declarations reside in \lean{OperatorTheoryNotes.<Module>}, except
+Every declaration below is given by its full name with the root namespace
+\lean{OperatorTheoryNotes} omitted; the first component is the module. The only exception is
 \lean{lkarp_real_phase_eq_one_iff_even_int}, which resides directly in \lean{OperatorTheoryNotes}
-(its module \lean{CauchyStieltjesPhaseDiagram} is listed for location only). In each row of the table below, the
-module name is given first, followed by the corresponding Lean~4 identifiers.
+and is defined in the module \texttt{CauchyStieltjesPhaseDiagram}.
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.73\textwidth}}
 \textbf{Statement} & \textbf{Module and identifier}\\ \hline\endhead
-Lemma~\ref{lem:cert} & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{integral_test_weight_lt}, \lean{integral_Ioi_zero_eq}, \lean{factorial_bound}\\
-Lemma~\ref{lem:comb} & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{entropy_atom_coeff}; \lean{KolmogorovLevySokal}: \lean{comb_closed}, \lean{comb_neg}, \lean{comb_telescope}\\
-Lemma~\ref{lem:Phig} (atoms) & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{atom_weight}\\
-Theorem~\ref{thm:bf} (last step) & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{first_order_coefficient_pos}\\
-Remarks~\ref{rem:binom}, \ref{rem:sbf} & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{binomCoeff_neg}; \lean{BernsteinPhaseAndSectorialMean}: \lean{oneMinusExp_not_special_bernstein}, \lean{taylor_b2}\\
-Lemma~\ref{lem:geom} & \lean{SectorialGeometricMeanCounterexample}: \lean{geometric_mean_npPlus_without_limit}, \lean{fC_mem_sector}, \lean{ratio_lower_even}, \lean{ratio_upper_odd}, \lean{psi_no_limit_at_top}\\
-Remark~\ref{rem:prop46} & \lean{SectorialGeometricMeanCounterexample}: \lean{exists_levels_exp_neg_psi}, \lean{unbounded_multiplier_of_unbounded_signs}\\
-Theorem~\ref{thm:even} & \lean{CauchyProductAllEvenCorners}: \lean{exists_cauchyTransform_even_mul_even_eq}, \lean{evenHybridMeasure}, \lean{cauchyTransform_mul_evenHybrid}, \lean{evenHybridMeasure_integrable_weight}\\
-Lemma~\ref{lem:annih} & \lean{CauchyProductAllEvenCorners}: \lean{integral_polynomial_mul_inv_pow_eq_zero}\\
-Lemma~\ref{lem:feyn} & \lean{CauchyProductAllEvenCorners}: \lean{integral_feynIntegrand}, \lean{integral_feynIntegrand_eq_zero}, \lean{ray_right}, \lean{ray_left}, \lean{outer_param}\\
-Lemma~\ref{lem:mass} & \lean{CauchyProductAllEvenCorners}: \lean{feynman_norm_integral_le}, \lean{outer_norm_integral_le}, \lean{outer_aux_integral}; \lean{CauchyProductEvenLattice}: \lean{one_add_abs_le}\\
-Remarks~\ref{rem:nonuniq}, \ref{rem:lift} & \lean{CauchyProductEvenLattice}: \lean{outerDensity_ne_feynmanDensity}, \lean{cauchyTransform_two_mul_two_hybrid}; \lean{CauchyStieltjesPhaseDiagram}: \lean{lkarp_real_phase_eq_one_iff_even_int}\\
-Proposition~\ref{prop:triangle} & \lean{CauchyProductPositivity}: \lean{feynman_kernel_bound}, \lean{feynman_mass_bound}, \lean{feynman_identity_complex}\\
-Remark~\ref{rem:obstr} & \lean{CauchyProductPositivity}: \lean{exists_obstruction_exponents}, \lean{cone_coefficients_identity}, \lean{cone_coefficient_neg}, \lean{not_affine_dominates_rpow}; \lean{CauchyProductCompleteQuadrant}: \lean{renormalized_profile_neg}, \lean{renormalized_profile_corner_nonneg}\\
+Lemma~\ref{lem:cert} & \lean{BernsteinPowerSubstitutionCounterexample.integral_test_weight_lt}, \lean{BernsteinPowerSubstitutionCounterexample.integral_Ioi_zero_eq}, \lean{BernsteinPowerSubstitutionCounterexample.factorial_bound}\\
+Lemma~\ref{lem:comb} & \lean{BernsteinPowerSubstitutionCounterexample.entropy_atom_coeff}, \lean{KolmogorovLevySokal.comb_closed}, \lean{KolmogorovLevySokal.comb_neg}, \lean{KolmogorovLevySokal.comb_telescope}\\
+Lemma~\ref{lem:Phig} (atoms) & \lean{BernsteinPowerSubstitutionCounterexample.atom_weight}\\
+Theorem~\ref{thm:bf} (last step) & \lean{BernsteinPowerSubstitutionCounterexample.first_order_coefficient_pos}\\
+Remarks~\ref{rem:binom}, \ref{rem:sbf} & \lean{BernsteinPowerSubstitutionCounterexample.binomCoeff_neg}, \lean{BernsteinPhaseAndSectorialMean.oneMinusExp_not_special_bernstein}, \lean{BernsteinPhaseAndSectorialMean.taylor_b2}\\
+Lemma~\ref{lem:geom} & \lean{SectorialGeometricMeanCounterexample.geometric_mean_npPlus_without_limit}, \lean{SectorialGeometricMeanCounterexample.fC_mem_sector}, \lean{SectorialGeometricMeanCounterexample.ratio_lower_even}, \lean{SectorialGeometricMeanCounterexample.ratio_upper_odd}, \lean{SectorialGeometricMeanCounterexample.psi_no_limit_at_top}\\
+Remark~\ref{rem:prop46} & \lean{SectorialGeometricMeanCounterexample.exists_levels_exp_neg_psi}, \lean{SectorialGeometricMeanCounterexample.unbounded_multiplier_of_unbounded_signs}\\
+Theorem~\ref{thm:even} & \lean{CauchyProductAllEvenCorners.exists_cauchyTransform_even_mul_even_eq}, \lean{CauchyProductAllEvenCorners.evenHybridMeasure}, \lean{CauchyProductAllEvenCorners.cauchyTransform_mul_evenHybrid}, \lean{CauchyProductAllEvenCorners.evenHybridMeasure_integrable_weight}\\
+Lemma~\ref{lem:annih} & \lean{CauchyProductAllEvenCorners.integral_polynomial_mul_inv_pow_eq_zero}\\
+Lemma~\ref{lem:feyn} & \lean{CauchyProductAllEvenCorners.integral_feynIntegrand}, \lean{CauchyProductAllEvenCorners.integral_feynIntegrand_eq_zero}, \lean{CauchyProductAllEvenCorners.ray_right}, \lean{CauchyProductAllEvenCorners.ray_left}, \lean{CauchyProductAllEvenCorners.outer_param}\\
+Lemma~\ref{lem:mass} & \lean{CauchyProductAllEvenCorners.feynman_norm_integral_le}, \lean{CauchyProductAllEvenCorners.outer_norm_integral_le}, \lean{CauchyProductAllEvenCorners.outer_aux_integral}, \lean{CauchyProductEvenLattice.one_add_abs_le}\\
+Remarks~\ref{rem:nonuniq}, \ref{rem:lift} & \lean{CauchyProductEvenLattice.outerDensity_ne_feynmanDensity}, \lean{CauchyProductEvenLattice.cauchyTransform_two_mul_two_hybrid}, \lean{lkarp_real_phase_eq_one_iff_even_int}\\
+Proposition~\ref{prop:triangle} & \lean{CauchyProductPositivity.feynman_kernel_bound}, \lean{CauchyProductPositivity.feynman_mass_bound}, \lean{CauchyProductPositivity.feynman_identity_complex}\\
+Remark~\ref{rem:obstr} & \lean{CauchyProductPositivity.exists_obstruction_exponents}, \lean{CauchyProductPositivity.cone_coefficients_identity}, \lean{CauchyProductPositivity.cone_coefficient_neg}, \lean{CauchyProductPositivity.not_affine_dominates_rpow}, \lean{CauchyProductCompleteQuadrant.renormalized_profile_neg}, \lean{CauchyProductCompleteQuadrant.renormalized_profile_corner_nonneg}\\
 \end{longtable}
 
 For clarity of scope, we list the ingredients that are not formalised in Lean~4: the definition of

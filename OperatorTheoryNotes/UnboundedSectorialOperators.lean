@@ -35,7 +35,7 @@ positive-axis resolvent bound `‖(μ + A)⁻¹‖ ≤ M/μ` with `M = 1` (Hille
 (Haase 2006, §2.1); the angle field of the structure is not constrained.  All resolvent data and the first resolvent identity come
 directly from FracLap's `HilleYosidaCorrespondence`.
 
-TODO (sharper angle, out of the present budget):
+Not formalized (sharper angle):
   * extend `res` from the positive real axis to the full complex sector
     complement `ℂ ∖ Σ_ω` by holomorphic (Neumann-series) continuation on the
     complexification `ℂ ⊗_ℝ E`;
@@ -228,10 +228,3 @@ public theorem ofContractionSemigroup_res_bound
 end UnboundedSectorialOperator
 
 end OperatorTheoryNotes
-
-#print axioms OperatorTheoryNotes.UnboundedSectorialOperator.isClosed_graph
-#print axioms OperatorTheoryNotes.UnboundedSectorialOperator.res_pow_opNorm_le
-#print axioms OperatorTheoryNotes.UnboundedSectorialOperator.resolvent_identity
-#print axioms OperatorTheoryNotes.UnboundedSectorialOperator.sectorial_bound
-#print axioms OperatorTheoryNotes.UnboundedSectorialOperator.ofContractionSemigroup
-#print axioms OperatorTheoryNotes.UnboundedSectorialOperator.ofContractionSemigroup_res_bound

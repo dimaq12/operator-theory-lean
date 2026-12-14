@@ -72,10 +72,10 @@ That literal bound is FALSE: the double sum telescopes EXACTLY to
 Counterexample to `C/n²`: take `T = 0`; then `(I-T)² x = x`, the double sum equals
 `(n-1) • x`, and `‖n⁻² • (n-1) • x‖ = ((n-1)/n²)‖x‖`, which is `Θ(1/n)` and cannot be bounded
 by any `C/n²`. We therefore formalize the EXACT identity and the genuine `O(1/n)` bound.
--- TODO: a true `O(1/n²)` second-order ergodic rate requires a different quantity — e.g.
--- `‖(I - T) x - n⁻¹ ∑∑ T^k (I-T)² x‖ ≤ ((1+M)/n)‖x‖`, or the resolvent/Bernstein-function
--- smoothing of Gomilko–Haase–Tomilov (1112.0286, Thm. on `Ran((I-T)^θ)`), neither of which
--- is the plain double Cesàro mean stated above. -/
+A genuine `O(1/n²)` second-order ergodic rate requires a different quantity, e.g.
+`‖(I - T) x - n⁻¹ ∑∑ T^k (I-T)² x‖ ≤ ((1+M)/n)‖x‖`, or the resolvent/Bernstein-function
+smoothing of Gomilko–Haase–Tomilov (1112.0286, Thm. on `Ran((I-T)^θ)`); neither is the plain
+double Cesàro mean stated above, and neither is formalized here. -/
 
 /-- **Exact Krengel double-sum identity.** The second Cesàro double sum of `(I - T)² x`
 telescopes exactly: `∑_{j<n} ∑_{k<j} T^k ((I-T)² x) = n • (x - T x) - (x - T^n x)`. -/
@@ -193,7 +193,3 @@ public theorem continuous_cesaro_rate_on_range
 end Continuous
 
 end OperatorTheoryNotes
-
-#print axioms OperatorTheoryNotes.discrete_cesaro_rate_on_range
-#print axioms OperatorTheoryNotes.krengel_second_order_range_rate
-#print axioms OperatorTheoryNotes.continuous_cesaro_rate_on_range

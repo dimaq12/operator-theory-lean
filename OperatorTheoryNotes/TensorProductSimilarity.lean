@@ -204,16 +204,3 @@ theorem prod_one_add_diverges (δ : ℕ → ℝ) (hδ : ∀ k, 0 ≤ δ k) (hdiv
   exact tendsto_atTop_mono hge hsum
 
 end OperatorTheoryNotes.TensorSimilarity
-
-#print axioms OperatorTheoryNotes.TensorSimilarity.csim_sq
-#print axioms OperatorTheoryNotes.TensorSimilarity.csim_ge_one
-#print axioms OperatorTheoryNotes.TensorSimilarity.csim_mul_conj
-#print axioms OperatorTheoryNotes.TensorSimilarity.csim_eq_one_iff
-#print axioms OperatorTheoryNotes.TensorSimilarity.defect_nonneg
-#print axioms OperatorTheoryNotes.TensorSimilarity.uconj_pow
-#print axioms OperatorTheoryNotes.TensorSimilarity.norm_pow_le_one_of_le_one
-#print axioms OperatorTheoryNotes.TensorSimilarity.pow_norm_le_simConst
-#print axioms OperatorTheoryNotes.TensorSimilarity.cayley_pow_le_cond
-#print axioms OperatorTheoryNotes.TensorSimilarity.one_add_sum_le_prod
-#print axioms OperatorTheoryNotes.TensorSimilarity.prod_one_add_le_exp_sum
-#print axioms OperatorTheoryNotes.TensorSimilarity.prod_one_add_diverges

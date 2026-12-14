@@ -39,8 +39,8 @@
 
 \author{Dmitry Serikov}
 \email{dmitry.serikoff@gmail.com}
-\subjclass[2020]{Primary 47A30, 47D06; Secondary 47A12, 41A21, 44A15, 68V20}
-\keywords{open problems, von Neumann inequality, spatial numerical range, rational approximation of semigroups, Bernstein functions, Chernoff product formula, Lean 4}
+\subjclass[2020]{Primary 47A30; Secondary 47A12, 47D06, 41A21, 44A15, 68V20}
+\keywords{open problems, von Neumann inequality, spatial numerical range, rational approximation of semigroups, Pad\'e approximants, Bernstein functions, Lean 4}
 
 \title{Five open problems in operator theory}
 \date{December 2026}
@@ -67,15 +67,14 @@ formalized in Lean, proved on paper, or supported only by numerical evidence.
 \section{Introduction}
 
 Collections of open problems have long played a unifying role in operator and semigroup theory,
-clarifying where existing functional calculi, dilation techniques, or product-formula estimates
+clarifying where existing functional calculi or dilation techniques
 reach a genuine methodological boundary (see, for instance, the recent OPSO problem list edited by
-Madou, Remizov, and Vafadar \cite{Madou2024open}). The seven problems gathered in this note grew out
+Madou, Remizov, and Vafadar \cite{Madou2024open}). The five problems gathered in this note grew out
 of a series of studies combining classical operator-theoretic analysis with machine-checked proof
 engineering in Lean~4. Across topics ranging from Varopoulos' tridisc constant and M\"uller--Tomilov's
 spatial numerical-range constants on $\ell_p^n$ to the Batty--Gomilko--Tomilov $\mathcal B$-calculus
-for subdiagonal Pad\'e approximants, Bernstein subordination transforms, and direct and inverse
-Chernoff approximations of variable-coefficient differential operators, formalization sharpened the
-boundary between what current methods prove and the precise analytical step that remains open.
+for subdiagonal Pad\'e approximants and Bernstein subordination transforms, formalization sharpened
+the boundary between what current methods prove and the precise analytical step that remains open.
 
 \subsection*{Verification and status conventions}
 To keep the evidentiary status of every supporting statement transparent, we state it explicitly
@@ -131,6 +130,9 @@ polynomial of degree $16$ evaluated on a $47$-dimensional graded Hilbert space w
 profile $(1,3,\dots,3,1)$ is the Hilbert function of the apolar Artinian Gorenstein algebra of a
 ternary form of Waring rank $3$; contractivity and supremum-norm certificates are verified in the
 Lean kernel (\lean{OperatorTheoryNotes.TridiskDegree16Record.vonNeumannConstant_three_ge_deg16_bound}).
+In Lean the model is realized on $\C^{51}=\bigoplus_{k=0}^{16}\C^3$, that is, on $17$ layers of
+width $3$, the layers of dimension $1$ being padded with zeros; its origin as the apolar algebra of
+a form of Waring rank $3$ is not formalized and plays no role in the formal proof.
 The formal statement is the bound for $C(3)$; the bound for $C(3,16)$ follows because homogeneity of
 the witness is part of the certificate.
 \item The same lower bound, again formalized in Lean, holds for the strict-contraction Hilbert-space formulation of
@@ -141,8 +143,10 @@ spaces, commuting triples with $\norm{T_i}<1$, and polynomials satisfying $\norm
 \item Uniformly in the degree, $\sup_dC(3,d)\le 22951233041/2^{30}<21.38$, a bound formalized in
 Lean that provides an
 explicit constant in Hartz's homogeneous finiteness theorem with And\^o's dilation theorem
-\cite{Ando1963pair} formalized for each commuting pair of the triple
-(\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le_numeric}). At any fixed moderate degree,
+\cite{Ando1963pair} formalized for each commuting pair of the triple: the exact rational constant
+$22951233041/2^{30}$ is the bound of
+\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le}, and its decimal form $21.38$ that of
+\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le_numeric}. At any fixed moderate degree,
 the logarithmic estimate $C(3,d)\le2+\ln(d+1)/\pi$ following from \cite[Thm.~2.8 and proof of
 Prop.~3.1]{Hartz2025vonNeumann} gives a tighter upper bound for all $d\lesssim2.7\cdot10^{26}$.
 \end{enumerate}
@@ -164,9 +168,13 @@ of Iarrobino and Kanev \cite{Iarrobino1999PowerSums}, is our interpretation; it 
 of models in which the numerical optimization remains tractable.
 
 \subsection{Problem 1: Waring-rank stratification}
-Given a homogeneous ternary form $F\in\C[z_1,z_2,z_3]_d$ of degree $d$, let
-$A_F=\C[z_1,z_2,z_3]/\Ann(F)$ denote its apolar Artinian Gorenstein algebra and
-$\underline{\mathrm R}(F)$ its border Waring rank. Equipping $A_F$ with a Hermitian inner product
+Given a nonzero homogeneous ternary form $F\in\C[z_1,z_2,z_3]_d$ of degree $d$, let
+\[
+\Ann(F)=\bigl\{q\in\C[z_1,z_2,z_3] : q(\partial_1,\partial_2,\partial_3)F=0\bigr\}
+\]
+be its annihilator under Macaulay's apolarity action by differentiation. The quotient
+$A_F=\C[z_1,z_2,z_3]/\Ann(F)$ is the apolar Artinian Gorenstein algebra of $F$; let
+$\underline{\mathrm R}(F)$ be the border Waring rank of $F$. Equipping $A_F$ with a Hermitian inner product
 under which the multiplication operators $T_i = M_{z_i}$ ($i=1,2,3$) are contractions produces a
 natural stratified family of commuting nilpotent triples.
 
@@ -215,16 +223,28 @@ homogeneous extremals.
 \begin{enumerate}[label=(\alph*)]
 \item \emph{(Local variational rigidity.)} Let $p$ be a homogeneous polynomial of degree $N\ge2$
 attaining $\norm p_{\infty,\D^3}=1$ and $\norm p_{SA}=C(3,N)$, and let
-$\Pi=\{z\in\T^3 : \abs{p(z)}=1\}$ denote its peak set. Prove that for every polynomial $q$
-satisfying $c(q):=\max_{z\in\Pi}\Real\bigl(\overline{p(z)}\,q(z)\bigr)>0$, the perturbed
+$\Pi=\{z\in\T^3 : \abs{p(z)}=1\}$ denote its peak set. Consider lower-degree perturbations
+$q\in\bigoplus_{k=0}^{N-1}\mathcal P_k$, where $\mathcal P_k$ is the space of homogeneous polynomials
+of degree $k$ (so $\deg q\le N-1$; this excludes the trivial direction $q=e^{i\theta}p$).
+Determine whether for every such $q$ satisfying
+$c(q):=\max_{z\in\Pi}\Real\bigl(\overline{p(z)}\,q(z)\bigr)>0$, the perturbed
 ratio $\norm{p+\eps q}_{SA}/\norm{p+\eps q}_{\infty,\D^3}$ is strictly smaller than $C(3,N)$ for all
-sufficiently small $\eps>0$, and determine the second-order behavior along tangent perturbations
-satisfying $q|_\Pi=0$.
+sufficiently small $\eps>0$, and determine the second-order behavior along tangent lower-degree
+perturbations satisfying $q|_\Pi=0$.
 \item \emph{(Global homogeneity reduction.)} Does $C(3,{\le}N)=\max_{d\le N}C(3,d)$ hold for every
 $N\ge 1$? By Theorem~\ref{thm:C3}(c), an affirmative answer would settle Varopoulos' question with
 $C(3)<21.38$. Remarkably, even the quadratic case $N=2$ appears to be open.
 \end{enumerate}
 \end{problem}
+
+\noindent On a graded nilpotent model on which $p(T)$ has rank one and maps the bottom grade
+$e_0$ to the top grade $e_{\mathrm{top}}$ of degree $N$, a lower-degree $q$ satisfies
+$\langle q(T)e_0,e_{\mathrm{top}}\rangle=0$; since the nonzero singular value of $p(T)$ is simple,
+the first variation of $\norm{(p+\eps q)(T)}$ at $\eps=0$ vanishes, while
+$\norm{p+\eps q}_{\infty,\D^3}\ge1+\eps c(q)+O(\eps^2)$ by evaluation on $\Pi$
+(an elementary argument on paper). Thus, when $c(q)>0$, the ratio on such a model decreases to
+first order; Problem~\ref{prob:2}(a) asks whether this persists for the
+Schur--Agler norm itself, where extremal models need not be graded.
 
 A natural attempt to inflate $\norm{p(T)}/\norm{p}_\infty$ by inhomogeneous lower-degree terms is to
 compose a homogeneous witness $p$ with a M\"obius automorphism of $\D$ or one of its Taylor
@@ -391,25 +411,36 @@ For a \emph{fixed} rational approximation $r$ iterated in the power scheme $r(tA
 restricts subdiagonal Pad\'e approximants to offsets $k\in\{1,2\}$ by the classical order-star
 barrier of Ehle \cite{Ehle1973AStable} and Wanner, Hairer, and N{\o}rsett \cite{Wanner1978Order}.
 When instead one applies the direct Pad\'e \emph{sequence} $n\mapsto r_{[n,n+k]}(tA)$ as $n\to\infty$
-at fixed offset $k\ge 1$, poles in the closed right half-plane have so far been observed only for finitely many
-small degrees: exact Routh--Hurwitz tests, run by computer and offered as numerical evidence
-only, show that for $1\le k\le 4$ all poles of
-$r_{[n,n+k]}$ lie in $\{\Real z<0\}$ across $1\le n\le 40$, whereas for $5\le k\le 14$ right
-half-plane poles appear exclusively for $n\le n_*(k)$, with observed thresholds
+at fixed offset $k\ge 1$, the location of the poles is settled by classical results of Saff and
+Varga \cite{SaffVarga1975zeros}. Their Pad\'e polynomials for $e^z$ satisfy
+$Q_{n,\nu}(z)=P_{\nu,n}(-z)$, and $r_{[n,n+k]}(z)=P_{n,n+k}(-z)/Q_{n,n+k}(-z)$. By
+\cite[Thm.~2.2]{SaffVarga1975zeros}, $P_{n+k,n}$ has all its zeros in $\{\Real z<0\}$ whenever
+$k\le4$; hence for $1\le k\le4$ and every $n\ge0$ all poles of $r_{[n,n+k]}$ lie in
+$\{\Real z<0\}$, and the example $P_{5,0}$ shows that $k\le 4$ is sharp. For every offset $k\ge1$,
+\cite[Thm.~2.3]{SaffVarga1975zeros} yields an integer $n_*(k)\ge0$ such that $r_{[n,n+k]}$ has no
+poles in $\overline{\C_+}$ for all $n>n_*(k)$. Exact Routh--Hurwitz tests, run by computer and
+offered as numerical evidence only, indicate that for $5\le k\le 14$ right half-plane poles occur
+exactly for $n\le n_*(k)$, with observed thresholds
 $n_*(5),\dots,n_*(14)=0,2,6,10,16,24,33,44,58,74$ over the tested range.
 
 \begin{problem}[Uniform $\mathcal B_0$-bounds for subdiagonal Pad\'e sequences]\label{prob:4}
-Fix an integer offset $k\ge1$, and suppose that $n_*(k)\ge 0$ is chosen so that $r_{[n,n+k]}$ has no
-poles in $\overline{\C_+}$ for all $n>n_*(k)$ (conjecturally $n_*(k)=0$ for $1\le k\le 4$). Prove
-that the analytic Besov norms remain uniformly bounded as the degree grows:
+Fix an integer offset $k\ge1$, and let $n_*(k)\ge 0$ be such that $r_{[n,n+k]}$ has no poles in
+$\overline{\C_+}$ for all $n>n_*(k)$ (by Saff and Varga one may take $n_*(k)=0$ for
+$1\le k\le 4$).
+\begin{enumerate}[label=(\alph*)]
+\item Prove that the analytic Besov norms remain uniformly bounded as the degree grows:
 \[
 \sup_{n>n_*(k)}\norm{r_{[n,n+k]}}_{\mathcal B_0(\C_+)}<\infty .
 \]
+\item Independently of the route through \textup{(a)}, decide whether
+$\sup_{n>n_*(k),\,t\ge0}\norm{r_{[n,n+k]}(tA)}<\infty$ for every generator $-A$ of a bounded
+$C_0$-semigroup on a Hilbert space.
+\end{enumerate}
 \end{problem}
 
 Through the Hilbert-space $\mathcal B$-calculus
 \cite{BattyGomilkoTomilov2021Besov,GomilkoTomilov2024Rational}, an affirmative
-solution to Problem~\ref{prob:4} would immediately imply uniform operator-norm stability
+solution to Problem~\ref{prob:4}(a) would immediately imply uniform operator-norm stability
 $\sup_{n>n_*(k),\,t\ge 0}\norm{r_{[n,n+k]}(tA)}<\infty$ for every bounded $C_0$-semigroup
 $(e^{-tA})_{t\ge0}$ on a Hilbert space (with bound $M=\sup_{t\ge 0}\norm{e^{-tA}}$), and for $k=1$
 it would remove the factor $\log(2n+1)$ from the error estimate of
@@ -593,8 +624,14 @@ representations for time-nonlocal evolution equations}, arXiv:2610.25278, 2026.
 \bibitem{Knese2025Testing} G.~Knese, \emph{Testing von Neumann inequalities with nilpotent
 matrices}, Ark.\ Mat.\ \textbf{63} (2025), 311--324; arXiv:2501.15671.
 
+\bibitem{Madou2024open} K.~R.~Madou, I.~D.~Remizov and R.~Vafadar, \emph{Open problems in
+one-parameter operator semigroups theory}, arXiv:2410.00416, 2024.
+
 \bibitem{MullerTomilov2026lp} V.~M\"uller and Yu.~Tomilov, \emph{Numerical and essential numerical
 ranges on $\ell_p$}, arXiv:2606.22693v1, 2026.
+
+\bibitem{SaffVarga1975zeros} E.~B.~Saff and R.~S.~Varga, \emph{On the zeros and poles of Pad\'e
+approximants to $e^z$}, Numer.\ Math.\ \textbf{25} (1975), 1--14.
 
 \bibitem{Shields1974weighted} A.~L.~Shields, \emph{Weighted shift operators and analytic function
 theory}, in: Topics in Operator Theory, Math.\ Surveys \textbf{13}, Amer.\ Math.\ Soc.,

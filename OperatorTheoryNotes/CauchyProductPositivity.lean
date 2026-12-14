@@ -35,17 +35,19 @@ This file collects the elementary, machine-checkable ingredients of the followin
   `μ₂ = t^{b-1} 1_{t>0} dt` is represented by the real measure
   `A |τ|^{κ-1} 1_{τ<0} + B τ^{κ-1} 1_{τ>0}`, `A = T sin(πa)/sin(πκ)`, `B = T sin(πb)/sin(πκ)`.
   If `1 < κ < 2` one of `A, B` is negative, and no affine function can restore positivity.
-  Since real representing measures are unique modulo polynomial densities of degree
-  `< α₁ + α₂ - 1` (a standard Fourier-support argument, not formalized here), this yields
-  non-existence of a positive representing measure for every pair with `1 < α₁ + α₂ ≤ 3`.
+  This would yield non-existence of a positive representing measure for every pair with
+  `1 < α₁ + α₂ ≤ 3` *provided* real representing measures are unique modulo polynomial
+  densities of degree `< α₁ + α₂ - 1`.  That uniqueness statement is neither proved here nor
+  established in this library, so for `α₁ + α₂ ≥ 1` the exclusion of pairs off the even
+  lattice remains open; what is proved is the sign computation above.
 * `kernel_nonneg_of_even`: sign of the kernel of the paper's opposite-half-line formula for
   even integer exponents; it gives positive representing measures for `(α₁, α₂) ∈ (2ℕ)²`.
 
 Not formalized: the measure-theoretic definition of `C_α` and the Fubini step identifying
-`C_α[μ_F]` with the product, and the uniqueness of real representing measures modulo
-polynomials.  For `α₁ + α₂ > 3` the homogeneous obstruction leaves the triangles
-`{α₁ ≤ 2k+2, α₂ ≤ 2l+2, α₁ + α₂ > 2k+2l+3}`; apart from their even corner points
-`(2k+2, 2l+2)` the question remains open there.
+`C_α[μ_F]` with the product.  Open (neither formalized nor proved): uniqueness of real
+representing measures modulo polynomial densities, and hence the exclusion of every pair off
+the even lattice with `α₁ + α₂ ≥ 1`.  For `α₁ + α₂ > 3` even the conditional homogeneous
+obstruction leaves the triangles `{α₁ ≤ 2k+2, α₂ ≤ 2l+2, α₁ + α₂ > 2k+2l+3}`.
 -/
 
 open Real MeasureTheory Set Filter Topology

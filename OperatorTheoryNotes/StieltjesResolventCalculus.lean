@@ -112,10 +112,3 @@ public theorem stieltjesSum_mul_comm
   rw [mul_comm (w i) (u j), resolvent_mul_comm S (μ i) (ν j)]
 
 end OperatorTheoryNotes
-
-#print axioms OperatorTheoryNotes.resolvent_lipschitz_bound
-#print axioms OperatorTheoryNotes.norm_stieltjesSum_le
-#print axioms OperatorTheoryNotes.resolvent_mul_of_ne
-#print axioms OperatorTheoryNotes.stieltjesSum_mul
-#print axioms OperatorTheoryNotes.resolvent_mul_comm
-#print axioms OperatorTheoryNotes.stieltjesSum_mul_comm

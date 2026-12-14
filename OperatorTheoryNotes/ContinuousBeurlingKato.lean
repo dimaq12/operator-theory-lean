@@ -228,17 +228,3 @@ theorem defect_strictly_below_sup
 
 end ContBK
 end OperatorTheoryNotes
-
-/-! ## Axiom audit -/
-
-#print axioms OperatorTheoryNotes.ContBK.normSq_coeff0_le_energy
-#print axioms OperatorTheoryNotes.ContBK.normSq_coeff0_lt_energy
-#print axioms OperatorTheoryNotes.ContBK.maxModulus_interior_strict
-#print axioms OperatorTheoryNotes.ContBK.convex_combo_norm_le
-#print axioms OperatorTheoryNotes.ContBK.dominated_norm_le
-#print axioms OperatorTheoryNotes.ContBK.positive_domination_bounded
-#print axioms OperatorTheoryNotes.ContBK.norm_exp_neg
-#print axioms OperatorTheoryNotes.ContBK.norm_exp_neg_lt_one
-#print axioms OperatorTheoryNotes.ContBK.sector_re_pos
-#print axioms OperatorTheoryNotes.ContBK.fekete_submul_pow
-#print axioms OperatorTheoryNotes.ContBK.defect_strictly_below_sup

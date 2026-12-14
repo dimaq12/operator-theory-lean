@@ -7,7 +7,9 @@ import OperatorTheoryNotes.CauchyProductPositivity
 Continuation of `CauchyProductPositivity`.  Question (Gomilko–Tomilov, J. Anal. Math. 155 (2025) 103–163, arXiv:2210.03474,
 final remarks): for `μⱼ ∈ M⁺_{αⱼ}(ℝ)` is there `μ ∈ M⁺_{α₁+α₂}(ℝ)` with
 `C_{α₁}[μ₁] C_{α₂}[μ₂] = C_{α₁+α₂}[μ]`?  Write `α = α₁ + α₂` and let `D` be the largest integer
-`< α - 1`; real representing measures are unique modulo polynomial densities of degree `≤ D`.
+`< α - 1`.  The negative statements below are conditional on the expected uniqueness of real
+representing measures modulo polynomial densities of degree `≤ D`, which is open here (not
+proved, not formalized).
 
 ## Even corners `(2k, 2l)`: positive
 
@@ -20,14 +22,15 @@ is computed in closed form (`outer_right_integral`) and bounded by `6/(S²T²)`
 Feynman density otherwise gives a positive measure in `M⁺₄` for all admissible `μ₁, μ₂`.  Hence
 the claim that `(2,2)` fails is false.  (Fubini and the measure-level statement: paper-level.)
 
-## Open triangles: negative
+## Open triangles: conditional obstruction
 
 For lacunary atomic measures `μ₁ = Σ εₙ Rₙ^{α₁} δ_{-Rₙ}`, `μ₂ = Σ εₙ Rₙ^{α₂} δ_{Rₙ}` the
 Feynman sum diverges and must be renormalized by order-`D` Taylor polynomials; at `τ = x R_m`
 the renormalized density is `ε_m² R_m^{α-1} c (H(x) + o(1))` with
 `H(x) = g(x) 1_{[-1,1]}(x) - T_D g(x)`, `g(x) = (1-x)^{α₁-1}(1+x)^{α₂-1}`, while polynomials of
 degree `≤ D` are `o(R_m^{α-1})` (`tendsto_poly_scaled_div_rpow`).  If `H` takes a negative value
-no positive representing measure exists.  Formalized sign facts:
+and representing measures are unique modulo such polynomials, no positive representing measure
+exists.  Formalized sign facts:
 
 * `edgeTaylor_two_eq_taylor` (with `hasDerivAt_edgeFun`, `hasDerivAt_edgeFunDeriv_zero`):
   `edgeTaylor a b 2` is the second-order Taylor polynomial of `g`;
@@ -38,11 +41,12 @@ no positive representing measure exists.  Formalized sign facts:
   identification of `edgeTaylor` with the Taylor polynomial is the binomial series, not
   formalized).
 
-Not formalized (paper-level): the measure-theoretic definition of `C_α`, the convergence of the
-renormalized sum in `M_α`, the asymptotics at scale `R_m`, and uniqueness modulo polynomials.
-The remaining triangles are checked numerically.  Combined with the homogeneous
-obstruction of `CauchyProductPositivity` the resulting diagram is: positive for `α < 1` and on
-`(2ℕ₊)²`; not always positive for every other pair.
+Not formalized: the measure-theoretic definition of `C_α`, the convergence of the
+renormalized sum in `M_α` and the asymptotics at scale `R_m`.  Open: uniqueness modulo
+polynomials, and therefore the exclusion of the pairs off the even lattice with
+`α₁ + α₂ ≥ 1`; the remaining triangles are only checked numerically.  The expected diagram
+(positive for `α < 1` and on `(2ℕ₊)²`, not always positive for every other pair) is thus a
+conjecture beyond the positive cases, not a theorem of this library.
 -/
 
 open Real MeasureTheory Set Filter Topology
