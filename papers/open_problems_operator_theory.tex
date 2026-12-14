@@ -20,11 +20,6 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\newcommand{\tagLean}{\textup{\textsf{[Lean]}}}
-\newcommand{\tagPaper}{\textup{\textsf{[paper]}}}
-\newcommand{\tagPaperU}{\textup{\textsf{[paper, independent check pending]}}}
-\newcommand{\tagNum}{\textup{\textsf{[NUMERICAL]}}}
-\newcommand{\tagOpen}{\textup{\textsf{[OPEN]}}}
 \DeclareUrlCommand\lean{\urlstyle{tt}}
 
 \newcommand{\C}{\mathbb{C}}
@@ -42,6 +37,10 @@
 \DeclareMathOperator{\Real}{Re}
 \DeclareMathOperator{\Imag}{Im}
 
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 47A30, 47D06; Secondary 47A12, 41A21, 44A15, 68V20}
+\keywords{open problems, von Neumann inequality, spatial numerical range, rational approximation of semigroups, Bernstein functions, Chernoff product formula, Lean 4}
 
 \title{Five open problems in operator theory}
 \date{December 2026}
@@ -59,331 +58,477 @@ tridisc von Neumann constant, also for the Hilbert-space definition with strict 
 norm bound for polynomials of square-zero operators; the upper constant
 $(\cos\frac{\pi}{n+1})^{-(n-1)}n^{\abs{1/p-1/2}}$, asymptotically $n^{\abs{1/p-1/2}}$, for the
 truncated shift on $\ell_p^n$; and the positivity of products of generalized Cauchy transforms
-at all even pairs of exponents. Every statement carries a tag indicating whether it is
-formalized, proved on paper, numerical, or open.
+at all even pairs of exponents. For every statement we say whether it is
+formalized in Lean, proved on paper, or supported only by numerical evidence.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-\subsection*{Status tags}
-Each statement is tagged \tagLean{} (machine-checked in Lean~4/Mathlib with no \texttt{sorry}
-and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; the
-main Lean declarations are named), \tagPaper{} (proof given or sketched here or in the cited source,
-not formalized), \tagPaperU{} (a proof exists on paper but has not yet been independently
-checked), \tagNum{} (floating-point or computer-algebra evidence, not a proof) or \tagOpen.
-A \tagLean{} tag refers to the formal statement, whose hypotheses are quoted where they matter.
-The formal proofs belong to the Lean library \textsf{OperatorTheoryNotes}; the declarations quoted below are listed by their full names.
+Collections of open problems have long played a unifying role in operator and semigroup theory,
+clarifying where existing functional calculi, dilation techniques, or product-formula estimates
+reach a genuine methodological boundary (see, for instance, the recent OPSO problem list edited by
+Madou, Remizov, and Vafadar \cite{Madou2024open}). The seven problems gathered in this note grew out
+of a series of studies combining classical operator-theoretic analysis with machine-checked proof
+engineering in Lean~4. Across topics ranging from Varopoulos' tridisc constant and M\"uller--Tomilov's
+spatial numerical-range constants on $\ell_p^n$ to the Batty--Gomilko--Tomilov $\mathcal B$-calculus
+for subdiagonal Pad\'e approximants, Bernstein subordination transforms, and direct and inverse
+Chernoff approximations of variable-coefficient differential operators, formalization sharpened the
+boundary between what current methods prove and the precise analytical step that remains open.
+
+\subsection*{Verification and status conventions}
+To keep the evidentiary status of every supporting statement transparent, we state it explicitly
+each time. A statement described as \emph{formalized in Lean} is a theorem checked mechanically by
+the Lean~4 kernel on top of Mathlib without \texttt{sorry} and using at most the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; such a description always
+refers to the exact formal theorem whose hypotheses are stated in the text. A statement described
+as \emph{proved on paper} has an analytical proof, given here or in the cited work, without Lean
+formalization; where a written argument of ours still awaits independent verification, we say so.
+Results of floating-point or computer-algebra computations are called \emph{numerical}; they are
+not certified and are offered strictly as heuristic evidence. Open questions are stated as problems
+or conjectures.
+The formal proofs belong to the Lean library \textsf{OperatorTheoryNotes};
+the declarations quoted below are listed by their full names.
 The Lean sources are available at \url{https://github.com/dimaq12/operator-theory-lean}.
 
 \subsection*{Overview}
 \begin{center}
 \small
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-& Problem & Main motivating result\\
+& Problem & Main motivating result & Status of that result\\
 \midrule
-1 & Waring-rank stratification of $C(3)$ & $C(3)\ge1.3946$ \tagLean\\
-2 & homogeneous versus inhomogeneous ratios on $\D^3$ & square-zero lemma \tagLean\\
-3 & the asymptotic constant $\Lambda(p)$ for $W_p$ & truncated shift: constant $1+O(1/n)$ \tagLean\\
-4 & uniform Besov bounds for Pad\'e approximants $r_{[n,n+k]}$ & bounded seminorms \tagNum\\
-5 & power substitution in $\BF$; products of Cauchy transforms & even pairs \tagLean\\
+1 & Waring-rank stratification of $C(3)$ & $C(3)\ge1.3946$ & formalized in Lean\\
+2 & homogeneous vs.\ inhomogeneous ratios on $\D^3$ & square-zero lemma & formalized in Lean\\
+3 & the asymptotic constant $\Lambda(p)$ for $W_p$ & truncated shift: $1+O(1/n)$ & formalized in Lean\\
+4 & Besov bounds for Pad\'e approximants $r_{[n,n+k]}$ & bounded seminorms & numerical only\\
+5 & power substitution in $\BF$; Cauchy transforms & even pairs & formalized in Lean\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \section{The von Neumann inequality on the tridisc}
 
-Let $C(3)$ be the supremum of $\norm{p(T)}$ over all complex Hilbert spaces $H$, all commuting
-triples $T=(T_1,T_2,T_3)$ of contractions on $H$, and all polynomials $p$ with
-$\norm p_{\infty,\D^3}\le1$. Whether $C(3)<\infty$ is Varopoulos' question
-\cite{Varopoulos1974inequality}; it is open. Let $C(3,d)$ be the same supremum over homogeneous
-$p$ of degree $d$. Hartz \cite{Hartz2025vonNeumann} proved $\sup_dC(3,d)<\infty$.
+By von Neumann's inequality \cite{vonNeumann1951} and And\^o's dilation theorem
+\cite{Ando1963pair}, every contraction and every commuting pair of contractions on a complex Hilbert
+space obeys the polynomial supremum-norm bound $\norm{p(T)}\le \norm{p}_{\infty,\D^d}$ ($d\in\{1,2\}$).
+For commuting triples $T=(T_1,T_2,T_3)$ of contractions on a complex Hilbert space $H$, Varopoulos
+\cite{Varopoulos1974inequality} showed that the constant $1$ fails and asked whether the tridisc
+von Neumann constant
+\[
+C(3) = \sup\bigl\{\norm{p(T)} : T=(T_1,T_2,T_3)\text{ commuting contractions on }H,\ \norm{p}_{\infty,\D^3}\le 1\bigr\}
+\]
+is finite at all; half a century later, finiteness of $C(3)$ remains open. Denoting by $C(3,d)$ the
+corresponding supremum restricted to homogeneous polynomials $p$ of degree $d$, Hartz
+\cite{Hartz2025vonNeumann} recently proved that $\sup_{d\ge 1} C(3,d)<\infty$. Our first two
+problems are motivated by quantitative bounds on $C(3,d)$ and $C(3)$ verified in Lean~4.
 
 \begin{theorem}\label{thm:C3}
 \begin{enumerate}[label=(\alph*)]
-\item \tagLean{} $C(3)\ge 6973/5000=1.3946$. The witness is a homogeneous polynomial of degree
-$16$ evaluated on a graded model of dimension $47$ (Hilbert function $(1,3,\dots,3,1)$ of the
-apolar algebra of a ternary form of Waring rank $3$); the certificate is checked by the Lean
-kernel. Declaration:
-\lean{OperatorTheoryNotes.TridiskDegree16Record.vonNeumannConstant_three_ge_deg16_bound}.
-\item \tagLean{} The same bound holds for the Hilbert-space definition of Hartz and Wang
-\cite{Hartz2026SchurAgler}: supremum over complete complex Hilbert spaces, commuting triples of
-\emph{strict} contractions $\norm{T_i}<1$, and polynomials with $\norm p_{\infty,\D^3}\le1$.
-Declarations:
-\lean{OperatorTheoryNotes.TridiskHilbertBridge.vonNeumannConstant_le_vonNeumannConstantHilbert},
-\lean{OperatorTheoryNotes.TridiskHilbertBridge.vonNeumannConstantHilbert_three_ge_deg16_bound}.
-\item \tagLean{} $\sup_dC(3,d)\le 22951233041/2^{30}<21.38$, an explicit form of Hartz's
-homogeneous theorem, with Ando's theorem \cite{Ando1963pair} formalized for the pairs of the
-triple: \lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le_numeric}. For a fixed degree
-the bound $C(3,d)\le2+\ln(d+1)/\pi$, a consequence of \cite[Thm.~2.8 and proof of
-Prop.~3.1]{Hartz2025vonNeumann}, is smaller as long as $d\lesssim2.7\cdot10^{26}$.
+\item One has $C(3)\ge C(3,16)\ge 6973/5000=1.3946$; this bound is formalized in Lean. The witness is a homogeneous
+polynomial of degree $16$ evaluated on a $47$-dimensional graded Hilbert space whose dimension
+profile $(1,3,\dots,3,1)$ is the Hilbert function of the apolar Artinian Gorenstein algebra of a
+ternary form of Waring rank $3$; contractivity and supremum-norm certificates are verified in the
+Lean kernel (\lean{OperatorTheoryNotes.TridiskDegree16Record.vonNeumannConstant_three_ge_deg16_bound}).
+The formal statement is the bound for $C(3)$; the bound for $C(3,16)$ follows because homogeneity of
+the witness is part of the certificate.
+\item The same lower bound, again formalized in Lean, holds for the strict-contraction Hilbert-space formulation of
+Hartz and Wang \cite{Hartz2026SchurAgler}, where the supremum ranges over complete complex Hilbert
+spaces, commuting triples with $\norm{T_i}<1$, and polynomials satisfying $\norm p_{\infty,\D^3}\le1$
+(\lean{OperatorTheoryNotes.TridiskHilbertBridge.vonNeumannConstant_le_vonNeumannConstantHilbert} and
+\lean{OperatorTheoryNotes.TridiskHilbertBridge.vonNeumannConstantHilbert_three_ge_deg16_bound}).
+\item Uniformly in the degree, $\sup_dC(3,d)\le 22951233041/2^{30}<21.38$, a bound formalized in
+Lean that provides an
+explicit constant in Hartz's homogeneous finiteness theorem with And\^o's dilation theorem
+\cite{Ando1963pair} formalized for each commuting pair of the triple
+(\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le_numeric}). At any fixed moderate degree,
+the logarithmic estimate $C(3,d)\le2+\ln(d+1)/\pi$ following from \cite[Thm.~2.8 and proof of
+Prop.~3.1]{Hartz2025vonNeumann} gives a tighter upper bound for all $d\lesssim2.7\cdot10^{26}$.
 \end{enumerate}
 \end{theorem}
 
-The bound $1.3946$ is the largest lower bound for $C(3)$ we are aware of; the largest
-lower bound from the literature that we know of is
-$C(3,2)\ge\frac13\sqrt{(35+13\sqrt{13})/6}\approx1.2313$ \cite[Prop.~6.1]{Grinshpan2013Norm},
-which we do not improve for quadratic polynomials. Earlier formal bounds in the same tower are
-$13443/10000$ (degree $8$) and $13837/10000$ (degree $13$) \tagLean. Floating-point optimization
-over Waring-rank-$3$ models continues the tower to $1.39499$ at degree $16$ \tagNum. The search
-uses the graded semidefinite-programming method of Hartz and Wang \cite{Hartz2026SchurAgler};
-graded models go back to Crabb--Davie, Varopoulos and Holbrook \cite{Crabb1975vonNeumann,
-Varopoulos1974inequality,Holbrook2001Schur}, and nilpotent test tuples were studied by Knese
-\cite{Knese2025Testing}. The reading of near-extremal models as graded Artinian Gorenstein
-algebras \cite{Iarrobino1999PowerSums} is our interpretation.
+To the best of our knowledge, $1.3946$ exceeds the previously published lower bounds for $C(3)$,
+such as the quadratic bound $C(3,2)\ge\frac13\sqrt{(35+13\sqrt{13})/6}\approx1.2313$ of Grinshpan,
+Kaliuzhnyi-Verbovetskyi, and Woerdeman \cite[Prop.~6.1]{Grinshpan2013Norm} (which we do not improve
+at degree~$2$). Intermediate formalized witnesses in the same graded hierarchy achieve
+$13443/10000$ at degree~$8$ and $13837/10000$ at degree~$13$, while floating-point
+optimization over Waring-rank-$3$ families reaches $1.39499$ at degree~$16$ (a numerical value, not
+certified). Our numerical
+search builds on the graded semidefinite-programming framework of Hartz and Wang
+\cite{Hartz2026SchurAgler}; graded models go back to Varopoulos, Crabb--Davie, and Holbrook
+\cite{Varopoulos1974inequality,Crabb1975vonNeumann,Holbrook2001Schur}, and testing on jointly
+nilpotent tuples is justified by Knese \cite{Knese2025Testing}. Reading the near-extremal graded
+models found up to degree~$16$ as apolar algebras of ternary forms of low Waring rank, in the sense
+of Iarrobino and Kanev \cite{Iarrobino1999PowerSums}, is our interpretation; it singles out a family
+of models in which the numerical optimization remains tractable.
 
 \subsection{Problem 1: Waring-rank stratification}
-For a ternary form $F$ of degree $d$ let $A_F=\C[z_1,z_2,z_3]/\Ann(F)$ be its apolar algebra and
-$\underline{\mathrm R}(F)$ its border rank.
+Given a homogeneous ternary form $F\in\C[z_1,z_2,z_3]_d$ of degree $d$, let
+$A_F=\C[z_1,z_2,z_3]/\Ann(F)$ denote its apolar Artinian Gorenstein algebra and
+$\underline{\mathrm R}(F)$ its border Waring rank. Equipping $A_F$ with a Hermitian inner product
+under which the multiplication operators $T_i = M_{z_i}$ ($i=1,2,3$) are contractions produces a
+natural stratified family of commuting nilpotent triples.
 
 \begin{problem}[Waring-rank stratification of the tridisc constant]\label{prob:1}
-For $d,r\ge1$ let $C_{\mathrm{War}}(3;d,r)$ be the supremum of
-$\norm{p(T)}/\norm p_{\infty,\T^3}$ over homogeneous $p\ne0$ of degree $d$, over ternary forms $F$
-of degree $d$ with $\underline{\mathrm R}(F)\le r$, and over inner products on $A_F$ for which
-multiplication by each $z_i$ is a contraction ($T_i$ denotes that multiplication). Trivially
-$C_{\mathrm{War}}(3;d,1)=1$ and $C_{\mathrm{War}}(3;d,r)\le C(3,d)\le21.38$.
+For integers $d,r\ge1$, define $C_{\mathrm{War}}(3;d,r)$ as the supremum of
+$\norm{p(T)}/\norm p_{\infty,\T^3}$ over nonzero homogeneous polynomials $p$ of degree $d$, ternary
+forms $F$ of degree $d$ with $\underline{\mathrm R}(F)\le r$, and inner products on $A_F$ making
+each multiplication operator $T_i=M_{z_i}$ a contraction. One has $C_{\mathrm{War}}(3;d,1)=1$
+trivially and $C_{\mathrm{War}}(3;d,r)\le C(3,d)<21.38$ by Theorem~\ref{thm:C3}(c).
 \begin{enumerate}[label=(\alph*)]
-\item Find an explicit bound for $\sup_dC_{\mathrm{War}}(3;d,2)$ substantially smaller
-than $21.38$. Is $\sup_dC_{\mathrm{War}}(3;d,2)<\sup_dC_{\mathrm{War}}(3;d,3)$?
-\item (Rank-three sufficiency.) Is $C_{\mathrm{War}}(3;d,3)=C(3,d)$ for every $d$? If not,
-determine the least $d$ with $C_{\mathrm{War}}(3;d,4)>C_{\mathrm{War}}(3;d,3)$.
-\item Is $C(3,2)=C_{\mathrm{War}}(3;2,2)$, i.e.\ is the quadratic constant attained on
-four-dimensional models with Hilbert function $(1,2,1)$?
+\item Establish an explicit uniform upper bound for $\sup_dC_{\mathrm{War}}(3;d,2)$ substantially
+below $21.38$, and decide whether $\sup_dC_{\mathrm{War}}(3;d,2)<\sup_dC_{\mathrm{War}}(3;d,3)$.
+\item \emph{(Rank-three sufficiency.)} Does equality $C_{\mathrm{War}}(3;d,3)=C(3,d)$ hold for every
+degree $d\ge 1$? If not, find the smallest degree $d$ at which
+$C_{\mathrm{War}}(3;d,4)>C_{\mathrm{War}}(3;d,3)$.
+\item In the quadratic case $d=2$, does $C(3,2)$ already coincide with $C_{\mathrm{War}}(3;2,2)$, so
+that the quadratic tridisc constant is attained on four-dimensional graded models with Hilbert
+function $(1,2,1)$?
 \end{enumerate}
 \end{problem}
 
 \begin{remark}
-\tagNum{} $C_{\mathrm{War}}(3;2,2)\ge1.2313$, $C_{\mathrm{War}}(3;3,2)\ge1.2468$ and
-$C_{\mathrm{War}}(3;4,2)\ge1.2493$, from explicit commuting contractions on $\C^{2d}$. So rank two
-is already nontrivial, although $\operatorname{span}\{T_1,T_2,T_3\}$ is two-dimensional: $\D^3$ is
-not invariant under unitary changes of variables. For $r\le3$ the suprema over forms of Waring
-rank $\le r$ and of border rank $\le r$ coincide (a flat-limit argument; not formalized).
+In floating-point computations, which are not certified, explicit commuting contractions on
+$\C^{2d}$ yield $C_{\mathrm{War}}(3;2,2)\ge1.2313$, $C_{\mathrm{War}}(3;3,2)\ge1.2468$, and
+$C_{\mathrm{War}}(3;4,2)\ge1.2493$. Thus Waring rank
+two already breaks von Neumann's inequality even though $\operatorname{span}\{T_1,T_2,T_3\}$ is at
+most two-dimensional: because $\D^3$ is not unitarily invariant, a linear dependence among
+$T_1,T_2,T_3$ does not reduce the tridisc supremum norm to the bidisc. Note also that for $r\le3$, a
+standard flat-limit compactness argument (on paper) shows that taking Waring rank $\le r$ or border
+rank $\le r$ produces the same supremum $C_{\mathrm{War}}(3;d,r)$.
 \end{remark}
 
 \subsection{Problem 2: homogeneous versus inhomogeneous ratios}
-Let $\norm P_{SA}$ be the Schur--Agler norm of a polynomial $P$ on $\D^3$; for polynomials it is
-the supremum of $\norm{P(T)}$ over commuting triples of (strict) contractions. Put
-$C(3,{\le}N)=\sup\{\norm P_{SA}/\norm P_\infty:\deg P\le N\}$. Then $C(3)=\sup_NC(3,{\le}N)$ and
+Write $\norm P_{SA}$ for the Schur--Agler norm of a polynomial $P$ on $\D^3$, which coincides with
+the supremum of $\norm{P(T)}$ over all commuting triples of strict contractions, and set
+$C(3,{\le}N)=\sup\{\norm P_{SA}/\norm P_{\infty,\D^3} : P\ne 0,\ \deg P\le N\}$. Then
+$C(3)=\sup_{N\ge 1} C(3,{\le}N)$, while \cite[Prop.~3.1]{Hartz2025vonNeumann} gives
 \[
-\max_{d\le N}C(3,d)\le C(3,{\le}N)\lesssim\log(N+1)
+\max_{d\le N}C(3,d)\le C(3,{\le}N)\lesssim\log(N+1).
 \]
-by \cite[Prop.~3.1]{Hartz2025vonNeumann}.
+Closing the gap between Hartz's uniform bound on homogeneous polynomials and Varopoulos' full
+question hinges on whether inhomogeneous perturbations of degree $\le N$ can ever surpass
+homogeneous extremals.
 
-\begin{problem}[homogeneous versus inhomogeneous Schur--Agler ratios]\label{prob:2}
+\begin{problem}[Homogeneous versus inhomogeneous Schur--Agler ratios]\label{prob:2}
 \begin{enumerate}[label=(\alph*)]
-\item (Local rigidity.) Let $p$ be homogeneous of degree $N\ge2$ with $\norm p_\infty=1$ and
-$\norm p_{SA}=C(3,N)$, and let $\Pi\subset\T^3$ be its peak set. Show that for every polynomial
-$q$ with $c(q):=\max_\Pi\Real(\bar p\,q)>0$ the ratio
-$\norm{p+\eps q}_{SA}/\norm{p+\eps q}_\infty$ is strictly smaller than $C(3,N)$ for small
-$\eps>0$, and analyse the directions with $q|_\Pi=0$.
-\item (Global.) Is $C(3,{\le}N)=\max_{d\le N}C(3,d)$ for all $N$? By Theorem~\ref{thm:C3}(c) this
-would give $C(3)\le21.38$. Already the case $N=2$ is open.
+\item \emph{(Local variational rigidity.)} Let $p$ be a homogeneous polynomial of degree $N\ge2$
+attaining $\norm p_{\infty,\D^3}=1$ and $\norm p_{SA}=C(3,N)$, and let
+$\Pi=\{z\in\T^3 : \abs{p(z)}=1\}$ denote its peak set. Prove that for every polynomial $q$
+satisfying $c(q):=\max_{z\in\Pi}\Real\bigl(\overline{p(z)}\,q(z)\bigr)>0$, the perturbed
+ratio $\norm{p+\eps q}_{SA}/\norm{p+\eps q}_{\infty,\D^3}$ is strictly smaller than $C(3,N)$ for all
+sufficiently small $\eps>0$, and determine the second-order behavior along tangent perturbations
+satisfying $q|_\Pi=0$.
+\item \emph{(Global homogeneity reduction.)} Does $C(3,{\le}N)=\max_{d\le N}C(3,d)$ hold for every
+$N\ge 1$? By Theorem~\ref{thm:C3}(c), an affirmative answer would settle Varopoulos' question with
+$C(3)<21.38$. Remarkably, even the quadratic case $N=2$ appears to be open.
 \end{enumerate}
 \end{problem}
 
-\begin{lemma}[square-zero operators]\label{lem:sqzero}
-Let $A$ be a bounded operator on a complex Hilbert space with $A^2=0$ and $\norm A\le r$, $r\ge1$.
+A natural attempt to inflate $\norm{p(T)}/\norm{p}_\infty$ by inhomogeneous lower-degree terms is to
+compose a homogeneous witness $p$ with a M\"obius automorphism of $\D$ or one of its Taylor
+polynomials. The following formalized Schwarz--Pick lemma for square-zero operators rules out any
+gain from univariate post-composition whenever $p(T)^2=0$---a property satisfied by all top-degree
+graded witnesses.
+
+\begin{lemma}[Schwarz--Pick bound for square-zero operators]\label{lem:sqzero}
+Let $A$ be a bounded linear operator on a complex Hilbert space satisfying $A^2=0$ and
+$\norm A\le r$, where $r\ge1$.
 \begin{enumerate}[label=(\alph*)]
-\item \tagLean{} For every polynomial $q$ with $\abs q\le1$ on $\overline{\D}$ one has
-$\norm{q(A)}\le r$. Declaration:
-\lean{OperatorTheoryNotes.SquareZeroSchwarzPick.norm_aeval_le_of_sq_eq_zero}.
-\item \tagPaper{} The same holds for $q\in H^\infty(\D)$, $\norm q_\infty\le1$, with
-$q(A):=q(0)I+q'(0)A$; if $\norm A=r>1$, equality forces $q(w)=\lambda w$ with $\abs\lambda=1$.
+\item For every univariate polynomial $q$ with $\sup_{w\in\overline{\D}}\abs{q(w)}\le1$,
+one has $\norm{q(A)}\le r$; this part is formalized in Lean
+(\lean{OperatorTheoryNotes.SquareZeroSchwarzPick.norm_aeval_le_of_sq_eq_zero}).
+\item The same bound, by an argument on paper that is not formalized, extends to every $q\in H^\infty(\D)$ with $\norm q_\infty\le1$ via
+$q(A):=q(0)I+q'(0)A$; moreover, when $\norm A=r>1$, equality $\norm{q(A)}=r$ holds if and only if
+$q(w)=\lambda w$ for some unimodular constant $\abs\lambda=1$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}[Proof of \textup{(a)}]
-Since $A^2=0$, $q(A)=aI+bA$ with $a=q(0)$, $b=q'(0)$. Von Neumann's inequality \cite{vonNeumann1951}
-for the nilpotent $2\times2$ contraction $\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)$
-gives the Schwarz--Pick inequality $\abs b\le1-\abs a^2$. Write $x=y+z$ with $y\in\ker A$ and
-$z\perp\ker A$. Then $Az\in\ker A$, so $q(A)x=(ay+bAz)+az$ is an orthogonal sum and
+Because $A^2=0$, $q(A)$ collapses to $aI+bA$ with $a=q(0)$ and $b=q'(0)$. Applying von Neumann's
+inequality \cite{vonNeumann1951} to the $2\times2$ nilpotent contraction
+$\bigl(\begin{array}{@{}cc@{}}0&0\\[-2pt]1&0\end{array}\bigr)$ yields the classical Schwarz--Pick
+inequality $\abs b\le1-\abs a^2$. Decomposing any vector $x=y+z$ orthogonally with $y\in\ker A$ and
+$z\in(\ker A)^\perp$, we have $Az\in\ker A$, so $q(A)x=(ay+bAz)+az$ is an orthogonal sum and
 \[
 \norm{q(A)x}^2\le(\abs a\norm y+\abs b\,r\norm z)^2+\abs a^2\norm z^2\le r^2\norm x^2,
 \]
-the last step being a quadratic inequality in $(\norm y,r\norm z)$ that uses
+where the final step is an elementary quadratic inequality in $(\norm y,r\norm z)$ using
 $\abs b\le1-\abs a^2$ and $r\ge1$.
 \end{proof}
 
-\begin{corollary}[\tagPaper]\label{cor:mobius}
-Let $p$ be homogeneous with $\norm p_{\infty,\D^3}=1$ and let $T$ be a commuting triple of
-contractions with $p(T)^2=0$ and $\norm{p(T)}\ge1$. Then for every polynomial $q$ in one
-variable, $\norm{(q\circ p)(T)}\le\norm{p(T)}\,\norm{q\circ p}_{\infty,\D^3}$. In particular,
-composition with disc automorphisms or with their Taylor truncations never increases the von
-Neumann ratio of such a model.
+\begin{corollary}\label{cor:mobius}
+Let $p$ be a homogeneous polynomial on $\C^3$ with $\norm p_{\infty,\D^3}=1$, and let $T$ be a
+commuting triple of contractions satisfying $p(T)^2=0$ and $\norm{p(T)}\ge1$. Then for every
+univariate polynomial $q$,
+$\norm{(q\circ p)(T)}\le\norm{p(T)}\,\norm{q\circ p}_{\infty,\D^3}$. In particular, post-composing
+$p$ with disc automorphisms or their Taylor truncations never increases the von Neumann ratio on
+such a model.
 \end{corollary}
 
 \begin{proof}
-By homogeneity $p(\overline{\D}^3)=\overline{\D}$, so $\norm{q\circ p}_\infty=\norm q_{\infty,\D}$;
-apply Lemma~\ref{lem:sqzero}(a) to $A=p(T)$ and $q/\norm q_\infty$.
+This deduction from Lemma~\ref{lem:sqzero}(a) is carried out on paper and is not itself
+formalized. Homogeneity implies $p(\overline{\D}^3)=\overline{\D}$, whence
+$\norm{q\circ p}_{\infty,\D^3}=\norm q_{\infty,\D}$; applying Lemma~\ref{lem:sqzero}(a) to
+$A=p(T)$, $r=\norm{p(T)}\ge 1$, and $q/\norm q_{\infty,\D}$ gives the inequality.
 \end{proof}
 
 \begin{remark}
-All exact certificates we have checked in degrees $7$ to $15$ are square-zero ($p_d(T)$ has rank
-one and $p_d(T)^2=0$) \tagNum, so Corollary~\ref{cor:mobius} applies to them; local
-perturbations of these models give no gain either \tagNum. These are lower-bound experiments and
-say nothing about Problem~\ref{prob:2}(b) beyond excluding the simplest constructions.
+In all exact certificates examined in degrees $7$ through $15$, the operator $p_d(T)$ maps the bottom
+grade into the top grade and hence satisfies $\operatorname{rank} p_d(T)=1$ and $p_d(T)^2=0$
+(a numerical observation, not certified), so Corollary~\ref{cor:mobius} applies directly; in our
+numerical experiments, unconstrained local gradient perturbations around these models likewise
+produced no inhomogeneous improvement. Of course, such finite
+searches only exclude the most natural candidate constructions and leave Problem~\ref{prob:2}(b)
+wide open.
 \end{remark}
 
 \section{\texorpdfstring{Spatial numerical ranges on $\ell_p^n$}{Spatial numerical ranges on lp}}
 
-For $1<p<\infty$ and a matrix $T$ acting on $\ell_p^n$ let
+Let $1<p<\infty$, and let $T$ be an $n\times n$ complex matrix acting on $\ell_p^n$. Equipping the
+unit sphere of $\ell_p^n$ with its unique norming duality functional defines the spatial numerical
+range
 \[
-W_p(T)=\Bigl\{\sum_j(Tx)_j\,\overline{x_j}\abs{x_j}^{p-2}:\ \norm x_p=1\Bigr\}
+W_p(T)=\Bigl\{\sum_{j=1}^n(Tx)_j\,\overline{x_j}\abs{x_j}^{p-2}:\ \norm x_p=1\Bigr\}.
 \]
-be the spatial numerical range, let $\mathcal C^W(T)$ be the least constant with
-$\norm{f(T)}_{p\to p}\le\mathcal C^W(T)\sup_{W_p(T)}\abs f$ for all polynomials $f$, and let
-$\mathcal C^W_{n,p}=\sup_T\mathcal C^W(T)$. Put $\alpha_p=\abs{1/p-1/2}$. M\"uller and Tomilov
-\cite{MullerTomilov2026lp} study these constants (Question~4.18 there) and prove
-$c\,n^{\alpha_p}\le\mathcal C^W(S_n)\le e\,n^{\alpha_p}$ for the truncated shift $S_n$
-\cite[Prop.~4.16]{MullerTomilov2026lp}. The constants $\mathcal C^W_{n,p}$ are finite in every
-dimension \tagLean; for the algebraic numerical range the first finiteness theorem is due to Kania
-\cite{Kania2026spectral}.
+Following M\"uller and Tomilov \cite{MullerTomilov2026lp}, denote by $\mathcal C^W(T)$ the best
+Crouzeix-type constant satisfying $\norm{f(T)}_{\ell_p^n\to\ell_p^n}\le\mathcal C^W(T)\sup_{z\in W_p(T)}\abs{f(z)}$
+for all complex polynomials $f$, and set $\mathcal C^W_{n,p}=\sup_{T}\mathcal C^W(T)$ and
+$\alpha_p=\abs{1/p-1/2}$. Finiteness of the analogous constant for the algebraic numerical
+range was established in every finite dimension by Kania \cite{Kania2026spectral}; since $W_p(T)$
+need not be convex, finiteness of $\mathcal C^W_{n,p}$ for every $n$ and $1<p<\infty$ does not follow
+from Kania's theorem and is proved by a separate compactness argument, which we have formalized in Lean. Unlike the Hilbert-space
+case $p=2$, where Crouzeix's theorem bounds $\mathcal C^W_{n,2}$ independently of $n$, M\"uller and
+Tomilov proved that for the $n$-dimensional truncated shift $S_n$ one has
+$c\,n^{\alpha_p}\le\mathcal C^W(S_n)\le e\,n^{\alpha_p}$ \cite[Prop.~4.16]{MullerTomilov2026lp}, and
+asked in \cite[Question~4.18]{MullerTomilov2026lp} for the growth of $\mathcal C^W_{n,p}$ as
+$n\to\infty$.
 
-\begin{theorem}[the truncated shift]\label{thm:shift}
+Our motivating result sharpens the upper factor $e$ for the truncated shift $S_n$ to $1+O(1/n)$;
+combined with the lower bound in Theorem~\ref{thm:shift}(b), which is not formalized, it gives the
+asymptotic constant $\lim_{n\to\infty} n^{-\alpha_p}\mathcal C^W(S_n)=1$.
+
+\begin{theorem}[Sharp asymptotics for the truncated shift]\label{thm:shift}
 Let $n\ge2$ and $1<p<\infty$.
 \begin{enumerate}[label=(\alph*)]
-\item \tagLean{} For every polynomial $f$,
+\item For every polynomial $f$,
 \[
 \norm{f(S_n)}_{\ell_p^n\to\ell_p^n}\le\Bigl(\cos\frac{\pi}{n+1}\Bigr)^{-(n-1)}n^{\alpha_p}
 \sup_{W_p(S_n)}\abs f,
 \qquad\Bigl(\cos\frac{\pi}{n+1}\Bigr)^{-(n-1)}=1+O(n^{-1})\to1 .
 \]
-Declarations:
-\lean{OperatorTheoryNotes.TruncatedShiftAsymptoticOne.truncShift_hasWBoundFor_cos},
-\lean{OperatorTheoryNotes.TruncatedShiftAsymptoticOne.tendsto_cos_inv_pow_one}; the operator-norm
-reading of the conclusion is
+This part is formalized in Lean; the declarations are
+\lean{OperatorTheoryNotes.TruncatedShiftAsymptoticOne.truncShift_hasWBoundFor_cos} and
+\lean{OperatorTheoryNotes.TruncatedShiftAsymptoticOne.tendsto_cos_inv_pow_one}, together with the
+operator-norm equivalence
 \lean{OperatorTheoryNotes.TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm}.
-\item \tagPaperU{} Conversely $\mathcal C^W(S_n)\ge(1-o(1))\,n^{\alpha_p}$, by Kahane's ultraflat
-polynomials. Hence $n^{-\alpha_p}\mathcal C^W(S_n)\to1$.
+\item Conversely, testing $S_n$ against Kahane's ultraflat unimodular polynomials \cite{Kahane1980}
+yields
+$\mathcal C^W(S_n)\ge(1-o(1))\,n^{\alpha_p}$ as $n\to\infty$, and therefore
+$\lim_{n\to\infty} n^{-\alpha_p}\mathcal C^W(S_n)=1$. This part is proved here on paper; an
+independent check of the argument is pending.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof of \textup{(a)}, outline of the formal proof]
-Let $s_j=\sin\frac{\pi(j+1)}{n+1}$, $0\le j<n$. Then
-$\sum_{j<n-1}s_js_{j+1}=\cos\frac{\pi}{n+1}\sum_{j<n}s_j^2$. Test vectors
-$x_j\propto\bar v^{\,j}s_j^{2/p}$, $\abs v=1$, put the circle of radius
-$V=\sum_js_j^{2/p}s_{j+1}^{2-2/p}/\sum_js_j^2$ into $W_p(S_n)$, and pairing $j\leftrightarrow n-2-j$
-with $t+t^{-1}\ge2$ gives $V\ge\rho:=\cos\frac{\pi}{n+1}$. With $D=\operatorname{diag}(\rho^{-j})$ one
-has $S_nD=D(\rho S_n)$ and $\norm D\norm{D^{-1}}\le\rho^{-(n-1)}$; von Neumann's inequality for
-$\rho S_n$ on $\ell_2^n$, the maximum principle, and $\norm B_{p\to p}\le n^{\alpha_p}\norm B_{2\to2}$
-conclude. The limit uses $\cos\theta\ge1-\theta^2/2$.
+\begin{proof}[Outline of the formal proof of \textup{(a)}]
+Put $s_j=\sin\frac{\pi(j+1)}{n+1}$ for $0\le j<n$, so that
+$\sum_{j<n-1}s_js_{j+1}=\cos\frac{\pi}{n+1}\sum_{j<n}s_j^2$. Evaluating the spatial numerical form
+on modulated unit vectors with components $x_j\propto\bar v^{\,j}s_j^{2/p}$ ($\abs v=1$) embeds the
+entire circle of radius $V=\bigl(\sum_{j<n-1}s_j^{2/p}s_{j+1}^{2-2/p}\bigr)/\sum_{j<n}s_j^2$ into
+$W_p(S_n)$. Pairing symmetric indices $j$ and $n-2-j$ via the elementary inequality $t+t^{-1}\ge2$
+gives $V\ge\rho:=\cos\frac{\pi}{n+1}$. Conjugating by the diagonal similarity
+$D=\operatorname{diag}(\rho^{-j})_{j=0}^{n-1}$ satisfies $S_nD=D(\rho S_n)$ with condition number
+$\norm D_{p\to p}\norm{D^{-1}}_{p\to p}\le\rho^{-(n-1)}$; applying von Neumann's inequality to the
+contraction $\rho S_n$ on $\ell_2^n$, the maximum modulus principle (the circle of radius $V\ge\rho$ lies in $W_p(S_n)$, so
+$\sup_{\abs z\le\rho}\abs f\le\sup_{W_p(S_n)}\abs f$), and the $\ell_2^n$-to-$\ell_p^n$ norm
+comparison $\norm B_{p\to p}\le n^{\alpha_p}\norm B_{2\to2}$ yields the stated estimate, whose
+asymptotic limit $1$ follows from $\cos\theta\ge1-\theta^2/2$.
 \end{proof}
 
-Thus the upper constant $e$ of \cite[Prop.~4.16]{MullerTomilov2026lp} is replaced by $1+O(1/n)$.
-For all complex weighted shifts the bound $\mathcal C^W(S_w)\le e\,n^{\alpha_p}$ holds \tagLean{}
+For arbitrary complex weighted shifts $S_w$ on $\ell_p^n$ one has the weaker uniform
+bound $\mathcal C^W(S_w)\le e\,n^{\alpha_p}$, formalized in Lean
 (\lean{OperatorTheoryNotes.ComplexShiftSharpEulerBound.complexWeightedShift_hasWBoundFor_euler}),
-with growth exactly of order $n^{\alpha_p}$ (calibrated against \cite{Choi2013proof,
-CrouzeixGreenbaum2025weighted,Shields1974weighted}).
+of the same order $n^{\alpha_p}$; its proof combines the classical diagonal unitary equivalence of
+weighted shifts \cite{Shields1974weighted} with the recursive diagonal scaling used on $\ell_2^n$ by
+Choi \cite{Choi2013proof} and by Crouzeix and Greenbaum \cite{CrouzeixGreenbaum2025weighted}. This naturally raises
+the question whether any matrix on $\ell_p^n$ can grow faster than $S_n$.
 
-\begin{problem}[the asymptotic constant in M\"uller--Tomilov's Question~4.18]\label{prob:3}
-Let $1<p<\infty$, $p\ne2$, and $\Lambda(p)=\limsup_nn^{-\alpha_p}\mathcal C^W_{n,p}$; by
-Theorem~\ref{thm:shift}(b), $\Lambda(p)\in[1,\infty]$.
+\begin{problem}[The asymptotic constant in M\"uller--Tomilov's Question~4.18]\label{prob:3}
+For $1<p<\infty$ with $p\ne2$, define
+$\Lambda(p)=\limsup_{n\to\infty} n^{-\alpha_p}\mathcal C^W_{n,p}$; by Theorem~\ref{thm:shift}(b),
+$\Lambda(p)\in[1,\infty]$.
 \begin{enumerate}[label=(\alph*)]
-\item Is $\Lambda(p)=1$, i.e.\ is the truncated shift asymptotically extremal? Is $\Lambda(p)$
-even finite?
-\item As a first step, determine
-$\Lambda_{\mathrm{ws}}(p)=\limsup_nn^{-\alpha_p}\sup_{w\in\C^{n-1}}\mathcal C^W(S_w)\in[1,e]$
-for weighted shifts $S_w$.
-\item Find a geometric condition on the size of $\conv W_p(T_n)$ relative to $W_2(T_n)$ that
-separates bounded growth (as for the matrices $U_n$ of \cite{MullerTomilov2026lp}, for which
-$\sup_n\mathcal C^W(U_n)<\infty$ when $p\ne2$ \tagLean, see
-\lean{OperatorTheoryNotes.ComplexShiftAndUpperOnesComplete.upperOnes_all_n_bounded}) from maximal
-growth of order $n^{\alpha_p}$.
+\item Is $\Lambda(p)<\infty$ for every $p\in(1,\infty)\setminus\{2\}$, and if so, does
+$\Lambda(p)=1$ hold---meaning that the unweighted truncated shift is asymptotically extremal among
+all $n\times n$ operators on $\ell_p^n$?
+\item As an intermediate benchmark, determine the weighted-shift constant
+$\Lambda_{\mathrm{ws}}(p)=\limsup_{n\to\infty} n^{-\alpha_p}\sup_{w\in\C^{n-1}}\mathcal C^W(S_w)\in[1,e]$.
+\item Formulate a geometric criterion comparing the size of $\conv W_p(T_n)$ with the Hilbert-space
+numerical range $W_2(T_n)$ that distinguishes operator families with dimension-free bounds---such as
+the upper-triangular all-ones matrices $U_n$ of \cite{MullerTomilov2026lp}, which satisfy
+$\sup_n\mathcal C^W(U_n)<\infty$ for $p\ne2$ (formalized in Lean as
+\lean{OperatorTheoryNotes.ComplexShiftAndUpperOnesComplete.upperOnes_all_n_bounded})---from
+families exhibiting maximal $n^{\alpha_p}$ growth.
 \end{enumerate}
 \end{problem}
 
 \section{Uniform Besov bounds for subdiagonal Pad\'e approximants}
 
-Let $r_{[n,n+k]}=P_n/Q_{n+k}$ be the $(n,n+k)$ Pad\'e approximant to $e^{-z}$ (numerator degree
-$n$), and for $f$ bounded and holomorphic on $\C_+=\{\Real z>0\}$ let
+Rational time-stepping methods for linear evolution equations $x'(t)=-Ax(t)$ where $-A$ generates a
+bounded $C_0$-semigroup $(e^{-tA})_{t\ge 0}$ are classically analyzed on Banach spaces via the
+Hille--Phillips Laplace--Stieltjes calculus \cite{Brenner1979Rational} and, on Hilbert spaces, via
+the sharper Besov $\mathcal B$-functional calculus of Batty, Gomilko, and Tomilov
+\cite{BattyGomilkoTomilov2021Besov}, applied to rational approximation by Gomilko and Tomilov
+\cite{GomilkoTomilov2024Rational}. Let $r_{[n,n+k]}=P_{n,n+k}/Q_{n,n+k}$ denote the $(n,n+k)$
+subdiagonal Pad\'e approximant to $e^{-z}$ (numerator degree $n$, denominator degree $n+k$, with
+$k\ge 1$), and equip bounded holomorphic functions $f$ on the right half-plane
+$\C_+=\{z\in\C : \Real z>0\}$ with the analytic Besov norm
 \[
-\norm f_{\mathcal B_0}=\norm f_\infty+\int_0^\infty\sup_{y\in\R}\abs{f'(x+iy)}\,dx .
+\norm f_{\mathcal B_0(\C_+)}=\norm f_{\infty,\C_+}+\int_0^\infty\sup_{y\in\R}\abs{f'(x+iy)}\,dx .
 \]
-In exact Routh--Hurwitz tests \tagNum{} all poles of $r_{[n,n+k]}$ lie in $\{\Real z<0\}$ for
-$k\le4$ and $n\le40$, while for $5\le k\le14$ poles in the closed right half-plane occur exactly
-for $n\le n_*(k)$, with $n_*(5),\dots,n_*(14)=0,2,6,10,16,24,33,44,58,74$ in the tested range.
+For a \emph{fixed} rational approximation $r$ iterated in the power scheme $r(tA/n)^n$, A-stability
+restricts subdiagonal Pad\'e approximants to offsets $k\in\{1,2\}$ by the classical order-star
+barrier of Ehle \cite{Ehle1973AStable} and Wanner, Hairer, and N{\o}rsett \cite{Wanner1978Order}.
+When instead one applies the direct Pad\'e \emph{sequence} $n\mapsto r_{[n,n+k]}(tA)$ as $n\to\infty$
+at fixed offset $k\ge 1$, poles in the closed right half-plane have so far been observed only for finitely many
+small degrees: exact Routh--Hurwitz tests, run by computer and offered as numerical evidence
+only, show that for $1\le k\le 4$ all poles of
+$r_{[n,n+k]}$ lie in $\{\Real z<0\}$ across $1\le n\le 40$, whereas for $5\le k\le 14$ right
+half-plane poles appear exclusively for $n\le n_*(k)$, with observed thresholds
+$n_*(5),\dots,n_*(14)=0,2,6,10,16,24,33,44,58,74$ over the tested range.
 
-\begin{problem}[uniform Besov bounds]\label{prob:4}
-Let $k\ge1$ and let $n_*(k)$ be such that $r_{[n,n+k]}$ has no poles in $\overline{\C_+}$ for
-$n>n_*(k)$ (with $n_*(k)=0$ for $k\le4$ conjecturally). Prove that
+\begin{problem}[Uniform $\mathcal B_0$-bounds for subdiagonal Pad\'e sequences]\label{prob:4}
+Fix an integer offset $k\ge1$, and suppose that $n_*(k)\ge 0$ is chosen so that $r_{[n,n+k]}$ has no
+poles in $\overline{\C_+}$ for all $n>n_*(k)$ (conjecturally $n_*(k)=0$ for $1\le k\le 4$). Prove
+that the analytic Besov norms remain uniformly bounded as the degree grows:
 \[
 \sup_{n>n_*(k)}\norm{r_{[n,n+k]}}_{\mathcal B_0(\C_+)}<\infty .
 \]
 \end{problem}
 
-By the $\mathcal B$-calculus of Batty, Gomilko and Tomilov, a positive answer would give, for every
-bounded $C_0$-semigroup $(e^{-tA})_{t\ge0}$ on a Hilbert space, $\sup_n\norm{r_{[n,n+k]}(tA)}<\infty$
-and $\norm{e^{-tA}x-r_{[n,n+k]}(tA)x}\le C_{k,s}M^2(t/n)^s\norm{A^sx}$ without the factor $\log n$;
-for $k=1$ this answers the question of Gomilko and Tomilov \cite{GomilkoTomilov2024Rational}.
-Numerically the $\mathcal B_0$-seminorm is about $1.25$, $1.08$, $1.03$ for $k=1,2,3$ and does not
-grow with $n$ \tagNum. A Banach-space analogue: find the exact growth of the norm of
-$r_{[n,n+k]}$ in the Hille--Phillips algebra of Laplace--Stieltjes transforms; Egert and Rozendaal
-\cite{Egert2013Convergence} give a loss of at most $n^{1/2}$. Is the exponent $1/2$ sharp?
+Through the Hilbert-space $\mathcal B$-calculus
+\cite{BattyGomilkoTomilov2021Besov,GomilkoTomilov2024Rational}, an affirmative
+solution to Problem~\ref{prob:4} would immediately imply uniform operator-norm stability
+$\sup_{n>n_*(k),\,t\ge 0}\norm{r_{[n,n+k]}(tA)}<\infty$ for every bounded $C_0$-semigroup
+$(e^{-tA})_{t\ge0}$ on a Hilbert space (with bound $M=\sup_{t\ge 0}\norm{e^{-tA}}$), and for $k=1$
+it would remove the factor $\log(2n+1)$ from the error estimate of
+\cite[Thm.~1.5]{GomilkoTomilov2024Rational}, giving
+$\norm{e^{-tA}x-r_{[n,n+1]}(tA)x}\le C_sM^2(t/n)^s\norm{A^sx}$; this would answer both questions
+posed by Gomilko and Tomilov in \cite{GomilkoTomilov2024Rational}. Numerical quadrature indicates that the derivative
+seminorm in $\mathcal B_0(\C_+)$ stabilizes near $1.25$, $1.08$, and $1.03$ for $k=1,2,3$ without
+any growth in $n$ (numerical, not certified). On general Banach spaces, an analogous open problem is to determine the
+exact asymptotic growth in $n$ of the total-variation norm of $r_{[n,n+k]}$ in the Hille--Phillips
+algebra of Laplace--Stieltjes transforms: for $k=1$, the results of Egert and Rozendaal
+\cite{Egert2013Convergence} correspond to a loss of at most $n^{1/2}$, and it remains open whether
+the exponent $1/2$ is sharp.
 
 \begin{remark}
-The A-stability barrier $k\le2$ (Ehle \cite{Ehle1973AStable}; Wanner, Hairer and N{\o}rsett
-\cite{Wanner1978Order}) concerns the power scheme $r(tA/n)^n$ with $r$ fixed; there it is
-classical \cite{Brenner1979Rational,GomilkoTomilov2024Rational}. For the Pad\'e \emph{sequence}
-we see no such barrier: for $k=3$, $\sup_y\abs{r_{[n,n+3]}(iy)}-1=1.1\cdot10^{-4}$,
-$6.6\cdot10^{-7}$, $4.2\cdot10^{-11}$ for $n=5,10,20$ \tagNum.
+To emphasize why Ehle's barrier $k\le 2$ \cite{Ehle1973AStable,Wanner1978Order} need not obstruct
+Problem~\ref{prob:4}: while $r_{[n,n+3]}$ is not A-stable for fixed $n$---so iterating a single
+$r_{[n_0,n_0+3]}(tA/m)^m$ as $m\to\infty$ fails \cite{Brenner1979Rational,GomilkoTomilov2024Rational}---the
+imaginary-axis overshoot $\sup_{y\in\R}\abs{r_{[n,n+3]}(iy)}-1$ of the sequence $r_{[n,n+3]}$ decays
+rapidly with $n$, measuring $1.1\cdot10^{-4}$, $6.6\cdot10^{-7}$, and $4.2\cdot10^{-11}$ at
+$n=5,10,20$ in floating-point computations (not certified).
 \end{remark}
 
 \section{Bernstein functions and generalized Cauchy transforms}
 
-\subsection{Problem 5a: power substitution}
-For $\alpha\in(0,1)$ and a Bernstein function $\psi$ put $T_\alpha\psi(z)=\psi(z^\alpha)^{1/\alpha}$, and
-let $\alpha_*=\sup\{\alpha:T_\alpha(\BF)\subseteq\BF\}$. Then $\alpha_*\ge1/2$
-\cite{GomilkoTomilov2015Subordination,BattyGomilkoTomilov2017Resolvent}, and a first-order
-perturbation argument at $\alpha=1$ for $\psi(z)=1-e^{-z}$ gives $\alpha_*<1$ \tagPaper{} (its two
-finite numerical ingredients are checked in Lean in the module
-\lean{OperatorTheoryNotes.BernsteinPowerSubstitutionCounterexample}). Whether $T_\alpha$ preserves
-$\BF$ for $\alpha\in(1/2,1)$ is open (cf.\ \cite{KhorLi2026Bernstein}).
+\subsection{Problem 5a: power substitution in the Bernstein cone}
+Recall that a smooth function $\psi:(0,\infty)\to[0,\infty)$ belongs to the class $\BF$ of Bernstein
+functions if $(-1)^{k-1}\psi^{(k)}(x)\ge 0$ for all $k\ge 1$ and $x>0$; in semigroup theory, $\BF$
+coincides with the class of Laplace exponents governing Bochner subordination of contraction
+semigroups. For $\alpha\in(0,1)$, consider the nonlinear power-conjugation map
+$(T_\alpha\psi)(z)=\psi(z^\alpha)^{1/\alpha}$, and define the critical preservation threshold
+\[
+\alpha_*=\sup\bigl\{\alpha\in(0,1) : T_\alpha(\BF)\subseteq\BF\bigr\}.
+\]
+Gomilko and Tomilov \cite[Appendix]{GomilkoTomilov2015Subordination} proved (see also
+\cite[Prop.~3.3]{BattyGomilkoTomilov2017Resolvent}) that $T_\alpha(\BF)\subseteq\BF$ for all
+$\alpha\in(0,1/2]$, whence $\alpha_*\ge 1/2$, and asked whether this persists for $\alpha\in(1/2,1)$.
+In the opposite direction, a first-order expansion of $T_\alpha\psi$ at $\alpha=1$ for the
+elementary Bernstein function $\psi(z)=1-e^{-z}$, tested against a positive functional furnished by
+Bernstein's theorem, shows that $T_\alpha(1-e^{-z})\notin\BF$ for $\alpha$ sufficiently close to $1$,
+giving $\alpha_*<1$ and a negative answer to that question. This argument is proved on paper, and
+only its finite ingredients are formalized (the atomic weights, the
+elementary integral and factorial inequalities of the certificate, and the positivity of the
+resulting first-order coefficient are machine-checked in
+\lean{OperatorTheoryNotes.BernsteinPowerSubstitutionCounterexample}; Bernstein's theorem, the
+continuous-integral evaluation and the differentiation at $\alpha=1$ are on paper). Whether
+$T_\alpha(\BF)\subseteq\BF$ for some $\alpha\in(1/2,1)$ remains open
+(cf.\ \cite[Remark~2.14]{KhorLi2026Bernstein}).
 
-\begin{conjecture}[extremal ray]\label{conj:5a}
-$\alpha_*=\alpha_0:=\sup\{\alpha:T_\alpha(1-e^{-z})\in\BF\}$. Numerically $\alpha_0\approx0.9601$
-\tagNum: the L\'evy density of $T_\alpha(1-e^{-z})$ first becomes negative near $s\approx2.74$, while
-two-atom and killed L\'evy measures remain admissible up to $\alpha=0.96$. In particular the
-threshold $1/2$ is not sharp.
+\begin{conjecture}[Extremality of $1-e^{-z}$]\label{conj:5a}
+One has $\alpha_*=\alpha_0:=\sup\{\alpha\in(0,1):T_\alpha(1-e^{-z})\in\BF\}$. Uncertified
+numerical evaluation of the L\'evy density gives $\alpha_0\approx0.9601$: the L\'evy density
+of $T_\alpha(1-e^{-z})$ first becomes negative near $s\approx2.74$, whereas for several two-atom
+Bernstein functions $(1-e^{-z})+c(1-e^{-Mz})$ the computed L\'evy densities remain positive up to
+$\alpha=0.96$. In particular, the known threshold $1/2$ would not be sharp.
 \end{conjecture}
-\noindent Sub-problems: certify, with interval arithmetic, a negative value of the L\'evy density
-for some $\alpha<0.97$; prove $T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1/2+\eps)$.
+
+\noindent Two natural intermediate goals are to certify rigorously, for instance by interval
+arithmetic, that the L\'evy measure of $T_\alpha(1-e^{-z})$ fails to be positive for some explicit
+$\alpha<0.97$, and to prove that $T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1/2+\eps)$ for some
+$\eps>0$, or else that $\alpha_*=1/2$. Since $T_\alpha T_\beta=T_{\alpha\beta}$, the set of admissible
+$\alpha$ is a multiplicative semigroup containing $(0,1/2]$; whether it is an interval is not known.
 
 \subsection{Problem 5b: products of generalized Cauchy transforms}
-For $\alpha>0$ let $\mathcal M^+_\alpha$ be the positive Borel measures $\mu$ on $\R$ with
-$\int(1+\abs t)^{-\alpha}\,d\mu(t)<\infty$, and $C_\alpha[\mu](z)=\int(z+t)^{-\alpha}\,d\mu(t)$,
-$\Imag z>0$. Call $(\alpha_1,\alpha_2)$ \emph{universal} if for all $\mu_j\in\mathcal M^+_{\alpha_j}$
-there is $\nu\in\mathcal M^+_{\alpha_1+\alpha_2}$ with $C_{\alpha_1}[\mu_1]C_{\alpha_2}[\mu_2]=
-C_{\alpha_1+\alpha_2}[\nu]$ on the upper half-plane. The general question is raised in the final
-remarks of \cite{GomilkoTomilov2025Stieltjes}.
+For $\alpha>0$, let $\mathcal M^+_\alpha$ denote the cone of positive Borel measures $\mu$ on $\R$
+satisfying $\int_\R(1+\abs t)^{-\alpha}\,d\mu(t)<\infty$, and define the generalized
+Cauchy--Stieltjes transform of order $\alpha$ on the upper half-plane $\{\Imag z>0\}$ by
+\[
+C_\alpha[\mu](z)=\int_\R(z+t)^{-\alpha}\,d\mu(t).
+\]
+Following the closing discussion of Gomilko and Tomilov \cite{GomilkoTomilov2025Stieltjes}, call a
+pair of exponents $(\alpha_1,\alpha_2)\in(0,\infty)^2$ \emph{universal} if for every
+$\mu_1\in\mathcal M^+_{\alpha_1}$ and $\mu_2\in\mathcal M^+_{\alpha_2}$ there exists a positive
+representing measure $\nu\in\mathcal M^+_{\alpha_1+\alpha_2}$ such that
+$C_{\alpha_1}[\mu_1](z)\,C_{\alpha_2}[\mu_2](z)=C_{\alpha_1+\alpha_2}[\nu](z)$ for all $\Imag z>0$.
 
-\begin{theorem}[\tagLean]\label{thm:even}
-Every pair $(2k,2l)$, $k,l\ge1$, is universal. Declaration:
-\lean{OperatorTheoryNotes.CauchyProductAllEvenCorners.exists_cauchyTransform_even_mul_even_eq}.
+\begin{theorem}\label{thm:even}
+Every pair of positive even integers $(2k,2l)$ ($k,l\ge1$) is universal. This theorem is formalized
+in Lean (\lean{OperatorTheoryNotes.CauchyProductAllEvenCorners.exists_cauchyTransform_even_mul_even_eq}).
 \end{theorem}
 
-\begin{proof}[Idea]
-Feynman parametrization writes $(z+s)^{-a}(z+t)^{-b}$ as $\int_s^tk_{s,t}(\tau)(z+\tau)^{-a-b}\,d\tau$
-with a Beta-type kernel. For integer $a,b$ the kernel is a polynomial of degree $a+b-2$, and
-$\int_\R P(\tau)(z+\tau)^{-a-b}\,d\tau=0$ for such polynomials; so the kernel on $(s,t)$ may be
-replaced by minus its continuation to $\R\setminus(s,t)$, which is nonnegative when $a,b$ are even.
-Combining the two representations according to the signs of $s,t$ gives kernels with mass
-$\le C(1+\abs s)^{-a}(1+\abs t)^{-b}$, and Fubini concludes.
+\begin{proof}[Outline of the proof]
+By Feynman's Beta-integral identity, $(z+s)^{-a}(z+t)^{-b}$ admits the integral representation
+$\int_s^t k_{s,t}(\tau)(z+\tau)^{-a-b}\,d\tau$. When $a$ and $b$ are positive integers, $k_{s,t}$ is
+a polynomial of degree $a+b-2$ in $\tau$, and contour integration gives
+$\int_\R P(\tau)(z+\tau)^{-a-b}\,d\tau=0$ for every polynomial $P$ of degree at most $a+b-2$. When
+$s$ and $t$ have opposite signs (so that the segment between them crosses $0$ and naive mass bounds
+degrade), one may therefore replace $k_{s,t}$ on $(s,t)$ by $-k_{s,t}$ on $\R\setminus(s,t)$;
+crucially, $-k_{s,t}(\tau)\ge 0$ on $\R\setminus(s,t)$ precisely when both $a=2k$ and $b=2l$ are
+even. Switching between the interior and exterior kernels according to the signs of $(s,t)$ produces
+a nonnegative kernel whose weighted mass is bounded by $C(1+\abs s)^{-2k}(1+\abs t)^{-2l}$, and
+Fubini's theorem yields $\nu\in\mathcal M^+_{2k+2l}$.
 \end{proof}
 
-\begin{conjecture}\label{conj:5b}
-The set of universal pairs is exactly $(2\N_{\ge1})^2$.
+\begin{conjecture}[Characterization of universal exponent pairs]\label{conj:5b}
+A pair $(\alpha_1,\alpha_2)$ with $\alpha_1+\alpha_2\ge1$ is universal if and only if it lies in
+the even integer lattice $(2\N_{\ge1})^2$; equivalently, the set of universal pairs is
+$\{(\alpha_1,\alpha_2)\in(0,\infty)^2:\alpha_1+\alpha_2<1\}\cup(2\N_{\ge1})^2$.
 \end{conjecture}
-\noindent Known exclusions: $(1,1)$ \cite{GomilkoTomilov2025Stieltjes}, and the segment
-$\alpha_1+\alpha_2=1$, derived from the criterion of \cite{GomilkoTomilov2025Stieltjes} for that
-segment with a witness measure of density $\abs s^{\alpha-1}/(\log\abs s\,(\log\log\abs s)^2)$ at
-infinity \tagPaperU.
+
+\noindent Below the critical line every pair is universal: for $\alpha_1+\alpha_2<1$, a sectorial
+estimate for the complex Feynman--Beta identity, combined with the representation theorem
+\cite[Thm.~7.1]{GomilkoTomilov2025Stieltjes}, yields a positive representing measure. This argument is on paper: the kernel and mass bounds are
+formalized, the representation theorem is not. On the negative
+side, Gomilko and Tomilov proved that $(1,1)$ is not universal
+\cite[Thm.~7.8, Example~7.9]{GomilkoTomilov2025Stieltjes}, and their integrability criterion
+\cite[Thm.~7.10]{GomilkoTomilov2025Stieltjes}, tested on the measures of
+\cite[Example~7.13]{GomilkoTomilov2025Stieltjes}, excludes every pair on the critical segment
+$\alpha_1+\alpha_2=1$. The pairs with $\alpha_1+\alpha_2>1$ outside the even lattice remain open; the
+smallest integer cases are $(1,2)$ and $(3,3)$, where the exterior kernel $-k_{s,t}$ fails to be
+nonnegative.
 
 \begin{thebibliography}{99}
 
 \bibitem{Ando1963pair} T.~And\^o, \emph{On a pair of commutative contractions}, Acta Sci.\ Math.\
 (Szeged) \textbf{24} (1963), 88--90.
+
+\bibitem{BattyGomilkoTomilov2021Besov} C.~Batty, A.~Gomilko and Yu.~Tomilov, \emph{A Besov algebra
+calculus for generators of operator semigroups and related norm-estimates}, Math.\ Ann.\
+\textbf{379} (2021), 23--93; arXiv:1810.11799.
 
 \bibitem{BattyGomilkoTomilov2017Resolvent} C.~Batty, A.~Gomilko and Yu.~Tomilov, \emph{Resolvent
 representations for functions of sectorial operators}, Adv.\ Math.\ \textbf{308} (2017),
@@ -435,6 +580,9 @@ Theory Adv.\ Appl.\ \textbf{127}, Birkh\"auser, Basel, 2001, 375--386.
 
 \bibitem{Iarrobino1999PowerSums} A.~Iarrobino and V.~Kanev, \emph{Power Sums, Gorenstein Algebras,
 and Determinantal Loci}, Lecture Notes in Math.\ \textbf{1721}, Springer, Berlin, 1999.
+
+\bibitem{Kahane1980} J.-P.~Kahane, \emph{Sur les polyn\^omes \`a coefficients unimodulaires},
+Bull.\ London Math.\ Soc.\ \textbf{12} (1980), 321--342.
 
 \bibitem{Kania2026spectral} T.~Kania, \emph{Spectral constants for algebraic numerical ranges},
 arXiv:2609.18963, 2026.
