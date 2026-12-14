@@ -6,7 +6,8 @@ import OperatorTheoryNotes.ToeplitzBasisConstruction
 
 Companion results to the work of Lorist, Meyries and Veraar (arXiv:2608.06272v3) on Cayley
 transforms (cogenerators) and inverse generators on Hilbert space, and to Question 3 of
-Chalmoukis, Tsikalas and Yakubovich (arXiv:2512.10025).
+Chalmoukis, Tsikalas and Yakubovich (J. Anal. Math. (2026), doi:10.1007/s11854-026-0466-8;
+arXiv:2512.10025; question numbers as in arXiv v2).
 
 Machine-checked:
 
@@ -37,9 +38,13 @@ Machine-checked:
 Paper-level only (building on Proposition 2.1, formalized as described above):
 the full infinite-dimensional Theorems 1.2, 1.4 and Corollary 1.5 (Theorem 1.1 and the
 Hille–Yosida step are not formalized); the bound `C < 5π` for the semigroup variation
-constant (only its scalar pieces are checked); the instability of every diagonal Padé scheme;
+constant (only its scalar pieces are checked); the single-generator (direct-sum) instability of
+every diagonal Padé scheme (the block-family version is
+`DiagonalPadeInstabilityAndHorocycleBarrier.diagonal_pade_unbounded_all_orders_hilbert`);
 and the construction of a power-unbounded operator with `σ(T) ∩ 𝕋 = {1}` and vanishing Kreiss
-excess, whose excess decays only extremely slowly. Problem 1.3 of arXiv:2608.06272 remains open.
+excess, whose excess decays only extremely slowly. Problem 1.3 of arXiv:2608.06272
+is not settled here (claimed solved in jinshanmu/OpenProblemsInNLA MF-17, unrefereed; not
+checked by us).
 -/
 
 namespace OperatorTheoryNotes.CogeneratorAndDiagonalPade

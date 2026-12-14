@@ -4,7 +4,7 @@ import Mathlib
 # Perturbed `ρ`-dilations and the spectral constant `2`
 
 This file formalizes the operator-theoretic lemma of E. Lorist and F. L. Schwenninger
-(*A solution to Crouzeix's conjecture*, arXiv:2608.03841, Lemma 1 and Remark 2),
+(*A solution to Crouzeix's conjecture*, arXiv:2608.03841v2 (17 Aug 2026), Lemma 1 and Remark 2),
 together with the abstract reduction of their Section 3(iv).
 
 Let `H`, `K` be complex Hilbert spaces, `T ∈ L(H)`, `Q ∈ L(K)` a contraction, `V : H → K` an
@@ -45,7 +45,9 @@ from Lemma 1 via the double-layer potential; an independent proof was given by S
 extension and Stinespring's theorem) and the double-layer potential identity are not formalized
 here; they are taken from the literature. As Lorist and Schwenninger point out, the completely
 bounded version of the conjecture does not follow from these arguments, since the commutation
-hypothesis of Lemma 1 is not available after matrix amplification.
+hypothesis of Lemma 1 is not available after matrix amplification. (The completely bounded
+version was later proved by a different method in manuscripts of OpenAI, Sep 2026,
+github.com/openai/math, family 325; formalized in Lean, not peer reviewed.)
 -/
 
 open scoped InnerProduct ComplexConjugate
@@ -856,6 +858,21 @@ theorem perturbed_two_dilation_commutator_defect' {T : H →L[ℂ] H} {Q : K →
   have hle : Real.sqrt (1 + 4 * η) ≤ 1 + 2 * η := by
     nlinarith [Real.sqrt_nonneg (1 + 4 * η), sq_nonneg (Real.sqrt (1 + 4 * η) - 1 - 2 * η)]
   linarith
+
+
+/-- As the commutator defect `η` tends to `0`, the bound `(3 + √(1 + 4η)) / 2` of
+`perturbed_two_dilation_commutator_defect` tends to the Crouzeix constant `2`. -/
+theorem defect_bound_tendsto_two :
+    Tendsto (fun η : ℝ => (3 + Real.sqrt (1 + 4 * η)) / 2) (𝓝 0) (𝓝 2) := by
+  have hcont : ContinuousAt (fun η : ℝ => (3 + Real.sqrt (1 + 4 * η)) / 2) 0 := by
+    apply ContinuousAt.div_const
+    apply ContinuousAt.add continuousAt_const
+    apply Real.continuous_sqrt.continuousAt.comp
+    fun_prop
+  have h0 : (3 + Real.sqrt (1 + 4 * (0 : ℝ))) / 2 = 2 := by
+    rw [mul_zero, add_zero, Real.sqrt_one]; norm_num
+  have htend := hcont.tendsto
+  rwa [h0] at htend
 
 end OperatorTheoryNotes.CrouzeixPerturbedDilation
 

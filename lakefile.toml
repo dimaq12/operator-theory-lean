@@ -1,6 +1,6 @@
-name = "OperatorTheoryNotes"
+name = "operator_theory_lean"
 version = "0.1.0"
-keywords = ["math", "operator theory"]
+keywords = ["math"]
 defaultTargets = ["OperatorTheoryNotes"]
 
 [leanOptions]
@@ -12,6 +12,11 @@ maxSynthPendingDepth = 3
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
+
+[[require]]
+name = "FracLap"
+git = "https://github.com/bwrob/frac-lap-lean.git"
+rev = "9415a2eb9b9e70bddbf5c5f664006271c9e08d99"
 
 [[lean_lib]]
 name = "OperatorTheoryNotes"

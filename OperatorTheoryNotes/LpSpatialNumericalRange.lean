@@ -5,8 +5,8 @@ import Mathlib
 
 This module studies the spatial numerical range
 `W(T) = {⟨T x, J x⟩ : ‖x‖_p = 1}` of a `2 × 2` matrix `T = [[a, b], [c, d]]` acting on `ℓ_p^2`,
-`1 < p < ∞`, following the parametrisation of V. Müller and Y. Tomilov
-(arXiv:2606.22693, Remark 2.2). We are grateful to the authors for the
+`1 < p < ∞`, following V. Müller and Y. Tomilov (arXiv:2606.22693, Proposition 2.1
+(parametrisation) and Remark 2.2 (ellipses)). We are grateful to the authors for the
 clear geometric description on which everything below rests.
 
 Main statements (all machine-checked):
@@ -2550,7 +2550,7 @@ noncomputable def chiralWeights : Fin 4 → ℝ := ![3 ^ 4 / 5729, 4 ^ 4 / 5729,
 theorem chiralWeights_sum : ∑ i, chiralWeights i = 1 := by
   simp [chiralWeights, Fin.sum_univ_four]; norm_num
 
-/-- **The chiral `4`-cycle beats every two-periodic block.** The cycle sum
+/-- **The chiral `4`-cycle exceeds every two-periodic block.** The cycle sum
 `∑ᵢ f(wᵢ, wᵢ₊₁)` of the weights `(3⁴, 4⁴, 6⁴, 8⁴)/5729` equals `210/337`, which exceeds the
 two-periodic bound `3√2/8`. -/
 theorem chiral_four_cycle_beats_two_periodic :
@@ -2626,6 +2626,26 @@ theorem exists_unit_pairing_exceeds_two_periodic (a0 : ℂ) :
     (3 * Real.sqrt 2 / 8)).1 hcon chiralChain chiralChain_probFin
   rw [chiral_chain_exceeds_two_periodic.1] at h
   linarith [chiral_chain_exceeds_two_periodic.2]
+
+
+/-- At an interior stationary point of the two-periodic sum, `t = √(v/u)` is a root of
+`t² - 4t + 1`; the two roots are `2 ± √3`. -/
+theorem two_periodic_stationary_root (t : ℝ) (ht : t = 2 + Real.sqrt 3 ∨ t = 2 - Real.sqrt 3) :
+    t ^ 2 - 4 * t + 1 = 0 := by
+  have h : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  rcases ht with rfl | rfl <;> nlinarith [h]
+
+/-- The corresponding stationary ratios `v/u = (2 ± √3)² = 7 ± 4√3`. -/
+theorem two_periodic_stationary_ratio :
+    (2 + Real.sqrt 3) ^ 2 = 7 + 4 * Real.sqrt 3 ∧ (2 - Real.sqrt 3) ^ 2 = 7 - 4 * Real.sqrt 3 := by
+  have h : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  constructor <;> nlinarith [h]
+
+/-- The two stationary ratios are reciprocal: `(7 + 4√3)(7 - 4√3) = 1`. -/
+theorem two_periodic_stationary_ratios_reciprocal :
+    (7 + 4 * Real.sqrt 3) * (7 - 4 * Real.sqrt 3) = 1 := by
+  have h : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  nlinarith [h]
 
 end ChiralCycle
 

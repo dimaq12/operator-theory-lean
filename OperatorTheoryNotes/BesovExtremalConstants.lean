@@ -29,8 +29,8 @@ For `Cₙ = n · √((n−1)^{n−1}/(n+1)^{n+1})` we prove
 * `isGreatest_u_exp_neg_u`, `u_exp_neg_u_eq_iff`: `sup_{u>0} u e^{−u} = e⁻¹`, attained only at `u = 1`;
 * `ridge_R1`, `ridge_R2`: the constants `3√3/(4 e^{3/2})` and `2 e^{−2}`.
 
-These constants appear in the work of Gomilko and Tomilov (arXiv:2403.14411) and in
-related work (arXiv:2202.03143, arXiv:2607.10507). The optimality of the constants on Hilbert
+These constants appear in the work of Gomilko and Tomilov (J. Funct. Anal. 287(1) (2024) 110426; arXiv:2403.14411) and in
+related work (Batty–Gomilko–Tomilov, Oper. Theory Adv. Appl. (2023) 27–60, arXiv:2202.03143; arXiv:2607.10507). The optimality of the constants on Hilbert
 space is not addressed.
 -/
 

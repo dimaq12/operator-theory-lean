@@ -23,7 +23,8 @@ open Complex
 # Subdiagonal Padé approximants: Wronskian identities and A-stability
 
 Exact algebraic facts about the Padé approximants `r_{[n,n+k]} = P_n / Q_{n+k}` of `e^{−z}`,
-in the setting of Gomilko and Tomilov (arXiv:2403.14411) and arXiv:2403.15894.
+in the setting of Gomilko and Tomilov (J. Funct. Anal. 287(1) (2024) 110426; arXiv:2403.14411) and of
+Batty–Gomilko–Tomilov (J. Lond. Math. Soc. (2) 111(1) (2025) e70066; arXiv:2403.15894).
 
 * the Padé polynomials are given by the explicit factorial formula
   `P_{p,q}(z) = ∑_{j≤p} (−1)^j C(p,j) (p+q−j)! z^j` (`Ppade`, `Qpade`), up to normalisation;

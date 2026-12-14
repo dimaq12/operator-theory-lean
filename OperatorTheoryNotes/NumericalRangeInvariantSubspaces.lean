@@ -41,11 +41,12 @@ invariant subspace.
 * The spectral-set constant: `PolyBounded T Ω K` is a hypothesis. For `Ω = closure W(T)` it holds
   with `K = 1 + √2` by the theorem of Crouzeix and Palencia, which is not formalized. `K = 2` is
   Crouzeix's conjecture, proved by E. Lorist and F. L. Schwenninger (*A solution to Crouzeix's
-  conjecture*, arXiv:2608.03841) and independently by S. Jin (*The numerical range is a
+  conjecture*, arXiv:2608.03841v2) and independently by S. Jin (*The numerical range is a
   2-spectral set*, 2026); neither proof is formalized here, so `K` stays a parameter. The module
   `CrouzeixPerturbedDilation` proves the bound `2` only under an explicit dilation hypothesis.
-  The completely bounded (matrix-valued) version of the conjecture remains open (arXiv:2608.03841,
-  Section 3).
+  The method of Lorist–Schwenninger does not give the completely bounded (matrix-valued) version
+  (arXiv:2608.03841v2, §3(iv)); that version has been proved by a different method in manuscripts
+  of OpenAI (Sep 2026, github.com/openai/math, family 325; formalized in Lean, not peer reviewed).
 * The Riemann mapping and Carathéodory theorems, Mergelyan's and Runge's theorems (which supply
   the polynomials `q_n`, `p_n` and the approximations of `1/z`), and the theorem of
   Ambrozie and Müller on polynomially bounded operators with `𝕋 ⊆ σ(S)`. Theorem 1.3 itself is

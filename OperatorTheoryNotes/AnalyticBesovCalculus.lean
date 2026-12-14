@@ -15,7 +15,7 @@ set_option linter.style.longLine false
 
 For holomorphic `f` on the right half-plane we define, after C. J. K. Batty, A. Gomilko and
 Y. Tomilov (arXiv:1810.11799; Math. Ann. 379 (2021), 23–93; equations (1.5) and (2.3) of the arXiv
-version) and A. Gomilko and Y. Tomilov (arXiv:2403.14411, §3.1), the quantities `supNorm`,
+version) and A. Gomilko and Y. Tomilov (J. Funct. Anal. 287(1) (2024) 110426, arXiv:2403.14411, §3.1), the quantities `supNorm`,
 `colSup`, `b0Seminorm` and `bNorm = supNorm + b0Seminorm`, and prove
 
 * submultiplicativity `bNorm (f g) ≤ bNorm f · bNorm g` and its ingredients;
@@ -346,7 +346,8 @@ structure HilbertBesovGenerator (H : Type*)
   C_A_nonneg : 0 ≤ C_A
   /-- The Gomilko reproducing sesquilinear form `B_f` of each symbol `f`. -/
   form : (ℂ → ℂ) → (H →L⋆[ℂ] H →L[ℂ] ℂ)
-  /-- **Gomilko quadratic resolvent estimate** `‖B_f‖ ≤ C_A · ‖f‖_B`. -/
+  /-- Assumed calculus bound `‖B_f‖ ≤ C_A · ‖f‖_B` (BGT 1810.11799v3, (4.11)); derived from (4.1)
+  only in `PlancherelBesovBridge` for contraction semigroups. -/
   form_bound : ∀ f : ℂ → ℂ, ‖form f‖ ≤ C_A * bNorm f
 
 /-- **Riesz norm bound.** The operator produced by Riesz representation of a bounded sesquilinear

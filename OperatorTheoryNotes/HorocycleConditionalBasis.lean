@@ -591,7 +591,7 @@ theorem tail_not_unconditional {φ : ℕ → X} {K : ℝ}
           mul_le_mul_of_nonneg_left htail2 hpos.le
 
 
-/-! ### Zwart's conjecture (arXiv:2611.25759, Section 2, Item 4) -/
+/-! ### Zwart's remark (arXiv:2611.25759, §2, remark (4)) -/
 
 theorem apply_finite_sum (T : X →L[ℂ] X) (φ : ℕ → X) (c : ℕ → ℂ)
     (hT : ∀ k, T (φ k) = c k • φ k) (s : Finset ℕ) (α : ℕ → ℂ) :
@@ -599,7 +599,7 @@ theorem apply_finite_sum (T : X →L[ℂ] X) (φ : ℕ → X) (c : ℕ → ℂ)
   rw [map_sum]; refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [map_smul, hT, smul_smul, mul_comm]
 
-/-- **Zwart's conjecture, simultaneous form.** Let `φ` be a conditional Schauder basis
+/-- **Zwart's remark [Zw26, §2(4)], simultaneous form.** Let `φ` be a conditional Schauder basis
 (Grünblum bound `Kb`, not sign-unconditional) of a complex normed space `X`. Let `T t`, `Tcc t`
 be ANY bounded operators acting diagonally as the candidate semigroups of `A⁻¹` and `A_cc⁻¹`:
 `T t φ_k = e^{μ_k t} φ_k`, `Tcc t φ_k = e^{\bar μ_k t} φ_k`. Then for every `t0 > 0` and every
@@ -646,7 +646,7 @@ theorem bounded_of_strongly_continuousOn [CompleteSpace X] (T : ℝ → X →L[�
   obtain ⟨C, hC⟩ := banach_steinhaus (g := fun i : Set.Icc (0 : ℝ) t0 => T i) hpt
   exact ⟨C, fun t ht => hC ⟨t, ht⟩⟩
 
-/-- **Zwart's conjecture (arXiv:2611.25759, §2 Item 4) — proved.** For every conditional
+/-- **Zwart's remark (arXiv:2611.25759, §2, remark (4)).** For every conditional
 Schauder basis of a complex Banach space, neither `A⁻¹` (`φ_k ↦ μ_k φ_k`) nor `A_cc⁻¹`
 (`φ_k ↦ \bar μ_k φ_k`) admits a strongly continuous family of bounded operators with the
 eigen-relations of its candidate semigroup on any interval `[0, t0]`, `t0 > 0`. In particular
@@ -1758,7 +1758,7 @@ theorem complexUnconditional_iff_signUnconditional (φ : ℕ → X) :
 
 end Unconditional
 
-/-! ### Zwart's conjecture for `C₀`-semigroups, eigen-relations discharged -/
+/-! ### Zwart's remark for `C₀`-semigroups, eigen-relations discharged -/
 
 section NoSemigroup
 
@@ -1780,7 +1780,7 @@ theorem family_unbounded (φ : ℕ → X) (Kb : ℝ) (hG : GrunblumBound φ Kb)
     · simp_rw [hc]; exact h2
   exact hbig.trans_le (((T t).le_opNorm _).trans (mul_le_of_le_one_right (norm_nonneg _) hx))
 
-/-- **Zwart's conjecture (arXiv:2611.25759, §2 Item 4) for `C₀`-semigroups.** Let `φ` be a
+/-- **Zwart's remark (arXiv:2611.25759, §2, remark (4)) for `C₀`-semigroups.** Let `φ` be a
 Schauder basis of a complex Banach space with Grünblum bound `Kb` that is not (sign-, or
 equivalently complex-) unconditional. Then there is no `C₀`-semigroup (`T 0 = 1`, semigroup law,
 strong continuity on `[0, ∞)`) whose generator has the eigenpairs `(φ_k, μ_k)`, and none whose
@@ -1863,7 +1863,7 @@ theorem grunblumBound_of_schauder [CompleteSpace X] {φ : ℕ → X} {coord : �
     _ ≤ ‖basisProj φ coord N‖ * ‖∑ j ∈ s, α j • φ j‖ := ContinuousLinearMap.le_opNorm _ _
     _ ≤ C * ‖∑ j ∈ s, α j • φ j‖ := by gcongr; exact hC N
 
-/-- **Zwart's conjecture for Schauder bases**, with no Grünblum hypothesis. H. Zwart
+/-- **Zwart's remark [Zw26, §2(4)] for Schauder bases**, with no Grünblum hypothesis. H. Zwart
 (arXiv:2611.25759, Section 2, Item 4) writes: "I think that both $A^{-1}$ and $A_{cc}^{-1}$ do
 not generate a $C_0$-semigroup on $X$." For a conditional Schauder basis `φ` (with biorthogonal
 functionals `coord`) of a complex Banach space, no `C₀`-semigroup has a generator with the

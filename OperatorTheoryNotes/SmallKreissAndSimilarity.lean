@@ -10,19 +10,24 @@ set_option linter.unusedVariables false
 # Small Kreiss constants and similarity to contractions
 
 Partial results around Questions 2, 3 and 4 of Chalmoukis, Tsikalas and Yakubovich
-(arXiv:2512.10025, §6). None of these questions is resolved here.
+(*Operators with small Kreiss constants*, J. Anal. Math. (2026), doi:10.1007/s11854-026-0466-8;
+arXiv:2512.10025, §6, question numbers as in arXiv v2). None of these questions is resolved here.
 
 Machine-checked (only the three standard foundational principles of Lean and Mathlib):
 
 * `lyapQ_shift`, `lyapQ_decrease`, `lyapQ_equiv`, `similar_to_contraction_of_pow_norm_le_one`:
   if `‖T^N‖ ≤ 1` for some `N ≥ 1` on a complex Hilbert space, then `T` is similar to a
-  contraction via `S = (∑_{j<N} (T^j)^* T^j)^{1/2}`, with `‖S‖ ≤ (∑_{j<N} ‖T^j‖²)^{1/2}`;
+  contraction via `S = (∑_{j<N} (T^j)^* T^j)^{1/2}`, with `‖S‖ ≤ (∑_{j<N} ‖T^j‖²)^{1/2}`
+  (classical: Halmos, Bull. Amer. Math. Soc. 76 (1970) 887–934, discussion of Problem 6; a
+  machine-checked proof is given here);
 * `not_summable_of_unbounded_sq_log`: for antitone `b ≥ 0`, unbounded `b_K² log K` forces
   `∑ b_k²/k = ∞`, so such sequences fall under the authors' Pisier-type counterexample;
 * `numRadius_le_one_of_kreiss_one`, `kreiss_one_of_numRadius_le_one`: for a bounded operator
   `A` on a complex inner product space, the Kreiss-1 *lower estimate*
   `(|z| − 1)‖x‖ ≤ ‖(zI − A)x‖` for all `|z| > 1` is equivalent to numerical radius `≤ 1`
-  (neither invertibility of `zI − A` nor completeness of the space is assumed); `norm_apply_le_two_of_numRadius_le_one` and the
+  (neither invertibility of `zI − A` nor completeness of the space is assumed). The equivalence is
+  classical (Lumer–Phillips dissipativity, Pacific J. Math. 11 (1961) 679–698, applied to rotations;
+  ρ-contractions with ρ = 2, Sz.-Nagy–Foias–Bercovici–Kérchy 2010); `norm_apply_le_two_of_numRadius_le_one` and the
   sharp nilpotent example `kreiss_one_nilpotent_example`;
 * `geom_identity`, `abel_excess_tendsto_zero`: `‖T^n‖ ≤ 1 + b_n` with `b_n → 0` gives
   vanishing resolvent excess.
@@ -38,9 +43,14 @@ Circular variation and Theorem 1.6 of Lorist, Meyries and Veraar (arXiv:2608.062
   is below `5/2` (numerically the supremum is about `3.1`; the paper uses `V = 10`);
 * `circPt_pow_odd_multiple`: on the grid with all factors `π` the phases cannot alternate.
 
-The equivalence between the exponential bound and the strong Kreiss constant (Hille–Yosida) and
-the unconditional upper variation bound are used at the level of the paper and are not
-formalized here.
+* `variation_le_of_superlacunary`, `lacGrid_variation_le`, `circOp_theorem_unconditional`: for
+  `B ≥ 1` the circular variation on `lacGrid B` is at most `39` for all `z` and `n`, so the
+  hypothesis `V` of `circOp_theorem` is discharged with `V = 39`, uniformly in `n`;
+* `lacGrid_zero_variation_eq`, `lacGrid_zero_not_uniformly_bounded`: for `B = 0` the variation
+  grows linearly in `n`, so the restriction `B ≥ 1` is needed.
+
+The equivalence between the exponential bound and the strong Kreiss constant (Hille–Yosida) is
+used at the level of the paper and is not formalized here.
 
 Upper-triangular block operators (Question 4):
 
@@ -695,6 +705,487 @@ theorem lacGrid_admissible_bound_ge (B n : ℕ) (hB : 2 ≤ B) (hn : 2 ≤ n) {V
 
 end CircleVariation
 
+section SuperlacunaryVariation
+
+open Complex Real Finset
+
+/-! ### Unconditional variation bound on super-lacunary grids
+
+For a unimodular sequence `ζ_k` with chord lengths `ρ_k = |ζ_k + 1|` satisfying `ρ_{k+1} ≤ ρ_k/2`
+and `ρ_{k+1} ≤ 2ρ_k²`, the variation of `k ↦ e^{zζ_k - |z|}` is bounded by `39` uniformly in
+`z` and in the length of the sequence. The proof splits the indices at `|z|ρ_k² = 3`: below the
+threshold the terms are controlled by `|z|ρ_k` (geometric sum, one exceptional index), above it by
+the Gaussian decay `|e^{zζ_k - |z|}| ≤ 18/(|z|ρ_k²)` away from at most one index near the
+direction of `-z`. The grid `lacGrid B` with `B ≥ 1` satisfies these hypotheses; for `B = 0`
+no uniform bound exists. NUMERICAL (random search): the supremum is about `3.27` for `B = 1`
+and `3.12` for `B = 2`; the bound `39` is not sharp, and `5/2` is the proved lower bound.
+-/
+
+theorem sum_ite_le_of_ratio (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q < 1) :
+    ∀ (N : ℕ) (f : ℕ → ℝ), (∀ k, 0 ≤ f k) → (∀ k, f (k + 1) ≤ q * f k) → ∀ X : ℝ, 0 ≤ X →
+      ∑ k ∈ range N, (if f k ≤ X then f k else 0) ≤ X / (1 - q) := by
+  have h1q : 0 < 1 - q := by linarith
+  intro N
+  induction N with
+  | zero => intro f _ _ X hX; simp; positivity
+  | succ N ih =>
+    intro f hf0 hf X hX
+    rw [sum_range_succ']
+    have hanti : ∀ k, f (k + 1) ≤ q * f 0 := by
+      intro k
+      induction k with
+      | zero => exact hf 0
+      | succ k ihk =>
+        have := hf (k + 1)
+        have : q * f (k + 1) ≤ f (k + 1) := by nlinarith [hf0 (k + 1)]
+        linarith
+    by_cases h0 : f 0 ≤ X
+    · rw [if_pos h0]
+      have hle : ∑ k ∈ range N, (if f (k + 1) ≤ X then f (k + 1) else 0) ≤
+          ∑ k ∈ range N, (if f (k + 1) ≤ q * f 0 then f (k + 1) else 0) := by
+        refine sum_le_sum (fun k _ => ?_)
+        rw [if_pos (hanti k)]
+        split_ifs <;> linarith [hf0 (k + 1)]
+      have := ih (fun k => f (k + 1)) (fun k => hf0 _) (fun k => hf _) (q * f 0)
+        (mul_nonneg hq0 (hf0 0))
+      have e : q * f 0 / (1 - q) + f 0 = f 0 / (1 - q) := by field_simp; ring
+      calc _ ≤ q * f 0 / (1 - q) + f 0 := by linarith
+        _ = f 0 / (1 - q) := e
+        _ ≤ X / (1 - q) := by gcongr
+    · rw [if_neg h0, add_zero]
+      exact ih (fun k => f (k + 1)) (fun k => hf0 _) (fun k => hf _) X hX
+
+theorem sum_ite_le_of_ratio_rev (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q < 1) (f : ℕ → ℝ)
+    (hf0 : ∀ k, 0 ≤ f k) (hf : ∀ k, f k ≤ q * f (k + 1)) :
+    ∀ (N : ℕ) (X : ℝ), 0 ≤ X →
+      ∑ k ∈ range N, (if f k ≤ X then f k else 0) ≤ X / (1 - q) := by
+  have h1q : 0 < 1 - q := by linarith
+  have hmono : Monotone f := monotone_nat_of_le_succ (fun k => by
+    have := hf k; nlinarith [hf0 (k + 1)])
+  intro N
+  induction N with
+  | zero => intro X hX; simp; positivity
+  | succ N ih =>
+    intro X hX
+    rw [sum_range_succ]
+    by_cases h0 : f N ≤ X
+    · rw [if_pos h0]
+      have hle : ∑ k ∈ range N, (if f k ≤ X then f k else 0) ≤
+          ∑ k ∈ range N, (if f k ≤ q * f N then f k else 0) := by
+        refine sum_le_sum (fun k hk => ?_)
+        rw [mem_range] at hk
+        have hk' : f k ≤ q * f N := (hf k).trans
+          (mul_le_mul_of_nonneg_left (hmono (by omega)) hq0)
+        rw [if_pos hk']
+        split_ifs <;> linarith [hf0 k]
+      have := ih (q * f N) (mul_nonneg hq0 (hf0 N))
+      have e : q * f N / (1 - q) + f N = f N / (1 - q) := by field_simp; ring
+      calc _ ≤ q * f N / (1 - q) + f N := by linarith
+        _ = f N / (1 - q) := e
+        _ ≤ X / (1 - q) := by gcongr
+    · rw [if_neg h0, add_zero]
+      exact ih X hX
+
+/-- `exp` is `1`-Lipschitz on the closed left half-plane. -/
+theorem norm_cexp_sub_cexp_le {a b : ℂ} (ha : a.re ≤ 0) (hb : b.re ≤ 0) :
+    ‖Complex.exp a - Complex.exp b‖ ≤ ‖a - b‖ := by
+  have := (convex_halfSpace_re_le (0 : ℝ)).norm_image_sub_le_of_norm_deriv_le
+    (f := Complex.exp) (C := 1) (fun x _ => Complex.differentiableAt_exp)
+    (fun x hx => by
+      rw [Complex.deriv_exp, Complex.norm_exp, Real.exp_le_one_iff]; exact hx) hb ha
+  simpa using this
+
+theorem sum_ite_const_le_of_lt_false (p : ℕ → Prop) [DecidablePred p] (c : ℝ) (hc : 0 ≤ c)
+    (h : ∀ j k, j < k → p j → p k → False) (N : ℕ) :
+    ∑ k ∈ range N, (if p k then c else 0) ≤ c := by
+  rw [← Finset.sum_filter, sum_const, nsmul_eq_mul]
+  have hcard : (filter p (range N)).card ≤ 1 := by
+    rw [Finset.card_le_one]
+    intro a ha b hb
+    rw [mem_filter] at ha hb
+    rcases lt_trichotomy a b with hab | hab | hab
+    · exact (h a b hab ha.2 hb.2).elim
+    · exact hab
+    · exact (h b a hab hb.2 ha.2).elim
+  have : ((filter p (range N)).card : ℝ) ≤ 1 := by exact_mod_cast hcard
+  nlinarith
+
+/-- **Variation bound for super-lacunary unimodular sequences.** Let `ζ_k` be unimodular with
+chord lengths `ρ_k = |ζ_k + 1| > 0` satisfying `ρ_{k+1} ≤ ρ_k/2` and `ρ_{k+1} ≤ 2ρ_k²`. Then
+for every `z ∈ ℂ` and every `M` the variation `∑_{k<M} |e^{zζ_k - |z|} - e^{zζ_{k+1} - |z|}|`
+is at most `39`. -/
+theorem variation_le_of_superlacunary (ζ : ℕ → ℂ) (hζ : ∀ k, ‖ζ k‖ = 1)
+    (hpos : ∀ k, 0 < ‖ζ k + 1‖) (hhalf : ∀ k, ‖ζ (k + 1) + 1‖ ≤ ‖ζ k + 1‖ / 2)
+    (hsq : ∀ k, ‖ζ (k + 1) + 1‖ ≤ 2 * ‖ζ k + 1‖ ^ 2) (z : ℂ) (M : ℕ) :
+    ∑ k ∈ range M, ‖Complex.exp (z * ζ k - ‖z‖) - Complex.exp (z * ζ (k + 1) - ‖z‖)‖ ≤ 39 := by
+  classical
+  rcases eq_or_lt_of_le (norm_nonneg z) with hr0 | hrpos
+  · have hz : z = 0 := norm_eq_zero.mp hr0.symm
+    subst hz; simp
+  set r := ‖z‖ with hr
+  set ρ : ℕ → ℝ := fun k => ‖ζ k + 1‖ with hρ
+  set ξ : ℕ → ℂ := fun k => Complex.exp (z * ζ k - r) with hξ
+  have hρpos : ∀ k, 0 < ρ k := hpos
+  have hρanti : Antitone ρ := antitone_nat_of_succ_le (fun k => by
+    have := hhalf k; have := hρpos k; simp only [hρ]; linarith)
+  have hρhalf : ∀ k, ρ (k + 1) ≤ ρ k / 2 := hhalf
+  have hρsq : ∀ k, ρ (k + 1) ≤ 2 * ρ k ^ 2 := hsq
+  have hre : ∀ k, (z * ζ k).re ≤ r := fun k => by
+    have := Complex.re_le_norm (z * ζ k)
+    rwa [norm_mul, hζ, mul_one] at this
+  have hxi1 : ∀ k, ‖ξ k‖ ≤ 1 := fun k => by
+    simp only [hξ, Complex.norm_exp, Real.exp_le_one_iff, Complex.sub_re, Complex.ofReal_re]
+    linarith [hre k]
+  have hD2 : ∀ k, ‖ξ k - ξ (k + 1)‖ ≤ ‖ξ k‖ + ‖ξ (k + 1)‖ := fun k => norm_sub_le _ _
+  have hDlip : ∀ k, ‖ξ k - ξ (k + 1)‖ ≤ 3 / 2 * (r * ρ k) := fun k => by
+    have h1 := norm_cexp_sub_cexp_le (a := z * ζ k - r) (b := z * ζ (k + 1) - r)
+      (by simp only [Complex.sub_re, Complex.ofReal_re]; linarith [hre k])
+      (by simp only [Complex.sub_re, Complex.ofReal_re]; linarith [hre (k + 1)])
+    have h2 : z * ζ k - r - (z * ζ (k + 1) - r) = z * ((ζ k + 1) - (ζ (k + 1) + 1)) := by ring
+    rw [h2, norm_mul] at h1
+    have h3 := norm_sub_le (ζ k + 1) (ζ (k + 1) + 1)
+    have h4 := hρhalf k
+    simp only [hρ] at h4
+    calc ‖ξ k - ξ (k + 1)‖ ≤ r * ‖ζ k + 1 - (ζ (k + 1) + 1)‖ := h1
+      _ ≤ r * (‖ζ k + 1‖ + ‖ζ (k + 1) + 1‖) := by gcongr
+      _ ≤ 3 / 2 * (r * ρ k) := by simp only [hρ]; nlinarith
+  -- good points: exponential decay
+  have hgood : ∀ k, r * ρ k / 3 ≤ ‖z * ζ k - r‖ → ‖ξ k‖ ≤ 18 / (r * ρ k ^ 2) := by
+    intro k hk
+    set w := z * ζ k with hw
+    have hwn : ‖w‖ = r := by rw [hw, norm_mul, hζ, mul_one]
+    have hsq1 : ‖w - r‖ ^ 2 = (w.re - r) ^ 2 + w.im ^ 2 := by
+      rw [Complex.sq_norm, Complex.normSq_apply]; simp; ring
+    have hsq2 : r ^ 2 = w.re ^ 2 + w.im ^ 2 := by
+      rw [← hwn, Complex.sq_norm, Complex.normSq_apply]; ring
+    have hk2 : (r * ρ k / 3) ^ 2 ≤ ‖w - r‖ ^ 2 := by
+      have : 0 ≤ r * ρ k / 3 := by have := hρpos k; positivity
+      gcongr
+    have hreb : w.re - r ≤ -(r * ρ k ^ 2 / 18) := by
+      have : 2 * r * (r - w.re) = ‖w - r‖ ^ 2 := by rw [hsq1]; nlinarith
+      have h5 : r * (r * ρ k ^ 2 / 18) * 2 ≤ r * (r - w.re) * 2 := by nlinarith
+      have h6 : r * ρ k ^ 2 / 18 ≤ r - w.re := by
+        have := le_of_mul_le_mul_left (a := r) (by linarith) hrpos
+        nlinarith
+      linarith
+    have hx : 0 < r * ρ k ^ 2 / 18 := by have := hρpos k; positivity
+    have hnorm : ‖ξ k‖ = Real.exp (w.re - r) := by
+      simp only [hξ, Complex.norm_exp, Complex.sub_re, Complex.ofReal_re, hw]
+    rw [hnorm]
+    calc Real.exp (w.re - r) ≤ Real.exp (-(r * ρ k ^ 2 / 18)) := Real.exp_le_exp.mpr hreb
+      _ = 1 / Real.exp (r * ρ k ^ 2 / 18) := by rw [Real.exp_neg, one_div]
+      _ ≤ 1 / (r * ρ k ^ 2 / 18) := by
+          apply one_div_le_one_div_of_le hx
+          linarith [Real.add_one_le_exp (r * ρ k ^ 2 / 18)]
+      _ = 18 / (r * ρ k ^ 2) := by field_simp
+  -- at most one bad point
+  have hbad : ∀ j k, j < k → ‖z * ζ j - r‖ < r * ρ j / 3 → ‖z * ζ k - r‖ < r * ρ k / 3 →
+      False := by
+    intro j k hjk hj hk
+    have hkj : ρ k ≤ ρ j / 2 := (hρanti (show j + 1 ≤ k by omega)).trans (hρhalf j)
+    have t1 : ‖z * ζ j - z * ζ k‖ ≤ ‖z * ζ j - r‖ + ‖z * ζ k - r‖ := by
+      have := norm_sub_le_norm_sub_add_norm_sub (z * ζ j) (r : ℂ) (z * ζ k)
+      rwa [norm_sub_rev (r : ℂ)] at this
+    have t2 : r * (ρ j - ρ k) ≤ ‖z * ζ j - z * ζ k‖ := by
+      rw [show z * ζ j - z * ζ k = z * ((ζ j + 1) - (ζ k + 1)) by ring, norm_mul]
+      gcongr
+      exact norm_sub_norm_le _ _
+    have : r * (2 * ρ j - 4 * ρ k) < 0 := by linarith
+    have : 0 ≤ r * (2 * ρ j - 4 * ρ k) := mul_nonneg hrpos.le (by linarith)
+    linarith
+  -- large indices form an initial segment
+  have hLmono : ∀ j k, j ≤ k → 3 < r * ρ k ^ 2 → 3 < r * ρ j ^ 2 := by
+    intro j k hjk h
+    have : ρ k ^ 2 ≤ ρ j ^ 2 := by
+      have := hρanti hjk; have := hρpos k; gcongr
+    nlinarith
+  -- per-term decomposition
+  have hterm : ∀ k, ‖ξ k - ξ (k + 1)‖ ≤
+      3 / 2 * (if r * ρ k ≤ 6 then r * ρ k else 0) +
+      (if ¬ 3 < r * ρ k ^ 2 ∧ 6 < r * ρ k then 2 else 0) +
+      (if 3 < r * ρ k ^ 2 then ‖ξ k‖ else 0) + (if 3 < r * ρ k ^ 2 then ‖ξ (k + 1)‖ else 0) := by
+    intro k
+    have hA : 0 ≤ (if r * ρ k ≤ 6 then r * ρ k else 0) := by
+      have := hρpos k; split_ifs <;> positivity
+    by_cases hL : 3 < r * ρ k ^ 2
+    · rw [if_pos hL, if_pos hL]
+      have hC : 0 ≤ (if ¬ 3 < r * ρ k ^ 2 ∧ 6 < r * ρ k then (2 : ℝ) else 0) := by
+        split_ifs <;> norm_num
+      linarith [hD2 k]
+    · rw [if_neg hL, if_neg hL]
+      by_cases h6 : r * ρ k ≤ 6
+      · rw [if_pos h6, if_neg (by push Not; exact fun _ => h6)]
+        linarith [hDlip k]
+      · rw [if_neg h6, if_pos ⟨hL, by linarith⟩]
+        linarith [hD2 k, hxi1 k, hxi1 (k + 1)]
+  -- the four sums
+  have SA : ∑ k ∈ range M, (if r * ρ k ≤ 6 then r * ρ k else 0) ≤ 12 := by
+    have := sum_ite_le_of_ratio (1 / 2) (by norm_num) (by norm_num) M (fun k => r * ρ k)
+      (fun k => by have := hρpos k; positivity)
+      (fun k => by
+        show r * ρ (k + 1) ≤ 1 / 2 * (r * ρ k)
+        have := hρhalf k; nlinarith [hρpos k]) 6 (by norm_num)
+    norm_num at this ⊢; linarith
+  have SC : ∑ k ∈ range M, (if ¬ 3 < r * ρ k ^ 2 ∧ 6 < r * ρ k then (2 : ℝ) else 0) ≤ 2 := by
+    refine sum_ite_const_le_of_lt_false _ 2 (by norm_num) (fun j k hjk hj hk => ?_) M
+    obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
+    have h1 : ¬ 3 < r * ρ m ^ 2 := fun h => hj.1 (hLmono j m (by omega) h)
+    have h2 := hρsq m
+    have h3 : r * ρ (m + 1) ≤ 2 * (r * ρ m ^ 2) := by nlinarith
+    linarith [hk.2]
+  have SB : ∀ N, ∑ k ∈ range N, (if 3 < r * ρ k ^ 2 then ‖ξ k‖ else 0) ≤ 9 := by
+    intro N
+    have hg0 : ∀ k, 0 ≤ 18 / (r * ρ k ^ 2) := fun k => by have := hρpos k; positivity
+    have hper : ∀ k ∈ range N, (if 3 < r * ρ k ^ 2 then ‖ξ k‖ else 0) ≤
+        (if ‖z * ζ k - r‖ < r * ρ k / 3 then 1 else 0) +
+        (if 18 / (r * ρ k ^ 2) ≤ 6 then 18 / (r * ρ k ^ 2) else 0) := by
+      intro k _
+      by_cases hL : 3 < r * ρ k ^ 2
+      · rw [if_pos hL]
+        by_cases hb : ‖z * ζ k - r‖ < r * ρ k / 3
+        · rw [if_pos hb]
+          have := hxi1 k
+          split_ifs <;> linarith [hg0 k]
+        · rw [if_neg hb, zero_add]
+          have h6 : 18 / (r * ρ k ^ 2) ≤ 6 := by
+            rw [div_le_iff₀ (by linarith)]; linarith
+          rw [if_pos h6]
+          exact hgood k (not_lt.mp hb)
+      · rw [if_neg hL]
+        have h7 : 0 ≤ (if 18 / (r * ρ k ^ 2) ≤ 6 then 18 / (r * ρ k ^ 2) else 0) := by
+          split_ifs <;> linarith [hg0 k]
+        have h8 : 0 ≤ (if ‖z * ζ k - r‖ < r * ρ k / 3 then (1 : ℝ) else 0) := by
+          split_ifs <;> norm_num
+        linarith
+    have h1 := sum_le_sum hper
+    rw [sum_add_distrib] at h1
+    have h2 := sum_ite_const_le_of_lt_false (fun k => ‖z * ζ k - r‖ < r * ρ k / 3) 1
+      (by norm_num) hbad N
+    have h3 := sum_ite_le_of_ratio_rev (1 / 4) (by norm_num) (by norm_num)
+      (fun k => 18 / (r * ρ k ^ 2)) hg0 (fun k => by
+        have hk1 := hρpos (k + 1)
+        have hh := hρhalf k
+        have h4 : 4 * (r * ρ (k + 1) ^ 2) ≤ r * ρ k ^ 2 := by
+          have : (2 * ρ (k + 1)) ^ 2 ≤ ρ k ^ 2 := by gcongr; linarith
+          nlinarith
+        show 18 / (r * ρ k ^ 2) ≤ 1 / 4 * (18 / (r * ρ (k + 1) ^ 2))
+        rw [show (1 / 4 : ℝ) * (18 / (r * ρ (k + 1) ^ 2)) = 18 / (4 * (r * ρ (k + 1) ^ 2)) by
+          field_simp]
+        exact div_le_div_of_nonneg_left (by norm_num) (by positivity) h4) N 6 (by norm_num)
+    norm_num at h3
+    linarith
+  have SE : ∑ k ∈ range M, (if 3 < r * ρ k ^ 2 then ‖ξ (k + 1)‖ else 0) ≤ 10 := by
+    have hper : ∀ k ∈ range M, (if 3 < r * ρ k ^ 2 then ‖ξ (k + 1)‖ else 0) ≤
+        (if 3 < r * ρ (k + 1) ^ 2 then ‖ξ (k + 1)‖ else 0) +
+        (if 3 < r * ρ k ^ 2 ∧ ¬ 3 < r * ρ (k + 1) ^ 2 then 1 else 0) := by
+      intro k _
+      by_cases hL : 3 < r * ρ k ^ 2
+      · by_cases hL1 : 3 < r * ρ (k + 1) ^ 2
+        · have hn : ¬ (3 < r * ρ k ^ 2 ∧ ¬ 3 < r * ρ (k + 1) ^ 2) := fun h => h.2 hL1
+          rw [if_pos hL, if_pos hL1, if_neg hn]; simp
+        · rw [if_pos hL, if_neg hL1, if_pos ⟨hL, hL1⟩]; simpa using hxi1 (k + 1)
+      · have hn : ¬ (3 < r * ρ k ^ 2 ∧ ¬ 3 < r * ρ (k + 1) ^ 2) := fun h => hL h.1
+        rw [if_neg hL, if_neg hn]
+        split_ifs <;> simp
+    have h1 := sum_le_sum hper
+    rw [sum_add_distrib] at h1
+    have h2 := SB (M + 1)
+    rw [sum_range_succ'] at h2
+    have h0 : 0 ≤ (if 3 < r * ρ 0 ^ 2 then ‖ξ 0‖ else 0) := by split_ifs <;> positivity
+    have h3 := sum_ite_const_le_of_lt_false
+      (fun k => 3 < r * ρ k ^ 2 ∧ ¬ 3 < r * ρ (k + 1) ^ 2) 1 (by norm_num)
+      (fun j k hjk hj hk => hj.2 (hLmono (j + 1) k hjk hk.1)) M
+    linarith
+  have htot := sum_le_sum (fun k (_ : k ∈ range M) => hterm k)
+  rw [sum_add_distrib, sum_add_distrib, sum_add_distrib, ← mul_sum] at htot
+  change ∑ k ∈ range M, ‖ξ k - ξ (k + 1)‖ ≤ 39
+  linarith [SB M]
+
+theorem norm_circPt_add_one_bounds (θ : ℝ) (h0 : 0 < θ) (h1 : θ ≤ π) :
+    2 / π * θ ≤ ‖circPt θ + 1‖ ∧ ‖circPt θ + 1‖ ≤ θ := by
+  have e : circPt θ + 1 = -(Complex.exp (Complex.I * ((-θ : ℝ) : ℂ)) - 1) := by
+    rw [circPt]; push_cast; ring_nf
+  have hs : ‖circPt θ + 1‖ = 2 * Real.sin (θ / 2) := by
+    rw [e, norm_neg, Complex.norm_exp_I_mul_ofReal_sub_one, neg_div, Real.sin_neg, mul_neg,
+      norm_neg, Real.norm_eq_abs, abs_of_nonneg]
+    have : 0 ≤ Real.sin (θ / 2) := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith)
+      (by linarith [Real.pi_pos])
+    linarith
+  rw [hs]
+  constructor
+  · have := Real.mul_le_sin (x := θ / 2) (by linarith) (by linarith)
+    linarith
+  · have := Real.sin_lt (x := θ / 2) (by linarith)
+    linarith
+
+theorem lacGrid_pos (B j : ℕ) : 0 < lacGrid B j := by
+  have := Real.pi_pos
+  unfold lacGrid; split_ifs <;> positivity
+
+theorem lacGrid_le_half (B j : ℕ) (hB : 1 ≤ B) (hj : 1 ≤ j) : lacGrid B j ≤ 1 / 2 := by
+  have hpi4 := Real.pi_le_four
+  have hpi := Real.pi_pos
+  unfold lacGrid
+  split_ifs with ho
+  · have hle : 2 ≤ B * 2 ^ j := by
+      have : 2 ≤ 2 ^ j := by
+        calc 2 = 2 ^ 1 := by norm_num
+          _ ≤ 2 ^ j := Nat.pow_le_pow_right (by norm_num) hj
+      nlinarith
+    have hQ : (9 : ℝ) ≤ 3 ^ (B * 2 ^ j) := by
+      calc (9 : ℝ) = 3 ^ 2 := by norm_num
+        _ ≤ 3 ^ (B * 2 ^ j) := pow_le_pow_right₀ (by norm_num) hle
+    rw [div_le_iff₀ (by positivity)]; linarith
+  · have hj2 : 2 ≤ j := by
+      rcases Nat.lt_or_ge j 2 with h | h
+      · exact absurd (show Odd j by rw [show j = 1 by omega]; decide) ho
+      · exact h
+    have hle : 4 ≤ B * 2 ^ j := by
+      have : 4 ≤ 2 ^ j := by
+        calc 4 = 2 ^ 2 := by norm_num
+          _ ≤ 2 ^ j := Nat.pow_le_pow_right (by norm_num) hj2
+      nlinarith
+    have hQ : (81 : ℝ) ≤ 3 ^ (B * 2 ^ j) := by
+      calc (81 : ℝ) = 3 ^ 4 := by norm_num
+        _ ≤ 3 ^ (B * 2 ^ j) := pow_le_pow_right₀ (by norm_num) hle
+    rw [div_le_iff₀ (by positivity)]; linarith
+
+theorem lacGrid_succ_le (B j : ℕ) : lacGrid B (j + 1) ≤ 2 / π * lacGrid B j ^ 2 := by
+  have hpi := Real.pi_pos
+  set Q : ℝ := 3 ^ (B * 2 ^ j) with hQ
+  have hQpos : 0 < Q := by positivity
+  have hQ2 : (3 : ℝ) ^ (B * 2 ^ (j + 1)) = Q ^ 2 := by
+    rw [hQ, ← pow_mul]; congr 1; ring
+  obtain ⟨c, hc1, hc2, hcj⟩ : ∃ c : ℝ, 1 ≤ c ∧ c ≤ 2 ∧ lacGrid B j = c * π / Q :=
+    ⟨if Odd j then 1 else 2, by split_ifs <;> norm_num, by split_ifs <;> norm_num,
+      by unfold lacGrid; split_ifs <;> simp [hQ]⟩
+  obtain ⟨c', hc1', hc2', hcj'⟩ : ∃ c : ℝ, 1 ≤ c ∧ c ≤ 2 ∧ lacGrid B (j + 1) = c * π / Q ^ 2 :=
+    ⟨if Odd (j + 1) then 1 else 2, by split_ifs <;> norm_num, by split_ifs <;> norm_num,
+      by unfold lacGrid; rw [hQ2]; split_ifs <;> simp⟩
+  rw [hcj, hcj', show 2 / π * (c * π / Q) ^ 2 = 2 * c ^ 2 * π / Q ^ 2 by field_simp]
+  gcongr
+  nlinarith
+
+/-- Chord lengths `ρ_j = |ζ_{θ_j} + 1|` on `lacGrid B`, `B ≥ 1`, `j ≥ 1`: positive, halving and
+quadratically decaying. -/
+theorem lacGrid_chord_props (B j : ℕ) (hB : 1 ≤ B) (hj : 1 ≤ j) :
+    0 < ‖circPt (lacGrid B j) + 1‖ ∧
+      ‖circPt (lacGrid B (j + 1)) + 1‖ ≤ ‖circPt (lacGrid B j) + 1‖ / 2 ∧
+      ‖circPt (lacGrid B (j + 1)) + 1‖ ≤ 2 * ‖circPt (lacGrid B j) + 1‖ ^ 2 := by
+  have hpi := Real.pi_pos
+  have hpi3 := Real.pi_gt_three
+  have hpi4 := Real.pi_le_four
+  set θ := lacGrid B j
+  set θ' := lacGrid B (j + 1)
+  have hθ0 : 0 < θ := lacGrid_pos B j
+  have hθ'0 : 0 < θ' := lacGrid_pos B (j + 1)
+  have hθh : θ ≤ 1 / 2 := lacGrid_le_half B j hB hj
+  have hθ'h : θ' ≤ 1 / 2 := lacGrid_le_half B (j + 1) hB (by omega)
+  have hsucc : θ' ≤ 2 / π * θ ^ 2 := lacGrid_succ_le B j
+  obtain ⟨l1, -⟩ := norm_circPt_add_one_bounds θ hθ0 (by linarith)
+  obtain ⟨-, u2⟩ := norm_circPt_add_one_bounds θ' hθ'0 (by linarith)
+  set ρ := ‖circPt θ + 1‖
+  set ρ' := ‖circPt θ' + 1‖
+  have hρ : 0 < ρ := lt_of_lt_of_le (by positivity) l1
+  have hθρ : θ ≤ π / 2 * ρ := by
+    have : π / 2 * (2 / π * θ) = θ := by field_simp
+    nlinarith
+  refine ⟨hρ, ?_, ?_⟩
+  · -- ρ' ≤ (2/π) θ² ≤ θ · (2/π)(1/2) ≤ (π/2) ρ / π = ρ/2
+    have h1 : ρ' ≤ 2 / π * θ ^ 2 := u2.trans hsucc
+    have h2 : 2 / π * θ ^ 2 ≤ 2 / π * (θ * (1 / 2)) := by
+      gcongr; nlinarith
+    have h3 : 2 / π * (θ * (1 / 2)) ≤ 2 / π * (π / 2 * ρ * (1 / 2)) := by gcongr
+    have h4 : 2 / π * (π / 2 * ρ * (1 / 2)) = ρ / 2 := by field_simp
+    linarith
+  · have h1 : ρ' ≤ 2 / π * θ ^ 2 := u2.trans hsucc
+    have h2 : 2 / π * θ ^ 2 ≤ 2 / π * (π / 2 * ρ) ^ 2 := by gcongr
+    have h3 : 2 / π * (π / 2 * ρ) ^ 2 = π / 2 * ρ ^ 2 := by field_simp
+    have h4 : π / 2 * ρ ^ 2 ≤ 2 * ρ ^ 2 := by nlinarith [sq_nonneg ρ]
+    linarith
+
+/-- **Unconditional variation bound on `lacGrid`.** For `B ≥ 1`, every `n` and every `z ∈ ℂ`,
+the circular variation of `θ ↦ e^{zζ_θ - |z|}` along `θ_1, …, θ_{2n}` is at most `39`. -/
+theorem lacGrid_variation_le (B n : ℕ) (hB : 1 ≤ B) (z : ℂ) :
+    ∑ k ∈ range (2 * n - 1),
+      ‖circXi z (lacGrid B (k + 1)) - circXi z (lacGrid B (k + 1 + 1))‖ ≤ 39 :=
+  variation_le_of_superlacunary (fun k => circPt (lacGrid B (k + 1))) (fun k => norm_circPt _)
+    (fun k => (lacGrid_chord_props B (k + 1) hB (by omega)).1)
+    (fun k => (lacGrid_chord_props B (k + 1) hB (by omega)).2.1)
+    (fun k => (lacGrid_chord_props B (k + 1) hB (by omega)).2.2) z (2 * n - 1)
+
+/-- For `B = 0` the grid alternates between `π` and `2π`, and the variation at `z = i` grows
+linearly in `n`; thus the restriction `B ≥ 1` in `lacGrid_variation_le` cannot be dropped. -/
+theorem lacGrid_zero_variation_eq (n : ℕ) :
+    ∑ k ∈ range (2 * n - 1),
+      ‖circXi Complex.I (lacGrid 0 (k + 1)) - circXi Complex.I (lacGrid 0 (k + 1 + 1))‖ =
+      (2 * n - 1 : ℕ) * ‖Complex.exp (Complex.I - 1) - Complex.exp (-Complex.I - 1)‖ := by
+  have hp1 : circPt π = 1 := by
+    rw [circPt, show -((π : ℂ) * Complex.I) = -(π * Complex.I) by ring, Complex.exp_neg,
+      Complex.exp_pi_mul_I]; norm_num
+  have hp2 : circPt (2 * π) = -1 := by
+    rw [circPt, show -(((2 * π : ℝ) : ℂ) * Complex.I) = -(2 * π * Complex.I) by push_cast; ring,
+      Complex.exp_neg, Complex.exp_two_pi_mul_I]; norm_num
+  have hxi : ∀ j, circXi Complex.I (lacGrid 0 j) =
+      if Odd j then Complex.exp (Complex.I - 1) else Complex.exp (-Complex.I - 1) := by
+    intro j
+    unfold circXi lacGrid
+    split_ifs with h
+    · rw [zero_mul, pow_zero, div_one, hp1]; simp
+    · rw [zero_mul, pow_zero, div_one, hp2]; simp
+  have hterm : ∀ k ∈ range (2 * n - 1),
+      ‖circXi Complex.I (lacGrid 0 (k + 1)) - circXi Complex.I (lacGrid 0 (k + 1 + 1))‖ =
+      ‖Complex.exp (Complex.I - 1) - Complex.exp (-Complex.I - 1)‖ := by
+    intro k _
+    rw [hxi, hxi]
+    rcases Nat.even_or_odd k with he | ho
+    · have h1 : Odd (k + 1) := he.add_one
+      have h2 : ¬ Odd (k + 1 + 1) := Nat.not_odd_iff_even.mpr (h1.add_one)
+      rw [if_pos h1, if_neg h2]
+    · have h1 : ¬ Odd (k + 1) := Nat.not_odd_iff_even.mpr ho.add_one
+      have h2 : Odd (k + 1 + 1) := ho.add_one.add_one
+      rw [if_neg h1, if_pos h2, norm_sub_rev]
+  rw [sum_congr rfl hterm, sum_const, card_range, nsmul_eq_mul]
+
+theorem lacGrid_zero_const_pos :
+    0 < ‖Complex.exp (Complex.I - 1) - Complex.exp (-Complex.I - 1)‖ := by
+  rw [norm_pos_iff, sub_ne_zero]
+  intro h
+  obtain ⟨m, hm⟩ := Complex.exp_eq_exp_iff_exists_int.mp h
+  have him := congrArg Complex.im hm
+  simp at him
+  -- `2 = 2 m π`
+  have hpi3 := Real.pi_gt_three
+  have h1 : (m : ℝ) * π = 1 := by linarith
+  rcases lt_trichotomy m 0 with hm0 | hm0 | hm0
+  · have : (m : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_iff.mpr hm0
+    nlinarith
+  · subst hm0; simp at h1
+  · have : (1 : ℝ) ≤ m := by exact_mod_cast hm0
+    nlinarith
+
+/-- No uniform variation bound exists on `lacGrid 0`. -/
+theorem lacGrid_zero_not_uniformly_bounded :
+    ¬ ∃ V : ℝ, ∀ n : ℕ, ∀ z : ℂ, ∑ k ∈ range (2 * n - 1),
+      ‖circXi z (lacGrid 0 (k + 1)) - circXi z (lacGrid 0 (k + 1 + 1))‖ ≤ V := by
+  rintro ⟨V, hV⟩
+  set c := ‖Complex.exp (Complex.I - 1) - Complex.exp (-Complex.I - 1)‖
+  have hc := lacGrid_zero_const_pos
+  obtain ⟨n, hn⟩ := exists_nat_gt (V / c + 1)
+  have h := hV n Complex.I
+  rw [lacGrid_zero_variation_eq] at h
+  have h2 : ((2 * n - 1 : ℕ) : ℝ) ≥ n := by
+    rcases Nat.eq_zero_or_pos n with h0 | h0
+    · subst h0; simp
+    · have : n ≤ 2 * n - 1 := by omega
+      exact_mod_cast this
+  have h3 : V < n * c := by
+    have : V / c < n := by linarith
+    rwa [div_lt_iff₀ hc] at this
+  nlinarith
+
+end SuperlacunaryVariation
+
 section LMVAssembly
 
 open Complex Real Finset Matrix
@@ -890,6 +1381,21 @@ theorem circOp_theorem (B n : ℕ) (hn : 1 ≤ n) {α : ℝ} (h0 : 0 ≤ α) (h1
     have : (fun p => ((-1 : ℂ) ^ p) ^ 2) = fun _ => 1 := by
       funext p; rw [← pow_mul, mul_comm, pow_mul, neg_one_sq, one_pow]
     rw [this, mult, multD_one, opE_one]
+
+/-- **Theorem 1.6 of Lorist–Meyries–Veraar on `lacGrid`, without a variation hypothesis.** For
+`B ≥ 1` the variation hypothesis of `circOp_theorem` holds with `V = 39`
+(`lacGrid_variation_le`), so `T = circOp n α (lacGrid B)` satisfies
+`‖e^{zT}‖ ≤ (1 + 195α/(1-α)) e^{|z|}` uniformly in `n`, while `‖T^N‖ ≥ n^α/2` for
+`N = 3^{B·4^n}` and `T^{2N} = I`. -/
+theorem circOp_theorem_unconditional (B n : ℕ) (hB : 1 ≤ B) (hn : 1 ≤ n) {α : ℝ} (h0 : 0 ≤ α)
+    (h1 : α < 1) :
+    (∀ j, ‖circPt (lacGrid B j)‖ = 1) ∧
+    (∀ z : ℂ, ‖NormedSpace.exp (z • circOp n α (lacGrid B))‖ ≤
+      (1 + 5 * α / (1 - α) * 39) * Real.exp ‖z‖) ∧
+    circOp n α (lacGrid B) ^ (3 ^ (B * 2 ^ (2 * n))) = -mult n α (fun p => -(-1 : ℂ) ^ p) ∧
+    (n : ℝ) ^ α / 2 ≤ ‖circOp n α (lacGrid B) ^ (3 ^ (B * 2 ^ (2 * n)))‖ ∧
+    circOp n α (lacGrid B) ^ (2 * 3 ^ (B * 2 ^ (2 * n))) = 1 :=
+  circOp_theorem B n hn h0 h1 (lacGrid_variation_le B n hB)
 
 end LMVAssembly
 
