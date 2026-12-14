@@ -59,7 +59,7 @@
 \date{December 2026}
 
 \begin{abstract}
-Let $1<p<\infty$ and let $W(T)=\{\ip{Tx}{J(x)}:\|x\|_p=1\}$ denote the spatial numerical range of an operator $T$ on $\ell_p^n$. We prove that $W(T)$ is star-shaped for every $T\in\cL(\ell_p^2)$, with an explicit star-centre on the segment joining the diagonal entries, thereby answering a question of M\"uller and Tomilov. In dimensions $n\ge3$ we establish star-shapedness about the corresponding diagonal entry at sources, sinks and cut vertices of the support digraph, as well as for operators of the form $d_0I+H$ with $H$ bipartite, and we prove convexity of $W(T)$ whenever the support digraph is an oriented forest, extending a two-dimensional result of Mandal, Bhanja, Bag and Paul. Turning to polynomial functional-calculus bounds, we show that the spatial Crouzeix-type constant $\CW_{n,p}$ is finite for every $n$, complementing Kania's result for the algebraic numerical range. Around a growth question of M\"uller and Tomilov we obtain the upper bound $e\,n^{|1/p-1/2|}$ for arbitrary complex weighted shifts, the asymptotically sharp estimate $(1+O(n^{-1}))\,n^{|1/p-1/2|}$ for the truncated shift, a two-sided bound of the same order for a class of bidiagonal matrices, and a dimension-free bound when $p\ne2$ for the strictly upper triangular all-ones matrix. With the exception of one lower bound relying on Kahane's ultraflat polynomials and of a remark collecting numerical examples, all results are formalised in Lean~4 using Mathlib.
+Let $1<p<\infty$ and let $W(T)=\{\ip{Tx}{J(x)}:\|x\|_p=1\}$ denote the spatial numerical range of an operator $T$ on $\ell_p^n$. We prove that $W(T)$ is star-shaped for every $T\in\cL(\ell_p^2)$, with an explicit star-centre on the segment joining the diagonal entries, thereby answering a question of M\"uller and Tomilov. In dimensions $n\ge3$ we establish star-shapedness about the corresponding diagonal entry at sources, sinks and cut vertices of the support digraph, as well as for operators of the form $d_0I+H$ with $H$ bipartite, and we prove convexity of $W(T)$ whenever the support digraph is an oriented forest, extending a two-dimensional result of Mandal, Bhanja, Bag and Paul. Turning to polynomial functional-calculus bounds, we show that the spatial Crouzeix-type constant $\CW_{n,p}$ is finite for every $n$, complementing Kania's result for the algebraic numerical range. Around a growth question of M\"uller and Tomilov we obtain the upper bound $e\,n^{|1/p-1/2|}$ for arbitrary complex weighted shifts, the asymptotically sharp estimate $(1+O(n^{-1}))\,n^{|1/p-1/2|}$ for the truncated shift, together with the limit $n^{-|1/p-1/2|}\CW(S_n)\to1$, a two-sided bound of the same order for a class of bidiagonal matrices, and a dimension-free bound when $p\ne2$ for the strictly upper triangular all-ones matrix. The lower bound behind this limit comes from a reduction to the $\ell^1$ extremal problem of Beller and Newman and from explicit quadratic-phase polynomials with a Gaussian taper. Apart from a remark collecting numerical examples and a few short deductions indicated in the text, all results, including this limit, are formalised in Lean~4 using Mathlib.
 \end{abstract}
 
 \maketitle
@@ -140,7 +140,7 @@ Let $1<p<\infty$.
 \[
 \CW(S_n)\le\Bigl(\cos\frac{\pi}{n+1}\Bigr)^{-(n-1)}n^{\alpha_p}=(1+O(n^{-1}))\,n^{\alpha_p};
 \]
-and, combined with Kahane's ultraflat polynomials, $n^{-\alpha_p}\CW(S_n)\to1$ as $n\to\infty$.
+and $n^{-\alpha_p}\CW(S_n)\to1$ as $n\to\infty$.
 \item For $n\ge2$ and $T=\diag(d)+S_w$ with $w\ge0$ and $n\max_{i,l}|d_i-d_l|$ bounded by the largest mean of the weights over a window of positive length, $\CW(T)\le e^2(1+\sqrt2)\,n^{\alpha_p}$.
 \item If $p\ne2$, the strictly upper triangular all-ones matrix $U_n$ satisfies $\sup_{n\ge1}\CW(U_n)<\infty$.
 \end{enumerate}
@@ -148,13 +148,13 @@ and, combined with Kahane's ultraflat polynomials, $n^{-\alpha_p}\CW(S_n)\to1$ a
 
 The bound in item~(i) is not restricted to a single shift: it holds with the same constant $e\,n^{\alpha_p}$, $n$ the total dimension, for block-diagonal matrices whose blocks are normal or are affine images $cPS_wP^{-1}+\mu I$ of complex weighted shifts up to a permutation $P$ of the coordinates; this class contains every matrix in Jordan normal form (Corollary~\ref{cor:directsum}).
 
-Several features of Theorem~D deserve comment. In item~(i), reducing complex weights to nonnegative ones relies on the classical diagonal unitary equivalence of weighted shifts \cite{Shields1974weighted}, while the subsequent diagonal similarity is the recursive scaling used on $\ell_2^n$ by Choi \cite{Choi2013proof} and by Crouzeix and Greenbaum \cite[Lemma~1]{CrouzeixGreenbaum2025weighted}; on $\ell_p^n$, where $W_2(S_w)$ need not lie in $W_p(S_w)$, the Euclidean norm of the rescaled shift is matched instead to circles inside $W_p(S_w)$ whose radii are window arithmetic means of $|w_j|$. In item~(ii), replacing the flat test vector of \cite[Proposition~4.16]{MullerTomilov2026lp} by a vector weighted by Fej\'er's sine profile enlarges the inscribed circle radius from $(n-1)/n$ to at least $\cos(\pi/(n+1))$, eliminating the factor $e$ in the upper bound and matching the lower bound provided by Kahane's ultraflat polynomials \cite{LpKahane1980ultraflat} with asymptotic constant $1$. By contrast, item~(iv) reveals that even among nilpotent matrices of maximal index, growth of order $n^{\alpha_p}$ is far from automatic: when $p\ne2$, the asymmetry between $1/p$ and $1/q$ inflates $W_p(U_n)$ sufficiently to make $\CW(U_n)$ uniformly bounded in $n$.
+Several features of Theorem~D deserve comment. In item~(i), reducing complex weights to nonnegative ones relies on the classical diagonal unitary equivalence of weighted shifts \cite{Shields1974weighted}, while the subsequent diagonal similarity is the recursive scaling used on $\ell_2^n$ by Choi \cite{Choi2013proof} and by Crouzeix and Greenbaum \cite[Lemma~1]{CrouzeixGreenbaum2025weighted}; on $\ell_p^n$, where $W_2(S_w)$ need not lie in $W_p(S_w)$, the Euclidean norm of the rescaled shift is matched instead to circles inside $W_p(S_w)$ whose radii are window arithmetic means of $|w_j|$. In item~(ii), replacing the flat test vector of \cite[Proposition~4.16]{MullerTomilov2026lp} by a vector weighted by Fej\'er's sine profile enlarges the inscribed circle radius from $(n-1)/n$ to at least $\cos(\pi/(n+1))$, eliminating the factor $e$ in the upper bound. The matching lower bound with asymptotic constant $1$ comes from a reduction to the $\ell^1$ extremal problem of Beller and Newman \cite{BellerNewman1971l1} (Lemma~\ref{lem:l1-reduction}); for it we use quadratic-phase polynomials with smoothly tapered amplitudes, in the spirit of Littlewood \cite{Littlewood1966Polynomials} and of Bombieri and Bourgain \cite[Sections~2--3]{BombieriBourgain2009Ultraflat}, with a Gaussian taper for which all series can be summed exactly by Poisson summation (Lemma~\ref{lem:chirp}). Kahane's ultraflat unimodular polynomials \cite{LpKahane1980ultraflat} would also give the limit, but they are not needed. By contrast, item~(iv) reveals that even among nilpotent matrices of maximal index, growth of order $n^{\alpha_p}$ is far from automatic: when $p\ne2$, the asymmetry between $1/p$ and $1/q$ inflates $W_p(U_n)$ sufficiently to make $\CW(U_n)$ uniformly bounded in $n$.
 
 \smallskip
 \emph{Organisation of the paper.} Section~\ref{sec:prelim} fixes notation and collects elementary properties of $W(T)$, block compressions, the $\ell_p^n$--$\ell_2^n$ operator-norm comparison, and the rescaled von Neumann inequality. Section~\ref{sec:lp2} analyses the ellipse slice parametrisation on $\ell_p^2$, proves Theorem~A, and deduces the block direct-sum corollary. Section~\ref{sec:graphs} treats higher-dimensional operators via their support digraphs and establishes Theorem~B, closing with infinite-dimensional extensions and numerical counterexamples to stronger diagonal star-centre conjectures. Section~\ref{sec:finite} proves the finiteness of $\CW_{n,p}$ (Theorem~C). Section~\ref{sec:growth} develops the quantitative estimates for weighted shifts and their direct sums with normal blocks, the truncated shift, bidiagonal matrices, and $U_n$ (Theorem~D), together with a brief discussion of Banach--Mazur obstructions to pure similarity arguments. Finally, Section~\ref{sec:open} formulates open problems around Question~4.18 of \cite{MullerTomilov2026lp}.
 
 \smallskip
-\emph{Formalisation.} With the exception of the lower bound in Theorem~\ref{thm:trunc-lower} (which invokes Kahane's theorem \cite{LpKahane1980ultraflat}) and of the numerical experiments recorded in Remark~\ref{rem:numerical}, all results of this paper have been formalised in the Lean~4 theorem prover \cite{deMouraUllrich2021Lean4} on top of Mathlib \cite{Mathlib2020}. Appendix~\ref{app:lean} provides a dictionary matching each formalised statement in the text to its Lean declaration. The mathematical exposition below follows the structure of the formal proofs closely, and the few places where the written argument takes a shorter analytic shortcut are explicitly noted. The Lean development is available at \url{https://github.com/dimaq12/lp-spatial-numerical-range-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173372}), building on the companion operator-theory library at \url{https://github.com/dimaq12/operator-theory-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173375}).
+\emph{Formalisation.} With the exception of the numerical experiments recorded in Remark~\ref{rem:numerical} and of four short deductions in Section~\ref{sec:growth} (the passage from $W(S_n)$ to $\conv W(S_n)$ and $V(S_n)$ in Theorem~\ref{thm:trunc-lower} and in the paragraph preceding Lemma~\ref{lem:l1-reduction}, the rate $1-O(N^{-1/8})$, the restatement $\CW(S_N)\ge N^{\alpha_p-1/2}\mu(N-1)$ in Lemma~\ref{lem:l1-reduction}, and the rate obtained from \cite[Theorem~2]{BombieriBourgain2009Ultraflat}, which is quoted and not reproved), all results of this paper have been formalised in the Lean~4 theorem prover \cite{deMouraUllrich2021Lean4} on top of Mathlib \cite{Mathlib2020}. Appendix~\ref{app:lean} provides a dictionary matching each formalised statement in the text to its Lean declaration. The mathematical exposition below follows the structure of the formal proofs closely, and the few places where the written argument takes a shorter analytic shortcut are explicitly noted. The Lean development is available at \url{https://github.com/dimaq12/lp-spatial-numerical-range-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173372}), building on the companion operator-theory library at \url{https://github.com/dimaq12/operator-theory-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173375}).
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -675,7 +675,7 @@ Finally, an upper bidiagonal block $\mu I+N$, with $N$ carrying the entries $v_0
 By Proposition~\ref{prop:lower-half} (take a single block $T=S_n$), the order $n^{\alpha_p}$ in Corollary~\ref{cor:directsum} cannot be improved. The statement concerns these matrices themselves and not matrices similar to them: $W(T)$ is not invariant under similarity, so the corollary does not reduce Question~4.18 of \cite{MullerTomilov2026lp} to the Jordan normal form. The analogous statement with the larger constant $e(1+\sqrt2)$, for blocks that are normal or weighted shifts with nonnegative weights, is the Lean declaration \lean{LpGrowthClassClosures.blockDiagonal'_normal_or_weightedShift}.
 
 \subsection{The truncated shift}
-For the unweighted truncated shift $S_n$, the factor $e$ in \cite[Proposition~4.16]{MullerTomilov2026lp} and Theorem~\ref{thm:wshift} originates from the abrupt cutoff of the flat test vector at the endpoints of $\{0,\dots,n-1\}$, which only reaches the circle of radius $(n-1)/n$ and forces a diagonal similarity of condition number $((n-1)/n)^{-(n-1)}\to e$. On $\ell_2^n$, it is classical (going back to Fej\'er) that the extreme numerical radius $\cos(\pi/(n+1))$ of $S_n$ is attained instead on a half-period sine profile that tapers smoothly to zero at both ends. Adapting this sine profile to $\ell_p^n$ by raising its amplitudes to the power $2/p$ inscribes a circle of radius $V_{n,p}\ge\cos(\pi/(n+1))$ inside $W_p(S_n)$ for every $1<p<\infty$, reducing the condition-number penalty to $(\cos(\pi/(n+1)))^{-(n-1)}=1+O(n^{-1})$.
+For the unweighted truncated shift $S_n$, the factor $e$ in \cite[Proposition~4.16]{MullerTomilov2026lp} and Theorem~\ref{thm:wshift} originates from the abrupt cutoff of the flat test vector at the endpoints of $\{0,\dots,n-1\}$, which only reaches the circle of radius $(n-1)/n$ and forces a diagonal similarity of condition number $((n-1)/n)^{-(n-1)}\to e$. On $\ell_2^n$, it is classical (going back to Fej\'er) that the extreme numerical radius $\cos(\pi/(n+1))$ of $S_n$ is attained instead on a half-period sine profile that tapers smoothly to zero at both ends. Adapting this sine profile to $\ell_p^n$ by raising its amplitudes to the power $2/p$ inscribes a circle of radius $R_{n,p}\ge\cos(\pi/(n+1))$ inside $W_p(S_n)$ for every $1<p<\infty$, reducing the condition-number penalty to $(\cos(\pi/(n+1)))^{-(n-1)}=1+O(n^{-1})$.
 
 To carry this out, put $\theta_n=\pi/(n+1)$ and $s_j=\sin((j+1)\theta_n)$ for $0\le j\le n-1$. Then $s_j>0$, $s_{n-1-j}=s_j$, and the elementary trigonometric identity
 \begin{equation}\label{eq:sine}
@@ -686,21 +686,21 @@ holds: indeed, writing $\sigma_k=\sin(k\theta_n)$ so that $\sigma_0=\sigma_{n+1}
 \begin{lemma}\label{lem:sine-circle}
 Let $n\ge2$ and set
 \[
-V_{n,p}=\frac{\sum_{j=0}^{n-2}s_j^{2/p}s_{j+1}^{2-2/p}}{\sum_{j=0}^{n-1}s_j^2}.
+R_{n,p}=\frac{\sum_{j=0}^{n-2}s_j^{2/p}s_{j+1}^{2-2/p}}{\sum_{j=0}^{n-1}s_j^2}.
 \]
-Then the circle $|z|=V_{n,p}$ is contained in $W(S_n)$, and $V_{n,p}\ge\cos\theta_n$. In particular, the closed disc $\{z\in\C:|z|\le\cos\theta_n\}$ lies in $\conv W(S_n)$.
+Then the circle $|z|=R_{n,p}$ is contained in $W(S_n)$, and $R_{n,p}\ge\cos\theta_n$. In particular, the closed disc $\{z\in\C:|z|\le\cos\theta_n\}$ lies in $\conv W(S_n)$.
 \end{lemma}
 
 \begin{proof}
 Given $v\in\T$, define $x\in\ell_p^n$ by $x_j=\overline v^{\,j}s_j^{2/p}/(\sum_{l=0}^{n-1}s_l^2)^{1/p}$. Then $\|x\|_p=1$, and evaluating \eqref{eq:pairing} gives
 \[
-\ip{S_nx}{J(x)}=\sum_{j=0}^{n-2}x_j\,\overline{x_{j+1}}|x_{j+1}|^{p-2}=V_{n,p}\,v,
+\ip{S_nx}{J(x)}=\sum_{j=0}^{n-2}x_j\,\overline{x_{j+1}}|x_{j+1}|^{p-2}=R_{n,p}\,v,
 \]
-showing that the circle $|z|=V_{n,p}$ lies in $W(S_n)$. To compare $V_{n,p}$ with $\cos\theta_n$, put $a_j=s_j^{2/p}s_{j+1}^{2-2/p}$ for $0\le j\le n-2$. Using the reflection symmetry $s_{n-1-j}=s_j$, we have $a_{n-2-j}=s_{j+1}^{2/p}s_j^{2-2/p}$, so pairing symmetric terms and setting $\tau=(s_j/s_{j+1})^{2/p-1}>0$ yields
+showing that the circle $|z|=R_{n,p}$ lies in $W(S_n)$. To compare $R_{n,p}$ with $\cos\theta_n$, put $a_j=s_j^{2/p}s_{j+1}^{2-2/p}$ for $0\le j\le n-2$. Using the reflection symmetry $s_{n-1-j}=s_j$, we have $a_{n-2-j}=s_{j+1}^{2/p}s_j^{2-2/p}$, so pairing symmetric terms and setting $\tau=(s_j/s_{j+1})^{2/p-1}>0$ yields
 \[
 a_j+a_{n-2-j}=s_js_{j+1}(\tau+\tau^{-1})\ge2s_js_{j+1}.
 \]
-Summing over $j$ and applying \eqref{eq:sine}, we obtain $2\sum_{j=0}^{n-2}a_j\ge2\cos\theta_n\sum_{j=0}^{n-1}s_j^2$, and therefore $V_{n,p}\ge\cos\theta_n$. Since $\conv W(S_n)$ contains the convex hull of the circle $|z|=V_{n,p}$, it contains the closed disc of radius $\cos\theta_n$.
+Summing over $j$ and applying \eqref{eq:sine}, we obtain $2\sum_{j=0}^{n-2}a_j\ge2\cos\theta_n\sum_{j=0}^{n-1}s_j^2$, and therefore $R_{n,p}\ge\cos\theta_n$. Since $\conv W(S_n)$ contains the convex hull of the circle $|z|=R_{n,p}$, it contains the closed disc of radius $\cos\theta_n$.
 \end{proof}
 
 When $p=2$, equality holds throughout and $V_{n,2}=\cos\theta_n$ is the familiar radius of the Euclidean disc $W_2(S_n)$, strictly larger than the flat-vector radius $(n-1)/n$ used in \cite[Proposition~4.16]{MullerTomilov2026lp}.
@@ -716,7 +716,7 @@ and $(\cos\theta_n)^{-(n-1)}\to1$ as $n\to\infty$; more precisely, $1\le(\cos\th
 \begin{proof}
 Put $\rho=\cos\theta_n\in(0,1)$ and let $\Delta=\diag(\rho^{-j})_{j=0}^{n-1}$. Since $\Delta^{-1}S_n\Delta=\rho S_n$, every polynomial $f$ satisfies $f(S_n)=\Delta f(\rho S_n)\Delta^{-1}$, while $\|\Delta\|_{2\to2}=\rho^{-(n-1)}$ and $\|\Delta^{-1}\|_{2\to2}=1$. On $\ell_2^n$ the operator $\rho S_n$ has norm $\rho$, so Lemma~\ref{lem:vN}, the maximum modulus principle, and Lemma~\ref{lem:sine-circle} give
 \[
-\|f(\rho S_n)\|_{2\to2}\le\sup_{|z|=\rho}|f(z)|\le\sup_{|z|=V_{n,p}}|f(z)|\le\|f\|_{W(S_n)}.
+\|f(\rho S_n)\|_{2\to2}\le\sup_{|z|=\rho}|f(z)|\le\sup_{|z|=R_{n,p}}|f(z)|\le\|f\|_{W(S_n)}.
 \]
 Thus $\|f(S_n)\|_{2\to2}\le\rho^{-(n-1)}\|f\|_{W(S_n)}$, and Lemma~\ref{lem:p2} supplies the factor $n^{\alpha_p}$. For the quantitative asymptotic estimate, combining $\cos x\ge1-x^2/2$ with Bernoulli's inequality yields
 \[
@@ -725,26 +725,104 @@ Thus $\|f(S_n)\|_{2\to2}\le\rho^{-(n-1)}\|f\|_{W(S_n)}$, and Lemma~\ref{lem:p2} 
 which is strictly positive whenever $n\ge4$, and tends to $1$ as $n\to\infty$.
 \end{proof}
 
-Because $W(S_n)\subset\conv W(S_n)\subset V_{n,p}(S_n)$, where $V_{n,p}(T)=V(T,\cL(\ell_p^n))$ as in \cite{MullerTomilov2026lp}, Theorem~\ref{thm:trunc-upper} remains valid with $\|f\|_{\conv W(S_n)}$ or $\|f\|_{V_{n,p}(S_n)}$ on the right-hand side. Replacing the Rudin--Shapiro polynomials in Proposition~\ref{prop:lower-half} by Kahane's ultraflat unimodular polynomials provides a matching asymptotic lower bound; as remarked in the Introduction, this next deduction is not part of the Lean formalisation.
+Because $W(S_n)\subset\conv W(S_n)\subset V(S_n)$, where $V(S_n)=V(S_n,\cL(\ell_p^n))$ as in the Introduction, Theorem~\ref{thm:trunc-upper} remains valid with $\|f\|_{\conv W(S_n)}$ or $\|f\|_{V(S_n)}$ on the right-hand side. A matching lower bound requires polynomials that are much flatter than the Rudin--Shapiro polynomials of Proposition~\ref{prop:lower-half}. Unimodular coefficients are not needed: the next lemma reduces the problem to the $\ell^1$ extremal problem for polynomials studied by Beller and Newman \cite{BellerNewman1971l1}. For a polynomial $f(z)=\sum_ka_kz^k$ we write $\widehat f(k)=a_k$.
+
+\begin{lemma}\label{lem:l1-reduction}
+Let $N\ge1$ and let $K\ge0$ be an admissible constant for $S_N$, that is, $\|g(S_N)\|_{p\to p}\le K\|g\|_{W(S_N)}$ for every polynomial $g$. Then every polynomial $f$ satisfies
+\[
+\sum_{k=0}^{N-1}|\widehat f(k)|\le K\,N^{1/2-\alpha_p}\,\|f\|_{\overline\D}.
+\]
+Consequently, $\CW(S_N)\ge N^{\alpha_p-1/2}\mu(N-1)$, where
+\[
+\mu(m)=\sup\Bigl\{\sum_k|\widehat P(k)|\big/\|P\|_{\T}:\ P\ne0,\ \deg P\le m\Bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $M=\|f\|_{\overline\D}$ and $s=\sum_{k<N}|\widehat f(k)|$; since $W(S_N)\subset\overline\D$, we have $\|f(S_N)\|_{p\to p}\le KM$. The matrix of $f(S_N)$ is lower triangular Toeplitz with entries $\widehat f(i-j)$, $0\le j\le i\le N-1$. If $p\ge2$, then $1/2-\alpha_p=1/p$; let $x_j=\overline{u_{N-1-j}}$, where $u_k=\widehat f(k)/|\widehat f(k)|$ if $\widehat f(k)\ne0$ and $u_k=1$ otherwise. Then $\|x\|_p=N^{1/p}$ and the last coordinate of $f(S_N)x$ equals $\sum_{j}\widehat f(N-1-j)\overline{u_{N-1-j}}=s$, whence $s\le KMN^{1/p}$. If $p\le2$, then $1/2-\alpha_p=1-1/p$; the first column gives $(\sum_{k<N}|\widehat f(k)|^p)^{1/p}=\|f(S_N)e_0\|_p\le KM$, and H\"older's inequality gives $s\le N^{1-1/p}KM$. The final assertion follows from the maximum modulus principle.
+\end{proof}
+
+For $p=1$, outside the range considered here, $\|f(S_N)\|_{1\to1}=\sum_{k<N}|\widehat f(k)|$, so for $\deg f<N$ the quotient $\|f(S_N)\|_{1\to1}/\|f\|_{\T}$ is exactly the Beller--Newman ratio; note that $\CW(S_N)$ for $p=1$ refers to $W_1(S_N)$ and not to the disc. Beller and Newman proved that $\mu(m)\sim\sqrt m$ \cite{BellerNewman1971l1}, and Bombieri and Bourgain \cite[Theorem~2]{BombieriBourgain2009Ultraflat} obtained $\mu(m)\ge\sqrt m-O((\log m)^{3/2+\e})$ from explicit polynomials with Littlewood's quadratic phase \cite{Littlewood1966Polynomials} and smoothly tapered amplitudes. Combined with Lemma~\ref{lem:l1-reduction}, either result already yields the lower half of Theorem~\ref{thm:trunc-lower} below. For a self-contained argument that can be checked in Lean we use a variant of the same construction in which the taper is a sum of Gaussians. With this choice every series in the argument is evaluated exactly by Jacobi's transformation formula
+\begin{equation}\label{eq:jacobi}
+\sum_{k\in\mathbb Z}e^{-\pi ak^2+2\pi bk}=a^{-1/2}\sum_{m\in\mathbb Z}e^{-\pi(m+ib)^2/a}\qquad(\re a>0,\ b\in\C),
+\end{equation}
+with the principal branch of $a^{-1/2}$ (the Poisson summation formula for a complex Gaussian), and no stationary-phase estimate is needed. We make no claim of novelty for the idea of a smoothly tapered quadratic chirp; the choice of taper is only a convenience. Put
+\[
+\Theta(t)=1+\frac{2e^{-t}}{1-e^{-t}}\qquad(t>0),
+\]
+a decreasing function with $\Theta(t)\to1$ as $t\to\infty$. Recall that $\sum_{m\in\mathbb Z}e^{-\pi tm^2}\le1+2\sum_{m\ge1}e^{-\pi tm}=\Theta(\pi t)$.
+
+\begin{lemma}\label{lem:chirp}
+Let $n\ge1$, $L\ge0$ be integers and $\e>0$. Put
+\[
+w(k)=\sqrt\e\sum_{j=0}^{n-1}e^{-\pi\e(k-j)^2},\qquad a_k=w(k)\,e^{\pi ik^2/n}\qquad(k\in\mathbb Z),
+\]
+and $f(z)=\sum_{i=0}^{n+2L-1}a_{i-L}z^i$. With $T=\sqrt2\,n\,e^{-\pi\e L^2/2}\,\Theta(2\pi/\e)$,
+\[
+\|f\|_{\overline\D}\le\sqrt n\,(1+n^2\e^2)^{1/4}\,\Theta(\pi/\e)+T\qquad\text{and}\qquad\sum_{i}|\widehat f(i)|\ge n-T.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the full series.} For $\theta\in\R$ let $F(\theta)=\sum_{k\in\mathbb Z}a_ke^{ik\theta}$; the series converges absolutely. Fix $0\le j\le n-1$. With $a=\e-i/n$ and $b=\e j+i\theta/(2\pi)$ we have
+\[
+-\pi\e(k-j)^2+\frac{\pi ik^2}{n}+ik\theta=-\pi\e j^2-\pi ak^2+2\pi bk,
+\]
+so \eqref{eq:jacobi} applies. Here $|a|^{-1/2}=\sqrt n\,(1+n^2\e^2)^{-1/4}$, and a direct computation of the real part gives, for every $m\in\mathbb Z$,
+\[
+-\pi\e j^2+\re\Bigl(-\frac{\pi(m+ib)^2}{a}\Bigr)=-A\Bigl(mn-j-\frac{n\theta}{2\pi}\Bigr)^2,\qquad A=\frac{\pi\e}{1+n^2\e^2}.
+\]
+Hence, by the triangle inequality, with $c=n\theta/(2\pi)$,
+\[
+\Bigl|\sum_{k\in\mathbb Z}e^{-\pi\e(k-j)^2+\pi ik^2/n+ik\theta}\Bigr|\le\sqrt n\,(1+n^2\e^2)^{-1/4}\sum_{m\in\mathbb Z}e^{-A(mn-j-c)^2}.
+\]
+Since $(m,j)\mapsto mn-j$ is a bijection of $\mathbb Z\times\{0,\dots,n-1\}$ onto $\mathbb Z$, summing over $j$ yields
+\[
+|F(\theta)|\le\sqrt\e\,\sqrt n\,(1+n^2\e^2)^{-1/4}\sum_{x\in\mathbb Z}e^{-A(x-c)^2}.
+\]
+Applying \eqref{eq:jacobi} once more, now with $a=A/\pi$ and $b=Ac/\pi$ real, gives $\sum_{x}e^{-A(x-c)^2}\le\sqrt{\pi/A}\,\sum_me^{-\pi^2m^2/A}\le\sqrt{\pi/A}\,\Theta(\pi^2/A)$. As $\sqrt\e\sqrt{\pi/A}=(1+n^2\e^2)^{1/2}$, $\pi^2/A\ge\pi/\e$ and $\Theta$ is decreasing, we obtain
+\[
+|F(\theta)|\le\sqrt n\,(1+n^2\e^2)^{1/4}\,\Theta(\pi/\e)\qquad(\theta\in\R).
+\]
+
+\emph{Step 2: the mass of the taper.} By translation invariance and \eqref{eq:jacobi} with $a=\e$, $b=0$,
+\[
+\sum_{k\in\mathbb Z}w(k)=n\sqrt\e\sum_{x\in\mathbb Z}e^{-\pi\e x^2}=n\sum_{m\in\mathbb Z}e^{-\pi m^2/\e}\ge n.
+\]
+Let $I=\{-L,\dots,n+L-1\}$. For each $j\in\{0,\dots,n-1\}$ the set $j+\{-L,\dots,L\}$ lies in $I$, so
+\[
+\sum_{k\notin I}w(k)\le n\sqrt\e\sum_{|d|>L}e^{-\pi\e d^2}\le n\sqrt\e\,e^{-\pi\e L^2/2}\sum_{d\in\mathbb Z}e^{-\pi\e d^2/2}\le T,
+\]
+where we used $d^2\ge L^2/2+d^2/2$ for $|d|>L$ and, in the last step, \eqref{eq:jacobi} in the form $\sum_de^{-\pi\e d^2/2}\le\sqrt{2/\e}\,\Theta(2\pi/\e)$.
+
+\emph{Step 3: truncation.} For $z=e^{i\theta}$ we have $f(z)=e^{iL\theta}\bigl(F(\theta)-\sum_{k\notin I}a_ke^{ik\theta}\bigr)$, so $|f(z)|\le|F(\theta)|+\sum_{k\notin I}w(k)$, and the bound for $\|f\|_{\overline\D}$ follows from the maximum modulus principle. Finally $\sum_i|\widehat f(i)|=\sum_{k\in I}w(k)=\sum_{k\in\mathbb Z}w(k)-\sum_{k\notin I}w(k)\ge n-T$.
+\end{proof}
 
 \begin{theorem}\label{thm:trunc-lower}
-There exists a sequence $\e_n\to0$ such that $\CW(S_n)\ge(1+\e_n)^{-1}n^{\alpha_p}$ for every $n\ge1$. Consequently,
+Let $1<p<\infty$. For every integer $r\ge1$ put
+\[
+E_r=\sqrt2\,e^{-\pi r^4/2}\,\Theta(2\pi r^{10}).
+\]
+If $N\ge r^8+2r^7$, then
+\[
+\CW(S_N)\ge\frac{r^4}{\sqrt N}\cdot\frac{1-E_r}{(1+r^{-4})^{1/4}\,\Theta(\pi r^{10})+r^4E_r}\cdot N^{\alpha_p}.
+\]
+Consequently,
 \[
 \lim_{n\to\infty}n^{-\alpha_p}\,\CW(S_n)=1,
 \]
-and the same limit holds when $W(S_n)$ is replaced by $\conv W(S_n)$ or by $V_{n,p}(S_n)$.
+and the same limit holds when $W(S_n)$ is replaced by $\conv W(S_n)$ or by $V(S_n)$.
 \end{theorem}
 
 \begin{proof}
-By Kahane's ultraflat polynomial theorem \cite{LpKahane1980ultraflat}, there exist $\e_n\to0$ and polynomials $f_n(z)=\sum_{k=0}^{n-1}a_kz^k$ with unimodular coefficients $|a_k|=1$ satisfying $\sup_{z\in\T}|f_n(z)|\le(1+\e_n)\sqrt n$. Arguing as in the proof of Proposition~\ref{prop:lower-half}, testing $f_n(S_n)$ at $e_0$ and $f_n(S_n)^*$ at $e_{n-1}$ gives
-\begin{align*}
-\|f_n(S_n)\|_{p\to p}&\ge\max\bigl\{\|f_n(S_n)e_0\|_p,\|f_n(S_n)^*e_{n-1}\|_q\bigr\}\\
-&=n^{\max\{1/p,1/q\}}=n^{1/2+\alpha_p},
-\end{align*}
-whereas $\|f_n\|_{V_{n,p}(S_n)}\le\|f_n\|_{\overline\D}\le(1+\e_n)\sqrt n$ because $S_n$ is a contraction and hence $V_{n,p}(S_n)\subset\overline\D$. Since $W(S_n)\subset\conv W(S_n)\subset V_{n,p}(S_n)$, the lower bound $(1+\e_n)^{-1}n^{\alpha_p}$ holds for all three spectral constants, while Theorem~\ref{thm:trunc-upper} furnishes the common upper bound $(1+O(n^{-1}))n^{\alpha_p}$.
+Apply Lemma~\ref{lem:chirp} with $n=r^8$, $L=r^7$, $\e=r^{-10}$; then $n+2L\le N$, $n^2\e^2=r^{-4}$, $\pi\e L^2/2=\pi r^4/2$ and $T=r^8E_r$. For every admissible constant $K$ for $S_N$, Lemma~\ref{lem:l1-reduction} gives
+\[
+r^8(1-E_r)\le K\,r^4\bigl((1+r^{-4})^{1/4}\Theta(\pi r^{10})+r^4E_r\bigr)N^{1/2-\alpha_p},
+\]
+which is the stated bound. For $N\ge3$ let $r=r(N)$ be the largest integer with $r^8+2r^7\le N$; then $r(N)\to\infty$ and $N<(r+1)^8+2(r+1)^7$, so $r^4/\sqrt N\to1$, while the second factor tends to $1$ because $E_r\to0$, $r^4E_r\to0$ and $\Theta(\pi r^{10})\to1$. Hence $\liminf_n n^{-\alpha_p}\CW(S_n)\ge1$, and Theorem~\ref{thm:trunc-upper} gives the matching upper limit. For $\conv W(S_n)$ and $V(S_n)$, the lower bound holds verbatim because these sets are also contained in $\overline\D$ (as $S_n$ is a contraction), while the upper bound follows from $W(S_n)\subset\conv W(S_n)\subset V(S_n)$.
 \end{proof}
 
-In particular, both the lower constant $c$ and the upper constant $e$ in \cite[Proposition~4.16]{MullerTomilov2026lp} can be taken asymptotically equal to $1$.
+With $r=r(N)$ as above, $r\sim N^{1/8}$ and the proof gives $N^{-\alpha_p}\CW(S_N)\ge1-O(N^{-1/8})$. The polynomials of Bombieri and Bourgain \cite[Theorem~2]{BombieriBourgain2009Ultraflat} give the better rate $1-O(N^{-1/2}(\log N)^{3/2+\e})$ through Lemma~\ref{lem:l1-reduction}; that deduction is not part of the formalisation. In particular, both the lower constant $c$ and the upper constant $e$ in \cite[Proposition~4.16]{MullerTomilov2026lp} can be taken asymptotically equal to $1$.
 
 \subsection{Bidiagonal matrices}
 We next extend the weighted-shift bound to lower bidiagonal operators $T=\diag(d)+S_w$ (recall that $S_we_j=w_je_{j+1}$, so the weights occupy the subdiagonal), where $n\ge2$, $d=(d_0,\dots,d_{n-1})\in\C^n$ and $w_j\ge0$, provided the oscillation of the diagonal entries does not exceed $1/n$ times the maximal window mean $R=\max_{j,k}\rho_{j,k}$ of the subdiagonal weights, taken over windows of positive length $k\ge1$. Geometrically, modulating the flat window vector of Lemma~\ref{lem:window}(a) inscribes a circle $|z-c|=R$ in $W(T)$ centred at a convex combination $c$ of the diagonal entries, while running the diagonal similarity of Theorem~\ref{thm:wshift} at the slightly smaller threshold $R'=R(1-1/n)$ pays an extra factor of $e$ in condition number in exchange for a radial margin $R-R'=R/n$ wide enough to absorb the diagonal spread inside $W_2(\Delta^{-1}T\Delta)$.
@@ -858,7 +936,7 @@ We stress once more that finiteness of $\Lambda(p)$ is \cite[Question~4.18]{Mull
 \section{Formalised statements}\label{app:lean}
 
 \begingroup\sloppy
-Every Lean declaration listed below resides in the namespace \lean{OperatorTheoryNotes}, with its first dotted component indicating the enclosing Lean module. Depending on context, the formalised statements represent $W(T)$ either through the coordinate pairing \eqref{eq:pairing}, using \lean{LpSpatialNumericalRange.spatialRangeN}, \lean{LpSpatialNumericalRange.spatialRange} and \lean{BipartiteAndTridiagonalStarShaped.lpSpatialRange}, or in Lumer's Banach-space formulation, using \lean{LpSpatialNumericalRange.lumerNumericalRange} and \lean{BoundarySemisimplicityAndAlgebraRange.spatialNumericalRange}, and express the Crouzeix bound \eqref{eq:WK} either directly in terms of operator norms or in the equivalent $p$-th power form \lean{LpCrouzeixAndHermitianRigidity.HasWBoundFor} (whose equivalence with the operator-norm inequality is recorded as \lean{TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm}). Thus $\CW(T)$ in \eqref{eq:CT} is the infimum of the constants $K$ for which \lean{LpCrouzeixAndHermitianRigidity.HasWBoundFor}~$p$~$T$~$K$ holds. In Theorem~\ref{thm:forest}(c), the formal statement \lean{TreeGraphStarShaped.convex_spatialRangeN_of_forest} takes the rooted forest orientation $(\mathrm{parent},\mathrm{depth})$ described after Theorem~\ref{thm:forest} as its input. For Lemma~\ref{lem:taylor}, the formal proof of Theorem~\ref{thm:finite} uses the following variant: if $d\ge1$, $\|A\|\le L\rho$ with $L\ge1$ and $\|A^d\|\le\rho^d$, then $\|A^j\|\le L^d\rho^j$ for all $j\ge0$; in the single-cluster case it is applied with $\|A_k^d\|\to0$, which follows from $(S_0-\mu)^d=0$ on $P_0E$.
+Every Lean declaration listed below resides in the namespace \lean{OperatorTheoryNotes}, with its first dotted component indicating the enclosing Lean module. Depending on context, the formalised statements represent $W(T)$ either through the coordinate pairing \eqref{eq:pairing}, using \lean{LpSpatialNumericalRange.spatialRangeN}, \lean{LpSpatialNumericalRange.spatialRange} and \lean{BipartiteAndTridiagonalStarShaped.lpSpatialRange}, or in Lumer's Banach-space formulation, using \lean{LpSpatialNumericalRange.lumerNumericalRange} and \lean{BoundarySemisimplicityAndAlgebraRange.spatialNumericalRange}, and express the Crouzeix bound \eqref{eq:WK} either directly in terms of operator norms or in the equivalent $p$-th power form \lean{LpCrouzeixAndHermitianRigidity.HasWBoundFor} (whose equivalence with the operator-norm inequality is recorded as \lean{TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm}). Thus $\CW(T)$ in \eqref{eq:CT} is the infimum of the constants $K$ for which \lean{LpCrouzeixAndHermitianRigidity.HasWBoundFor}~$p$~$T$~$K$ holds; for $T=S_n$ this infimum is \lean{TruncatedShiftTaperedChirpLowerBound.truncShiftCW}. The series in Lemma~\ref{lem:chirp} are summed with the Poisson summation formula for complex Gaussians available in Mathlib. In Theorem~\ref{thm:forest}(c), the formal statement \lean{TreeGraphStarShaped.convex_spatialRangeN_of_forest} takes the rooted forest orientation $(\mathrm{parent},\mathrm{depth})$ described after Theorem~\ref{thm:forest} as its input. For Lemma~\ref{lem:taylor}, the formal proof of Theorem~\ref{thm:finite} uses the following variant: if $d\ge1$, $\|A\|\le L\rho$ with $L\ge1$ and $\|A^d\|\le\rho^d$, then $\|A^j\|\le L^d\rho^j$ for all $j\ge0$; in the single-cluster case it is applied with $\|A_k^d\|\to0$, which follows from $(S_0-\mu)^d=0$ on $P_0E$.
 \par\endgroup
 
 {\footnotesize
@@ -898,7 +976,9 @@ Corollary~\ref{cor:directsum} & \lean{LpDirectSumSharpEulerClosure.blockDiagonal
 Corollary~\ref{cor:directsum}, Jordan form & \lean{LpDirectSumSharpEulerClosure.upperWeightedShift_eq_reindex},\newline \lean{LpDirectSumSharpEulerClosure.jordanMatrix_euler}\\
 Lemma~\ref{lem:sine-circle} & \lean{TruncatedShiftAsymptoticOne.sineValue_mul_mem_spatialRangeN},\newline \lean{TruncatedShiftAsymptoticOne.cos_le_sineValue}\\
 Theorem~\ref{thm:trunc-upper} & \lean{TruncatedShiftAsymptoticOne.truncShift_hasWBoundFor_cos},\newline \lean{TruncatedShiftAsymptoticOne.tendsto_cos_inv_pow_one},\newline \lean{TruncatedShiftAsymptoticOne.cos_inv_pow_le_explicit} (explicit bound, $n\ge4$)\\
-Theorem~\ref{thm:trunc-lower} & not formalised (uses \cite{LpKahane1980ultraflat})\\
+Lemma~\ref{lem:l1-reduction} (first assertion) & \lean{TruncatedShiftTaperedChirpLowerBound.coeff_sum_le_of_hasWBoundFor}\\
+Lemma~\ref{lem:chirp} & \lean{TruncatedShiftTaperedChirpLowerBound.norm_tsum_chirp_le},\newline \lean{TruncatedShiftTaperedChirpLowerBound.norm_chirpPoly_eval_le},\newline \lean{TruncatedShiftTaperedChirpLowerBound.coeff_sum_chirpPoly_ge}\\
+Theorem~\ref{thm:trunc-lower} ($W(S_n)$) & \lean{TruncatedShiftTaperedChirpLowerBound.truncShift_crouzeix_lower_rate},\newline \lean{TruncatedShiftTaperedChirpLowerBound.tendsto_chirpRatio_one},\newline \lean{TruncatedShiftTaperedChirpLowerBound.truncShift_crouzeix_lower_eventually},\newline \lean{TruncatedShiftTaperedChirpLowerBound.tendsto_truncShift_crouzeix_ratio_one}\\
 Theorem~\ref{thm:bidiag} & \lean{BidiagonalLpGrowth.bidiag_growth_two_sided_pos_window} ($n\ge2$, windows with $k\ge1$),\newline \lean{BidiagonalLpGrowth.bidiag_growth_two_sided} (also admits windows with $k=0$)\\
 Lemma~\ref{lem:circle-upper} & \lean{UpperOnesGrowthSharp.upperOnes_hasWBoundFor_of_blocks}\\
 Theorem~\ref{thm:upperones} & \lean{ComplexShiftAndUpperOnesComplete.upperOnes_hasWBoundFor_uniform},\newline \lean{UpperOnesGrowthSharp.upperOnes_not_lower_growth}\\

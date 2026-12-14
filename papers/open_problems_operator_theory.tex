@@ -33,33 +33,36 @@
 \newcommand{\UCb}{\mathrm{UC}_b(\R)}
 \newcommand{\BF}{\mathcal{BF}}
 \DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\meas}{meas}
 \DeclareMathOperator{\conv}{conv}
 \DeclareMathOperator{\Real}{Re}
 \DeclareMathOperator{\Imag}{Im}
 
 \author{Dmitry Serikov}
 \email{dmitry.serikoff@gmail.com}
-\subjclass[2020]{Primary 47A30; Secondary 47A12, 47D06, 41A21, 44A15, 68V20}
-\keywords{open problems, von Neumann inequality, spatial numerical range, rational approximation of semigroups, Pad\'e approximants, Bernstein functions, Lean 4}
+\subjclass[2020]{Primary 47A30; Secondary 42A32, 47A12, 47D06, 41A21, 44A15, 60K05, 68V20}
+\keywords{open problems, von Neumann inequality, spatial numerical range, rational approximation of semigroups, Pad\'e approximants, Bernstein functions, renewal sequences, Lean 4}
 
-\title{Five open problems in operator theory}
+\title{Six open problems in operator theory}
 \date{December 2026}
 
 \begin{document}
 \emergencystretch=3em
 
 \begin{abstract}
-We formulate five open problems, several with sub-questions, arising from recent work on the
+We formulate six open problems, several with sub-questions, arising from recent work on the
 von Neumann inequality on the tridisc, spatial numerical ranges on $\ell_p^n$, rational
-approximation of operator semigroups, and Bernstein functions and generalized Cauchy transforms.
-Each problem is accompanied by the partial results that motivate it. Some of these are
-machine-checked in Lean~4 with Mathlib: the lower bound $C(3)\ge 6973/5000=1.3946$ for the
-tridisc von Neumann constant, also for the Hilbert-space definition with strict contractions; a
-norm bound for polynomials of square-zero operators; the upper constant
-$(\cos\frac{\pi}{n+1})^{-(n-1)}n^{\abs{1/p-1/2}}$, asymptotically $n^{\abs{1/p-1/2}}$, for the
-truncated shift on $\ell_p^n$; and the positivity of products of generalized Cauchy transforms
-at all even pairs of exponents. For every statement we say whether it is
-formalized in Lean, proved on paper, or supported only by numerical evidence.
+approximation of operator semigroups, Bernstein functions and generalized Cauchy transforms, and
+reciprocals of renewal power series. Each problem is accompanied by the partial results that
+motivate it. Some of these are machine-checked in Lean~4 with Mathlib: the lower bound
+$C(3)\ge 6973/5000=1.3946$ for the tridisc von Neumann constant, also for the Hilbert-space
+definition with strict contractions; a norm bound for polynomials of square-zero operators; the
+asymptotic constant $\lim_n n^{-\abs{1/p-1/2}}\mathcal C^W(S_n)=1$ for the truncated shift on
+$\ell_p^n$; the positivity of products of generalized Cauchy transforms at all even pairs of
+exponents; and the critical exponent $3$ for the integrability of $(1-z)(1-F(z))^{-1}$ on the
+circle, together with the uniform bound $8\arctan(\eps/(2-\eps))$ for its near-resonance sets.
+For every statement we say whether it is formalized in Lean, proved on paper, computer-assisted,
+or supported only by numerical evidence.
 \end{abstract}
 
 \maketitle
@@ -69,12 +72,13 @@ formalized in Lean, proved on paper, or supported only by numerical evidence.
 Collections of open problems have long played a unifying role in operator and semigroup theory,
 clarifying where existing functional calculi or dilation techniques
 reach a genuine methodological boundary (see, for instance, the recent OPSO problem list edited by
-Madou, Remizov, and Vafadar \cite{Madou2024open}). The five problems gathered in this note grew out
+Madou, Remizov, and Vafadar \cite{Madou2024open}). The six problems gathered in this note grew out
 of a series of studies combining classical operator-theoretic analysis with machine-checked proof
 engineering in Lean~4. Across topics ranging from Varopoulos' tridisc constant and M\"uller--Tomilov's
 spatial numerical-range constants on $\ell_p^n$ to the Batty--Gomilko--Tomilov $\mathcal B$-calculus
-for subdiagonal Pad\'e approximants and Bernstein subordination transforms, formalization sharpened
-the boundary between what current methods prove and the precise analytical step that remains open.
+for subdiagonal Pad\'e approximants, Bernstein subordination transforms and the Erd\H{o}s--de
+Bruijn--Kingman problem on renewal reciprocals, formalization sharpened the boundary between what
+current methods prove and the precise analytical step that remains open.
 
 \subsection*{Verification and status conventions}
 To keep the evidentiary status of every supporting statement transparent, we state it explicitly
@@ -84,8 +88,9 @@ the Lean~4 kernel on top of Mathlib without \texttt{sorry} and using at most the
 refers to the exact formal theorem whose hypotheses are stated in the text. A statement described
 as \emph{proved on paper} has an analytical proof, given here or in the cited work, without Lean
 formalization; where a written argument of ours still awaits independent verification, we say so.
-Results of floating-point or computer-algebra computations are called \emph{numerical}; they are
-not certified and are offered strictly as heuristic evidence. Open questions are stated as problems
+A statement described as \emph{computer-assisted} rests on a rigorous interval-arithmetic
+computation that is not checked in Lean. Results of floating-point or computer-algebra computations
+are called \emph{numerical}; they are not certified and are offered strictly as heuristic evidence. Open questions are stated as problems
 or conjectures.
 The formal proofs belong to the Lean library \textsf{OperatorTheoryNotes};
 the declarations quoted below are listed by their full names.
@@ -94,15 +99,17 @@ The Lean sources are available at \url{https://github.com/dimaq12/operator-theor
 \subsection*{Overview}
 \begin{center}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-& Problem & Main motivating result & Status of that result\\
+\# & Problem & Partial result & Status\\
 \midrule
 1 & Waring-rank stratification of $C(3)$ & $C(3)\ge1.3946$ & formalized in Lean\\
 2 & homogeneous vs.\ inhomogeneous ratios on $\D^3$ & square-zero lemma & formalized in Lean\\
-3 & the asymptotic constant $\Lambda(p)$ for $W_p$ & truncated shift: $1+O(1/n)$ & formalized in Lean\\
+3 & the constant $\Lambda(p)$ for $W_p$ & truncated shift: $n^{-\alpha_p}\mathcal C^W(S_n)\to1$ & formalized in Lean\\
 4 & Besov bounds for Pad\'e approximants $r_{[n,n+k]}$ & bounded seminorms & numerical only\\
-5 & power substitution in $\BF$; Cauchy transforms & integer pairs & partly formalized in Lean\\
+5 & power substitution in $\BF$; Cauchy transforms & integer pairs; $\alpha=961/1000$ & partly formalized\\
+6 & renewal reciprocals, continuous case & exponent $3$; $8\arctan\frac{\eps}{2-\eps}$ & formalized in Lean\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -209,6 +216,11 @@ most two-dimensional: because $\D^3$ is not unitarily invariant, a linear depend
 $T_1,T_2,T_3$ does not reduce the tridisc supremum norm to the bidisc. Note also that for $r\le3$, a
 standard flat-limit compactness argument (on paper) shows that taking Waring rank $\le r$ or border
 rank $\le r$ produces the same supremum $C_{\mathrm{War}}(3;d,r)$.
+Concerning~(b), in floating-point computations (not certified) on the Gorenstein models $A_F$
+themselves, at $d=3$ a rank-four Gorenstein functional gives $1.25458$ against $1.25419$ for the
+best rank-three one found; at $d=4,5,6$ the differences are below $6\cdot10^{-5}$ and within the
+convergence error of the solver. This suggests, without proving it, that already
+$C_{\mathrm{War}}(3;3,4)>C_{\mathrm{War}}(3;3,3)$ may hold.
 \end{remark}
 
 \subsection{Problem 2: homogeneous versus inhomogeneous ratios}
@@ -330,7 +342,7 @@ asked in \cite[Question~4.18]{MullerTomilov2026lp} for the growth of $\mathcal C
 $n\to\infty$.
 
 Our motivating result sharpens the upper factor $e$ for the truncated shift $S_n$ to $1+O(1/n)$;
-combined with the lower bound in Theorem~\ref{thm:shift}(b), which is not formalized, it gives the
+combined with the lower bound in Theorem~\ref{thm:shift}(b), also formalized in Lean, it gives the
 asymptotic constant $\lim_{n\to\infty} n^{-\alpha_p}\mathcal C^W(S_n)=1$.
 
 \begin{theorem}[Sharp asymptotics for the truncated shift]\label{thm:shift}
@@ -347,11 +359,19 @@ This part is formalized in Lean; the declarations are
 \lean{OperatorTheoryNotes.TruncatedShiftAsymptoticOne.tendsto_cos_inv_pow_one}, together with the
 operator-norm equivalence
 \lean{OperatorTheoryNotes.TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm}.
-\item Conversely, testing $S_n$ against Kahane's ultraflat unimodular polynomials \cite{Kahane1980}
-yields
-$\mathcal C^W(S_n)\ge(1-o(1))\,n^{\alpha_p}$ as $n\to\infty$, and therefore
-$\lim_{n\to\infty} n^{-\alpha_p}\mathcal C^W(S_n)=1$. This part is proved here on paper; an
-independent check of the argument is pending.
+\item Conversely, $\mathcal C^W(S_n)\ge(1-o(1))\,n^{\alpha_p}$ as $n\to\infty$, and therefore
+$\lim_{n\to\infty} n^{-\alpha_p}\mathcal C^W(S_n)=1$. This part is formalized in Lean
+(\lean{OperatorTheoryNotes.TruncatedShiftTaperedChirpLowerBound.tendsto_truncShift_crouzeix_ratio_one}).
+Since $S_n$ is a contraction, $W_p(S_n)\subseteq\overline{\D}$, and the polynomial functional
+calculus of $S_n$ on $\ell_p^n$ bounds $\sum_{k<n}\abs{\widehat f(k)}$ by
+$\mathcal C^W(S_n)\,n^{1/2-\alpha_p}\norm f_{\infty,\D}$; this reduces the lower bound to the
+$\ell^1$ extremal problem for polynomials of Beller and Newman \cite{BellerNewman1971l1}. The formal
+proof tests this inequality on quadratic-phase polynomials in the spirit of Littlewood
+\cite{Littlewood1966Polynomials}, with a Gaussian taper for which all series are summed exactly by
+Poisson summation. The resulting rate $1-O(n^{-1/8})$ is read off on paper; the polynomials of
+Bombieri and Bourgain \cite[Thm.~2]{BombieriBourgain2009Ultraflat} give the better rate
+$1-O(n^{-1/2}(\log n)^{3/2+\eps})$ through the same reduction (on paper), and Kahane's ultraflat
+polynomials \cite{Kahane1980} would also give the limit.
 \end{enumerate}
 \end{theorem}
 
@@ -489,23 +509,47 @@ only its finite ingredients are formalized (the atomic weights, the
 elementary integral and factorial inequalities of the certificate, and the positivity of the
 resulting first-order coefficient are machine-checked in
 \lean{OperatorTheoryNotes.BernsteinPowerSubstitutionCounterexample}; Bernstein's theorem, the
-continuous-integral evaluation and the differentiation at $\alpha=1$ are on paper). Whether
-$T_\alpha(\BF)\subseteq\BF$ for some $\alpha\in(1/2,1)$ remains open
-(cf.\ \cite[Remark~2.14]{KhorLi2026Bernstein}).
+continuous-integral evaluation and the differentiation at $\alpha=1$ are on paper).
+
+At a fixed exponent the obstruction can be certified. If $h'$ is the Laplace transform of a positive
+measure, which by Bernstein's theorem is the case for every $h\in\BF$, then the Hankel forms
+$\Phi_{m,q}(h)=\sum_{i,j=0}^{d}q_iq_j(-1)^{i+j}h^{(i+j+1)}(m)$ are nonnegative for all $m>0$ and
+$q\in\R^{d+1}$. For $\alpha=961/1000$, $m=75$ and an explicit integer vector $q\in\mathbb Z^{76}$ the
+form $\Phi_{m,q}(T_\alpha(1-e^{-z}))$ is negative, so $T_{961/1000}(1-e^{-z})\notin\BF$. This result
+is computer-assisted: the nonnegativity of the Hankel forms and the deduction of the conclusion
+from the sign of the form for the explicit data are formalized in Lean
+(\lean{OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hankelFunctional_nonneg} and
+\lean{OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.not_hasLaplaceBernsteinRep_powerSubst_of_certificate}),
+Bernstein's theorem is quoted, and the sign itself, the enclosure
+$\Phi_{m,q}\in-1.9194\cdot10^{52}\pm2\cdot10^{40}$, is established in the midpoint-radius interval
+arithmetic of Arb \cite{Johansson2017Arb} and checked independently with the interval arithmetic of
+\texttt{mpmath}. Since the set of admissible $\alpha$ is not known to be an interval, this does not
+by itself bound $\alpha_*$; whether $T_\alpha(\BF)\subseteq\BF$ for some $\alpha\in(1/2,1)$ remains
+open (cf.\ \cite[Remark~2.14]{KhorLi2026Bernstein}).
+
+\begin{problem}[Power substitution in the Bernstein cone]\label{prob:5a}
+One has $1/2\le\alpha_*<1$, and $961/1000$ does not belong to the set
+$\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$ (computer-assisted).
+\begin{enumerate}[label=(\roman*)]
+\item Find an explicit $\alpha_1<1$ such that $T_\alpha(1-e^{-z})\notin\BF$ for all
+$\alpha\in(\alpha_1,1)$, and prove $T_{961/1000}(1-e^{-z})\notin\BF$ (or a similar statement for
+some $\alpha<0.97$) without the help of a computer; conversely, prove that
+$T_\alpha(1-e^{-z})\in\BF$ for some explicit $\alpha\in(1/2,0.96]$.
+\item Prove that $T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1/2+\eps)$ for some $\eps>0$, or
+else prove that $\alpha_*=1/2$.
+\end{enumerate}
+\end{problem}
 
 \begin{conjecture}[Extremality of $1-e^{-z}$]\label{conj:5a}
 One has $\alpha_*=\alpha_0:=\sup\{\alpha\in(0,1):T_\alpha(1-e^{-z})\in\BF\}$. Uncertified
-numerical evaluation of the L\'evy density gives $\alpha_0\approx0.9601$: the L\'evy density
+numerical evaluation of the L\'evy density gives $\alpha_0\approx0.96006$: the L\'evy density
 of $T_\alpha(1-e^{-z})$ first becomes negative near $s\approx2.74$, whereas for several two-atom
 Bernstein functions $(1-e^{-z})+c(1-e^{-Mz})$ the computed L\'evy densities remain positive up to
 $\alpha=0.96$. In particular, the known threshold $1/2$ would not be sharp.
 \end{conjecture}
 
-\noindent Two natural intermediate goals are to certify rigorously, for instance by interval
-arithmetic, that the L\'evy measure of $T_\alpha(1-e^{-z})$ fails to be positive for some explicit
-$\alpha<0.97$, and to prove that $T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1/2+\eps)$ for some
-$\eps>0$, or else that $\alpha_*=1/2$. Since $T_\alpha T_\beta=T_{\alpha\beta}$, the set of admissible
-$\alpha$ is a multiplicative semigroup containing $(0,1/2]$; whether it is an interval is not known.
+\noindent Since $T_\alpha T_\beta=T_{\alpha\beta}$, the set of admissible $\alpha$ is a
+multiplicative semigroup containing $(0,1/2]$; whether it is an interval is not known.
 
 \subsection{Problem 5b: products of generalized Cauchy transforms}
 For $\alpha>0$, let $\mathcal M^+_\alpha$ denote the cone of positive Borel measures $\mu$ on $\R$
@@ -569,18 +613,95 @@ side, Gomilko and Tomilov proved that $(1,1)$ is not universal
 $\alpha_1+\alpha_2=1$. By Theorem~\ref{thm:integer}, the pairs that remain open are the non-integer
 pairs with $\alpha_1+\alpha_2>1$.
 
+\section{Renewal reciprocals and the Erd\H{o}s--de Bruijn--Kingman problem}
+
+Let $F(z)=\sum_{k\ge1}a_kz^k$ with $a_k\ge0$ and $\sum_ka_k=1$, and call $F$ \emph{aperiodic} if
+$F(z)=1$, $\abs z\le1$, implies $z=1$. The associated renewal sequence is given by
+$\sum_{k\ge0}b_kz^k=(1-F(z))^{-1}$ in $\D$. For aperiodic $F$ with finite mean, the theorem of
+Erd\H{o}s, Feller and Pollard \cite{ErdosFellerPollard1949} rests on the absolute convergence of
+$\sum_k\abs{b_{k+1}-b_k}$; de Bruijn and Erd\H{o}s \cite{deBruijnErdos1953} and Kingman
+\cite{Kingman1972} asked whether the finiteness of the mean is needed, and Ibragimov
+\cite{Ibragimov1975} showed that it cannot be dropped. Gomilko and Tomilov \cite{GomilkoTomilov2021ErdosKingman}
+proved that $(1-z)(1-F(z))^{-1}\in L^2(\T)$ for every aperiodic $F$, so that
+$\sum_k(b_{k+1}-b_k)^2<\infty$, constructed an aperiodic $F$ for which this function lies in no
+$L^p(\T)$ with $p>3$, and left the range $p\in(2,3]$ open. They also asked whether the constants in
+the bounds $\meas\{\theta:\abs{1-F(e^{i\theta})}\le\eps\}\le c_\alpha(F)\eps^\alpha$,
+$\alpha\in(0,1)$, which follow from Littlewood's theorem, can be chosen independently of $F$
+\cite[Remark~5.14]{GomilkoTomilov2021ErdosKingman}. Put
+$\widetilde R(\theta)=(1-e^{i\theta})/(1-F(e^{i\theta}))$ on $(-\pi,\pi]$ and
+$E_\eps=\{\theta\in(-\pi,\pi]:\abs{1-F(e^{i\theta})}\le\eps\}$.
+
+\begin{theorem}\label{thm:renewal}
+\begin{enumerate}[label=(\alph*)]
+\item For every aperiodic $F$, $\widetilde R\in L^p(-\pi,\pi)$ for all $p\in(0,3)$, and
+$\widetilde R$ belongs to weak $L^3$. There is an aperiodic $F$ with $\widetilde R\notin L^3(-\pi,\pi)$.
+This is formalized in Lean
+(\lean{OperatorTheoryNotes.RenewalCriticalWindow.memLp_of_lt_three},
+\lean{OperatorTheoryNotes.RenewalWeakLThreeAndContinuousTime.exists_volume_lt_norm_le} and
+\lean{OperatorTheoryNotes.RenewalCriticalExponentThree.exists_aperiodic_not_memLp_three}). The
+lacunarity of the counterexample and the consequence, via the Hausdorff--Young inequality, that its
+renewal sequence satisfies $\sum_k\abs{b_{k+1}-b_k}^q=\infty$ for every $q\in(0,3/2]$ are proved on
+paper.
+\item For every $F$ as above, aperiodic or not, $\meas(E_\eps)\le8\arctan\frac{\eps}{2-\eps}$ for
+$0<\eps<2$; hence $\meas(E_\eps)\le8\eps^\alpha$ for all $\eps>0$ and $\alpha\in[0,1]$, while
+$F(z)=z$ gives $\meas(E_\eps)\ge2\eps$. This is formalized in Lean
+(\lean{OperatorTheoryNotes.RenewalSublevelEndpointAndAperiodicity.volume_norm_one_sub_le_eight_arctan}
+and
+\lean{OperatorTheoryNotes.RenewalSublevelEndpointAndAperiodicity.volume_norm_one_sub_exp_ge_two_eps}).
+\item For $\Phi(z)=dz+1-\sum_ka_ke^{-\lambda_kz}$ with $d\ge0$, real frequencies $\lambda_k\ge0$ and
+$a_{k_0}\lambda_{k_0}>0$ for some $k_0$, the function $t\mapsto t/\Phi(-it)$ lies in weak $L^3$ and
+in every $L^p$, $p<3$, near $t=0$
+(\lean{OperatorTheoryNotes.RenewalWeakLThreeAndContinuousTime.exponential_series_critical_exponent}).
+For every $d\ge0$ there are $\lambda_k=k$ and $(a_k)$ for which $t/\Phi(-it)\notin L^3$ near $0$; for
+$d=0$ this is part~(a), and for $d>0$ it is proved on paper.
+\end{enumerate}
+\end{theorem}
+
+\noindent Thus the critical exponent is exactly $3$, attained in the Lorentz scale. A uniform
+linear bound $\meas(E_\eps)\le C\eps$ also follows from Kolmogorov's weak type $(1,1)$ inequality
+\cite{Kolmogorov1925} applied to $(1-F)^{-1}$; part~(b) supplies an explicit constant, obtained from
+a harmonic majorant of Kolmogorov type in the right half-plane. Since
+$8\arctan\frac{\eps}{2-\eps}=4\eps+O(\eps^2)$ and $\meas(E_\eps)=4\arcsin(\eps/2)$ for $F(z)=z$, the
+constant
+$\kappa=\sup_F\limsup_{\eps\downarrow0}\eps^{-1}\meas(E_\eps)$ lies in $[2,4]$. For $d>0$ the
+function $d/\Phi$ in~(c) is the Laplace transform of a standard $p$-function in the sense of
+\cite[Section~6]{GomilkoTomilov2021ErdosKingman}, with Laplace exponent
+$\Phi/d=z+\int_{(0,\infty)}(1-e^{-zt})\,\nu(dt)$ and a finite discrete measure $\nu$.
+
+\begin{problem}[Renewal reciprocals beyond the discrete case]\label{prob:6}
+\begin{enumerate}[label=(\alph*)]
+\item Let $\varphi(z)=z+\int_{(0,\infty)}(1-e^{-zt})\,\nu(dt)$ be the Laplace exponent of a standard
+$p$-function with $c=0$ \cite[Section~6]{GomilkoTomilov2021ErdosKingman}, where $\nu$ may be infinite
+or non-discrete. Is $t/\varphi(-it)$ always in weak $L^3$, and in $L^p$ for every $p<3$, near $t=0$?
+\item Determine $\kappa\in[2,4]$. Is it attained by $F(z)=z$, that is, is $\kappa=2$?
+\item For which $q\in(3/2,2)$ does $\sum_k\abs{b_{k+1}-b_k}^q<\infty$ hold for every aperiodic $F$?
+\end{enumerate}
+\end{problem}
+
+\noindent Theorem~\ref{thm:renewal}(c) answers~(a) for finite discrete $\nu$. The proof splits the
+frequencies of $\nu$ into a low and a high part, which makes sense for every $\nu$, but the
+remaining estimates have not been checked for infinite $\nu$. In~(c), the integrability results
+of Theorem~\ref{thm:renewal}(a) concern exponents $p>2$ and give no $\ell^q$ information for
+$q<2$ through the Hausdorff--Young inequality.
+
 \begin{thebibliography}{99}
 
 \bibitem{Ando1963pair} T.~And\^o, \emph{On a pair of commutative contractions}, Acta Sci.\ Math.\
 (Szeged) \textbf{24} (1963), 88--90.
 
+\bibitem{BattyGomilkoTomilov2017Resolvent} C.~Batty, A.~Gomilko and Yu.~Tomilov, \emph{Resolvent
+representations for functions of sectorial operators}, Adv.\ Math.\ \textbf{308} (2017),
+896--940; arXiv:1602.00494.
+
 \bibitem{BattyGomilkoTomilov2021Besov} C.~Batty, A.~Gomilko and Yu.~Tomilov, \emph{A Besov algebra
 calculus for generators of operator semigroups and related norm-estimates}, Math.\ Ann.\
 \textbf{379} (2021), 23--93; arXiv:1810.11799.
 
-\bibitem{BattyGomilkoTomilov2017Resolvent} C.~Batty, A.~Gomilko and Yu.~Tomilov, \emph{Resolvent
-representations for functions of sectorial operators}, Adv.\ Math.\ \textbf{308} (2017),
-896--940; arXiv:1602.00494.
+\bibitem{BellerNewman1971l1} E.~Beller and D.~J.~Newman, \emph{An $l_1$ extremal problem for polynomials}, Proc.\ Amer.\
+Math.\ Soc.\ \textbf{29} (1971), 474--481.
+
+\bibitem{BombieriBourgain2009Ultraflat} E.~Bombieri and J.~Bourgain, \emph{On Kahane's ultraflat polynomials}, J.\ Eur.\ Math.\ Soc.\
+(JEMS) \textbf{11} (2009), 627--703.
 
 \bibitem{Brenner1979Rational} P.~Brenner and V.~Thom\'ee, \emph{On rational approximations of
 semigroups}, SIAM J.\ Numer.\ Anal.\ \textbf{16} (1979), 683--694.
@@ -595,14 +716,24 @@ Hilbert space operators}, Bull.\ London Math.\ Soc.\ \textbf{7} (1975), 49--50.
 numerical range is a complete $2$-spectral set for weighted shift matrices}, arXiv:2508.12768,
 2025.
 
+\bibitem{deBruijnErdos1953} N.~G.~de~Bruijn and P.~Erd\H{o}s, \emph{On a recursion formula and on some Tauberian theorems},
+J.\ Research Nat.\ Bur.\ Standards \textbf{50} (1953), 161--164.
+
 \bibitem{Egert2013Convergence} M.~Egert and J.~Rozendaal, \emph{Convergence of subdiagonal Pad\'e
 approximations of $C_0$-semigroups}, J.\ Evol.\ Equ.\ \textbf{13} (2013), 875--895.
 
 \bibitem{Ehle1973AStable} B.~L.~Ehle, \emph{A-stable methods and Pad\'e approximations to the
 exponential}, SIAM J.\ Math.\ Anal.\ \textbf{4} (1973), 671--680.
 
+\bibitem{ErdosFellerPollard1949} P.~Erd\H{o}s, W.~Feller and H.~Pollard, \emph{A property of power series with positive
+coefficients}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{55} (1949), 201--204.
+
 \bibitem{GomilkoTomilov2015Subordination} A.~Gomilko and Yu.~Tomilov, \emph{On subordination of
 holomorphic semigroups}, Adv.\ Math.\ \textbf{283} (2015), 155--194; arXiv:1408.1417.
+
+\bibitem{GomilkoTomilov2021ErdosKingman} A.~Gomilko and Yu.~Tomilov, \emph{On Erd\H{o}s--de Bruijn--Kingman's problem on regularity
+of reciprocals for exponential series}, Rev.\ Mat.\ Iberoam.\ \textbf{37} (2021), 1045--1081;
+arXiv:1701.04357.
 
 \bibitem{GomilkoTomilov2024Rational} A.~Gomilko and Yu.~Tomilov, \emph{Rational approximation of
 operator semigroups via the $\mathcal B$-calculus}, J.\ Funct.\ Anal.\ \textbf{287} (2024),
@@ -629,6 +760,12 @@ Theory Adv.\ Appl.\ \textbf{127}, Birkh\"auser, Basel, 2001, 375--386.
 \bibitem{Iarrobino1999PowerSums} A.~Iarrobino and V.~Kanev, \emph{Power Sums, Gorenstein Algebras,
 and Determinantal Loci}, Lecture Notes in Math.\ \textbf{1721}, Springer, Berlin, 1999.
 
+\bibitem{Ibragimov1975} I.~A.~Ibragimov, \emph{A remark on the ergodic theorem for Markov chains}, Theory Probab.\
+Appl.\ \textbf{20} (1975), 174--176.
+
+\bibitem{Johansson2017Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Trans.\ Comput.\ \textbf{66} (2017), 1281--1292.
+
 \bibitem{Kahane1980} J.-P.~Kahane, \emph{Sur les polyn\^omes \`a coefficients unimodulaires},
 Bull.\ London Math.\ Soc.\ \textbf{12} (1980), 321--342.
 
@@ -638,8 +775,16 @@ arXiv:2609.18963, 2026.
 \bibitem{KhorLi2026Bernstein} C.~Khor and C.-G.~Li, \emph{New Bernstein functions and subordination
 representations for time-nonlocal evolution equations}, arXiv:2610.25278, 2026.
 
+\bibitem{Kingman1972} J.~F.~C.~Kingman, \emph{Regenerative Phenomena}, John Wiley \& Sons, London, 1972.
+
 \bibitem{Knese2025Testing} G.~Knese, \emph{Testing von Neumann inequalities with nilpotent
 matrices}, Ark.\ Mat.\ \textbf{63} (2025), 311--324; arXiv:2501.15671.
+
+\bibitem{Kolmogorov1925} A.~Kolmogoroff, \emph{Sur les fonctions harmoniques conjugu\'ees et les s\'eries de Fourier},
+Fund.\ Math.\ \textbf{7} (1925), 24--29.
+
+\bibitem{Littlewood1966Polynomials} J.~E.~Littlewood, \emph{On polynomials $\sum^n\pm z^m$, $\sum^ne^{\alpha_mi}z^m$, $z=e^{\theta i}$},
+J.\ London Math.\ Soc.\ \textbf{41} (1966), 367--376.
 
 \bibitem{Madou2024open} K.~R.~Madou, I.~D.~Remizov and R.~Vafadar, \emph{Open problems in
 one-parameter operator semigroups theory}, arXiv:2410.00416, 2024.

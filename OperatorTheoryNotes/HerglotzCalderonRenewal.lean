@@ -9,7 +9,7 @@ Let `F(z) = ∑_{k ≥ 1} a_k z^k` with `a_k ≥ 0`, `∑ a_k = 1`, aperiodic, a
 arXiv:1701.04357) proved
 `R ∈ L²`, showed that `R ∉ L^p` in general for `p > 3`, and left `p ∈ (2, 3]` open; the
 endpoint `p = 3` is answered negatively in `RenewalCriticalExponentThree`.
-**The range `p ∈ (2, 3)` is OPEN, and this file does not settle it.**
+The range `p ∈ (2, 3)` is settled in `RenewalCriticalWindow` (`memLp_of_lt_three`).
 
 Contents.
 

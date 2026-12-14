@@ -4,12 +4,13 @@
 
 Author: Dmitry Serikov (dmitry.serikoff@gmail.com) · Repository: https://github.com/dimaq12/operator-theory-lean · Zenodo DOI: [10.5281/zenodo.25173375](https://doi.org/10.5281/zenodo.25173375) (all versions: [10.5281/zenodo.24958342](https://doi.org/10.5281/zenodo.24958342))
 
-The Lean 4 library `OperatorTheoryNotes` with the formalisations accompanying four papers on
-operator theory and a list of open problems. Topics: the von Neumann inequality on the
-polydisc $\mathbb D^d$ and lower bounds for the tridisc constant $C(3)$; spatial numerical ranges
-$W(T)$ on $\ell_p^n$ and Crouzeix-type constants; rational (Padé) approximation of bounded
-$C_0$-semigroups and conditional Schauder bases; Bernstein functions and generalised
-Cauchy–Stieltjes transforms; and further results on Kreiss constants, similarity, functional
+The Lean 4 library `OperatorTheoryNotes` with the formalisations accompanying five papers on
+operator theory and harmonic analysis and a list of open problems. Topics: the von Neumann
+inequality on the polydisc $\mathbb D^d$ and lower bounds for the tridisc constant $C(3)$; spatial
+numerical ranges $W(T)$ on $\ell_p^n$ and Crouzeix-type constants; rational (Padé) approximation of
+bounded $C_0$-semigroups and conditional Schauder bases; Bernstein functions and generalised
+Cauchy–Stieltjes transforms; reciprocals $(1-z)(1-F(z))^{-1}$ of renewal power series (the
+Erdős–de Bruijn–Kingman problem); and further results on Kreiss constants, similarity, functional
 calculi and numerical ranges.
 
 ## Papers
@@ -19,15 +20,17 @@ calculi and numerical ranges.
 | [Lower bounds for the tridisc von Neumann constant via graded Gorenstein models](papers/tridisc_von_neumann.pdf) | `TridiskDegree16Record`, `TridiskHilbertBridge`, `GaussianIntTridiskCertificate`, ... |
 | [Spatial numerical ranges and finite-dimensional Crouzeix-type constants on $\ell_p^n$](papers/lp_spatial_numerical_range.pdf) | `LpSpatialNumericalRange`, `TruncatedShiftAsymptoticOne`, ... |
 | [Instability of diagonal Padé approximants of bounded semigroups and non-generation on conditional Schauder bases](papers/semigroup_pade_schauder.pdf) | `DiagonalPadeInstabilityAndHorocycleBarrier`, `HorocycleConditionalBasis`, ... |
-| [Power conjugations of Bernstein functions and products of generalised Stieltjes transforms](papers/bernstein_cauchy_stieltjes.pdf) | `BernsteinPowerSubstitutionCounterexample`, `CauchyProductAllEvenCorners`, ... |
-| [Five open problems in operator theory](papers/open_problems_operator_theory.pdf) | |
+| [Power conjugations of Bernstein functions and products of generalised Stieltjes transforms](papers/bernstein_cauchy_stieltjes.pdf) | `BernsteinPowerSubstitutionCounterexample`, `CauchyProductAllEvenCorners`, `BernsteinExplicitRationalAlphaBound`, ... |
+| [Renewal reciprocals, the critical exponent three, and sublevel sets for the Erdős–de Bruijn–Kingman problem](papers/renewal_critical_exponent_three.pdf) | `RenewalCriticalWindow`, `RenewalWeakLThreeAndContinuousTime`, `RenewalCriticalExponentThree`, `RenewalSublevelEndpointAndAperiodicity`, `HerglotzCalderonRenewal` |
+| [Six open problems in operator theory](papers/open_problems_operator_theory.pdf) | |
 
-Each paper has an appendix mapping its formalised statements to Lean declarations. The same
-material is also available in four smaller repositories containing only the modules needed for
-one paper: [tridisc-von-neumann-lean](https://github.com/dimaq12/tridisc-von-neumann-lean),
+Each paper has an appendix mapping its formalised statements to Lean declarations. The material
+of each paper is also available in smaller repositories containing only the modules
+needed for one paper: [tridisc-von-neumann-lean](https://github.com/dimaq12/tridisc-von-neumann-lean),
 [lp-spatial-numerical-range-lean](https://github.com/dimaq12/lp-spatial-numerical-range-lean),
-[semigroup-pade-schauder-lean](https://github.com/dimaq12/semigroup-pade-schauder-lean) and
-[bernstein-cauchy-stieltjes-lean](https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean).
+[semigroup-pade-schauder-lean](https://github.com/dimaq12/semigroup-pade-schauder-lean),
+[bernstein-cauchy-stieltjes-lean](https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean) and
+[renewal-critical-exponent-lean](https://github.com/dimaq12/renewal-critical-exponent-lean).
 
 ## Selected results
 
@@ -36,11 +39,14 @@ one paper: [tridisc-von-neumann-lean](https://github.com/dimaq12/tridisc-von-neu
 | $C(3) \ge 6973/5000$ | `TridiskDegree16Record.vonNeumannConstant_three_ge_deg16_bound` |
 | $W(T)$ star-shaped on $\ell_p^2$ | `LpSpatialNumericalRange.spatialRange_star_shaped` |
 | truncated shift on $\ell_p^n$ | `TruncatedShiftAsymptoticOne.truncShift_hasWBoundFor_cos` |
+| truncated shift: $n^{-\alpha_p}\mathcal C^W(S_n) \to 1$ | `TruncatedShiftTaperedChirpLowerBound.tendsto_truncShift_crouzeix_ratio_one` |
 | instability of $r_{[p,p]}$, all $p \ge 1$ | `DiagonalPadeInstabilityAndHorocycleBarrier.diagonal_pade_unbounded_all_orders_hilbert` |
 | Zwart's question | `HorocycleConditionalBasis.zwart_no_C0_semigroup_schauder` |
 | Cauchy transforms, even orders | `CauchyProductAllEvenCorners.exists_cauchyTransform_even_mul_even_eq` |
 | $\sup_n C(3,n) \le 12.11$ | `TridiskImprovedConstantAndBridge.norm_triOp_le_improved_numeric` |
 | one $C_0$-semigroup breaking all diagonal Padé schemes | `BesovRationalReproducingAndInfinitePade.single_hilbert_semigroup_diagonal_pade_unbounded_all_orders` |
+| renewal reciprocals: weak $L^3$, and not $L^3$ for some aperiodic $F$ | `RenewalWeakLThreeAndContinuousTime.weakLThree_and_not_memLp_three` |
+| near-resonance sets: $|E_\varepsilon| \le 8\arctan(\varepsilon/(2-\varepsilon))$ | `RenewalSublevelEndpointAndAperiodicity.volume_norm_one_sub_le_eight_arctan` |
 
 All names are in the namespace `OperatorTheoryNotes`. The module names
 `HorocycleConditionalBasis` and `DiagonalPadeInstabilityAndHorocycleBarrier` are historical:
@@ -62,7 +68,7 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 8584 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 8705 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 The certificate modules `TridiskQuarticRecord`, `TridiskQuinticRecord`, `TridiskSexticRecord`
@@ -73,10 +79,10 @@ rest of the library.
 
 | Path | Description |
 |---|---|
-| `OperatorTheoryNotes/` | Lean 4 library, 287 modules (namespace `OperatorTheoryNotes`); certificate modules are split into part files in subdirectories of the same name |
+| `OperatorTheoryNotes/` | Lean 4 library, 290 modules (namespace `OperatorTheoryNotes`); certificate modules are split into part files in subdirectories of the same name |
 | `OperatorTheoryNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
-| `papers/` | the four papers and the list of open problems (`.tex`, `.pdf`, `.bib`) |
+| `papers/` | the five papers and the list of open problems (`.tex`, `.pdf`, `.bib`) |
 
 ## License
 

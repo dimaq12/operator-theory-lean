@@ -127,13 +127,14 @@ Tomilov proved in \cite[Appendix]{GomilkoTomilov2015Subordination} (see also
 \cite[Proposition~3.3(2)]{BattyGomilkoTomilov2017Resolvent}) that
 $T_\alpha(\BF)\subseteq\BF$ whenever $\alpha\in(0,1/2]$, whereas the smaller classes $\SBF$ and
 $\CBF$ are invariant under $T_\alpha$ across the entire interval $\alpha\in(0,1)$:
-$T_\alpha(\SBF)\subseteq\SBF$ and $T_\alpha(\CBF)\subseteq\CBF$
-\cite[Appendix]{GomilkoTomilov2015Subordination},
-\cite[Proposition~3.11]{BattyGomilkoTomilov2017Resolvent}. Whether the full class $\BF$ satisfies
-$T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1)$ was explicitly posed in
-\cite[Appendix]{GomilkoTomilov2015Subordination} and reiterated in
-\cite[Section~3, after Proposition~3.3]{BattyGomilkoTomilov2017Resolvent}; it was again noted as
-an open question in the recent work of Khor and Li \cite[Remark~2.14]{KhorLi2026Bernstein}.
+$T_\alpha(\SBF)\subseteq\SBF$ by \cite[Appendix]{GomilkoTomilov2015Subordination}, and
+$T_\alpha(\CBF)\subseteq\CBF$ by \cite[Proposition~3.11(2)]{BattyGomilkoTomilov2017Resolvent}.
+Whether $T_\alpha(\BF)\subseteq\BF$ for every $\alpha\in(0,1)$ was asked in
+\cite[Appendix]{GomilkoTomilov2015Subordination}; Batty, Gomilko and Tomilov stated the remaining
+case $\alpha\in(1/2,1)$ as an open question \cite[Section~3, after
+Proposition~3.3]{BattyGomilkoTomilov2017Resolvent}, and most recently Khor and Li
+\cite[Remark~2.14]{KhorLi2026Bernstein} recorded that ``the case $\alpha\in(1/2,1)$ for general
+$f\in\mathcal{BF}$ remains open''.
 
 \subsection{Sectorial operators}
 Let $X$ be a complex Banach space. For an angle $\omega\in[0,\pi)$, we denote by $\Sect_X(\omega)$
@@ -215,8 +216,14 @@ reduces to a positive series over the harmonic atoms $k\ge2$ minus one explicit 
 and a single elementary factorial inequality (Lemma~\ref{lem:cert}) yields $\Phi(g)>0$. Thus
 $\Phi(T_\alpha\psi)<0$ for all $\alpha<1$ sufficiently close to $1$, establishing the existence of
 $\alpha_1\in(1/2,1)$ such that $T_\alpha(1-e^{-z})\notin\BF$ for every $\alpha\in(\alpha_1,1)$
-(Theorem~\ref{thm:bf}). Uncertified numerical evaluations of the L\'evy density indicate that this
-breakdown sets in near $\alpha\approx0.9601$ (Remark~\ref{rem:num}).
+(Theorem~\ref{thm:bf}). At a fixed exponent the same positivity principle, applied to the Hankel
+quadratic forms $\sum_{i,j}q_iq_j(-1)^{i+j}h^{(i+j+1)}(m)$, gives an explicit obstruction: with
+the aid of validated interval arithmetic we show that $T_{961/1000}(1-e^{-z})\notin\BF$
+(Theorem~\ref{thm:fixed}). This part of the argument is computer-assisted; the positivity of the
+Hankel forms on functions with completely monotone derivative is formalised in Lean~4, whereas the
+sign of the explicit form is established by an interval computation outside Lean. Uncertified
+numerical evaluations of the L\'evy density indicate that the breakdown sets in near
+$\alpha\approx0.96006$ (Remark~\ref{rem:num}).
 
 In Section~\ref{sec:geom} we turn to Remark~4.5(1) of \cite{BattyGomilkoTomilov2017Resolvent}
 concerning geometric means in $\cF_X$. Because $\cF_X$ contains $\CBF$ and is closed under taking
@@ -274,7 +281,11 @@ does not define the class $\BF$ or formalise Bernstein's theorem; for Theorems~\
 and~\ref{thm:geom} the explicit analytical inequalities, the coefficient identities behind the
 atomic series expansions and the oscillation bounds of Lemma~\ref{lem:geom} are formalised in
 Lean~4, while the perturbation step at $\alpha=1$ and the continuous integral in
-Lemma~\ref{lem:Phig} are proved on paper below, and the Banach-space sectoriality results are
+Lemma~\ref{lem:Phig} are proved on paper below. For Theorem~\ref{thm:fixed} the positivity of
+the Hankel functionals (Proposition~\ref{prop:hankel}, including differentiation under the integral
+sign) and the resulting deduction are formalised, whereas the sign of the explicit functional is
+certified by interval arithmetic outside Lean, so that this theorem is computer-assisted. The
+Banach-space sectoriality results are
 quoted from \cite{BattyGomilkoTomilov2017Resolvent} without formalisation. By contrast,
 Theorem~\ref{thm:even} on even-order generalised Cauchy transforms is formalised completely at the
 level of Borel measures on $\R$. For Theorem~\ref{thm:lattice} the formalisation covers the
@@ -435,13 +446,35 @@ exists $\alpha_1\in(1/2,1)$ such that $h_\alpha\notin\BF$ for all $\alpha\in(\al
 
 \begin{rem}\label{rem:num}
 The polynomial functional $\Phi$ with $m=60$ detects the sign failure only very close to $1$,
-namely for $\alpha>0.996$ numerically. A direct numerical evaluation of the L\'evy density of
-$T_\alpha\psi$---computed via series expansions and quadrature against one-sided stable densities,
-and cross-checked against the Laplace transform---indicates that the density remains nonnegative on
-$[0.05,40]$ for $\alpha\le0.9600$, and first becomes negative near $s\approx2.74$ for
-$\alpha\ge0.9601$. We emphasise that these numerical computations are not certified. For two-atom
-Bernstein functions $(1-e^{-z})+c(1-e^{-Mz})$ tested across several parameter pairs $(c,M)$, the
-numerically computed L\'evy densities remain positive up to $\alpha=0.96$.
+namely for $\alpha>0.996$ numerically. We have also evaluated the L\'evy density of
+$T_\alpha\psi$ directly, without interval arithmetic. Writing $\beta=1/\alpha-1$ and expanding
+$\psi'(u)\psi(u)^\beta=\sum_{n\ge1}h_ne^{-nu}$, so that $h_1=1$ and $h_{j+1}=(-1)^j\binom{\beta}{j}<0$
+for $j\ge1$, the substitution $u=x^\alpha$ expresses the L\'evy density of $T_\alpha\psi$ as
+$\alpha^{-1}\sum_{n\ge1}h_nn^{-1-1/\alpha}p_\alpha(sn^{-1/\alpha})$, where $p_\alpha$ is the
+one-sided $\alpha$-stable density. We computed $p_\alpha$ in two independent ways, by its
+convergent series with adaptively increased precision and by the positive Kanter--Zolotarev
+integral, at $80$ and $110$ significant digits, discarding the tail in $n$ by an explicit bound.
+The two methods agree to more than $78$ digits at every point we report. The density is
+nonnegative on the grid $[0.05,40]$ for $\alpha\le0.9600$; it has two zones of negativity for
+$\alpha$ near $0.97$, around $s\approx1.8$--$1.95$ and around $s\approx2.74$, and the second one
+persists longest. A bisection in $\alpha$ restricted to $s\in[2,4.2]$ locates the sign change at
+\[
+\alpha_0(1-e^{-z})\in[0.9600594,\,0.9600617];
+\]
+for instance, at $\alpha=0.9600817$ and $s=2.7403853$ the density equals
+$-4.96667\cdot10^{-6}/\alpha$, with the same value at both precisions. These statements are
+numerical observations of high precision, not theorems: positivity on a finite grid proves
+nothing, and the computation does not use interval arithmetic. For the two-atom Bernstein
+functions $(1-e^{-z})+c(1-e^{-Mz})$ with $(c,M)\in\{(1,2),(0.3,2),(3,2),(0.5,5),(0.1,3),(10,3),
+(0.03,2)\}$ the first observed negativity occurs at approximately $\alpha=0.9787$, $0.9768$,
+$0.9741$, $0.9753$, $0.9652$, $0.9652$ and $0.9657$ respectively, and all seven densities are
+positive on the grid for $\alpha\in\{0.9,0.95,0.955,0.96\}$; none of the tested functions breaks
+down before $1-e^{-z}$. These thresholds are upper estimates based on the violations found on a
+coarse grid. Finally, the Hankel test of Proposition~\ref{prop:hankel} with the $25$ derivatives
+$g',\dots,g^{(25)}$ at $m=15$ detects the failure only for $\alpha\ge0.9744$, and with
+$g',\dots,g^{(61)}$ at $m=45/2$ only for $\alpha\ge0.9647$ (numerically; see
+Remark~\ref{rem:fixedstatus} for more derivatives), whereas the na\"ive sign test on
+$(-1)^{k-1}g^{(k)}(x)$, $k\le25$, $x\le20$, detects nothing for $\alpha\le0.999$.
 \end{rem}
 
 \begin{rem}\label{rem:binom}
@@ -464,6 +497,90 @@ origin with Taylor expansion $1+z/2+z^2/12+\dots$, so its second derivative at $
 (in the formalised statement, the second Taylor coefficient determined by the power-series inversion
 recurrence equals $1/12$), whereas every Bernstein function is concave on $(0,\infty)$. Thus
 $z/\psi(z)\notin\BF$, that is, $\psi\notin\SBF$.
+\end{rem}
+
+\subsection{A witness at a fixed exponent}\label{subsec:fixed}
+Theorem~\ref{thm:bf} is obtained by perturbation from $\alpha=1$ and does not specify $\alpha_1$.
+To exhibit an explicit exponent we return to the positivity principle behind \eqref{Phi} and
+optimise the polynomial weight. Let $h$ be a function on $(0,\infty)$ whose derivative is the
+Laplace transform of a positive measure, $h'(x)=\int_{[0,\infty)}e^{-xs}\,\sigma(ds)$ for $x>0$;
+by Bernstein's theorem this holds for every $h\in\BF$. For $m>0$, $d\in\N$ and
+$q=(q_0,\dots,q_d)\in\R^{d+1}$ put
+\begin{equation}\label{Hankel}
+\Phi_{m,q}(h):=\sum_{i,j=0}^dq_iq_j(-1)^{i+j}h^{(i+j+1)}(m).
+\end{equation}
+
+\begin{prop}\label{prop:hankel}
+Under the above assumption, $(-1)^kh^{(k+1)}(x)=\int_{[0,\infty)}s^ke^{-xs}\,\sigma(ds)$ for all
+$x>0$ and $k\ge0$, and
+\[
+\Phi_{m,q}(h)=\int_{[0,\infty)}\Bigl(\sum_{j=0}^dq_js^j\Bigr)^2e^{-ms}\,\sigma(ds)\ge0 .
+\]
+In particular, if $\Phi_{m,q}(h)<0$ for some $m>0$ and $q$, then $h\notin\BF$.
+\end{prop}
+\begin{proof}
+For $x$ in the ball of radius $x_0/2$ about $x_0>0$ and $s\ge0$ one has
+$s^{k+1}e^{-xs}\le s^{k+1}e^{-x_0s/2}\le(k+1)!\,(4/x_0)^{k+1}e^{-x_0s/4}$, and the right-hand side
+is $\sigma$-integrable because $e^{-ys}$ is $\sigma$-integrable for every $y>0$ (take $x=y$ in the
+representation of $h'$). Hence we may differentiate under the integral sign, and induction on $k$
+gives the formula for $h^{(k+1)}$. Substituting it into \eqref{Hankel} and using
+$(-1)^{i+j}(-s)^{i+j}=s^{i+j}$ gives the integral, which is nonnegative because $\sigma\ge0$.
+\end{proof}
+
+Proposition~\ref{prop:hankel} says that the Hankel matrices $[(-1)^{i+j}h^{(i+j+1)}(m)]_{i,j=0}^d$
+are positive semidefinite for $h\in\BF$; this is the Stieltjes moment condition for the measure
+$e^{-ms}\sigma(ds)$, and the functional \eqref{Phi} used for Theorem~\ref{thm:bf} is the special
+case $\sum_ja_js^j=(s-1)^2s^{120}$, which is a square. For $h=T_\alpha\psi$ and a fixed rational
+$\alpha$, a negative eigenvalue of such a matrix is therefore a finite certificate that
+$T_\alpha\psi\notin\BF$. To find a candidate vector $q$ we factor the Hankel matrix as $LDL^{\top}$
+in high-precision floating point and take $q=L^{-\top}e_k$, where $D_{kk}$ is the first negative
+pivot; then $\Phi_{m,q}(T_\alpha\psi)=D_{kk}$. The vector is then rounded to integers, and the sign
+of $\Phi_{m,q}$ for the rounded vector is checked rigorously.
+
+\begin{thm}\label{thm:fixed}
+Let $\alpha_0=961/1000$ and $m_0=75$. There is an explicit integer vector
+$q\in\Z^{76}$ such that $\Phi_{m_0,q}(T_{\alpha_0}\psi)<0$. Consequently
+$T_{961/1000}(1-e^{-z})\notin\BF$.
+\end{thm}
+\begin{proof}[Computer-assisted proof]
+The vector $q$ (degree $75$, entries with at most $101$ decimal digits) is stored in the file
+\texttt{hankel\_certificate\_961\_1000.json} accompanying the Lean sources. The function
+$g=T_{\alpha_0}\psi$ is real analytic near $m_0$, and its Taylor coefficients at $m_0$ up to order
+$151$ are computed by truncated power-series arithmetic for
+$g(m_0+t)=\exp\bigl(\alpha_0^{-1}\log\bigl(1-\exp(-\exp(\alpha_0\log(m_0+t)))\bigr)\bigr)$ in the
+midpoint-radius interval arithmetic of Arb \cite{Johansson2017Arb} at a working precision of
+$4000$ bits. Since every Taylor coefficient of a truncated composition depends only on finitely
+many coefficients of its inputs, Arb returns rigorous enclosures of $g^{(k)}(m_0)/k!$ for
+$k\le151$. Combining these with the exact integers $\sum_{i+j=n}q_iq_j$ yields the enclosure
+\[
+\Phi_{m_0,q}(g)\in\bigl[-1.9193992430\cdot10^{52}-2\cdot10^{40},\;-1.9193992430\cdot10^{52}+2\cdot10^{40}\bigr],
+\]
+an interval contained in $(-\infty,0)$. An independent implementation of the same
+computation in the interval arithmetic of \texttt{mpmath}, based on the recurrences for the
+logarithm and the exponential of a power series, gives an enclosure of the same value whose
+endpoints agree with it to twelve significant digits. By Proposition~\ref{prop:hankel},
+$g\notin\BF$. (As a control, the same functional evaluated at $\alpha=1/2$, where
+$T_{1/2}\psi\in\BF$, is positive, of order $6.6\cdot10^{159}$.)
+\end{proof}
+
+\begin{rem}\label{rem:fixedstatus}
+We stress the status of Theorem~\ref{thm:fixed}. Proposition~\ref{prop:hankel} is formalised in
+Lean~4 for functions whose derivative has the Laplace representation above (Bernstein's theorem
+itself, which identifies this class with $\BF$, is not formalised), and so is the deduction of
+$T_{961/1000}\psi$ failing to have such a representation from the inequality
+$\Phi_{m_0,q}(T_{961/1000}\psi)<0$ for the explicit data. The inequality itself is established
+only by the interval computation described above, and the identification of the derivatives in
+Lean with the Taylor coefficients computed by Arb is a standard fact which is not formalised. The
+verification script runs in about two seconds; see the repository for instructions.
+
+Theorem~\ref{thm:fixed} excludes the single exponent $961/1000$ from the set
+$\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$. Since this set is not known to be an interval, it
+does not by itself bound $\alpha_*$ in Problem~\ref{op5a}. The number of derivatives needed grows
+as $\alpha$ decreases towards the numerical threshold of Remark~\ref{rem:num}: in our computations
+a negative value is found at $\alpha=39/40$ with $g',\dots,g^{(25)}$ at $m=15$ (about
+$-2.17\cdot10^{-28}$ for a vector of degree $12$ normalised by $\max_j|q_j|=1$), at $\alpha=0.9652$ with
+$g',\dots,g^{(61)}$ at $m=45/2$, and at $\alpha=961/1000$ only with the $151$ derivatives $g',\dots,g^{(151)}$ at $m=75$. With
+$g',\dots,g^{(121)}$ at $m=60$, no negative pivot was found at $\alpha=961/1000$.
 \end{rem}
 
 \section{Geometric means of functions preserving sectoriality}\label{sec:geom}
@@ -1062,10 +1179,13 @@ classification problems, which we record here along with the corresponding conje
 \begin{problem}[Power conjugation]\label{op5a}
 Define $\alpha_*:=\sup\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$. By
 \cite{GomilkoTomilov2015Subordination,BattyGomilkoTomilov2017Resolvent} and Theorem~\ref{thm:bf},
-one has $1/2\le\alpha_*<1$.
+one has $1/2\le\alpha_*<1$, and $961/1000$ does not belong to the set
+$\{\alpha:T_\alpha(\BF)\subseteq\BF\}$ by the computer-assisted Theorem~\ref{thm:fixed}.
 \begin{enumerate}[(i)]
-\item Certify rigorously (for instance via validated interval arithmetic) that the L\'evy measure of
-$T_\alpha(1-e^{-z})$ fails to be positive for some explicit $\alpha<0.97$.
+\item Find an explicit $\alpha_1<1$ such that $T_\alpha(1-e^{-z})\notin\BF$ for all
+$\alpha\in(\alpha_1,1)$, and give a proof of Theorem~\ref{thm:fixed} (or of a similar statement for
+some $\alpha<0.97$) that does not rely on a computer; conversely, prove that
+$T_\alpha(1-e^{-z})\in\BF$ for some explicit $\alpha\in(1/2,0.96]$.
 \item Prove that $T_\alpha(\BF)\subseteq\BF$ on $(1/2,1/2+\ep)$ for some $\ep>0$, or else prove
 that $\alpha_*=1/2$.
 \end{enumerate}
@@ -1073,7 +1193,7 @@ that $\alpha_*=1/2$.
 
 \begin{conj}[Extremal ray]\label{conj5a}
 One has $\alpha_*=\alpha_0:=\sup\{\alpha\in(0,1):T_\alpha(1-e^{-z})\in\BF\}$, with numerical value
-$\alpha_0\approx0.9601$. In particular, the known threshold $1/2$ is not sharp.
+$\alpha_0\approx0.96006$ (Remark~\ref{rem:num}). In particular, the known threshold $1/2$ is not sharp.
 \end{conj}
 
 Observe that since $T_\alpha\circ T_\beta=T_{\alpha\beta}$, the set
@@ -1123,6 +1243,8 @@ Lemma~\ref{lem:cert} & \lean{BernsteinPowerSubstitutionCounterexample.integral_t
 Lemma~\ref{lem:comb} & \lean{BernsteinPowerSubstitutionCounterexample.entropy_atom_coeff}, \lean{KolmogorovLevySokal.comb_closed}, \lean{KolmogorovLevySokal.comb_neg}, \lean{KolmogorovLevySokal.comb_telescope}\\
 Lemma~\ref{lem:Phig} (atoms) & \lean{BernsteinPowerSubstitutionCounterexample.atom_weight}\\
 Theorem~\ref{thm:bf} (last step) & \lean{BernsteinPowerSubstitutionCounterexample.first_order_coefficient_pos}\\
+Proposition~\ref{prop:hankel} & \lean{BernsteinExplicitRationalAlphaBound.HasLaplaceBernsteinRep}, \lean{BernsteinExplicitRationalAlphaBound.hasDerivAt_signedMoment}, \lean{BernsteinExplicitRationalAlphaBound.iteratedDeriv_succ_eq_moment}, \lean{BernsteinExplicitRationalAlphaBound.hankelFunctional_eq_integral}, \lean{BernsteinExplicitRationalAlphaBound.hankelFunctional_nonneg}, \lean{BernsteinExplicitRationalAlphaBound.not_hasLaplaceBernsteinRep_of_hankelFunctional_neg}\\
+Theorem~\ref{thm:fixed} (deduction from the certified sign) & \lean{BernsteinExplicitRationalAlphaBound.powerSubst}, \lean{BernsteinExplicitRationalAlphaBound.qCert}, \lean{BernsteinExplicitRationalAlphaBound.not_hasLaplaceBernsteinRep_powerSubst_of_certificate}\\
 Remarks~\ref{rem:binom}, \ref{rem:sbf} & \lean{BernsteinPowerSubstitutionCounterexample.binomCoeff_neg}, \lean{BernsteinPhaseAndSectorialMean.oneMinusExp_not_special_bernstein}, \lean{BernsteinPhaseAndSectorialMean.taylor_b2}\\
 Lemma~\ref{lem:geom} & \lean{SectorialGeometricMeanCounterexample.geometric_mean_npPlus_without_limit}, \lean{SectorialGeometricMeanCounterexample.fC_mem_sector}, \lean{SectorialGeometricMeanCounterexample.ratio_lower_even}, \lean{SectorialGeometricMeanCounterexample.ratio_upper_odd}, \lean{SectorialGeometricMeanCounterexample.psi_no_limit_at_top}\\
 Remark~\ref{rem:prop46} & \lean{SectorialGeometricMeanCounterexample.exists_levels_exp_neg_psi}, \lean{SectorialGeometricMeanCounterexample.unbounded_multiplier_of_unbounded_signs}\\
@@ -1143,6 +1265,9 @@ For clarity of scope, we list the ingredients that are not formalised in Lean~4:
 the class $\BF$ and Bernstein's theorem; the continuous-integral evaluation of $\Phi(g)$ in
 Lemma~\ref{lem:Phig} and the differentiability step at $\alpha=1$ in Theorem~\ref{thm:bf} (only the
 atomic weights, Lemma~\ref{lem:cert} and the positivity of the resulting lower bound are formalised);
+the sign of the explicit Hankel functional in Theorem~\ref{thm:fixed}, which is certified by
+interval arithmetic, and the identification of the derivatives used there with the Taylor
+coefficients computed in that certificate;
 the operator-theoretic inclusion $\CBF\subseteq\cF_X$ and
 \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent}; the representation theorem
 \cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} used at the end of Proposition~\ref{prop:triangle};

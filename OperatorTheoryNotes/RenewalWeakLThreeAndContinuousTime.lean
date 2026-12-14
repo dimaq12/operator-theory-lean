@@ -27,10 +27,11 @@ Let `F(z) = ∑ aₖ zᵏ` with `aₖ ≥ 0`, `∑ aₖ = 1`, aperiodic. `Renewa
   (Gomilko–Tomilov, Remark after Corollary on `L²`, ask whether `c_α(f)` can be chosen
   independent of `f`). Proof: Chebyshev for `Re ((1 - F)⁻¹)^α ≥ cos(απ/2) |1 - F|^{-α}`.
 
-Not formalized: the endpoint `α = 1` of the last bound (Kolmogorov's weak-type `(1,1)` estimate
-for Herglotz functions gives `|{|1 - F| ≤ ε}| ≤ C ε` with an absolute `C`; not done here); the
+The endpoint `α = 1` of the last bound, with the explicit constant `8 arctan (ε / (2 - ε)) ≤ 8 ε`,
+is proved in `RenewalSublevelEndpointAndAperiodicity`. Not formalized: the
 global `L^p(ℝ)` question for `iθ / Φ(iθ)` with general (non-discrete) Lévy measures; and whether
-`t / Φ(-i t) ∉ L³` can occur with a drift `d > 0` (OPEN here: the counterexample uses `d = 0`).
+`t / Φ(-i t) ∉ L³` can occur with a drift `d > 0`: the counterexample here uses `d = 0`; the case `d > 0` is proved
+on paper in the accompanying article and is not formalised.
 -/
 
 open MeasureTheory Set Filter Topology Metric
