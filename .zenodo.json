@@ -1,6 +1,8 @@
 {
-  "title": "Operator Theory Notes 2026: Lean 4 formalizations on spatial numerical ranges, horocycle semigroups, Toeplitz bases, diagonal Padé schemes, small Kreiss constants and perturbed dilations",
-  "upload_type": "software",
+  "title": "Operator Theory in Lean 4: papers, open problems, and formalisations on polydisc von Neumann constants, l_p spatial numerical ranges, Padé semigroup approximations, and Bernstein functions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
   "license": "Apache-2.0",
   "creators": [
     {
@@ -9,22 +11,42 @@
   ],
   "keywords": [
     "operator theory",
-    "Lean 4",
-    "Mathlib",
-    "formal verification",
-    "numerical range",
+    "von Neumann inequality",
+    "spatial numerical range",
     "C0-semigroups",
-    "Kreiss constant",
-    "Crouzeix conjecture",
-    "Toeplitz operators",
-    "Padé approximants"
+    "Padé approximants",
+    "Conditional Schauder bases",
+    "Bernstein functions",
+    "Stieltjes transforms",
+    "Lean 4",
+    "Mathlib"
   ],
-  "description": "Lean 4 (Mathlib v4.36.0) formalizations and Python companion computations accompanying notes on recent questions in operator theory: star-shapedness of spatial numerical ranges on l_p^2 (Müller–Tomilov), horocycle semigroups on conditional Schauder bases (Zwart), the Toeplitz basis construction and diagonal Padé schemes (Lorist–Meyries–Veraar), small Kreiss constants and similarity (Chalmoukis–Tsikalas–Yakubovich), perturbed dilations (Lorist–Schwenninger), numerical ranges and invariant subspaces, incomplete tensor products, irrational rotation operators, and Besov functional calculi and rational approximation of semigroups (Batty–Gomilko–Tomilov; Gomilko–Tomilov). Every theorem in the library is audited to depend only on the standard axioms propext, Classical.choice and Quot.sound. The README and the accompanying manuscript state precisely which results are machine-checked, which are established at paper level, and which questions remain open.",
+  "description": "The Lean 4 library OperatorTheoryNotes (283 modules, 8433 audited declarations) with four papers and a note on five open problems: lower bounds for the tridisc von Neumann constant via graded Gorenstein models; spatial numerical ranges and Crouzeix-type constants on l_p^n; instability of diagonal Padé approximants of bounded semigroups and non-generation on conditional Schauder bases; power conjugations of Bernstein functions and products of generalised Stieltjes transforms. Each paper states which results are formalised in Lean, which are proved on paper and which are numerical. The notes, summary paper and numerical checks of the first release (8 December 2026) are preserved in the repository. The Lean 4 sources build with Mathlib v4.36.0; an axiom audit (AxiomAudit.lean) checks that every audited declaration depends at most on the standard axioms propext, Classical.choice and Quot.sound, with no sorry and no native_decide.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/dimaq12/operator-theory-lean",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25173363",
+      "relation": "hasPart",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25173371",
+      "relation": "hasPart",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25173367",
+      "relation": "hasPart",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25173380",
+      "relation": "hasPart",
+      "scheme": "doi"
     }
   ]
 }
