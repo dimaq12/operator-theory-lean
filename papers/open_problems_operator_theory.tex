@@ -102,7 +102,7 @@ The Lean sources are available at \url{https://github.com/dimaq12/operator-theor
 2 & homogeneous vs.\ inhomogeneous ratios on $\D^3$ & square-zero lemma & formalized in Lean\\
 3 & the asymptotic constant $\Lambda(p)$ for $W_p$ & truncated shift: $1+O(1/n)$ & formalized in Lean\\
 4 & Besov bounds for Pad\'e approximants $r_{[n,n+k]}$ & bounded seminorms & numerical only\\
-5 & power substitution in $\BF$; Cauchy transforms & even pairs & formalized in Lean\\
+5 & power substitution in $\BF$; Cauchy transforms & integer pairs & partly formalized in Lean\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -140,15 +140,19 @@ Hartz and Wang \cite{Hartz2026SchurAgler}, where the supremum ranges over comple
 spaces, commuting triples with $\norm{T_i}<1$, and polynomials satisfying $\norm p_{\infty,\D^3}\le1$
 (\lean{OperatorTheoryNotes.TridiskHilbertBridge.vonNeumannConstant_le_vonNeumannConstantHilbert} and
 \lean{OperatorTheoryNotes.TridiskHilbertBridge.vonNeumannConstantHilbert_three_ge_deg16_bound}).
-\item Uniformly in the degree, $\sup_dC(3,d)\le 22951233041/2^{30}<21.38$, a bound formalized in
-Lean that provides an
-explicit constant in Hartz's homogeneous finiteness theorem with And\^o's dilation theorem
-\cite{Ando1963pair} formalized for each commuting pair of the triple: the exact rational constant
-$22951233041/2^{30}$ is the bound of
-\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le}, and its decimal form $21.38$ that of
-\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le_numeric}. At any fixed moderate degree,
+\item Uniformly in the degree, $\sup_dC(3,d)\le\frac{156}{35}K_{48}+\frac{44}{35}K_4<12.11$, where
+$K_q=\sum_{l<q}(4^{-l}\binom{2l}{l})^2$, a bound formalized in Lean that provides an explicit
+constant in Hartz's homogeneous finiteness theorem with And\^o's dilation theorem
+\cite{Ando1963pair} formalized for each commuting pair of the triple: the exact constant is the
+bound of \lean{OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_triOp_le_improved}, its
+decimal form $12.11$ that of
+\lean{OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_triOp_le_improved_numeric}, and the
+supremum may be taken over the open tridisc
+(\lean{OperatorTheoryNotes.TridiskImprovedConstantAndBridge.norm_triOp_le_improved_of_openTridisk}).
+An earlier, simpler choice of cutoffs gives $22951233041/2^{30}<21.38$
+(\lean{OperatorTheoryNotes.AndoDilationTheorem.norm_triOp_le}). At any fixed moderate degree,
 the logarithmic estimate $C(3,d)\le2+\ln(d+1)/\pi$ following from \cite[Thm.~2.8 and proof of
-Prop.~3.1]{Hartz2025vonNeumann} gives a tighter upper bound for all $d\lesssim2.7\cdot10^{26}$.
+Prop.~3.1]{Hartz2025vonNeumann} gives a tighter upper bound for all $d\lesssim6.1\cdot10^{13}$.
 \end{enumerate}
 \end{theorem}
 
@@ -183,10 +187,10 @@ For integers $d,r\ge1$, define $C_{\mathrm{War}}(3;d,r)$ as the supremum of
 $\norm{p(T)}/\norm p_{\infty,\T^3}$ over nonzero homogeneous polynomials $p$ of degree $d$, ternary
 forms $F$ of degree $d$ with $\underline{\mathrm R}(F)\le r$, and inner products on $A_F$ making
 each multiplication operator $T_i=M_{z_i}$ a contraction. One has $C_{\mathrm{War}}(3;d,1)=1$
-trivially and $C_{\mathrm{War}}(3;d,r)\le C(3,d)<21.38$ by Theorem~\ref{thm:C3}(c).
+trivially and $C_{\mathrm{War}}(3;d,r)\le C(3,d)<12.11$ by Theorem~\ref{thm:C3}(c).
 \begin{enumerate}[label=(\alph*)]
 \item Establish an explicit uniform upper bound for $\sup_dC_{\mathrm{War}}(3;d,2)$ substantially
-below $21.38$, and decide whether $\sup_dC_{\mathrm{War}}(3;d,2)<\sup_dC_{\mathrm{War}}(3;d,3)$.
+below $12.11$, and decide whether $\sup_dC_{\mathrm{War}}(3;d,2)<\sup_dC_{\mathrm{War}}(3;d,3)$.
 \item \emph{(Rank-three sufficiency.)} Does equality $C_{\mathrm{War}}(3;d,3)=C(3,d)$ hold for every
 degree $d\ge 1$? If not, find the smallest degree $d$ at which
 $C_{\mathrm{War}}(3;d,4)>C_{\mathrm{War}}(3;d,3)$.
@@ -233,7 +237,7 @@ sufficiently small $\eps>0$, and determine the second-order behavior along tange
 perturbations satisfying $q|_\Pi=0$.
 \item \emph{(Global homogeneity reduction.)} Does $C(3,{\le}N)=\max_{d\le N}C(3,d)$ hold for every
 $N\ge 1$? By Theorem~\ref{thm:C3}(c), an affirmative answer would settle Varopoulos' question with
-$C(3)<21.38$. Remarkably, even the quadratic case $N=2$ appears to be open.
+$C(3)<12.11$. Remarkably, even the quadratic case $N=2$ appears to be open.
 \end{enumerate}
 \end{problem}
 
@@ -534,9 +538,23 @@ a nonnegative kernel whose weighted mass is bounded by $C(1+\abs s)^{-2k}(1+\abs
 Fubini's theorem yields $\nu\in\mathcal M^+_{2k+2l}$.
 \end{proof}
 
+\begin{theorem}[Integer pairs]\label{thm:integer}
+A pair of positive integers $(a,b)$ is universal if and only if both $a$ and $b$ are even.
+\end{theorem}
+
+\noindent The even direction is Theorem~\ref{thm:even}. For a pair with an odd entry, the
+accompanying paper on Bernstein functions uses lacunary measures with atoms at $\mp R_n$,
+$R_n=2^{2^n}$, weights $\varepsilon_n=n^{-2}$, and the uniqueness of real representing measures of
+integer order $N=a+b$ modulo polynomial densities of degree at most $N-2$ (an extension of
+\cite[Lemma~7.7]{GomilkoTomilov2025Stieltjes}). The algebraic and elementary analytic steps (sign of
+the renormalized profile, the regularized Cauchy kernel and its tail bounds, and the domination
+modulo polynomials) are formalized in
+\lean{OperatorTheoryNotes.CauchyProductIntegerLatticeComplete}; the uniqueness lemma via Stieltjes
+inversion and the measure-level assembly are proved on paper.
+
 \begin{conjecture}[Characterization of universal exponent pairs]\label{conj:5b}
-A pair $(\alpha_1,\alpha_2)$ with $\alpha_1+\alpha_2\ge1$ is universal if and only if it lies in
-the even integer lattice $(2\N_{\ge1})^2$; equivalently, the set of universal pairs is
+A pair $(\alpha_1,\alpha_2)\notin\N_{\ge1}^2$ with $\alpha_1+\alpha_2>1$ is never universal;
+equivalently, the set of universal pairs is
 $\{(\alpha_1,\alpha_2)\in(0,\infty)^2:\alpha_1+\alpha_2<1\}\cup(2\N_{\ge1})^2$.
 \end{conjecture}
 
@@ -548,9 +566,8 @@ side, Gomilko and Tomilov proved that $(1,1)$ is not universal
 \cite[Thm.~7.8, Example~7.9]{GomilkoTomilov2025Stieltjes}, and their integrability criterion
 \cite[Thm.~7.10]{GomilkoTomilov2025Stieltjes}, tested on the measures of
 \cite[Example~7.13]{GomilkoTomilov2025Stieltjes}, excludes every pair on the critical segment
-$\alpha_1+\alpha_2=1$. The pairs with $\alpha_1+\alpha_2>1$ outside the even lattice remain open; the
-smallest integer cases are $(1,2)$ and $(3,3)$, where the exterior kernel $-k_{s,t}$ fails to be
-nonnegative.
+$\alpha_1+\alpha_2=1$. By Theorem~\ref{thm:integer}, the pairs that remain open are the non-integer
+pairs with $\alpha_1+\alpha_2>1$.
 
 \begin{thebibliography}{99}
 

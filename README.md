@@ -39,6 +39,8 @@ one paper: [tridisc-von-neumann-lean](https://github.com/dimaq12/tridisc-von-neu
 | instability of $r_{[p,p]}$, all $p \ge 1$ | `DiagonalPadeInstabilityAndHorocycleBarrier.diagonal_pade_unbounded_all_orders_hilbert` |
 | Zwart's question | `HorocycleConditionalBasis.zwart_no_C0_semigroup_schauder` |
 | Cauchy transforms, even orders | `CauchyProductAllEvenCorners.exists_cauchyTransform_even_mul_even_eq` |
+| $\sup_n C(3,n) \le 12.11$ | `TridiskImprovedConstantAndBridge.norm_triOp_le_improved_numeric` |
+| one $C_0$-semigroup breaking all diagonal Padé schemes | `BesovRationalReproducingAndInfinitePade.single_hilbert_semigroup_diagonal_pade_unbounded_all_orders` |
 
 All names are in the namespace `OperatorTheoryNotes`. The module names
 `HorocycleConditionalBasis` and `DiagonalPadeInstabilityAndHorocycleBarrier` are historical:
@@ -60,7 +62,7 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 8439 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 8584 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 The certificate modules `TridiskQuarticRecord`, `TridiskQuinticRecord`, `TridiskSexticRecord`
@@ -71,7 +73,7 @@ rest of the library.
 
 | Path | Description |
 |---|---|
-| `OperatorTheoryNotes/` | Lean 4 library, 283 modules (namespace `OperatorTheoryNotes`); certificate modules are split into part files in subdirectories of the same name |
+| `OperatorTheoryNotes/` | Lean 4 library, 287 modules (namespace `OperatorTheoryNotes`); certificate modules are split into part files in subdirectories of the same name |
 | `OperatorTheoryNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
 | `papers/` | the four papers and the list of open problems (`.tex`, `.pdf`, `.bib`) |

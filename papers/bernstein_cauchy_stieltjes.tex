@@ -68,10 +68,12 @@ answering in the negative a question posed in Remark~4.5(1) of their paper for s
 for the generalised Cauchy transforms $\cC_\alpha[\mu]$ of positive Borel measures on $\R$, we
 prove that for all even orders $(2k,2l)$ and all $\mu_1\in\cM^+_{2k}(\R)$, $\mu_2\in\cM^+_{2l}(\R)$
 there exists $\nu\in\cM^+_{2k+2l}(\R)$ satisfying
-$\cC_{2k}[\mu_1]\cC_{2l}[\mu_2]=\cC_{2k+2l}[\nu]$, a statement formalised in Lean~4. Together with
-a positivity result for $\alpha_1+\alpha_2<1$ and the negative results of Gomilko and Tomilov along
-the critical line $\alpha_1+\alpha_2=1$, this leads to a conjectural description of all pairs of
-orders for which products of positive generalised Cauchy transforms are again positive transforms.
+$\cC_{2k}[\mu_1]\cC_{2l}[\mu_2]=\cC_{2k+2l}[\nu]$, a statement formalised in Lean~4, and we show
+that no other pair of positive integer orders has this property: if $a$ or $b$ is odd, explicit
+lacunary measures admit no positive representing measure of order $a+b$. Together with a
+positivity result for $\alpha_1+\alpha_2<1$ and the negative results of Gomilko and Tomilov along
+the critical line $\alpha_1+\alpha_2=1$, this leaves open only non-integer pairs of orders with
+$\alpha_1+\alpha_2>1$.
 \end{abstract}
 
 \maketitle
@@ -247,11 +249,19 @@ $\cM^+_{\alpha_1+\alpha_2}(\R)$-mass via \cite[Theorem~7.1]{GomilkoTomilov2025St
 contrast, specialising the logarithmic examples and criterion of
 \cite[Theorem~7.10, Example~7.13]{GomilkoTomilov2025Stieltjes} shows that positivity fails
 everywhere along the boundary segment, $\mathcal U\cap\{\alpha_1+\alpha_2=1\}=\emptyset$
-(Proposition~\ref{prop:segment}). Together with $(1,1)\notin\mathcal U$ and the sign-obstruction
-calculations recorded in Remark~\ref{rem:obstr}, these results shape a sharp conjectural phase
-diagram for $\mathcal U$, namely $\mathcal U\cap\{\alpha_1+\alpha_2\ge1\}=(2\N_+)^2$. We formulate
-this conjecture and the accompanying open problems on power conjugations and generalised Cauchy
-transforms in Section~\ref{sec:open}.
+(Proposition~\ref{prop:segment}). On the integer lattice the picture is complete: we prove that
+$\mathcal U\cap\N_+^2=(2\N_+)^2$ (Theorem~\ref{thm:lattice}), which contains the result
+$(1,1)\notin\mathcal U$ of Gomilko and Tomilov. Two observations make this possible. First, at
+integer orders the exterior representation of Lemma~\ref{lem:feyn} remains valid for every parity,
+but its weights become negative on the ray beyond an atom whose order is odd; equivalently, the
+renormalised profile of a pair of opposite atoms collapses to minus a polynomial outside the segment
+joining them. Second, real representing measures of integer order $N\ge2$ are unique up to
+polynomial densities of degree at most $N-2$ (Lemma~\ref{lem:uniq}), which extends
+\cite[Lemma~7.7]{GomilkoTomilov2025Stieltjes}. For lacunary atomic measures the negative part
+grows faster than any admissible polynomial correction. What remains open is the region of
+non-integer pairs with $\alpha_1+\alpha_2>1$, for which Remark~\ref{rem:obstr} records the
+expected obstruction; we formulate this problem, together with the open problems on power
+conjugations, in Section~\ref{sec:open}.
 
 \subsection{Formalisation}
 A substantial part of the finite, function-theoretic and measure-theoretic arguments in this paper
@@ -267,7 +277,13 @@ Lean~4, while the perturbation step at $\alpha=1$ and the continuous integral in
 Lemma~\ref{lem:Phig} are proved on paper below, and the Banach-space sectoriality results are
 quoted from \cite{BattyGomilkoTomilov2017Resolvent} without formalisation. By contrast,
 Theorem~\ref{thm:even} on even-order generalised Cauchy transforms is formalised completely at the
-level of Borel measures on $\R$. The Lean sources are available at
+level of Borel measures on $\R$. For Theorem~\ref{thm:lattice} the formalisation covers the
+algebraic and elementary analytic ingredients (the polynomial collapse of the renormalised profile
+and its sign pattern, the signed exterior representation, the ray integrals behind the mass bounds, the identities and
+estimates for the regularised Cauchy kernel together with the dominated-convergence step for its
+tail, and the final domination of polynomial corrections), while the Stieltjes inversion in
+Lemma~\ref{lem:uniq} and the measure-level assembly of the lacunary example are proved on paper;
+the precise division is described after the proof of Theorem~\ref{thm:lattice}. The Lean sources are available at
 \url{https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173381}), with supporting material in the companion repository \url{https://github.com/dimaq12/operator-theory-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173375}).
 
 \section{Power conjugation of the extremal ray}\label{sec:bf}
@@ -782,7 +798,231 @@ violated, so no positive measure $\mu\in\cM^+_1(\R)$ can satisfy
 $\cC_\alpha[\mu_1]\cC_{1-\alpha}[\mu_2]=\cC_1[\mu]$.
 \end{proof}
 
-\begin{rem}[Orders with $1<\alpha_1+\alpha_2$]\label{rem:obstr}
+\subsection{Integer orders with an odd entry}\label{ssec:odd}
+We now show that Theorem~\ref{thm:even} describes all positive integer pairs in $\mathcal U$. The
+first ingredient is a uniqueness statement. By a \emph{real measure of class $\cM_N(\R)$} we mean a
+difference $\sigma=\sigma_+-\sigma_-$ of two measures $\sigma_\pm\in\cM^+_N(\R)$; then
+$\cC_N[\sigma]:=\cC_N[\sigma_+]-\cC_N[\sigma_-]$ is well defined on $\C^+$.
+
+\begin{lemma}\label{lem:uniq}
+Let $N\ge2$ be an integer and let $\sigma$ be a real measure of class $\cM_N(\R)$ such that
+$\cC_N[\sigma](z)=0$ for all $z\in\C^+$. Then there is a real polynomial $P$ of degree at most
+$N-2$ such that $\sigma(dt)=P(t)\,dt$. Conversely, $\cC_N[P(t)\,dt]\equiv0$ for every such $P$.
+\end{lemma}
+
+For $N=2$ and positive $\sigma$ this is \cite[Lemma~7.7]{GomilkoTomilov2025Stieltjes}, where $P$
+is a nonnegative constant. The proof below follows the same route through a Nevanlinna-type
+function, with a subtraction of higher order and with the Poisson kernel in place of the inversion
+formula for Nevanlinna--Pick functions; the statement is a standard consequence of Stieltjes
+inversion, and we include the argument because we need it in this precise form.
+
+\begin{proof}
+The converse is Lemma~\ref{lem:annih}, applied to the real polynomial $P$ of degree at most
+$N-2$; note that $(1+|t|)^{-N}|P(t)|$ is integrable for such $P$.
+
+Since $N$ is an integer, $\overline{(z+t)^N}=(\bar z+t)^N$, and since $\sigma$ is real, taking
+complex conjugates gives $\int_\R(\bar z+t)^{-N}\sigma(dt)=0$ for $z\in\C^+$. Writing $w:=-\bar z$,
+which runs over $\C^+$ together with $z$, we obtain
+\begin{equation}\label{uniq0}
+\int_\R\frac{\sigma(dt)}{(t-w)^N}=0,\qquad w\in\C^+.
+\end{equation}
+For $t\in\R$ and $w\in\C^+$ put
+\[
+K_N(t,w):=\frac1{t-w}-\mathbf 1_{\{|t|\ge1\}}(t)\sum_{k=0}^{N-2}\frac{w^k}{t^{k+1}}.
+\]
+Summing the geometric progression gives, for $|t|\ge1$,
+\begin{equation}\label{uniq1}
+K_N(t,w)=\frac{w^{N-1}}{(t-w)\,t^{N-1}}.
+\end{equation}
+If $w$ ranges over a compact set $L\subset\C^+$, then $|t-w|\ge c_L(1+|t|)$ for all $t\in\R$ with
+some $c_L>0$, so $|K_N(t,w)|\le C_L(1+|t|)^{-N}$ by \eqref{uniq1} for $|t|\ge1$, while
+$|K_N(t,w)|\le(\Im w)^{-1}$ for $|t|<1$. Hence
+\[
+F(w):=\int_\R K_N(t,w)\,\sigma(dt),\qquad w\in\C^+,
+\]
+converges absolutely and locally uniformly, and $F$ is holomorphic on $\C^+$. Its derivatives may
+be computed under the integral sign (by the Cauchy integral formula on small circles and Fubini's
+theorem, justified by the same bound). Since the subtracted sum is a polynomial of degree at most
+$N-2$ in $w$, one has $\partial_w^{N-1}K_N(t,w)=(N-1)!\,(t-w)^{-N}$ for every $t$, and
+\eqref{uniq0} yields $F^{(N-1)}\equiv0$ on $\C^+$. As $\C^+$ is connected, $F=Q$ for a complex
+polynomial $Q$ of degree at most $N-2$.
+
+Fix $A\ge1$, put $B:=2A+1$, and let $\varphi$ be a real continuous function supported in
+$(-A,A)$. We compute $\lim_{\eta\downarrow0}\frac1\pi\int_\R\varphi(x)\Im F(x+i\eta)\,dx$ in two
+ways. On the one hand, $\frac1\pi\Im Q(x+i\eta)\to\frac1\pi\Im Q(x)$ uniformly on $[-A,A]$, so the
+limit equals $\int\varphi(x)P(x)\,dx$ with the real polynomial $P:=\frac1\pi\Im Q|_\R$ of degree at
+most $N-2$. On the other hand, split $F=F_0+F_\infty$, where $F_0$ and $F_\infty$ are the integrals
+of $K_N$ over $\{|t|<B\}$ and $\{|t|\ge B\}$, respectively. For $|t|<B$,
+\[
+F_0(w)=\int_{\{|t|<B\}}\frac{\sigma(dt)}{t-w}-p_0(w),\qquad
+p_0(w):=\sum_{k=0}^{N-2}w^k\int_{\{1\le|t|<B\}}\frac{\sigma(dt)}{t^{k+1}},
+\]
+where $p_0$ is a polynomial with real coefficients, so that $\Im p_0(x+i\eta)\to0$ uniformly on
+$[-A,A]$. Since
+$\frac1\pi\Im(t-x-i\eta)^{-1}=\frac1\pi\eta\,((t-x)^2+\eta^2)^{-1}=:\mathcal P_\eta(x-t)$ is the
+Poisson kernel and $\sigma$ restricted to $\{|t|<B\}$ is a finite real measure, Fubini's theorem
+gives
+\[
+\frac1\pi\int_\R\varphi(x)\Im\int_{\{|t|<B\}}\frac{\sigma(dt)}{t-x-i\eta}\,dx
+=\int_{\{|t|<B\}}(\mathcal P_\eta*\varphi)(t)\,\sigma(dt)\longrightarrow\int_\R\varphi\,d\sigma,
+\]
+because $\mathcal P_\eta*\varphi\to\varphi$ uniformly and boundedly and $\varphi$ vanishes outside
+$(-A,A)\subset(-B,B)$. Finally, for $|x|\le A$, $0<\eta\le1$ and $|t|\ge B$ one has
+$|t-x-i\eta|\ge|t|-A\ge|t|/2$ and $|x+i\eta|\le A+1$, so \eqref{uniq1} gives
+\begin{equation}\label{uniq2}
+|K_N(t,x+i\eta)|\le2(A+1)^{N-1}|t|^{-N},
+\end{equation}
+which is $|\sigma|$-integrable over $\{|t|\ge B\}$. For each such $t$ the right-hand side of
+\eqref{uniq1} at $w=x+i\eta$ tends to the real number $x^{N-1}(t-x)^{-1}t^{-N+1}$ as
+$\eta\downarrow0$. By dominated convergence (applied to $\sigma_+$ and $\sigma_-$), $\Im F_\infty(x+i\eta)\to0$
+for every $x\in[-A,A]$, with the bound $2(A+1)^{N-1}\int_{\{|t|\ge B\}}|t|^{-N}d|\sigma|$
+uniformly in $x$ and $\eta$; a second application of dominated convergence, now in $x$, shows that
+$\int\varphi(x)\Im F_\infty(x+i\eta)\,dx\to0$.
+
+Comparing the two computations, $\int\varphi\,d\sigma=\int\varphi(x)P(x)\,dx$ for every real
+$\varphi\in C_c((-A,A))$. Since $A$ is arbitrary and $P$ does not depend on $A$, we conclude that
+$\sigma(dt)=P(t)\,dt$.
+\end{proof}
+
+The second ingredient is the exterior representation of Lemma~\ref{lem:feyn} for arbitrary parity.
+For integers $a,b\ge1$ write $N:=a+b$ and $c_{a,b}:=(N-1)!/((a-1)!\,(b-1)!)$, which is the constant
+$c_{p,q}$ above with $p=a-1$ and $q=b-1$. For $s<t$ define
+\[
+e_{s,t}(\tau):=-c_{a,b}\,\frac{(t-\tau)^{a-1}(\tau-s)^{b-1}}{(t-s)^{N-1}}\,
+\mathbf 1_{\R\setminus[s,t]}(\tau),\qquad\tau\in\R.
+\]
+
+\begin{lemma}\label{lem:signed}
+Let $a,b\ge1$ be integers, $N=a+b$, and $s<t$.
+\begin{enumerate}[(i)]
+\item For every $z\in\C^+$,
+$(z+s)^{-a}(z+t)^{-b}=\int_\R e_{s,t}(\tau)(z+\tau)^{-N}\,d\tau$, the integral converging
+absolutely.
+\item If $a$ is odd, then $e_{s,t}<0$ on $(t,\infty)$; if $b$ is odd, then $e_{s,t}<0$ on
+$(-\infty,s)$. If $a$ is even, then $e_{s,t}>0$ on $(t,\infty)$; if $b$ is even, then $e_{s,t}>0$
+on $(-\infty,s)$.
+\item If $s<-1$ and $t>1$, then
+$\int_\R|e_{s,t}(\tau)|(1+|\tau|)^{-N}\,d\tau\le c_{a,b}\,(a^{-1}+b^{-1})(1+|s|)^{-a}(1+|t|)^{-b}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Under the substitution $\tau=\tau_u=us+(1-u)t$, the identity \eqref{feyn} reads
+$(z+s)^{-a}(z+t)^{-b}=\int_s^t\Pi(\tau)(z+\tau)^{-N}\,d\tau$ with the polynomial
+$\Pi(\tau):=c_{a,b}(t-\tau)^{a-1}(\tau-s)^{b-1}(t-s)^{1-N}$ of degree $N-2$; the derivation of
+\eqref{feyn} did not use the parity of $p$ and $q$. By Lemma~\ref{lem:annih} the integral of
+$\Pi(\tau)(z+\tau)^{-N}$ over $\R$ vanishes, so the integral over $[s,t]$ equals minus the integral
+over $\R\setminus[s,t]$, which is the assertion; absolute convergence holds because the integrand
+is $O(|\tau|^{-2})$.
+
+(ii) For $\tau>t$ one has $(t-\tau)^{a-1}=(-1)^{a-1}(\tau-t)^{a-1}$ and $\tau-s>0$; for $\tau<s$
+one has $(\tau-s)^{b-1}=(-1)^{b-1}(s-\tau)^{b-1}$ and $t-\tau>0$.
+
+(iii) The substitutions $\tau=t+v(t-s)$ on $(t,\infty)$ and $\tau=s+v(s-t)$ on $(-\infty,s)$
+transform $|e_{s,t}(\tau)|\,d\tau$ into $c_{a,b}v^{a-1}(1+v)^{b-1}\,dv$ and
+$c_{a,b}v^{b-1}(1+v)^{a-1}\,dv$, respectively. The estimates in the proof of
+Lemma~\ref{lem:mass}(ii) do not use the parity of $p=a-1$ and $q=b-1$, and they give the claim.
+\end{proof}
+
+At the scale of a symmetric pair of atoms, Lemma~\ref{lem:signed} can be read in terms of a
+renormalised profile. For $g(x):=(1-x)^{a-1}(1+x)^{b-1}$ and an integer $d\ge0$, let $T_dg$ denote
+the Taylor polynomial of order $d$ of $g$ at $0$, and call $g\mathbf 1_{[-1,1]}-T_dg$ the
+renormalised profile of order $d$; it arises when the Feynman densities of lacunary pairs of
+opposite atoms are corrected by polynomials of degree at most $d$, which are annihilated by
+$(z+\tau)^{-N}$ when $d\le N-2$ (Lemma~\ref{lem:annih}). At integer orders and $d:=N-2$ the
+profile collapses: $T_dg=g$,
+since $g$ is a polynomial of degree $D$; hence the profile
+$H_{a,b}:=g\mathbf 1_{[-1,1]}-T_dg$ vanishes on $[-1,1]$, equals $-g$ outside, and
+$e_{-R,R}(Rx)=2^{1-N}c_{a,b}R^{-1}H_{a,b}(x)$ for $|x|>1$. In particular, $H_{a,b}<0$ on
+$(1,\infty)$ if $a$ is odd, $H_{a,b}<0$ on $(-\infty,-1)$ if $b$ is odd, and $H_{a,b}\ge0$ on
+$\R\setminus[-1,1]$ if and only if $a$ and $b$ are both even.
+
+\begin{thm}\label{thm:lattice}
+Let $a,b\in\N_+$. Then $(a,b)\in\mathcal U$ if and only if $a$ and $b$ are both even. Thus
+$\mathcal U\cap\N_+^2=(2\N_+)^2$. More precisely, let $R_n:=2^{2^n}$ and $\ep_n:=n^{-2}$ for
+$n\ge1$, and put
+\[
+\mu_1:=\sum_{n\ge1}\ep_nR_n^a\,\delta_{-R_n},\qquad\mu_2:=\sum_{n\ge1}\ep_nR_n^b\,\delta_{R_n}.
+\]
+Then $\mu_1\in\cM^+_a(\R)$, $\mu_2\in\cM^+_b(\R)$, and if $a$ or $b$ is odd, there is no
+$\mu\in\cM^+_{a+b}(\R)$ with $\cC_a[\mu_1]\cC_b[\mu_2]=\cC_{a+b}[\mu]$ on $\C^+$.
+\end{thm}
+
+For $(a,b)=(1,1)$ the conclusion $(1,1)\notin\mathcal U$ is due to Gomilko and Tomilov
+\cite[Theorem~7.8, Example~7.9]{GomilkoTomilov2025Stieltjes}, who used a different pair of
+measures; their criterion is specific to $\alpha_1=\alpha_2=1$. The cases $a=1$ or $b=1$ require no
+separate treatment below.
+
+\begin{proof}
+The even case is Theorem~\ref{thm:even}. Write $N:=a+b$ and $w(\tau)=(1+|\tau|)^{-1}$ as in
+Lemma~\ref{lem:mass}. Since $\ep_nR_n^a w(R_n)^a\le\ep_n$ and $\sum_n\ep_n<\infty$, we have
+$\mu_1\in\cM^+_a(\R)$, and likewise $\mu_2\in\cM^+_b(\R)$.
+
+\emph{Step 1: a real representing measure.} All atoms of $\mu_1$ lie in $(-\infty,-1)$ and all atoms
+of $\mu_2$ lie in $(1,\infty)$, because $R_n\ge4$. Put
+\[
+f(\tau):=\sum_{n,m\ge1}\ep_n\ep_m R_n^aR_m^b\,e_{-R_n,R_m}(\tau).
+\]
+By Lemma~\ref{lem:signed}(iii),
+$\sum_{n,m}\ep_n\ep_mR_n^aR_m^b\int|e_{-R_n,R_m}|w^N\,d\tau\le c_{a,b}(a^{-1}+b^{-1})
+(\sum_n\ep_n)^2<\infty$, so the series converges absolutely in $L^1(w^N d\tau)$ and almost
+everywhere, and $\nu(d\tau):=f(\tau)\,d\tau$ is a real measure of class $\cM_N(\R)$ (with
+$\nu_\pm=f_\pm\,d\tau$). Since $|z+\tau|^{-N}\le\kappa(z)^Nw(\tau)^N$ by Lemma~\ref{lem:mass}(iii),
+Lemma~\ref{lem:signed}(i) and Fubini's theorem give
+$\cC_a[\mu_1](z)\cC_b[\mu_2](z)=\cC_N[\nu](z)$ for every $z\in\C^+$.
+
+\emph{Step 2: reduction to polynomial corrections.} Suppose that $\mu\in\cM^+_N(\R)$ satisfies
+$\cC_a[\mu_1]\cC_b[\mu_2]=\cC_N[\mu]$. Then $\sigma:=\mu-\nu$, with $\sigma_+:=\mu+f_-\,d\tau$ and
+$\sigma_-:=f_+\,d\tau$, is a real measure of class $\cM_N(\R)$ with $\cC_N[\sigma]\equiv0$. By
+Lemma~\ref{lem:uniq} there is a real polynomial $P$ of degree at most $N-2$ such that
+$\mu(d\tau)=(f(\tau)+P(\tau))\,d\tau$. Since $\mu$ is positive, $f+P\ge0$ almost everywhere.
+
+\emph{Step 3: the negative part outgrows every correction.} Assume that $a$ is odd, and let $\tau>1$.
+For each pair $(n,m)$ either $R_m\ge\tau$, in which case $\tau\in[-R_n,R_m]$ and
+$e_{-R_n,R_m}(\tau)=0$, or $R_m<\tau$, in which case $e_{-R_n,R_m}(\tau)<0$ by
+Lemma~\ref{lem:signed}(ii). Thus on $(1,\infty)$ the series defining $f$ consists of nonpositive
+terms only; it converges at every point to a value in $[-\infty,0]$ and coincides almost everywhere
+with the $L^1(w^Nd\tau)$-sum from Step~1. Hence, for almost every $\tau>1$ (in fact for every
+$\tau>1$ with this pointwise definition), $f(\tau)$ does not exceed its diagonal term $n=m=k$. For $\tau\in[2R_k,3R_k]$ we have $\tau-R_k\ge R_k$ and
+$\tau+R_k\ge R_k$, whence
+\[
+f(\tau)\le-c_{a,b}\ep_k^2R_k^N\frac{(\tau-R_k)^{a-1}(\tau+R_k)^{b-1}}{(2R_k)^{N-1}}
+\le-\delta_kR_k^{N-1},
+\]
+where $\delta_k:=2^{1-N}c_{a,b}\ep_k^2$.
+On the other hand, $|P(\tau)|\le C_P(1+|\tau|)^{N-2}\le4^{N-2}C_PR_k^{N-2}$ on $[2R_k,3R_k]$,
+where $C_P$ is the sum of the absolute values of the coefficients of $P$. Since
+$\delta_kR_k=2^{1-N}c_{a,b}\,2^{2^k}k^{-4}\to\infty$, we get $f+P<0$ on the whole interval
+$[2R_k,3R_k]$ for all large $k$, contradicting $f+P\ge0$ almost everywhere. If $b$ is odd, the same
+argument applies on the intervals $[-3R_k,-2R_k]$: for $\tau<-1$ (again pointwise, hence almost
+everywhere) every term is either zero (when
+$-R_n\le\tau$) or negative by Lemma~\ref{lem:signed}(ii) (when $\tau<-R_n$), and the diagonal term
+obeys the same bound, because there $R_k-\tau=|\tau|+R_k\ge R_k$ and $-R_k-\tau=|\tau|-R_k\ge R_k$.
+\end{proof}
+
+\begin{rem}[Lean and paper]\label{rem:latticeLean}
+The following parts of the proof of Theorem~\ref{thm:lattice} are formalised in Lean~4 (see
+Appendix~\ref{app:lean}): the polynomial collapse $T_dg=g$ and the sign pattern of $H_{a,b}$,
+including the equivalence with the evenness of $a$ and $b$; the exterior representation of
+Lemma~\ref{lem:signed}(i) in the Feynman coordinate $u$ (the integrals over $u\le0$ and $u>1$
+represent $-(z+s)^{-a}(z+t)^{-b}$ for every parity) together with the signs of its weights; the ray
+integrals behind Lemma~\ref{lem:signed}(iii), namely the closed-form evaluation
+$\int_0^\infty v^p(P+vR)^{-(p+2)}\,dv=((p+1)PR^{p+1})^{-1}$ and a $\kappa(z)$-weighted ray bound
+with constant $c_{a,b}2^N\kappa(z)^N$, neither of which uses parity (the exact constant
+$c_{a,b}(a^{-1}+b^{-1})$ in (iii) is assembled on paper from the closed-form evaluation); the lower bound
+for the diagonal term in Step~3; the domination statement of Step~3, in the form that a function
+bounded above by $-\delta_kR_k^{d+1}$ on $[2R_k,3R_k]$ with $R_k\ge1$ and $\delta_kR_k\to\infty$
+cannot be made almost everywhere nonnegative by adding a real polynomial of degree at most $d$, and
+the growth $2^{2^k}k^{-4}\to\infty$; and, for Lemma~\ref{lem:uniq}, the identity \eqref{uniq1},
+the bound \eqref{uniq2}, the convergence of the imaginary part to $0$, and the dominated-convergence
+step $\int_{\{|t|\ge B\}}\Im K_N(t,x+i\eta)\,\nu(dt)\to0$ for positive $\nu$ with finite
+$|t|^{-N}$-mass on $\{|t|\ge B\}$. Proved on paper only are the holomorphy of $F$ and the
+differentiation under the integral sign, the Poisson-kernel limit and the second dominated
+convergence in Lemma~\ref{lem:uniq}, the change of variables from $u$ to $\tau$ in
+Lemma~\ref{lem:signed}, and the measure-level assembly in Steps~1 and~2 (convergence of the double
+series in $L^1(w^Nd\tau)$, Fubini's theorem, and the sign bookkeeping of the double series).
+\end{rem}
+
+\begin{rem}[Non-integer orders with $1<\alpha_1+\alpha_2$]\label{rem:obstr}
 Let us indicate, without complete proofs, why we expect $(\alpha_1,\alpha_2)\notin\mathcal U$ for
 all pairs satisfying $\alpha_1+\alpha_2>1$ outside the even lattice $(2\N_+)^2$. Whenever
 $\alpha_1+\alpha_2>1$, one can choose exponents $0<a<\alpha_1$ and $0<b<\alpha_2$ such that
@@ -796,16 +1036,22 @@ coefficients $A=T\sin(\pi a)/\sin(\pi\kappa)$ and $B=T\sin(\pi b)/\sin(\pi\kappa
 Because $\kappa\in(1,2)$, at least one of $A$ and $B$ is strictly negative, and since
 $\kappa-1\in(0,1)$ no affine polynomial density can restore positivity on $\R$. If real representing
 measures in $\cM_{\alpha_1+\alpha_2}(\R)$ were known to be unique modulo polynomial densities of
-degree strictly less than $\alpha_1+\alpha_2-1$, this obstruction would exclude every pair with
-$1<\alpha_1+\alpha_2\le3$.
+degree strictly less than $\alpha_1+\alpha_2-1$, and if the representation by the signed power-law
+density were justified, this obstruction would exclude every pair with $1<\alpha_1+\alpha_2\le3$.
+Lemma~\ref{lem:uniq} supplies the uniqueness whenever $\alpha_1+\alpha_2$ is an integer; its proof
+uses the integrality of the order twice (in the conjugation step and in the differentiation of
+order $N-1$), and for non-integer total order we do not know a substitute.
 
 In the next triangle $\alpha_1,\alpha_2\le2<3<\alpha_1+\alpha_2$ with $(\alpha_1,\alpha_2)\ne(2,2)$,
-a renormalised lacunary construction produces a limiting profile
+the lacunary measures of Theorem~\ref{thm:lattice}, with $a,b$ replaced by $\alpha_1,\alpha_2$,
+produce after renormalisation a limiting profile
 $H(x)=g(x)\mathbf 1_{[-1,1]}(x)-T_2g(x)$, where $g(x)=(1-x)^{\alpha_1-1}(1+x)^{\alpha_2-1}$ and
 $T_2g$ denotes its second-order Taylor polynomial at $0$; one checks that $H(1)<0$ or $H(-1)<0$
 whenever $(\alpha_1,\alpha_2)\ne(2,2)$, whereas $H\ge0$ outside $(-1,1)$ at the even corner $(2,2)$.
-Neither the uniqueness of representing measures modulo polynomials nor the asymptotics of the
-renormalised sums are proved here, and further triangles have only been examined numerically.
+At integer orders this profile is exactly the collapsed profile $H_{a,b}$ described before
+Theorem~\ref{thm:lattice}, and no asymptotics are needed. For non-integer orders, neither the
+uniqueness of representing measures modulo polynomials nor the asymptotics of the renormalised sums
+are proved here, and further triangles have only been examined numerically.
 \end{rem}
 
 \section{Open problems}\label{sec:open}
@@ -836,24 +1082,32 @@ containing $(0,1/2]$; it is not currently known whether this set is an interval,
 $\alpha_*$ is defined above as a supremum.
 
 \begin{problem}[Products of generalised Cauchy transforms]\label{op5b}
-Determine the positivity set $\mathcal U\subseteq(0,\infty)^2$. Summarising Theorem~\ref{thm:even},
-Propositions~\ref{prop:triangle} and~\ref{prop:segment}, and
-\cite[Theorem~7.8, Example~7.9]{GomilkoTomilov2025Stieltjes}, we currently know that
+Determine the positivity set $\mathcal U$ on the region
+$\{(\alpha_1,\alpha_2)\in(0,\infty)^2\setminus\N_+^2:\alpha_1+\alpha_2>1\}$. Summarising
+Theorems~\ref{thm:even} and~\ref{thm:lattice} and Propositions~\ref{prop:triangle}
+and~\ref{prop:segment}, we know that
 \begin{gather*}
-\{(\alpha_1,\alpha_2)\in(0,\infty)^2:\alpha_1+\alpha_2<1\}\cup(2\N_+)^2\subseteq\mathcal U,\\
-\mathcal U\cap\{\alpha_1+\alpha_2=1\}=\emptyset,\qquad(1,1)\notin\mathcal U.
+\{(\alpha_1,\alpha_2)\in(0,\infty)^2:\alpha_1+\alpha_2<1\}\subseteq\mathcal U,\\
+\mathcal U\cap\{\alpha_1+\alpha_2=1\}=\emptyset,\qquad
+\mathcal U\cap\N_+^2=(2\N_+)^2,
 \end{gather*}
+so that only pairs not both integers with $\alpha_1+\alpha_2>1$ remain undecided.
 \end{problem}
 
 \begin{conj}\label{conj5b}
 $\mathcal U\cap\{\alpha_1+\alpha_2\ge1\}=(2\N_+)^2$, or equivalently,
-$\mathcal U=\{\alpha_1+\alpha_2<1\}\cup(2\N_+)^2$.
+$\mathcal U=\{\alpha_1+\alpha_2<1\}\cup(2\N_+)^2$. In view of the results above, this amounts
+to the assertion that no pair $(\alpha_1,\alpha_2)\notin\N_+^2$ with $\alpha_1+\alpha_2>1$
+belongs to $\mathcal U$.
 \end{conj}
 
-A natural first step towards Conjecture~\ref{conj5b} would be to establish the uniqueness modulo
-polynomials of real representing measures noted in Remark~\ref{rem:obstr}. The smallest open
-integer cases are $(1,2)$ and $(3,3)$; all non-integer pairs satisfying $\alpha_1+\alpha_2>1$ are
-also open.
+Two steps would bring Conjecture~\ref{conj5b} within reach along the lines of
+Theorem~\ref{thm:lattice}: an analogue of Lemma~\ref{lem:uniq} for non-integer orders, with
+polynomials of degree less than $\alpha_1+\alpha_2-1$, and control of the asymptotics of the
+renormalised lacunary sums of Remark~\ref{rem:obstr}, which at non-integer orders no longer collapse
+to an exact identity. For pairs such as $(1/2,3/2)$, whose total order is an integer, Lemma~\ref{lem:uniq} is
+already available for real measures; what is missing there is a real representing measure with
+controlled sign, which is what the second step would provide.
 
 \appendix
 \section{Formalised statements}\label{app:lean}
@@ -879,6 +1133,10 @@ Lemma~\ref{lem:mass} & \lean{CauchyProductAllEvenCorners.feynman_norm_integral_l
 Remarks~\ref{rem:nonuniq}, \ref{rem:lift} & \lean{CauchyProductEvenLattice.outerDensity_ne_feynmanDensity}, \lean{CauchyProductEvenLattice.cauchyTransform_two_mul_two_hybrid}, \lean{lkarp_real_phase_eq_one_iff_even_int}\\
 Proposition~\ref{prop:triangle} & \lean{CauchyProductPositivity.feynman_kernel_bound}, \lean{CauchyProductPositivity.feynman_mass_bound}, \lean{CauchyProductPositivity.feynman_identity_complex}\\
 Remark~\ref{rem:obstr} & \lean{CauchyProductPositivity.exists_obstruction_exponents}, \lean{CauchyProductPositivity.cone_coefficients_identity}, \lean{CauchyProductPositivity.cone_coefficient_neg}, \lean{CauchyProductPositivity.not_affine_dominates_rpow}, \lean{CauchyProductCompleteQuadrant.renormalized_profile_neg}, \lean{CauchyProductCompleteQuadrant.renormalized_profile_corner_nonneg}\\
+Lemma~\ref{lem:uniq} & \lean{CauchyProductIntegerLatticeComplete.regularizedCauchy}, \lean{CauchyProductIntegerLatticeComplete.regularizedCauchy_subtraction_identity}, \lean{CauchyProductIntegerLatticeComplete.norm_regularizedCauchy_le}, \lean{CauchyProductIntegerLatticeComplete.tendsto_im_regularizedCauchy_tail_zero}, \lean{CauchyProductIntegerLatticeComplete.tendsto_integral_im_regularizedCauchy_tail}\\
+Lemma~\ref{lem:signed} & \lean{CauchyProductIntegerLatticeComplete.signed_exterior_representation}, \lean{CauchyProductIntegerLatticeComplete.neg_betaDensity_neg_of_even_left}, \lean{CauchyProductIntegerLatticeComplete.neg_betaDensity_neg_of_even_right}, \lean{CauchyProductAllEvenCorners.outer_norm_integral_le}, \lean{CauchyProductAllEvenCorners.outer_aux_integral}\\
+Profile $H_{a,b}$ (before Theorem~\ref{thm:lattice}) & \lean{CauchyProductIntegerLatticeComplete.taylorAtZero_kernelFun}, \lean{CauchyProductIntegerLatticeComplete.taylorAtZero_polynomial_eval}, \lean{CauchyProductIntegerLatticeComplete.integerProfile_eq_zero_of_mem}, \lean{CauchyProductIntegerLatticeComplete.integerProfile_eq_neg_of_not_mem}, \lean{CauchyProductIntegerLatticeComplete.integer_profile_neg_on_Ioi_of_odd_left}, \lean{CauchyProductIntegerLatticeComplete.integer_profile_neg_on_Iio_of_odd_right}, \lean{CauchyProductIntegerLatticeComplete.integer_profile_nonneg_outside_iff_even_even}\\
+Theorem~\ref{thm:lattice} (Step~3) & \lean{CauchyProductIntegerLatticeComplete.diagonal_exterior_lower_bound}, \lean{CauchyProductIntegerLatticeComplete.abs_eval_le_of_natDegree_le}, \lean{CauchyProductIntegerLatticeComplete.eventually_neg_of_neg_profile_mod_poly}, \lean{CauchyProductIntegerLatticeComplete.no_nonneg_measure_of_neg_profile_mod_poly}, \lean{CauchyProductIntegerLatticeComplete.tendsto_lacunary_scale}\\
 \end{longtable}
 
 For clarity of scope, we list the ingredients that are not formalised in Lean~4: the definition of
@@ -888,8 +1146,10 @@ atomic weights, Lemma~\ref{lem:cert} and the positivity of the resulting lower b
 the operator-theoretic inclusion $\CBF\subseteq\cF_X$ and
 \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent}; the representation theorem
 \cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} used at the end of Proposition~\ref{prop:triangle};
-Proposition~\ref{prop:segment}, which is due to Gomilko and Tomilov; the uniqueness and asymptotic
-claims discussed in Remark~\ref{rem:obstr}; and all numerical observations in Remark~\ref{rem:num}
+Proposition~\ref{prop:segment}, which is due to Gomilko and Tomilov; the Stieltjes inversion in
+Lemma~\ref{lem:uniq} and the measure-level assembly in the proof of Theorem~\ref{thm:lattice}, as
+listed in Remark~\ref{rem:latticeLean}; the uniqueness and asymptotic claims for non-integer
+orders discussed in Remark~\ref{rem:obstr}; and all numerical observations in Remark~\ref{rem:num}
 and Section~\ref{sec:open}.
 
 \bibliographystyle{amsplain}
