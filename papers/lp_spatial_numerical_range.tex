@@ -6,7 +6,7 @@
 \usepackage{enumitem}
 \usepackage{longtable}
 \usepackage[hidelinks]{hyperref}
-\def\UrlBreaks{\do\.\do\_}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\.\do\_\do\-\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
 \DeclareUrlCommand\lean{\urlstyle{tt}}
 
 \numberwithin{equation}{section}
@@ -50,40 +50,45 @@
 \title[Spatial numerical ranges and Crouzeix-type constants on $\ell_p^n$]
 {Spatial numerical ranges and finite-dimensional\\ Crouzeix-type constants on $\ell_p^n$}
 
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/lp-spatial-numerical-range-lean}
+
 \subjclass[2020]{47A12, 47A30, 15A60, 46B45}
 \keywords{spatial numerical range, $\ell_p$-spaces, star-shapedness, Crouzeix-type inequalities, weighted shifts}
-\date{}
+\date{December 2026}
 
 \begin{abstract}
-Let $1<p<\infty$ and let $W(T)=\{\ip{Tx}{J(x)}:\|x\|_p=1\}$ be the spatial numerical range of an operator $T$ on $\ell_p^n$. We show that $W(T)$ is star-shaped for every $T\in\cL(\ell_p^2)$, with an explicit star-centre on the diagonal segment; this answers a question of M\"uller and Tomilov. For $n\ge3$ we prove star-shapedness about a diagonal entry at sources, sinks and cut vertices of the support digraph and for $d_0I+H$ with $H$ bipartite, and convexity when the support digraph is an oriented forest, extending a result of Mandal, Bhanja, Bag and Paul. The Crouzeix-type constant $\CW_{n,p}$ is finite for every $n$ (for the algebraic numerical range this is due to Kania). On the growth question of M\"uller and Tomilov we prove the bound $e\,n^{|1/p-1/2|}$ for all weighted shifts, the asymptotically sharp bound $(1+O(n^{-1}))\,n^{|1/p-1/2|}$ for the truncated shift, a two-sided bound for a class of bidiagonal matrices, and a bound independent of $n$ for the strictly upper triangular all-ones matrix. Except for one lower bound based on Kahane's ultraflat polynomials, the results are formalised in Lean~4 using Mathlib.
+Let $1<p<\infty$ and let $W(T)=\{\ip{Tx}{J(x)}:\|x\|_p=1\}$ denote the spatial numerical range of an operator $T$ on $\ell_p^n$. We prove that $W(T)$ is star-shaped for every $T\in\cL(\ell_p^2)$, with an explicit star-centre on the segment joining the diagonal entries, thereby answering a question of M\"uller and Tomilov. In dimensions $n\ge3$ we establish star-shapedness about the corresponding diagonal entry at sources, sinks and cut vertices of the support digraph, as well as for operators of the form $d_0I+H$ with $H$ bipartite, and we prove convexity of $W(T)$ whenever the support digraph is an oriented forest, extending a two-dimensional result of Mandal, Bhanja, Bag and Paul. Turning to polynomial functional-calculus bounds, we show that the spatial Crouzeix-type constant $\CW_{n,p}$ is finite for every $n$, complementing Kania's result for the algebraic numerical range. Around a growth question of M\"uller and Tomilov we obtain the upper bound $e\,n^{|1/p-1/2|}$ for arbitrary complex weighted shifts, the asymptotically sharp estimate $(1+O(n^{-1}))\,n^{|1/p-1/2|}$ for the truncated shift, a two-sided bound of the same order for a class of bidiagonal matrices, and a dimension-free bound when $p\ne2$ for the strictly upper triangular all-ones matrix. With the exception of one lower bound relying on Kahane's ultraflat polynomials and of a remark collecting numerical examples, all results are formalised in Lean~4 using Mathlib.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-The spatial numerical range of an operator $T$ on a Banach space $X$ is
+For a bounded linear operator $T$ on a complex Banach space $X$, the spatial numerical range is defined by
 \[
 W(T)=\{\ip{Tx}{x^*}: x\in X,\ x^*\in X^*,\ \|x\|=\|x^*\|=\ip{x}{x^*}=1\},
 \]
-see \cite{Lumer1961semi,Bonsall1971numerical}. On $\ell_p^n$, $1<p<\infty$, every unit vector has a unique norming functional, and $W(T)$ is described in coordinates as follows. Let $q$ be the conjugate exponent, identify $(\ell_p^n)^*$ with $\ell_q^n$ through
+as introduced by Lumer \cite{Lumer1961semi} and developed in \cite{Bonsall1971numerical}. On a Hilbert space, the Toeplitz--Hausdorff theorem asserts that $W(T)$ is always convex, and Crouzeix's theory \cite{Crouzeix2004Bounds,Crouzeix2007Numerical,CrouzeixPalencia2017} shows that $W(T)$ governs the polynomial functional calculus up to an absolute constant. Outside Hilbert space the situation changes markedly: duality is nonlinear, $W(T)$ is typically non-convex, and even low-dimensional operators display geometric subtleties with no Euclidean counterpart.
+
+On the finite-dimensional sequence space $\ell_p^n$ with $1<p<\infty$, smoothness of the norm gives every unit vector a unique norming functional, so that $W(T)$ admits an explicit coordinate representation. Let $q=p/(p-1)$ be the conjugate exponent and identify $(\ell_p^n)^*$ with $\ell_q^n$ by means of the sesquilinear pairing
 \[
-\ip{x}{y}=\sum_{j}x_j\overline{y_j},
+\ip{x}{y}=\sum_{j}x_j\overline{y_j}.
 \]
-and, for $x$ on the unit sphere of $\ell_p^n$, put
+For $x$ on the unit sphere of $\ell_p^n$, the unique norming functional is given by
 \[
-J(x)=(x_j|x_j|^{p-2})_j,\qquad \|J(x)\|_q=1=\ip{x}{J(x)}
+J(x)=(x_j|x_j|^{p-2})_j,\qquad \|J(x)\|_q=1=\ip{x}{J(x)},
 \]
-(with the convention $0\cdot|0|^{p-2}=0$). Then
+under the convention $0\cdot|0|^{p-2}=0$, and therefore
 \[
 W(T)=\{\ip{Tx}{J(x)}:\ \|x\|_p=1\}.
 \]
-For $p\ne2$ the set $W(T)$ need not be convex, already for $n=2$; see \cite[Example~2.4]{MullerTomilov2026lp}, \cite{Mandal2022numerical} and the classical examples of non-convex fields of values in \cite{Bauer1962field,Nirschl1964Bauer}.
+When $p\ne2$, the set $W(T)$ can fail to be convex already in dimension $n=2$; see \cite[Example~2.4]{MullerTomilov2026lp} and \cite{Mandal2022numerical}, as well as the classical examples for Bauer fields of values in \cite{Bauer1962field,Nirschl1964Bauer}.
 
-The present paper continues the study of $W(T)$ on finite-dimensional $\ell_p$-spaces undertaken by M\"uller and Tomilov in \cite{MullerTomilov2026lp}. We follow their notation throughout, and we address three questions raised there.
+In a recent paper \cite{MullerTomilov2026lp}, M\"uller and Tomilov carried out the first systematic study of ordinary and essential numerical ranges on $\ell_p$. On infinite-dimensional $\ell_p$, they proved that the essential numerical range $W_e(T)$ recovers convexity and governs the global shape of $W(T)$, making $\overline{W(T)}$ star-shaped about every point of $W_e(T)$ and $W(T)$ itself star-shaped whenever $\Int W_e(T)\ne\varnothing$. On finite-dimensional $\ell_p^n$, where no Calkin-level stabilisation is present, the geometry of $W(T)$ and the quantitative behaviour of polynomial estimates over $W(T)$ remain much less understood. The purpose of the present paper is to investigate three finite-dimensional questions raised in \cite{MullerTomilov2026lp}, adopting their conventions and notation throughout.
 
-\smallskip
-\emph{Star-shapedness.} M\"uller and Tomilov prove that $W(T)$ is star-shaped with centre $\operatorname{tr}T/2$ for triangular $T\in\cL(\ell_p^2)$ \cite[Proposition~2.8 and Remark~2.9]{MullerTomilov2026lp}, show that the trace centre need not be a star-centre in general \cite[Proposition~2.10]{MullerTomilov2026lp}, and write: ``We do not know whether $W(T)$ is star-shaped for every $T\in\cL(\ell_p^2)$''. For triangular $2\times 2$ matrices, $W(T)$ is in fact convex, by an earlier result of Mandal, Bhanja, Bag and Paul \cite[Corollary~2.6.1]{Mandal2022numerical}.
+Our first main result concerns the star-shapedness of $W(T)$ on $\ell_p^2$. M\"uller and Tomilov proved that $W(T)$ is star-shaped with centre $\operatorname{tr}T/2$ whenever $T\in\cL(\ell_p^2)$ is triangular \cite[Proposition~2.8 and Remark~2.9]{MullerTomilov2026lp} (for triangular $2\times 2$ matrices, $W(T)$ is in fact convex by an earlier result of Mandal, Bhanja, Bag and Paul \cite[Corollary~2.6.1]{Mandal2022numerical}). At the same time, they constructed an explicit zero-trace operator on $\ell_3^2$ for which $0$ is not a star-centre \cite[Proposition~2.10]{MullerTomilov2026lp}, and observed after \cite[Remark~2.9]{MullerTomilov2026lp}: ``We do not know whether $W(T)$ is star-shaped for every $T\in\cL(\ell_p^2)$''. We answer this question in the affirmative. When $p\ne2$ and both off-diagonal entries are nonzero, the obstruction to trace-centred star-shapedness comes from a sign change in the signed minor semi-axis of the slice ellipses parametrising $W(T)$; moving along the diagonal segment $[d,a]$ to the unique point where this semi-axis vanishes restores concavity on each side and yields an exact star-centre.
 
 \begin{theoremA}[Theorem~\ref{thm:lp2-star}]
 Let $1<p<\infty$ and $T=\begin{pmatrix} a&b\\ c&d\end{pmatrix}\in\cL(\ell_p^2)$. Then $W(T)$ is star-shaped, with a star-centre on the segment $[d,a]$. If $p\ne2$ and $bc\ne0$, one may take the centre $r_*a+(1-r_*)d$, where
@@ -93,7 +98,9 @@ r_*=\frac{\kappa}{1+\kappa},\qquad \kappa=\Bigl(\frac{|c|}{|b|}\Bigr)^{p/(p-2)};
 in the remaining cases every point of $[d,a]$ is a star-centre.
 \end{theoremA}
 
-For the matrix of \cite[Proposition~2.10]{MullerTomilov2026lp} on $\ell_3^2$ this gives the star-centre $\frac{91}{341}(8+\frac i5)$ (Example~\ref{ex:mt-matrix}). In dimension $n\ge3$ we obtain partial results in terms of the support digraph of $T$ (Section~\ref{sec:graphs}); the general question for $n\ge3$ remains open.
+Applied to the counterexample matrix of \cite[Proposition~2.10]{MullerTomilov2026lp} on $\ell_3^2$, Theorem~A displaces the centre from the trace midpoint $0$ to $\frac{91}{341}(8+\frac i5)$ (Example~\ref{ex:mt-matrix}). Through an $\ell_p$-direct-sum join identity, star-shapedness passes immediately to arbitrary direct sums of $1\times1$ and $2\times2$ blocks (Proposition~\ref{prop:blocks}).
+
+Whether $W(T)$ is star-shaped for every $T\in\cL(\ell_p^n)$ when $n\ge3$ and $p\ne2$ remains open. Nevertheless, in Section~\ref{sec:graphs} we show that several natural sparsity structures on the support digraph of $T$ enforce star-shapedness about an explicit diagonal value, or even full convexity of $W(T)$.
 
 \begin{theoremB}[Theorems~\ref{thm:source-sink}--\ref{thm:cut}]
 Let $1<p<\infty$ and $T\in\cL(\ell_p^n)$.
@@ -105,26 +112,24 @@ Let $1<p<\infty$ and $T\in\cL(\ell_p^n)$.
 \end{enumerate}
 \end{theoremB}
 
-\smallskip
-\emph{Crouzeix-type constants.} For a compact set $E\subset\C$ and a polynomial $f$ let $\|f\|_E=\sup_{z\in E}|f(z)|$. Following \cite[Section~4.6]{MullerTomilov2026lp}, put
+In particular, item~(ii) shows that oriented forests allow simultaneous phase alignment of all off-diagonal terms in the spatial pairing, extending the $2\times2$ triangular convexity theorem of Mandal, Bhanja, Bag and Paul \cite[Corollary~2.6.1]{Mandal2022numerical} to bidiagonal matrices, one-directional row or column hubs, and general oriented trees of any size.
+
+The second part of the paper turns to finite-dimensional Crouzeix-type inequalities on $\ell_p^n$. For a compact set $E\subset\C$ and a polynomial $f$, put $\|f\|_E=\sup_{z\in E}|f(z)|$. Following \cite[Section~4.6]{MullerTomilov2026lp}, we consider the spatial and algebraic spectral constants
 \[
 \CW_{n,p}=\sup_{T\in\cL(\ell_p^n)}\sup_{f\ne0}\frac{\|f(T)\|}{\|f\|_{W(T)}},\qquad
 \CV_{n,p}=\sup_{T\in\cL(\ell_p^n)}\sup_{f\ne0}\frac{\|f(T)\|}{\|f\|_{V(T)}},
 \]
-where $V(T)=V(T,\cL(\ell_p^n))$ is the algebraic numerical range. M\"uller and Tomilov show that these constants, if finite, are unbounded in $n$ for $p\ne2$, and that $\CV_{n,p}\le\CW_{n,p}$. Finiteness of $\CV_{n,p}$ for every $n$ was proved by Kania \cite[Theorem~A]{Kania2026spectral}. Since $W(T)$ is in general not convex, $\|f\|_{W(T)}$ may be strictly smaller than $\|f\|_{V(T)}$, and finiteness of $\CW_{n,p}$ does not follow.
+where $V(T)=V(T,\cL(\ell_p^n))$ denotes the algebraic numerical range in $\cL(\ell_p^n)$. Because the bilateral shift on $\ell_p(\mathbb Z)$ ($p\ne2$) is not polynomially bounded, no dimension-free Crouzeix inequality can hold on $\ell_p$ \cite[Proposition~4.15]{MullerTomilov2026lp} (compare \cite[Theorem~6.1]{Blazhko2025algebraic}), so $\CV_{n,p}$ and $\CW_{n,p}$ necessarily diverge as $n\to\infty$ when $p\ne2$. Since $W(T)\subset V(T)$, one always has $\CV_{n,p}\le\CW_{n,p}$. For fixed dimension $n$, finiteness of $\CV_{n,p}$ was recently proved by Kania \cite[Theorem~A]{Kania2026spectral} for every unital submultiplicative norm on a matrix algebra, answering a question posed in \cite{Blazhko2025algebraic}. Because $W(T)$ need not be convex when $p\ne2$, the supremum $\|f\|_{W(T)}$ can be strictly smaller than $\|f\|_{\conv W(T)}$, and hence strictly smaller than $\|f\|_{V(T)}$, so finiteness of $\CW_{n,p}$ cannot be deduced from Kania's theorem. Using a compactness and degree-induction scheme in which convex-hull arguments near a coalescing eigenvalue are replaced by small closed curves in $W(T)$ winding around that eigenvalue, we prove that $\CW_{n,p}$ is nonetheless finite.
 
 \begin{theoremC}[Theorem~\ref{thm:finite}]
 For every $n\in\N$ and $1<p<\infty$ the constant $\CW_{n,p}$ is finite.
 \end{theoremC}
 
-The proof is by compactness and gives no explicit constant.
-
-\smallskip
-\emph{Growth.} Let $\alpha_p=|1/p-1/2|$. M\"uller and Tomilov prove $c\,n^{\alpha_p}\le\CW(S_n)\le e\,n^{\alpha_p}$ for the truncated shift $S_n$ \cite[Proposition~4.16]{MullerTomilov2026lp}, where for $T\in\cL(\ell_p^n)$
+As with the contradiction argument in \cite{Kania2026spectral}, Theorem~C is qualitative and yields no explicit dependence on $n$ or $p$. This brings us to the quantitative growth problem formulated by M\"uller and Tomilov. Put $\alpha_p=|1/p-1/2|$ and, for an individual operator $T\in\cL(\ell_p^n)$, write
 \[
-\CW(T)=\sup_{f\ne0}\frac{\|f(T)\|}{\|f\|_{W(T)}},
+\CW(T)=\sup_{f\ne0}\frac{\|f(T)\|}{\|f\|_{W(T)}}.
 \]
-and ask whether $\CW_{n,p}\le C'_pn^{\alpha_p}$ \cite[Question~4.18]{MullerTomilov2026lp}. We obtain the following results on this question; Question~4.18 itself remains open.
+Testing the truncated shift $S_n$ on flat unimodular vectors and Rudin--Shapiro polynomials, M\"uller and Tomilov proved the two-sided estimate $c\,n^{\alpha_p}\le\CW(S_n)\le e\,n^{\alpha_p}$ \cite[Proposition~4.16]{MullerTomilov2026lp} and asked in \cite[Question~4.18]{MullerTomilov2026lp} whether there exists a constant $C'_p>0$ such that $\CW_{n,p}\le C'_pn^{\alpha_p}$ for all $n\in\N$. While Question~4.18 in full generality remains open, our fourth main theorem determines the behaviour of $\CW(T)$ across four structured families of matrices.
 
 \begin{theoremD}[Theorems~\ref{thm:wshift}, \ref{thm:trunc-upper}, \ref{thm:trunc-lower}, \ref{thm:bidiag}, \ref{thm:upperones}]
 Let $1<p<\infty$.
@@ -134,637 +139,697 @@ Let $1<p<\infty$.
 \[
 \CW(S_n)\le\Bigl(\cos\frac{\pi}{n+1}\Bigr)^{-(n-1)}n^{\alpha_p}=(1+O(n^{-1}))\,n^{\alpha_p};
 \]
-together with Kahane's ultraflat polynomials, $n^{-\alpha_p}\CW(S_n)\to1$.
+and, combined with Kahane's ultraflat polynomials, $n^{-\alpha_p}\CW(S_n)\to1$ as $n\to\infty$.
 \item For $T=\diag(d)+S_w$ with $w\ge0$ and $n\max_{i,l}|d_i-d_l|$ bounded by the largest window mean of the weights, $\CW(T)\le e^2(1+\sqrt2)\,n^{\alpha_p}$.
 \item If $p\ne2$, the strictly upper triangular all-ones matrix $U_n$ satisfies $\sup_{n\ge1}\CW(U_n)<\infty$.
 \end{enumerate}
 \end{theoremD}
 
-In (i), the diagonal similarity is the one used by Choi \cite{Choi2013proof} and by Crouzeix and Greenbaum \cite[Lemma~1]{CrouzeixGreenbaum2025weighted} for weighted shift matrices on $\ell_2^n$, and the passage from complex to nonnegative weights is the classical diagonal unitary equivalence of weighted shifts \cite{Shields1974weighted}. Item (ii) replaces the constant $e$ in \cite[Proposition~4.16]{MullerTomilov2026lp} by an asymptotically sharp one. Item (iv) shows that the exponent $\alpha_p$ is not attained by every family of matrices. The open problems that remain are collected in Section~\ref{sec:open}.
+Several features of Theorem~D deserve comment. In item~(i), reducing complex weights to nonnegative ones relies on the classical diagonal unitary equivalence of weighted shifts \cite{Shields1974weighted}, while the subsequent diagonal similarity is the recursive scaling used on $\ell_2^n$ by Choi \cite{Choi2013proof} and by Crouzeix and Greenbaum \cite[Lemma~1]{CrouzeixGreenbaum2025weighted}; on $\ell_p^n$, where $W_2(S_w)$ need not lie in $W_p(S_w)$, the Euclidean norm of the rescaled shift is matched instead to circles inside $W_p(S_w)$ whose radii are window arithmetic means of $|w_j|$. In item~(ii), replacing the flat test vector of \cite[Proposition~4.16]{MullerTomilov2026lp} by a vector weighted by Fej\'er's sine profile enlarges the inscribed circle radius from $(n-1)/n$ to at least $\cos(\pi/(n+1))$, eliminating the factor $e$ in the upper bound and matching the lower bound provided by Kahane's ultraflat polynomials \cite{LpKahane1980ultraflat} with asymptotic constant $1$. By contrast, item~(iv) reveals that even among nilpotent matrices of maximal index, growth of order $n^{\alpha_p}$ is far from automatic: when $p\ne2$, the asymmetry between $1/p$ and $1/q$ inflates $W_p(U_n)$ sufficiently to make $\CW(U_n)$ uniformly bounded in $n$.
 
 \smallskip
-\emph{Formalisation.} The results of this paper, with the exception of the lower bound in Theorem~\ref{thm:trunc-lower} (which relies on Kahane's theorem \cite{LpKahane1980ultraflat}) and of the numerical observations in Remark~\ref{rem:numerical}, are formalised in Lean~4 \cite{deMouraUllrich2021Lean4} using Mathlib \cite{Mathlib2020}. Appendix~\ref{app:lean} lists, for each formalised statement, the corresponding Lean identifier. The proofs below follow the formal proofs; where the written argument differs, this is said explicitly. The Lean sources are available at \url{https://github.com/dimaq12/lp-spatial-numerical-range-lean} (companion library: \url{https://github.com/dimaq12/operator-theory-lean}).
+\emph{Organisation of the paper.} Section~\ref{sec:prelim} fixes notation and collects elementary properties of $W(T)$, block compressions, the $\ell_p^n$--$\ell_2^n$ operator-norm comparison, and the rescaled von Neumann inequality. Section~\ref{sec:lp2} analyses the ellipse slice parametrisation on $\ell_p^2$, proves Theorem~A, and deduces the block direct-sum corollary. Section~\ref{sec:graphs} treats higher-dimensional operators via their support digraphs and establishes Theorem~B, closing with infinite-dimensional extensions and numerical counterexamples to stronger diagonal star-centre conjectures. Section~\ref{sec:finite} proves the finiteness of $\CW_{n,p}$ (Theorem~C). Section~\ref{sec:growth} develops the quantitative estimates for weighted shifts, the truncated shift, bidiagonal matrices, and $U_n$ (Theorem~D), together with a brief discussion of Banach--Mazur obstructions to pure similarity arguments. Finally, Section~\ref{sec:open} formulates open problems around Question~4.18 of \cite{MullerTomilov2026lp}.
+
+\smallskip
+\emph{Formalisation.} With the exception of the lower bound in Theorem~\ref{thm:trunc-lower} (which invokes Kahane's theorem \cite{LpKahane1980ultraflat}) and of the numerical experiments recorded in Remark~\ref{rem:numerical}, all results of this paper have been formalised in the Lean~4 theorem prover \cite{deMouraUllrich2021Lean4} on top of Mathlib \cite{Mathlib2020}. Appendix~\ref{app:lean} provides a dictionary matching each formalised statement in the text to its Lean declaration. The mathematical exposition below follows the structure of the formal proofs closely, and the few places where the written argument takes a shorter analytic shortcut are explicitly noted. The Lean development is available at \url{https://github.com/dimaq12/lp-spatial-numerical-range-lean}, building on the companion operator-theory library at \url{https://github.com/dimaq12/operator-theory-lean}.
 
 \section{Preliminaries}\label{sec:prelim}
 
-Throughout, $1<p<\infty$ and $q=p/(p-1)$. We write $e_0,\dots,e_{n-1}$ for the standard basis of $\ell_p^n$ and identify matrices with operators. For $T\in\cL(\ell_p^n)$ and $x\in\ell_p^n$ we use the pairing
+Throughout the paper, $1<p<\infty$ is fixed and $q=p/(p-1)$ denotes the conjugate exponent. We write $e_0,\dots,e_{n-1}$ for the canonical unit vector basis of $\ell_p^n$ and identify operators in $\cL(\ell_p^n)$ with their matrices relative to this basis. For $T\in\cL(\ell_p^n)$ and $x\in\ell_p^n$, the spatial pairing takes the coordinate form
 \begin{equation}\label{eq:pairing}
 \ip{Tx}{J(x)}=\sum_{j}(Tx)_j\,\overline{x_j}\,|x_j|^{p-2}.
 \end{equation}
-When the exponent has to be displayed we write $W_p(T)$; in particular $W_2(T)$ is the classical numerical range. We write $\|B\|_{p\to p}$ for the operator norm on $\ell_p^n$.
+Whenever the dependence on the exponent needs to be emphasised, we write $W_p(T)$ in place of $W(T)$; in particular, $W_2(T)$ stands for the classical Euclidean numerical range on $\ell_2^n$. The operator norm of $B\in\cL(\ell_p^n)$ is denoted by $\|B\|_{p\to p}$.
 
-The \emph{truncated shift} $S_n$ is given by $S_ne_j=e_{j+1}$ ($0\le j\le n-2$), $S_ne_{n-1}=0$; it is the operator $S_{n,p}$ of \cite{MullerTomilov2026lp}. For $w=(w_0,w_1,\dots)\subset\C$ the \emph{weighted shift} $S_w$ is given by $S_we_j=w_je_{j+1}$ ($0\le j\le n-2$), $S_we_{n-1}=0$. Finally, $U_n$ denotes the strictly upper triangular matrix with all entries above the diagonal equal to $1$, so that $(U_nx)_j=\sum_{k>j}x_k$; it should not be confused with the cyclic shift $U_{n,p}$ of \cite[Proposition~4.17]{MullerTomilov2026lp}.
+Three concrete families of upper or lower shift-type matrices recur in Section~\ref{sec:growth}. The \emph{truncated shift} $S_n\in\cL(\ell_p^n)$ is defined by $S_ne_j=e_{j+1}$ for $0\le j\le n-2$ and $S_ne_{n-1}=0$; it coincides with the operator denoted $S_{n,p}$ in \cite{MullerTomilov2026lp}. More generally, given complex weights $w=(w_0,w_1,\dots)$, the \emph{weighted shift} $S_w\in\cL(\ell_p^n)$ acts by $S_we_j=w_je_{j+1}$ for $0\le j\le n-2$ and $S_we_{n-1}=0$. Finally, $U_n$ denotes the strictly upper triangular all-ones matrix, acting by $(U_nx)_j=\sum_{k>j}x_k$; the reader should note that $U_n$ is nilpotent and distinct from the unitary cyclic shift $U_{n,p}$ studied in \cite[Proposition~4.17]{MullerTomilov2026lp}.
 
-For $T\in\cL(\ell_p^n)$ and $K\ge0$ the inequality
+For $T\in\cL(\ell_p^n)$ and $K\ge0$, the Crouzeix-type estimate
 \begin{equation}\label{eq:WK}
 \|f(T)\|_{p\to p}\le K\,\|f\|_{W(T)}\qquad\text{for every polynomial }f
 \end{equation}
-means $\CW(T)\le K$, and $\CW_{n,p}=\sup_T\CW(T)$.
+means that $\CW(T)\le K$, while $\CW_{n,p}=\sup_{T\in\cL(\ell_p^n)}\CW(T)$ denotes the dimensional constant.
+
+We begin by recording four basic properties of $W(T)$ on $\ell_p^n$ that are used repeatedly below: norm and point-spectrum bounds, affine covariance, invariance under diagonal unitary conjugation, and the disjoint-support block compression principle of \cite[(2.3)]{MullerTomilov2026lp}.
 
 \begin{lemma}\label{lem:elementary}
 Let $T\in\cL(\ell_p^n)$.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $W(T)\subset\{z:|z|\le\|T\|_{p\to p}\}$, and every eigenvalue of $T$ belongs to $W(T)$.
-\item $W(\lambda T+\mu I)=\lambda W(T)+\mu$ for $\lambda,\mu\in\C$.
-\item If $U=\diag(u_0,\dots,u_{n-1})$ with $|u_j|=1$, then $W(UTU^*)=W(T)$ and $\CW(UTU^*)=\CW(T)$.
-\item \textup{(Block compression, \cite[(2.3)]{MullerTomilov2026lp}.)} Let $u_0,\dots,u_{m-1}\in\ell_p^n$ have pairwise disjoint supports and $\|u_k\|_p=1$, and let $S\in\cL(\ell_p^m)$ have entries $S_{jk}=\ip{Tu_k}{J(u_j)}$. Then $\ip{Tx}{J(x)}=\ip{Sv}{J(v)}$ and $\|x\|_p=\|v\|_p$ for $x=\sum_kv_ku_k$, $v\in\ell_p^m$. In particular $W(S)\subset W(T)$.
+\item One has $W(T)\subset\{z\in\C:|z|\le\|T\|_{p\to p}\}$, and every eigenvalue of $T$ belongs to $W(T)$.
+\item For all $\lambda,\mu\in\C$, $W(\lambda T+\mu I)=\lambda W(T)+\mu$.
+\item If $U=\diag(u_0,\dots,u_{n-1})$ with $|u_j|=1$ for each $j$, then $W(UTU^*)=W(T)$ and $\CW(UTU^*)=\CW(T)$.
+\item \textup{(Block compression, \cite[(2.3)]{MullerTomilov2026lp}.)} Let $u_0,\dots,u_{m-1}\in\ell_p^n$ be unit vectors with pairwise disjoint supports, and let $S\in\cL(\ell_p^m)$ be the matrix with entries $S_{jk}=\ip{Tu_k}{J(u_j)}$. For every $v\in\ell_p^m$, the vector $x=\sum_kv_ku_k$ satisfies $\|x\|_p=\|v\|_p$ and $\ip{Tx}{J(x)}=\ip{Sv}{J(v)}$. In particular, $W(S)\subset W(T)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(a) $|\ip{Tx}{J(x)}|\le\|Tx\|_p\|J(x)\|_q\le\|T\|$. If $Tx=\lambda x$, $\|x\|_p=1$, then $\ip{Tx}{J(x)}=\lambda\ip{x}{J(x)}=\lambda$. (b) is immediate from \eqref{eq:pairing}. (c) The map $x\mapsto Ux$ preserves $\|\cdot\|_p$, and $J(Ux)=UJ(x)$; hence
+For (a), H\"older's inequality yields $|\ip{Tx}{J(x)}|\le\|Tx\|_p\|J(x)\|_q\le\|T\|_{p\to p}$ for $\|x\|_p=1$, and if $Tx=\lambda x$ with $\|x\|_p=1$, then $\ip{Tx}{J(x)}=\lambda\ip{x}{J(x)}=\lambda$. Assertion~(b) follows directly from \eqref{eq:pairing}. For (c), observe that $x\mapsto Ux$ is a surjective isometry of $\ell_p^n$ satisfying $J(Ux)=UJ(x)$, whence
 \[
 \ip{UTU^*(Ux)}{J(Ux)}=\ip{UTx}{UJ(x)}=\ip{Tx}{J(x)}.
-\] Moreover $f(UTU^*)=Uf(T)U^*$ and $\|Uf(T)U^*\|_{p\to p}=\|f(T)\|_{p\to p}$. (d) On the support of $u_j$ we have $x=v_ju_j$ and $J(x)=J(v_j)J(u_j)$, where $J(v_j)=\overline{v_j}|v_j|^{p-2}$; moreover $\sum_l|x_l|^p=\sum_k|v_k|^p$. Therefore
+\]
+Since $f(UTU^*)=Uf(T)U^*$ and $\|Uf(T)U^*\|_{p\to p}=\|f(T)\|_{p\to p}$ for every polynomial $f$, equality of the Crouzeix constants follows. To check (d), note that on the support of each $u_j$ we have $x=v_ju_j$ and $J(x)=J(v_j)J(u_j)$ with $J(v_j)=\overline{v_j}|v_j|^{p-2}$, while disjointness of the supports ensures $\sum_l|x_l|^p=\sum_k|v_k|^p$. Expanding \eqref{eq:pairing} therefore yields
 \[
 \ip{Tx}{J(x)}=\sum_{j,k}v_k\,\overline{v_j}|v_j|^{p-2}\ip{Tu_k}{J(u_j)}=\ip{Sv}{J(v)}.\qedhere
 \]
 \end{proof}
+
+To pass from Hilbert-space polynomial bounds on $\ell_2^n$ to operator-norm bounds on $\ell_p^n$, we use the standard dimensional comparison estimate from \cite[(4.7)]{MullerTomilov2026lp}, together with a rescaled form of von Neumann's inequality.
 
 \begin{lemma}[{\cite[(4.7)]{MullerTomilov2026lp}}]\label{lem:p2}
 For every $B\in\cL(\ell_p^n)$, $\|B\|_{p\to p}\le n^{\alpha_p}\|B\|_{2\to2}$.
 \end{lemma}
 
 \begin{proof}
-By H\"older's inequality, if $p\ge2$, then
+If $p\ge2$, combining the monotonic inclusion $\|\cdot\|_p\le\|\cdot\|_2$ with H\"older's inequality $\|x\|_2\le n^{1/2-1/p}\|x\|_p$ gives
 \[
-\|Bx\|_p\le\|Bx\|_2\le\|B\|_{2\to2}\|x\|_2\le n^{1/2-1/p}\|B\|_{2\to2}\|x\|_p,
+\|Bx\|_p\le\|Bx\|_2\le\|B\|_{2\to2}\|x\|_2\le n^{1/2-1/p}\|B\|_{2\to2}\|x\|_p.
 \]
-and if $p<2$, then
+If instead $p<2$, then $\|Bx\|_p\le n^{1/p-1/2}\|Bx\|_2$ and $\|x\|_2\le\|x\|_p$, so that
 \[
-\|Bx\|_p\le n^{1/p-1/2}\|Bx\|_2\le n^{1/p-1/2}\|B\|_{2\to2}\|x\|_2\le n^{1/p-1/2}\|B\|_{2\to2}\|x\|_p.
+\|Bx\|_p\le n^{1/p-1/2}\|Bx\|_2\le n^{1/p-1/2}\|B\|_{2\to2}\|x\|_2\le n^{1/p-1/2}\|B\|_{2\to2}\|x\|_p.\qedhere
 \]
 \end{proof}
 
 \begin{lemma}\label{lem:vN}
-Let $A$ be an operator on a complex Hilbert space with $\|A\|\le R$, and let $f$ be a polynomial with $|f|\le M$ on the circle $|z|=R$. Then $\|f(A)\|\le M$.
+Let $A$ be a bounded linear operator on a complex Hilbert space with $\|A\|\le R$, and let $f$ be a polynomial satisfying $|f(z)|\le M$ on the circle $|z|=R$. Then $\|f(A)\|\le M$.
 \end{lemma}
 
 \begin{proof}
-If $R=0$ then $A=0$ and $|f(0)|\le M$. If $R>0$, apply von Neumann's inequality \cite{vonNeumann1951} to the contraction $R^{-1}A$ and the polynomial $z\mapsto f(Rz)$.
+When $R=0$, we have $A=0$ and $\|f(0)I\|=|f(0)|\le M$. When $R>0$, the rescaled operator $R^{-1}A$ is a contraction, and applying von Neumann's inequality \cite{vonNeumann1951} (together with the maximum modulus principle) to the polynomial $z\mapsto f(Rz)$ gives $\|f(A)\|\le M$.
 \end{proof}
 
-In the formalisation, von Neumann's inequality is obtained as the one-variable case of a formal proof of And\^o's dilation theorem.
+In the Lean formalisation, von Neumann's inequality is derived as the single-operator specialisation of a formal proof of And\^o's dilation theorem.
 
 \section{Star-shapedness on $\ell_p^2$}\label{sec:lp2}
 
+The main purpose of this section is to prove Theorem~A, showing that $W(T)$ is star-shaped for every $T\in\cL(\ell_p^2)$. As in \cite[Section~2]{MullerTomilov2026lp}, the starting point is the decomposition of $W(T)$ into a one-parameter family of ellipses indexed by the coordinate mass distribution $r\in[0,1]$. When $p\ne2$ and both off-diagonal entries are nonzero, the signed minor semi-axis of these ellipses changes sign at a unique interior parameter $r_*\in(0,1)$, producing a non-concave cusp in the unsigned semi-axis that explains why the trace midpoint $r=1/2$ can fail to be a star-centre. Once the candidate centre is moved along the diagonal segment to $r_*$, however, the signed minor semi-axis keeps a definite sign on each of the two subintervals $[0,r_*]$ and $[r_*,1]$, and concavity is restored on each side separately.
+
 \subsection{The parametrisation}
-Let $T=\begin{pmatrix} a&b\\ c&d\end{pmatrix}\in\cL(\ell_p^2)$ and write $b=Be^{i\phi}$, $c=Ce^{i\psi}$ with $B,C\ge0$. Put
+Let $T=\begin{pmatrix} a&b\\ c&d\end{pmatrix}\in\cL(\ell_p^2)$ and write the off-diagonal entries in polar form as $b=Be^{i\phi}$ and $c=Ce^{i\psi}$ with $B,C\ge0$. Following \cite[Proposition~2.1 and Remark~2.2]{MullerTomilov2026lp}, define for $0\le r\le1$ the weight functions
 \[
-\beta(r)=r^{1/q}(1-r)^{1/p},\qquad \gamma(r)=r^{1/p}(1-r)^{1/q}\qquad(0\le r\le1),
+\beta(r)=r^{1/q}(1-r)^{1/p},\qquad \gamma(r)=r^{1/p}(1-r)^{1/q},
 \]
+and set
 \[
 c(r)=ar+d(1-r),\qquad A_\pm(r)=B\beta(r)\pm C\gamma(r),\qquad \sigma=\frac{\phi+\psi}{2}.
 \]
-By \cite[Proposition~2.1 and Remark~2.2]{MullerTomilov2026lp}, $z\in W(T)$ if and only if there are $r\in[0,1]$ and $\eta\in\R$ with
+Because $J(\omega x)=\omega J(x)$ for $|\omega|=1$, every unit vector in $\ell_p^2$ shares its numerical-range value with one of the form $x=(r^{1/p},e^{i\theta}(1-r)^{1/p})$, where $r\in[0,1]$ and $\theta\in\R$. Substituting $\eta=\theta+(\phi-\psi)/2$ into $\ip{Tx}{J(x)}$ shows, as in \cite[Proposition~2.1 and Remark~2.2]{MullerTomilov2026lp}, that $z\in\C$ belongs to $W(T)$ if and only if there exist $r\in[0,1]$ and $\eta\in\R$ such that
 \begin{equation}\label{eq:param}
 z=c(r)+e^{i\sigma}\bigl(A_+(r)\cos\eta+iA_-(r)\sin\eta\bigr).
 \end{equation}
-(The point \eqref{eq:param} is $\ip{Tx}{J(x)}$ for $x=(r^{1/p},e^{i\theta}(1-r)^{1/p})$ with $\eta=\theta+(\phi-\psi)/2$; every unit vector is a unimodular multiple of such an $x$, and $J(\omega x)=\omega J(x)$ for $|\omega|=1$.) Thus $W(T)$ is the union of the possibly degenerate ellipses $E_r$ with centres $c(r)$ and semi-axes $A_+(r)$, $|A_-(r)|$. Note that $A_-(r)^2\le A_+(r)^2$ and $A_\pm(0)=A_\pm(1)=0$.
+Thus $W(T)$ is swept out by the possibly degenerate boundary ellipses $E_r$ with centres $c(r)$ along $[d,a]$ and semi-axes $A_+(r)$ and $|A_-(r)|$. Notice that $A_-(r)^2\le A_+(r)^2$ for all $r\in[0,1]$, and that $A_\pm(0)=A_\pm(1)=0$.
 
 \subsection{Filled slices}
+Before locating a star-centre, we check that $W(T)$ contains not merely the boundary curves $E_r$, but the entire closed elliptical discs enclosed by them. Geometrically, as $r$ decreases from $r_1$ down to $0$, the ellipses $E_r$ shrink continuously to the point $c(0)=d$ (compare the homotopy argument in \cite[Lemma~2.5]{MullerTomilov2026lp}), so any point lying inside the ellipse $E_{r_1}$ must be met by some intermediate curve $E_r$ with $0\le r\le r_1$. The next lemma establishes this directly via the intermediate value theorem, avoiding winding numbers so as to match the formal proof.
 
 \begin{lemma}\label{lem:filled}
-Let $r_1\in[0,1]$ and $\xi,\zeta\in\R$ with $\xi^2+\zeta^2\le1$. Then
+Let $r_1\in[0,1]$ and $\xi,\zeta\in\R$ satisfy $\xi^2+\zeta^2\le1$. Then
 \[
 c(r_1)+e^{i\sigma}\bigl(A_+(r_1)\xi+iA_-(r_1)\zeta\bigr)\in W(T).
 \]
-In other words, $W(T)$ is the union of the filled ellipses bounded by the $E_r$.
+In other words, $W(T)$ coincides with the union over $r\in[0,1]$ of the filled ellipses bounded by $E_r$.
 \end{lemma}
 
 \begin{proof}
-Denote the point by $z$. For $r\in[0,r_1]$ put $X(r)+iY(r)=e^{-i\sigma}(z-c(r))$, $P(r)=A_+(r)$, $Q(r)=A_-(r)$ and
+Write $z$ for the given point. For $r\in[0,r_1]$, define real coordinates $X(r),Y(r)$ by $X(r)+iY(r)=e^{-i\sigma}(z-c(r))$, put $P(r)=A_+(r)$ and $Q(r)=A_-(r)$, and consider the continuous function
 \[
 \Psi(r)=X(r)^2Q(r)^2+Y(r)^2P(r)^2-P(r)^2Q(r)^2 .
 \]
-All these functions are continuous. If $Q(r)\ne0$ and $\Psi(r)=0$, then $(X/P)^2+(Y/Q)^2=1$, so $X=P\cos\eta$, $Y=Q\sin\eta$ for some $\eta$, and $z\in E_r\subset W(T)$ by \eqref{eq:param}. If $Q(r)=0$, $Y(r)=0$ and $X(r)^2\le P(r)^2$, then again $X=P\cos\eta$, $Y=Q\sin\eta$ for some $\eta$, and $z\in E_r$. It therefore suffices to find $r\in[0,r_1]$ of one of these two kinds.
+Observe that $z$ lies on $E_r$ in either of two situations: first, if $Q(r)\ne0$ and $\Psi(r)=0$, in which case $P(r)\ge|Q(r)|>0$ and $(X(r)/P(r))^2+(Y(r)/Q(r))^2=1$, so $(X(r),Y(r))=(P(r)\cos\eta,Q(r)\sin\eta)$ for some $\eta\in\R$; second, in the degenerate case where $Q(r)=0$, $Y(r)=0$ and $X(r)^2\le P(r)^2$, which again takes the form $(P(r)\cos\eta,Q(r)\sin\eta)$ and yields $z\in E_r\subset W(T)$ by \eqref{eq:param}. It therefore suffices to find $r\in[0,r_1]$ satisfying one of these two conditions.
 
-At $r_1$ we have $X=P\xi$ and $Y=Q\zeta$, hence $\Psi(r_1)=P^2Q^2(\xi^2+\zeta^2-1)\le0$. If $Q(r_1)=0$, then $r=r_1$ is of the second kind. Otherwise let $r_0$ be the largest zero of $Q$ in $[0,r_1]$; it exists since $Q(0)=0$, and $r_0<r_1$, $Q\ne0$ on $(r_0,r_1]$. If $Y(r_0)=0$ and $X(r_0)^2\le P(r_0)^2$, then $r_0$ is of the second kind. Otherwise there is $r'\in(r_0,r_1]$ with $\Psi(r')>0$. Indeed, for $r\in(r_0,r_1]$ we have $P(r)\ge|Q(r)|>0$ and
-\[
-\Psi=P^2(Y^2-Q^2)+X^2Q^2=Q^2(X^2-P^2)+Y^2P^2 .
-\]
-If $Y(r_0)\ne0$, then $Y^2>Q^2$ near $r_0$ by continuity, and the first expression is positive; if $X(r_0)^2>P(r_0)^2$, then $X^2>P^2$ near $r_0$, and the second expression is positive. By the intermediate value theorem $\Psi$ vanishes at some $r\in[r',r_1]$, where $Q(r)\ne0$; this $r$ is of the first kind.
+At $r=r_1$ we have $X(r_1)=P(r_1)\xi$ and $Y(r_1)=Q(r_1)\zeta$, so $\Psi(r_1)=P(r_1)^2Q(r_1)^2(\xi^2+\zeta^2-1)\le0$, while $|X(r_1)|\le P(r_1)$. If $Q(r_1)=0$, then $Y(r_1)=0$ as well, so $r=r_1$ already meets the degenerate condition. Assume now that $Q(r_1)\ne0$, and let $r_0$ be the largest zero of $Q$ in $[0,r_1]$; such an $r_0$ exists by continuity because $Q(0)=0$, and we have $r_0<r_1$ with $Q(r)\ne0$ on $(r_0,r_1]$. If $Y(r_0)=0$ and $X(r_0)^2\le P(r_0)^2$, then $r=r_0$ satisfies the degenerate condition. Otherwise, we claim that $\Psi(r')>0$ for some $r'\in(r_0,r_1]$ sufficiently close to $r_0$. Indeed, for every $r\in(r_0,r_1]$ one has $P(r)\ge|Q(r)|>0$ and the algebraic identities
+\begin{align*}
+\Psi(r)&=P(r)^2\bigl(Y(r)^2-Q(r)^2\bigr)+X(r)^2Q(r)^2\\
+&=Q(r)^2\bigl(X(r)^2-P(r)^2\bigr)+Y(r)^2P(r)^2 .
+\end{align*}
+Since $Q(r_0)=0$, if $Y(r_0)\ne0$, then $Y(r)^2>Q(r)^2$ near $r_0$ and the first identity gives $\Psi(r)>0$; if instead $X(r_0)^2>P(r_0)^2$, then $X(r)^2>P(r)^2$ near $r_0$ and the second identity gives $\Psi(r)>0$. Because $\Psi(r')>0\ge\Psi(r_1)$, the intermediate value theorem furnishes $r\in[r',r_1]$ with $\Psi(r)=0$. As $r>r_0$, we have $Q(r)\ne0$, and hence $z\in E_r\subset W(T)$.
 \end{proof}
+
+When the diagonal entries of $T$ coincide, all slice ellipses share the common centre $a$, and Lemma~\ref{lem:filled} yields star-shapedness immediately.
 
 \begin{corollary}\label{cor:equal-diag}
 If $a=d$, then $W(T)$ is star-shaped with respect to $a$, and $a\in W(T)$.
 \end{corollary}
 
 \begin{proof}
-If $a=d$ then $c(r)=a$ for all $r$, and $a+t(z-a)$ for $z$ given by \eqref{eq:param} and $t\in[0,1]$ is the point of Lemma~\ref{lem:filled} with $(\xi,\zeta)=(t\cos\eta,t\sin\eta)$.
+When $a=d$ we have $c(r)=a$ for every $r\in[0,1]$. For any $z\in W(T)$ written in the form \eqref{eq:param} and any $t\in[0,1]$, the point $(1-t)a+tz=a+t(z-a)$ corresponds to $(\xi,\zeta)=(t\cos\eta,t\sin\eta)$ at the same parameter $r$, and hence lies in $W(T)$ by Lemma~\ref{lem:filled}.
 \end{proof}
 
 \subsection{Concavity of the semi-axes}
+When $a\ne d$, moving linearly from a candidate centre $c(r_0)$ towards a point of $E_{r_1}$ shifts the slice parameter linearly to $r_t=(1-t)r_0+tr_1$. Keeping the interpolated point inside the filled ellipse at $r_t$ requires both semi-axes $A_+$ and $|A_-|$ to dominate $t$ times their values at $r_1$. The analytical key is that $\beta$ and $\gamma$ satisfy the same second-order differential identity, so any linear combination $c_1\beta+c_2\gamma$ is automatically concave on every interval where it remains nonnegative.
 
 \begin{lemma}\label{lem:concave}
 Let $c_1,c_2\in\R$ and $0\le u<v\le1$. If $g=c_1\beta+c_2\gamma\ge0$ on $[u,v]$, then $g$ is concave on $[u,v]$.
 \end{lemma}
 
 \begin{proof}
-Let $m,\ell>0$ with $m+\ell=1$ and $e(r)=r^m(1-r)^\ell$. On $(0,1)$, $e'/e=m/r-\ell/(1-r)$, and
+For exponents $m,\ell>0$ with $m+\ell=1$, consider $e(r)=r^m(1-r)^\ell$ on $(0,1)$. Logarithmic differentiation gives $e'(r)/e(r)=m/r-\ell/(1-r)$, and differentiating once more yields
 \[
-\frac{e''}{e}=\Bigl(\frac mr-\frac{\ell}{1-r}\Bigr)^2-\frac{m}{r^2}-\frac{\ell}{(1-r)^2}
+\frac{e''(r)}{e(r)}=\Bigl(\frac mr-\frac{\ell}{1-r}\Bigr)^2-\frac{m}{r^2}-\frac{\ell}{(1-r)^2}
 =-m\ell\Bigl(\frac1r+\frac1{1-r}\Bigr)^2=-\frac{m\ell}{r^2(1-r)^2},
 \]
-using $m^2-m=\ell^2-\ell=-m\ell$. Applying this to $\beta$ ($m=1/q$, $\ell=1/p$) and to $\gamma$ ($m=1/p$, $\ell=1/q$) we obtain
+where we used $m^2-m=\ell^2-\ell=-m\ell$. Both $\beta$ (with $m=1/q$, $\ell=1/p$) and $\gamma$ (with $m=1/p$, $\ell=1/q$) share the product $m\ell=1/(pq)$. By linearity, $g=c_1\beta+c_2\gamma$ satisfies
 \[
 g''(r)=-\frac{g(r)}{pq\,r^2(1-r)^2}\le0\qquad(u<r<v),
 \]
-and $g$ is continuous on $[u,v]$.
+and since $g$ is continuous up to the endpoints of $[u,v]$, it is concave on $[u,v]$.
 \end{proof}
 
-In particular $A_+$ is concave on $[0,1]$; for $C=0$ this is the concavity used in the proof of \cite[Proposition~2.8]{MullerTomilov2026lp}.
+In particular, the major semi-axis $A_+=B\beta+C\gamma$ is nonnegative and therefore concave across the entire interval $[0,1]$; in the triangular case $C=0$, this reduces to the concavity of $\beta$ used in \cite[Proposition~2.8]{MullerTomilov2026lp}. The signed minor semi-axis $A_-=B\beta-C\gamma$, on the other hand, changes sign at a unique interior point when $p\ne2$ and $B,C>0$.
 
 \begin{lemma}\label{lem:pinch}
-Let $p\ne2$, $B,C>0$, and let $r_*=\kappa/(1+\kappa)$ with $\kappa=(C/B)^{p/(p-2)}$. Then $r_*\in(0,1)$, $A_-(r_*)=0$, and $A_-$ has constant sign on $[0,r_*]$ and on $[r_*,1]$ \textup{(}opposite signs on the two intervals\textup{)}. If $p=2$, $B=0$ or $C=0$, then $A_-$ has constant sign on $[0,1]$.
+Let $p\ne2$ and $B,C>0$, and define $r_*=\kappa/(1+\kappa)$ with $\kappa=(C/B)^{p/(p-2)}$. Then $r_*\in(0,1)$, $A_-(r_*)=0$, and $A_-$ maintains a constant sign on $[0,r_*]$ and the opposite constant sign on $[r_*,1]$. If instead $p=2$, $B=0$ or $C=0$, then $A_-$ has constant sign on the whole interval $[0,1]$.
 \end{lemma}
 
 \begin{proof}
-For $0<r<1$,
+Since $\beta(r)/\gamma(r)=r^{1/q-1/p}(1-r)^{1/p-1/q}=(r/(1-r))^{(p-2)/p}$ for $0<r<1$, we may factor $A_-$ as
 \[
-A_-(r)=\gamma(r)\Bigl(B\Bigl(\frac{r}{1-r}\Bigr)^{(p-2)/p}-C\Bigr),
+A_-(r)=\gamma(r)\Bigl(B\Bigl(\frac{r}{1-r}\Bigr)^{(p-2)/p}-C\Bigr).
 \]
-because $\beta(r)/\gamma(r)=r^{1/q-1/p}(1-r)^{1/p-1/q}=(r/(1-r))^{1-2/p}$. The function $r\mapsto(r/(1-r))^{(p-2)/p}$ is strictly increasing for $p>2$ and strictly decreasing for $p<2$, and it takes the value $C/B$ exactly when $r/(1-r)=\kappa$, i.e.\ at $r=r_*$. If $p=2$, then $A_-=(B-C)\beta$; if $B=0$ or $C=0$, then $A_-=-C\gamma$ or $A_-=B\beta$.
+On $(0,1)$, the map $r\mapsto(r/(1-r))^{(p-2)/p}$ is strictly increasing onto $(0,\infty)$ when $p>2$ and strictly decreasing onto $(0,\infty)$ when $p<2$. In either case it takes the value $C/B$ precisely when $r/(1-r)=\kappa$, that is, at $r=r_*\in(0,1)$, keeping opposite strict signs on $(0,r_*)$ and $(r_*,1)$. In the remaining cases, $A_-=(B-C)\beta$ when $p=2$, $A_-=-C\gamma$ when $B=0$, and $A_-=B\beta$ when $C=0$, each of which has constant sign on $[0,1]$.
 \end{proof}
 
 \subsection{The star-centre}
+We now combine the filled-slice property with piecewise concavity of the semi-axes to prove Theorem~A.
 
 \begin{lemma}\label{lem:criterion}
-Let $r_0\in[0,1]$. Suppose that for all $r_1,t\in[0,1]$, with $r_t=(1-t)r_0+tr_1$,
+Let $r_0\in[0,1]$, and suppose that for all $r_1,t\in[0,1]$, with $r_t=(1-t)r_0+tr_1$, one has
 \begin{equation}\label{eq:axes}
 t\,|A_+(r_1)|\le|A_+(r_t)|,\qquad t\,|A_-(r_1)|\le|A_-(r_t)|.
 \end{equation}
-Then $c(r_0)\in W(T)$, and $(1-t)c(r_0)+tz\in W(T)$ for all $z\in W(T)$ and $t\in[0,1]$.
+Then $c(r_0)\in W(T)$, and $(1-t)c(r_0)+tz\in W(T)$ for every $z\in W(T)$ and every $t\in[0,1]$.
 \end{lemma}
 
 \begin{proof}
-Let $z$ be given by \eqref{eq:param} with $r=r_1$. Since $c$ is affine, $(1-t)c(r_0)+tc(r_1)=c(r_t)$, hence
+Represent $z\in W(T)$ by \eqref{eq:param} at some parameter $r=r_1$. Because $r\mapsto c(r)$ is affine, $(1-t)c(r_0)+tc(r_1)=c(r_t)$, and therefore
 \[
 (1-t)c(r_0)+tz=c(r_t)+e^{i\sigma}\bigl(tA_+(r_1)\cos\eta+itA_-(r_1)\sin\eta\bigr).
 \]
-By \eqref{eq:axes} there are $\xi,\zeta\in\R$ with $A_+(r_t)\xi=tA_+(r_1)\cos\eta$, $|\xi|\le|\cos\eta|$, and $A_-(r_t)\zeta=tA_-(r_1)\sin\eta$, $|\zeta|\le|\sin\eta|$ (take $\xi=0$ if $A_+(r_t)=0$, and similarly for $\zeta$). Then $\xi^2+\zeta^2\le1$, and Lemma~\ref{lem:filled} applied with $r_1$ replaced by $r_t$ gives the claim. Taking $t=0$ shows $c(r_0)\in W(T)$.
+In view of \eqref{eq:axes}, we may choose $\xi,\zeta\in\R$ satisfying $A_+(r_t)\xi=tA_+(r_1)\cos\eta$ with $|\xi|\le|\cos\eta|$, and $A_-(r_t)\zeta=tA_-(r_1)\sin\eta$ with $|\zeta|\le|\sin\eta|$ (setting $\xi=0$ whenever $A_+(r_t)=0$, and similarly for $\zeta$). Then $\xi^2+\zeta^2\le\cos^2\eta+\sin^2\eta=1$, so Lemma~\ref{lem:filled} applied at parameter $r_t$ places $(1-t)c(r_0)+tz$ in $W(T)$. Specialising to $t=0$ also shows that $c(r_0)\in W(T)$.
 \end{proof}
 
 \begin{theorem}\label{thm:lp2-star}
-Let $1<p<\infty$ and $T=\begin{pmatrix} a&b\\ c&d\end{pmatrix}\in\cL(\ell_p^2)$. Then there is $r_0\in[0,1]$ such that $z_0=r_0a+(1-r_0)d\in W(T)$ and
+Let $1<p<\infty$ and $T=\begin{pmatrix} a&b\\ c&d\end{pmatrix}\in\cL(\ell_p^2)$. Then there exists $r_0\in[0,1]$ such that $z_0=r_0a+(1-r_0)d\in W(T)$ and
 \[
 (1-t)z_0+tz\in W(T)\qquad(z\in W(T),\ t\in[0,1]).
 \]
-In particular $W(T)$ is star-shaped. If $p\ne2$ and $bc\ne0$, one may take $r_0=r_*$ as in Lemma~\textup{\ref{lem:pinch}}; if $p=2$ or $bc=0$, every $r_0\in[0,1]$ is admissible.
+In particular, $W(T)$ is star-shaped. If $p\ne2$ and $bc\ne0$, one may take $r_0=r_*$ as in Lemma~\textup{\ref{lem:pinch}}; if $p=2$ or $bc=0$, every $r_0\in[0,1]$ is admissible.
 \end{theorem}
 
 \begin{proof}
-We verify \eqref{eq:axes}. Let $r_1,t\in[0,1]$. Since $A_+\ge0$ is concave on $[0,1]$ (Lemma~\ref{lem:concave}),
+It suffices to verify the semi-axis inequalities \eqref{eq:axes} for the stated choice of $r_0$. Fix $r_1,t\in[0,1]$. Since $A_+\ge0$ is concave on $[0,1]$ by Lemma~\ref{lem:concave},
 \[
 A_+(r_t)\ge(1-t)A_+(r_0)+tA_+(r_1)\ge tA_+(r_1).
 \]
-For the second inequality we need a sign $s\in\{1,-1\}$ such that $sA_-\ge0$ on the closed interval $I$ between $r_0$ and $r_1$. If $p\ne2$, $B,C>0$ and $r_0=r_*$, then $I\subset[0,r_*]$ or $I\subset[r_*,1]$, and such an $s$ exists by Lemma~\ref{lem:pinch}; in the degenerate cases it exists for every $r_0$, again by Lemma~\ref{lem:pinch}. The function $sA_-=(sB)\beta+(-sC)\gamma$ is nonnegative on $I$, hence concave there by Lemma~\ref{lem:concave}, and
+To obtain the corresponding bound for $A_-$, let $I$ denote the closed interval with endpoints $r_0$ and $r_1$. When $p\ne2$, $B,C>0$ and $r_0=r_*$, the interval $I$ lies entirely inside $[0,r_*]$ or entirely inside $[r_*,1]$; in the remaining cases $p=2$ or $bc=0$, $A_-$ has constant sign on all of $[0,1]$. By Lemma~\ref{lem:pinch}, in every case there is a fixed sign $s\in\{1,-1\}$ such that $sA_-\ge0$ throughout $I$. Applying Lemma~\ref{lem:concave} to $sA_-=(sB)\beta+(-sC)\gamma$ on $I$ shows that $sA_-$ is concave on $I$, whence
 \[
 |A_-(r_t)|\ge sA_-(r_t)\ge(1-t)sA_-(r_0)+tsA_-(r_1)\ge t|A_-(r_1)|.
 \]
-Lemma~\ref{lem:criterion} completes the proof.
+Lemma~\ref{lem:criterion} now yields the theorem.
 \end{proof}
 
-This answers the question stated after \cite[Remark~2.9]{MullerTomilov2026lp}. In the formalisation the theorem is stated in two forms: for $W(T)$ defined by the coordinate formula, and for the Banach-space numerical range $\{\varphi(Tx):\|x\|=\|\varphi\|=\varphi(x)=1\}$ of a continuous linear operator on $\ell_p^2$; the two sets coincide because the norming functional of a unit vector of $\ell_p^2$ is unique and equal to $J(x)$, which is also formalised.
+Theorem~\ref{thm:lp2-star} settles the question posed after \cite[Remark~2.9]{MullerTomilov2026lp}. In the Lean formalisation, the result is recorded both for the coordinate pairing \eqref{eq:pairing} and for Lumer's Banach-space spatial numerical range $\{\varphi(Tx):\|x\|=\|\varphi\|=\varphi(x)=1\}$ of a continuous linear operator on $\ell_p^2$; the equivalence between the two definitions follows from the uniqueness and explicit form of the norming functional $J(x)$ on $\ell_p^2$, which is formalised alongside it.
 
 \begin{example}\label{ex:mt-matrix}
-Let $S=\begin{pmatrix} 8+\frac i5&1\\ \frac65&-8-\frac i5\end{pmatrix}$ on $\ell_3^2$. M\"uller and Tomilov show that $0,6\in W(S)$ and $3\notin W(S)$, so that the trace centre $0$ is not a star-centre \cite[Proposition~2.10]{MullerTomilov2026lp}. Here $B=1$, $C=6/5$, $\kappa=(6/5)^3=216/125$ and $r_*=216/341$. Since $d=-a$, Theorem~\ref{thm:lp2-star} gives the star-centre
+Consider the operator $S=\begin{pmatrix} 8+\frac i5&1\\ \frac65&-8-\frac i5\end{pmatrix}$ acting on $\ell_3^2$, studied in \cite[Proposition~2.10]{MullerTomilov2026lp}. M\"uller and Tomilov proved that $0,6\in W(S)$ whereas $3\notin W(S)$, so that the trace midpoint $0$ fails to be a star-centre of $W(S)$. In the notation above, $p=3$, $B=1$ and $C=6/5$, giving $\kappa=(6/5)^3=216/125$ and $r_*=216/341$. Because $d=-a$, Theorem~\ref{thm:lp2-star} supplies the explicit star-centre
 \[
 r_*a+(1-r_*)d=(2r_*-1)a=\frac{91}{341}\Bigl(8+\frac i5\Bigr).
 \]
 \end{example}
 
-Theorem~\ref{thm:lp2-star} does not assert that $r_*a+(1-r_*)d$ is the only star-centre; for triangular $T$, $W(T)$ is even convex \cite[Corollary~2.6.1]{Mandal2022numerical}.
+Of course, Theorem~\ref{thm:lp2-star} does not claim that $r_*a+(1-r_*)d$ is the unique star-centre of $W(T)$; when $T$ is triangular, for instance, $W(T)$ is convex \cite[Corollary~2.6.1]{Mandal2022numerical} and every point of $W(T)$ is a star-centre.
 
 \subsection{Direct sums of $1\times1$ and $2\times2$ blocks}
-For $T_1\in\cL(\ell_p^{n_1})$ and $T_2\in\cL(\ell_p^{n_2})$ write $T_1\oplus T_2$ for the block diagonal operator on $\ell_p^{n_1+n_2}=\ell_p^{n_1}\oplus_p\ell_p^{n_2}$. The convex join of $K_1,K_2\subset\C$ is $\{(1-s)z_1+sz_2:z_i\in K_i,\ s\in[0,1]\}$.
+For $T_1\in\cL(\ell_p^{n_1})$ and $T_2\in\cL(\ell_p^{n_2})$, write $T_1\oplus T_2$ for their block diagonal direct sum on $\ell_p^{n_1+n_2}=\ell_p^{n_1}\oplus_p\ell_p^{n_2}$. Recall that the convex join of two subsets $K_1,K_2\subset\C$ is the set $\{(1-s)z_1+sz_2:z_1\in K_1,\ z_2\in K_2,\ s\in[0,1]\}$. Because $\|\cdot\|_p^p$ is additive across disjoint coordinate blocks, taking $\ell_p$-direct sums translates directly into taking convex joins of numerical ranges, which preserves star-shapedness.
 
 \begin{proposition}\label{prop:blocks}
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $W(T_1\oplus T_2)$ is the convex join of $W(T_1)$ and $W(T_2)$.
-\item If $K_1$ is star-shaped with respect to $z_1\in K_1$ and $K_2$ with respect to $z_2\in K_2$, then every point of $[z_1,z_2]$ is a star-centre of the convex join of $K_1$ and $K_2$.
-\item If $T$ is, up to a permutation of the coordinates, an $\ell_p$-direct sum of $1\times1$ and $2\times2$ blocks, then $W(T)$ is star-shaped with respect to one of its points.
+\item For any $T_1\in\cL(\ell_p^{n_1})$ and $T_2\in\cL(\ell_p^{n_2})$, $W(T_1\oplus T_2)$ is the convex join of $W(T_1)$ and $W(T_2)$.
+\item If $K_1\subset\C$ is star-shaped with respect to $z_1\in K_1$ and $K_2\subset\C$ is star-shaped with respect to $z_2\in K_2$, then every point of the segment $[z_1,z_2]$ is a star-centre of the convex join of $K_1$ and $K_2$.
+\item If $T\in\cL(\ell_p^n)$ is, up to a permutation of the standard basis, an $\ell_p$-direct sum of $1\times1$ and $2\times2$ blocks, then $W(T)$ is star-shaped with respect to one of its points.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(a) For a unit vector $x=(x_1,x_2)$ put $s=\|x_2\|_p^p$. If $0<s<1$, then by \eqref{eq:pairing}
+To verify (a), split any unit vector $x\in\ell_p^{n_1+n_2}$ as $x=(x_1,x_2)$ and set $s=\|x_2\|_p^p\in[0,1]$. When $0<s<1$, the normalised components $u_1=x_1/\|x_1\|_p$ and $u_2=x_2/\|x_2\|_p$ satisfy, by \eqref{eq:pairing},
 \[
-\ip{(T_1\oplus T_2)x}{J(x)}=(1-s)\ip{T_1u_1}{J(u_1)}+s\ip{T_2u_2}{J(u_2)},\qquad u_i=x_i/\|x_i\|_p,
+\ip{(T_1\oplus T_2)x}{J(x)}=(1-s)\ip{T_1u_1}{J(u_1)}+s\ip{T_2u_2}{J(u_2)},
 \]
-and the cases $s\in\{0,1\}$ are similar; conversely every point of the convex join arises in this way. (b) Let $c=(1-\lambda)z_1+\lambda z_2$, $z=(1-s)w_1+sw_2$ with $w_i\in K_i$, and $t\in[0,1]$. Then $(1-t)c+tz=\mu_1w_1'+\mu_2w_2'$ with $\mu_1=(1-t)(1-\lambda)+t(1-s)$, $\mu_2=1-\mu_1$, where $w_1'$ (if $\mu_1>0$) is a convex combination of $z_1$ and $w_1$ and therefore lies in $K_1$, and similarly $w_2'\in K_2$. (c) Since permutations of coordinates are isometries of $\ell_p^n$ preserving $J$, (c) follows from (a), (b), Theorem~\ref{thm:lp2-star} and induction on the number of blocks.
+while for $s=0$ or $s=1$ the left-hand side reduces to a point of $W(T_1)$ or $W(T_2)$; conversely, every point of the convex join is realised by scaling chosen unit vectors $u_1,u_2$ by $(1-s)^{1/p}$ and $s^{1/p}$. For (b), fix $c=(1-\lambda)z_1+\lambda z_2$ with $\lambda\in[0,1]$, let $z=(1-s)w_1+sw_2$ belong to the convex join ($w_i\in K_i$, $s\in[0,1]$), and let $t\in[0,1]$. Rearranging $(1-t)c+tz$ as $\mu_1w_1'+\mu_2w_2'$ with $\mu_1=(1-t)(1-\lambda)+t(1-s)$ and $\mu_2=1-\mu_1$, we see that whenever $\mu_1>0$ the point $w_1'$ is a convex combination of $z_1$ and $w_1$ and thus lies in $K_1$, and similarly $w_2'\in K_2$ whenever $\mu_2>0$. Finally, because coordinate permutations are isometries of $\ell_p^n$ commuting with $J$, part~(c) follows from (a), (b) and Theorem~\ref{thm:lp2-star} by induction on the number of blocks.
 \end{proof}
 
-Part (a) is the identity behind \cite[Remark~2.11]{MullerTomilov2026lp}, where the second summand is scalar.
+Notice that part~(a) underlies \cite[Remark~2.11]{MullerTomilov2026lp}, where padding a $2\times2$ operator by a zero or scalar block radialises its numerical range.
 
 \section{Graph conditions in dimension $n\ge3$}\label{sec:graphs}
 
-The \emph{support digraph} of $T\in\cL(\ell_p^n)$ has an arc $j\to k$ whenever $j\ne k$ and $T_{jk}\ne0$. A vertex $i_0$ is a \emph{source} if $T_{ji_0}=0$ for all $j\ne i_0$ (equivalently, $Te_{i_0}=T_{i_0i_0}e_{i_0}$), and a \emph{sink} if $T_{i_0k}=0$ for all $k\ne i_0$.
+Once $n\ge3$, the two-dimensional ellipse slice picture is no longer available in general, and the full star-shapedness problem on $\ell_p^n$ remains open. Even so, the coordinate structure of the duality map $J$ interacts cleanly with matrix sparsity. Associate to $T\in\cL(\ell_p^n)$ its \emph{support digraph} on the vertex set $\{0,\dots,n-1\}$, placing a directed arc $j\to k$ whenever $j\ne k$ and $T_{jk}\ne0$. A vertex $i_0$ is called a \emph{source} if $T_{ji_0}=0$ for every $j\ne i_0$ (equivalently, $Te_{i_0}=T_{i_0i_0}e_{i_0}$), and a \emph{sink} if $T_{i_0k}=0$ for every $k\ne i_0$. In this section we show how sources, sinks, oriented-forest supports, bipartiteness, and cut vertices yield explicit convexity and star-shapedness theorems in arbitrary dimension.
 
 \subsection{Teardrops}
-For $d_0,D,A\in\C$ and $a\in(0,1)$ let $\rho_a(s)=s^a(1-s)^{1-a}$ and
+The building block behind the source and sink argument is a two-parameter ``teardrop'' region swept out by circles whose centres interpolate linearly between two complex numbers while their radii follow a concave weighted geometric mean. Specifically, given $d_0,D,A\in\C$ and an exponent $a\in(0,1)$, set $\rho_a(s)=s^a(1-s)^{1-a}$ for $s\in[0,1]$ and consider
 \[
 \mathcal T=\{sd_0+(1-s)D+\rho_a(s)Av:\ s\in[0,1],\ |v|=1\}.
 \]
 
 \begin{lemma}\label{lem:teardrop}
-$\mathcal T=\{z:\exists s\in[0,1],\ |z-sd_0-(1-s)D|\le\rho_a(s)|A|\}$; this set is convex and contains $d_0$.
+One has $\mathcal T=\{z\in\C:\exists s\in[0,1],\ |z-sd_0-(1-s)D|\le\rho_a(s)|A|\}$. Moreover, $\mathcal T$ is convex and contains $d_0$.
 \end{lemma}
 
 \begin{proof}
-Let $z$ satisfy $|z-c_s|\le\rho_a(s_1)|A|$ for $s=s_1$, where $c_s=sd_0+(1-s)D$, and let $F(s)=|z-c_s|-\rho_a(s)|A|$. Then $F(s_1)\le0\le|z-d_0|=F(1)$, so $F(s)=0$ for some $s\in[s_1,1]$, and $z\in\mathcal T$. The set $\{(z,s):s\in[0,1],\ |z-c_s|\le\rho_a(s)|A|\}\subset\C\times\R$ is convex because $s\mapsto c_s$ is affine and $\rho_a$ is concave (the weighted geometric mean $(u,v)\mapsto u^av^{1-a}$ is concave on $[0,\infty)^2$); its projection to $\C$ is $\mathcal T$. Finally $d_0=c_1\in\mathcal T$.
+Suppose first that $|z-c_{s_1}|\le\rho_a(s_1)|A|$ for some $s_1\in[0,1]$, where $c_s=sd_0+(1-s)D$. The continuous function $F(s)=|z-c_s|-\rho_a(s)|A|$ satisfies $F(s_1)\le0$ and $F(1)=|z-d_0|\ge0$, so by the intermediate value theorem $F(s)=0$ for some $s\in[s_1,1]$, showing that $z$ lies on the circle $|z-c_s|=\rho_a(s)|A|$ and hence in $\mathcal T$. Next, because $s\mapsto c_s$ is affine and $\rho_a$ is concave on $[0,1]$ (the weighted geometric mean $(u,v)\mapsto u^av^{1-a}$ being concave on $[0,\infty)^2$), the lifted set $\{(z,s)\in\C\times\R:s\in[0,1],\ |z-c_s|\le\rho_a(s)|A|\}$ is convex, and so is its coordinate projection $\mathcal T$ onto $\C$. Taking $s=1$ gives $d_0=c_1\in\mathcal T$.
 \end{proof}
 
 \subsection{Sources and sinks}
+If $i_0$ is a source or a sink of $T$, splitting any unit vector $x$ into its $i_0$-th coordinate and the complementary vector $y$ and varying the two components independently couples $e_{i_0}$ to $y$ in at most one direction. As the phase and modulus of the $i_0$-th coordinate vary, the spatial pairing traces out precisely a teardrop $\mathcal T_x\subset W(T)$ connecting $T_{i_0i_0}$ to $\ip{Tx}{J(x)}$.
 
 \begin{theorem}\label{thm:source-sink}
-If $i_0$ is a source or a sink of $T\in\cL(\ell_p^n)$, then $W(T)$ is star-shaped with respect to $d_0=T_{i_0i_0}$, and $d_0\in W(T)$. No condition is imposed on the other entries of $T$.
+If $i_0$ is a source or a sink of $T\in\cL(\ell_p^n)$, then $W(T)$ is star-shaped with respect to $d_0=T_{i_0i_0}$, and $d_0\in W(T)$. No condition is imposed on the remaining entries of $T$.
 \end{theorem}
 
 \begin{proof}
-Let $x$ be a unit vector and write $x=x_{i_0}e_{i_0}+y$ with $y_{i_0}=0$; put $m=\|y\|_p^p=1-|x_{i_0}|^p$. If $m=0$ then $\ip{Tx}{J(x)}=d_0$. Let $m>0$ and consider the vectors $x(\alpha,\beta)=\alpha e_{i_0}+\beta y$, $\alpha\in\C$, $\beta\ge0$, $|\alpha|^p+\beta^pm=1$.
+Decompose an arbitrary unit vector $x\in\ell_p^n$ as $x=x_{i_0}e_{i_0}+y$ with $y_{i_0}=0$, and put $m=\|y\|_p^p=1-|x_{i_0}|^p$. If $m=0$, then $\ip{Tx}{J(x)}=d_0$ and there is nothing further to check. Assume therefore that $m>0$, and test $T$ on the family of unit vectors $x(\alpha,\beta)=\alpha e_{i_0}+\beta y$, where $\alpha\in\C$ and $\beta\ge0$ satisfy $|\alpha|^p+\beta^pm=1$.
 
-\emph{Source.} Then $(Tx(\alpha,\beta))_{i_0}=\alpha d_0+\beta(Ty)_{i_0}$ and $(Tx(\alpha,\beta))_j=\beta(Ty)_j$ for $j\ne i_0$, so by \eqref{eq:pairing}
+When $i_0$ is a source, $(Tx(\alpha,\beta))_{i_0}=\alpha d_0+\beta(Ty)_{i_0}$, whereas $(Tx(\alpha,\beta))_j=\beta(Ty)_j$ for every $j\ne i_0$. Expanding \eqref{eq:pairing} gives
 \[
 \ip{Tx(\alpha,\beta)}{J(x(\alpha,\beta))}=d_0|\alpha|^p+\beta\,(Ty)_{i_0}\,\overline{\alpha}|\alpha|^{p-2}+\beta^p\ip{Ty}{J(y)},
 \]
-where $\ip{Ty}{J(y)}$ denotes the sum \eqref{eq:pairing} for the (non-normalised) vector $y$. With $s=|\alpha|^p$, $\alpha=s^{1/p}e^{-i\theta}$ and $\beta=((1-s)/m)^{1/p}$, this equals
+where $\ip{Ty}{J(y)}$ denotes the unnormalised sum \eqref{eq:pairing}. Parametrising $\alpha=s^{1/p}e^{-i\theta}$ and $\beta=((1-s)/m)^{1/p}$ with $s=|\alpha|^p\in[0,1]$ and $\theta\in\R$ rewrites this quantity as
 \[
 sd_0+(1-s)D+\rho_{1/q}(s)\,A\,e^{i\theta},\qquad D=\frac{\ip{Ty}{J(y)}}{m},\quad A=\frac{(Ty)_{i_0}}{m^{1/p}} .
 \]
-\emph{Sink.} Then $(Tx(\alpha,\beta))_{i_0}=\alpha d_0$, and the same computation gives
+When $i_0$ is instead a sink, $(Tx(\alpha,\beta))_{i_0}=\alpha d_0$, and the analogous expansion of \eqref{eq:pairing} with $\alpha=s^{1/p}e^{i\theta}$ yields
 \begin{align*}
 \ip{Tx(\alpha,\beta)}{J(x(\alpha,\beta))}&=d_0|\alpha|^p+\alpha\beta^{p-1}\sum_{j\ne i_0}T_{ji_0}\overline{y_j}|y_j|^{p-2}+\beta^p\ip{Ty}{J(y)}\\
-&=sd_0+(1-s)D+\rho_{1/p}(s)A'e^{i\theta}
+&=sd_0+(1-s)D+\rho_{1/p}(s)A'e^{i\theta},
 \end{align*}
-for $\alpha=s^{1/p}e^{i\theta}$, with $A'=m^{-1/q}\sum_{j\ne i_0}T_{ji_0}\overline{y_j}|y_j|^{p-2}$.
+where $A'=m^{-1/q}\sum_{j\ne i_0}T_{ji_0}\overline{y_j}|y_j|^{p-2}$.
 
-In both cases the values form a teardrop $\mathcal T_x\subset W(T)$, which is convex, contains $d_0$, and contains $\ip{Tx}{J(x)}$ (take $\alpha=x_{i_0}$, $\beta=1$). Hence $W(T)=\bigcup_x\mathcal T_x$ is a union of convex sets containing $d_0$.
+In either case, as $s\in[0,1]$ and $\theta\in\R$ vary, these values sweep out a teardrop $\mathcal T_x\subset W(T)$. By Lemma~\ref{lem:teardrop}, $\mathcal T_x$ is convex and contains both $d_0$ and the initial value $\ip{Tx}{J(x)}$ (attained at $\alpha=x_{i_0}$, $\beta=1$). Thus $W(T)=\bigcup_x\mathcal T_x$ is a union of convex sets sharing the point $d_0$, and is therefore star-shaped with respect to $d_0$.
 \end{proof}
 
-For a row hub or a column hub (all off-diagonal entries in one row or one column) every diagonal entry outside the hub is a source or a sink, and the hub entry is a sink or a source. Theorem~\ref{thm:source-sink} applies to minimal and maximal vertices of any acyclic support digraph, in particular to the first and last diagonal entries of a triangular matrix.
+Theorem~\ref{thm:source-sink} applies in particular to any matrix whose off-diagonal entries lie in a single row or a single column (a row hub or column hub), making every diagonal entry a star-centre, as well as to minimal and maximal vertices of any acyclic support digraph, and hence to the first and last diagonal entries of an arbitrary triangular matrix.
 
 \subsection{Oriented forests}
-For $t$ in the simplex $\Delta=\{t\in[0,1]^n:\sum_jt_j=1\}$ put
+When can $W(T)$ be guaranteed to be not merely star-shaped, but convex on $\ell_p^n$? Separating moduli and phases of the coordinates of a unit vector $x$ encloses $W(T)$ inside a natural convex envelope of discs. For $t$ in the standard simplex $\Delta=\{t\in[0,1]^n:\sum_jt_j=1\}$, put
 \[
 c(t)=\sum_jt_jT_{jj},\qquad R(t)=\sum_{j\ne k}|T_{jk}|\,t_j^{1/q}t_k^{1/p},
 \]
-and $\mathcal K(T)=\{z:\exists t\in\Delta,\ |z-c(t)|\le R(t)\}$.
-We call $T$ \emph{phase-alignable} if for every $\omega\in\T$ there are $u_0,\dots,u_{n-1}\in\T$ with $T_{jk}u_k\overline{u_j}=|T_{jk}|\omega$ for all $j\ne k$.
+and define $\mathcal K(T)=\{z\in\C:\exists t\in\Delta,\ |z-c(t)|\le R(t)\}$. We say that $T$ is \emph{phase-alignable} if for every unimodular direction $\omega\in\T$ there exist phases $u_0,\dots,u_{n-1}\in\T$ such that $T_{jk}u_k\overline{u_j}=|T_{jk}|\omega$ simultaneously for all $j\ne k$. Whenever the support digraph of $T$ is an oriented forest, i.e.\ its underlying undirected support graph is a forest and no edge carries nonzero entries in both directions, phases can be propagated inductively outward from a root on each connected component, forcing $W(T)$ to fill out the entire convex envelope $\mathcal K(T)$.
 
 \begin{theorem}\label{thm:forest}
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item For every $T$, $W(T)\subset\mathcal K(T)$, and $\mathcal K(T)$ is convex.
-\item If $T$ is phase-alignable, then $W(T)=\mathcal K(T)$; in particular $W(T)$ is convex.
-\item If the undirected support graph of $T$ is a forest and no edge carries both $T_{jk}$ and $T_{kj}$, then $T$ is phase-alignable, and $W(T)$ is convex.
+\item For every $T\in\cL(\ell_p^n)$, one has $W(T)\subset\mathcal K(T)$, and $\mathcal K(T)$ is convex.
+\item If $T$ is phase-alignable, then $W(T)=\mathcal K(T)$; in particular, $W(T)$ is convex.
+\item If the undirected support graph of $T$ is a forest and no edge carries both $T_{jk}$ and $T_{kj}$, then $T$ is phase-alignable, and consequently $W(T)$ is convex.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) For a unit vector $x$ put $t_j=|x_j|^p$. By \eqref{eq:pairing}, $\ip{Tx}{J(x)}=c(t)+\sum_{j\ne k}T_{jk}x_k\overline{x_j}|x_j|^{p-2}$, and $|T_{jk}x_k\overline{x_j}|x_j|^{p-2}|=|T_{jk}|t_k^{1/p}t_j^{1/q}$. Convexity of $\mathcal K(T)$ follows, as in Lemma~\ref{lem:teardrop}, from the affinity of $c$ and the concavity of $R$ (each $t_j^{1/q}t_k^{1/p}$ is a weighted geometric mean).
+For (a), given a unit vector $x\in\ell_p^n$, set $t_j=|x_j|^p$ so that $t\in\Delta$. By \eqref{eq:pairing}, $\ip{Tx}{J(x)}=c(t)+\sum_{j\ne k}T_{jk}x_k\overline{x_j}|x_j|^{p-2}$, and since $|T_{jk}x_k\overline{x_j}|x_j|^{p-2}|=|T_{jk}|t_k^{1/p}t_j^{1/q}$, the triangle inequality gives $|\ip{Tx}{J(x)}-c(t)|\le R(t)$. Convexity of $\mathcal K(T)$ follows exactly as in Lemma~\ref{lem:teardrop} from the affinity of $t\mapsto c(t)$ and the concavity of $t\mapsto R(t)$ on $\Delta$, each summand $t_j^{1/q}t_k^{1/p}$ being concave on $[0,\infty)^2$.
 
-(b) Let $t\in\Delta$ and $\omega\in\T$, and take $u$ as in the definition. For $x_j=t_j^{1/p}u_j$ we have $\|x\|_p=1$ and $T_{jk}x_k\overline{x_j}|x_j|^{p-2}=|T_{jk}|\omega\,t_k^{1/p}t_j^{1/q}$, so $\ip{Tx}{J(x)}=c(t)+R(t)\omega$: every circle $|z-c(t)|=R(t)$ lies in $W(T)$. Now let $|z-c(t^1)|\le R(t^1)$, fix a vertex $e_i$ of $\Delta$, put $t^s=(1-s)t^1+se_i$ and $F(s)=|z-c(t^s)|-R(t^s)$. Since $R(e_i)=0$, $F(0)\le0\le F(1)$, and $F(s)=0$ for some $s$; hence $z\in W(T)$.
+To prove (b), fix $t\in\Delta$ and $\omega\in\T$, and choose $u_0,\dots,u_{n-1}\in\T$ from the definition of phase-alignability. Testing $T$ on the unit vector with coordinates $x_j=t_j^{1/p}u_j$ aligns every off-diagonal summand as $T_{jk}x_k\overline{x_j}|x_j|^{p-2}=|T_{jk}|\omega\,t_k^{1/p}t_j^{1/q}$, so that $\ip{Tx}{J(x)}=c(t)+R(t)\omega$; thus every circle $|z-c(t)|=R(t)$ lies in $W(T)$. To fill the interior of $\mathcal K(T)$, let $|z-c(t^1)|\le R(t^1)$ for some $t^1\in\Delta$, choose any vertex $e_i$ of $\Delta$, and set $t^s=(1-s)t^1+se_i$ for $s\in[0,1]$. Because $R(e_i)=0$, the continuous function $F(s)=|z-c(t^s)|-R(t^s)$ satisfies $F(0)\le0\le|z-T_{ii}|=F(1)$, and therefore vanishes at some $s\in[0,1]$, placing $z$ on the boundary circle $|z-c(t^s)|=R(t^s)\subset W(T)$.
 
-(c) It suffices to treat a tree with a chosen root $r$, putting $u_r=1$. If $k$ has parent $j$ and $T_{jk}\ne0$ (so $T_{kj}=0$), put $u_k=u_j\,\omega\,\overline{T_{jk}}/|T_{jk}|$; if $T_{kj}\ne0$, put $u_k=u_j\,\overline\omega\,T_{kj}/|T_{kj}|$; if both vanish, put $u_k=u_j$. Proceeding from the root, this defines $u$ on the whole tree and gives $T_{jk}u_k\overline{u_j}=|T_{jk}|\omega$ for every arc.
+For (c), we may assign phases independently on each tree component of the support forest. Fix a root $r$ of a tree component and put $u_r=1$. Proceeding outward from the root along the unique path to each vertex, suppose $u_j$ has been defined at the parent $j$ of $k$: if $T_{jk}\ne0$ (so $T_{kj}=0$ by hypothesis), set $u_k=u_j\,\omega\,\overline{T_{jk}}/|T_{jk}|$; if $T_{kj}\ne0$, set $u_k=u_j\,\overline\omega\,T_{kj}/|T_{kj}|$; and if both vanish, set $u_k=u_j$. This recursive definition satisfies $T_{jk}u_k\overline{u_j}=|T_{jk}|\omega$ across every edge of the forest, so $T$ is phase-alignable and (b) applies.
 \end{proof}
 
-For $n=2$ and $T$ upper triangular, (c) is the convexity result of Mandal, Bhanja, Bag and Paul \cite[Corollary~2.6.1]{Mandal2022numerical}; Theorem~\ref{thm:forest} extends it. Examples covered by (c) are row and column hubs with one-directional spokes, arrowhead matrices of this kind, and tridiagonal matrices with at most one nonzero entry on each pair $\{T_{k,k+1},T_{k+1,k}\}$, e.g.\ bidiagonal matrices. In all these cases every point of $W(T)$, in particular every diagonal entry, is a star-centre.
+When $n=2$ and $T$ is upper or lower triangular, Theorem~\ref{thm:forest}(c) recovers the convexity theorem of Mandal, Bhanja, Bag and Paul \cite[Corollary~2.6.1]{Mandal2022numerical}. In higher dimensions it covers bidiagonal matrices, tridiagonal matrices with at most one nonzero entry in each off-diagonal pair $\{T_{k,k+1},T_{k+1,k}\}$, and row or column hubs and arrowhead matrices with one-directional spokes; for all such operators every point of $W(T)$, and in particular every diagonal entry, serves as a star-centre.
 
 \subsection{Bipartite operators}
-Let $\iota=\{0,\dots,n-1\}=I_0\sqcup I_1$. A matrix $H$ is \emph{bipartite} if $H_{jk}=0$ whenever $j,k$ lie in the same class; every tridiagonal matrix with zero diagonal is bipartite for the parity partition.
+Bidirectional edges destroy phase-alignability, as Example~\ref{ex:mt-matrix} already illustrates for $n=2$. However, when the off-diagonal part of $T$ is bipartite and the diagonal is scalar, restricting $T$ to the two-dimensional subspace generated by the two parity components of any unit vector compresses the operator to an effective $2\times2$ matrix with equal diagonal entries, to which Corollary~\ref{cor:equal-diag} applies.
+
+Specifically, given a partition $\{0,\dots,n-1\}=I_0\sqcup I_1$, we call a matrix $H\in\cL(\ell_p^n)$ \emph{bipartite} if $H_{jk}=0$ whenever $j$ and $k$ belong to the same class; for instance, every tridiagonal matrix with zero diagonal is bipartite with respect to the even--odd index partition.
 
 \begin{theorem}\label{thm:bipartite}
-If $H$ is bipartite and $d_0\in\C$, then $W(d_0I+H)$ is star-shaped with respect to $d_0$, and $d_0\in W(d_0I+H)$. In particular, $W(T)$ is star-shaped with respect to $d_0$ for every tridiagonal $T$ with constant diagonal $d_0$.
+If $H\in\cL(\ell_p^n)$ is bipartite and $d_0\in\C$, then $W(d_0I+H)$ is star-shaped with respect to $d_0$, and $d_0\in W(d_0I+H)$. In particular, $W(T)$ is star-shaped with respect to $d_0$ for every tridiagonal matrix $T\in\cL(\ell_p^n)$ with constant diagonal $d_0$.
 \end{theorem}
 
 \begin{proof}
-By Lemma~\ref{lem:elementary}(b) we may take $d_0=0$. Let $x$ be a unit vector and write $x=a+b$ with $\supp a\subset I_0$, $\supp b\subset I_1$. If $a=0$ or $b=0$, then $Hx$ and $x$ have disjoint supports and $\ip{Hx}{J(x)}=0$. Otherwise, for $y_1,y_2\in\C$ the vector $Ha$ is supported in $I_1$ and $Hb$ in $I_0$, and \eqref{eq:pairing} gives
+By translation covariance (Lemma~\ref{lem:elementary}(b)) it suffices to treat $d_0=0$. Decompose a unit vector $x\in\ell_p^n$ as $x=a+b$ with $\supp a\subset I_0$ and $\supp b\subset I_1$. If either $a=0$ or $b=0$, then $Hx$ and $x$ have disjoint supports, giving $\ip{Hx}{J(x)}=0$. Assume now that $a\ne0$ and $b\ne0$. Because $Ha$ is supported in $I_1$ and $Hb$ is supported in $I_0$, evaluating \eqref{eq:pairing} on linear combinations $y_1a+y_2b$ ($y_1,y_2\in\C$) yields
 \[
 \ip{H(y_1a+y_2b)}{J(y_1a+y_2b)}=y_2\overline{y_1}|y_1|^{p-2}\,P+y_1\overline{y_2}|y_2|^{p-2}\,Q,
 \]
-with $P=\sum_{j\in I_0}(Hb)_j\overline{a_j}|a_j|^{p-2}$ and $Q=\sum_{j\in I_1}(Ha)_j\overline{b_j}|b_j|^{p-2}$, while $\|y_1a+y_2b\|_p^p=|y_1|^p\|a\|_p^p+|y_2|^p\|b\|_p^p$. Substituting $y_1'=\|a\|_py_1$, $y_2'=\|b\|_py_2$, the set of these values over the unit sphere is exactly $W(T_x)$ for the $2\times2$ matrix
+where $P=\sum_{j\in I_0}(Hb)_j\overline{a_j}|a_j|^{p-2}$ and $Q=\sum_{j\in I_1}(Ha)_j\overline{b_j}|b_j|^{p-2}$, while $\|y_1a+y_2b\|_p^p=|y_1|^p\|a\|_p^p+|y_2|^p\|b\|_p^p$. Setting $y_1'=\|a\|_py_1$ and $y_2'=\|b\|_py_2$ identifies the set of these pairings over $\|y_1a+y_2b\|_p=1$ with the spatial numerical range $W(T_x)$ of the $2\times2$ matrix
 \[
-T_x=\begin{pmatrix}0&P\,\|a\|_p^{1-p}\|b\|_p^{-1}\\ Q\,\|b\|_p^{1-p}\|a\|_p^{-1}&0\end{pmatrix}.
+T_x=\begin{pmatrix}0&P\,\|a\|_p^{1-p}\|b\|_p^{-1}\\ Q\,\|b\|_p^{1-p}\|a\|_p^{-1}&0\end{pmatrix}\in\cL(\ell_p^2),
 \]
-Thus $W(T_x)\subset W(H)$, $\ip{Hx}{J(x)}\in W(T_x)$ ($y_1=y_2=1$), and $W(T_x)$ is star-shaped with respect to $0\in W(T_x)$ by Corollary~\ref{cor:equal-diag}. Hence $W(H)$ is a union of sets star-shaped with respect to $0$ and containing $0$.
+which is the block compression of $H$ onto $(a/\|a\|_p,b/\|b\|_p)$ in the sense of Lemma~\ref{lem:elementary}(d). Thus $W(T_x)\subset W(H)$, the initial value $\ip{Hx}{J(x)}$ lies in $W(T_x)$ (corresponding to $y_1=y_2=1$), and $W(T_x)$ contains $0$ and is star-shaped about $0$ by Corollary~\ref{cor:equal-diag}. Taking the union over all unit vectors $x$ concludes the proof.
 \end{proof}
 
 \subsection{Cut vertices}
+Our final graph condition combines disjoint-support block compression with the oriented-forest convexity theorem. If a vertex $i$ separates the remaining indices into an upstream set $A$ and a downstream set $D$ with no direct arcs bypassing $i$ from $A$ to $D$, compressing $T$ onto any unit vector's components on $A$, $\{i\}$ and $D$ produces a $3\times3$ upper bidiagonal matrix, whose numerical range is convex.
 
 \begin{theorem}\label{thm:cut}
-Let $\{0,\dots,n-1\}=A\sqcup\{i\}\sqcup D$ and suppose that every arc of the support digraph of $T$ lies inside $A$, lies inside $D$, goes from $A$ to $i$, or goes from $i$ to $D$; that is, $T_{jk}=0$ whenever $(j,k)\in(D\times(A\cup\{i\}))\cup(\{i\}\times A)\cup(A\times D)$. Then $W(T)$ is star-shaped with respect to $T_{ii}$. The blocks $T_{AA}$ and $T_{DD}$ are arbitrary.
+Let $\{0,\dots,n-1\}=A\sqcup\{i\}\sqcup D$, and suppose that every arc of the support digraph of $T\in\cL(\ell_p^n)$ lies inside $A$, lies inside $D$, goes from $A$ to $i$, or goes from $i$ to $D$; equivalently, $T_{jk}=0$ whenever $(j,k)\in(D\times(A\cup\{i\}))\cup(\{i\}\times A)\cup(A\times D)$. Then $W(T)$ is star-shaped with respect to $T_{ii}$, with no restriction on the principal blocks $T_{AA}$ and $T_{DD}$.
 \end{theorem}
 
 \begin{proof}
-Let $x$ be a unit vector and write $x=x_A+x_ie_i+x_D$ according to the decomposition. Assume first $x_A\ne0\ne x_D$, and let $u_0=x_A/\|x_A\|_p$, $u_1=e_i$, $u_2=x_D/\|x_D\|_p$, $v=(\|x_A\|_p,x_i,\|x_D\|_p)$. Let $S\in\cL(\ell_p^3)$ be the compression of Lemma~\ref{lem:elementary}(d). The hypotheses give $S_{10}=S_{20}=S_{21}=0$ and $S_{02}=0$, so $S$ is upper bidiagonal with $S_{11}=T_{ii}$. By Theorem~\ref{thm:forest}(c), $W(S)$ is convex; it contains $T_{ii}=\ip{Se_1}{J(e_1)}$ and $\ip{Tx}{J(x)}=\ip{Sv}{J(v)}$, and $W(S)\subset W(T)$. Hence the segment from $T_{ii}$ to $\ip{Tx}{J(x)}$ lies in $W(T)$. If $x_A=0$ or $x_D=0$, the same argument with the vectors that are present gives a $2\times2$ triangular or a $1\times1$ compression, whose numerical range is again convex.
+Split any unit vector $x\in\ell_p^n$ as $x=x_A+x_ie_i+x_D$ along the partition $A\sqcup\{i\}\sqcup D$. Suppose first that both $x_A$ and $x_D$ are nonzero, and apply Lemma~\ref{lem:elementary}(d) to the disjointly supported unit vectors $u_0=x_A/\|x_A\|_p$, $u_1=e_i$ and $u_2=x_D/\|x_D\|_p$, with coefficient vector $v=(\|x_A\|_p,x_i,\|x_D\|_p)\in\ell_p^3$. Under the support assumptions on $T$, the resulting $3\times3$ compression $S\in\cL(\ell_p^3)$ satisfies $S_{10}=S_{20}=S_{21}=0$ as well as $S_{02}=0$, so $S$ is upper bidiagonal with middle diagonal entry $S_{11}=T_{ii}$. Because the support of an upper bidiagonal matrix is an oriented path, $W(S)$ is convex by Theorem~\ref{thm:forest}(c). Since $W(S)\subset W(T)$ and $W(S)$ contains both $T_{ii}=\ip{Se_1}{J(e_1)}$ and $\ip{Tx}{J(x)}=\ip{Sv}{J(v)}$, the entire segment joining $T_{ii}$ to $\ip{Tx}{J(x)}$ lies in $W(T)$. When $x_A=0$ or $x_D=0$, compressing onto the remaining nonzero blocks yields a $2\times2$ triangular or $1\times1$ matrix, whose numerical range is again convex and contains both $T_{ii}$ and $\ip{Tx}{J(x)}$.
 \end{proof}
 
-Theorem~\ref{thm:cut} contains the source ($D=\varnothing$) and sink ($A=\varnothing$) cases of Theorem~\ref{thm:source-sink}. For an arbitrary vertex $i$ with $T$ block upper triangular with respect to $A\sqcup\{i\}\sqcup D$ (no arcs from $D$ to $A\cup\{i\}$ and from $i$ to $A$) the same compression is a $3\times3$ upper triangular matrix with middle entry $T_{ii}$; so the star-centre question at $T_{ii}$ reduces to $3\times3$ upper triangular matrices, and the condition $T_{AD}=0$ is exactly the case in which the compression is bidiagonal.
+Note that Theorem~\ref{thm:cut} subsumes Theorem~\ref{thm:source-sink} by taking $D=\varnothing$ (source) or $A=\varnothing$ (sink). More generally, if $T$ is merely block upper triangular relative to $A\sqcup\{i\}\sqcup D$ (forbidding arcs from $D$ to $A\cup\{i\}$ and from $i$ to $A$, while allowing $T_{AD}\ne0$), the same three-block compression reduces to a $3\times3$ upper triangular matrix with middle diagonal entry $T_{ii}$. Consequently, deciding whether $T_{ii}$ is a star-centre at an intermediate acyclic vertex reduces to $3\times3$ upper triangular matrices, and the hypothesis $T_{AD}=0$ in Theorem~\ref{thm:cut} singles out precisely the case where that $3\times3$ compression is bidiagonal.
 
 \begin{remark}[Infinite index sets]
-Theorem~\ref{thm:source-sink} (for sources and sinks) and Theorem~\ref{thm:bipartite} also hold, with the same proofs, for bounded operators on $\ell_p(\iota)$ for an arbitrary index set $\iota$, with $W(T)$ itself (not its closure); this is formalised as well, the pairing \eqref{eq:pairing} being an absolutely convergent series. For comparison, M\"uller and Tomilov prove that $\overline{W(T)}$ is star-shaped for every $T\in\cL(\ell_p)$, and that $W(T)$ is star-shaped when $\Int W_e(T)\ne\varnothing$ \cite[Theorems~3.18 and~3.20]{MullerTomilov2026lp}.
+The proofs of Theorem~\ref{thm:source-sink} (for sources and sinks) and Theorem~\ref{thm:bipartite} carry over verbatim to bounded operators on $\ell_p(\iota)$ over an arbitrary index set $\iota$, yielding star-shapedness of $W(T)$ itself rather than merely of its closure; because the series \eqref{eq:pairing} converges absolutely, both infinite-dimensional statements are formalised in Lean as well. By way of comparison, for general bounded operators $T\in\cL(\ell_p)$, M\"uller and Tomilov proved that $\overline{W(T)}$ is always star-shaped about every point of $W_e(T)$, and that $W(T)$ is star-shaped whenever $\Int W_e(T)\ne\varnothing$ \cite[Theorems~3.18 and~3.20]{MullerTomilov2026lp}.
 \end{remark}
 
 \begin{remark}[Numerical observations]\label{rem:numerical}
-The following observations are numerical only (dense grids over the parametrisation with local refinement); they are not part of the formalisation. (i) Both orientations on one edge can destroy the diagonal star-centres: for $T=\begin{pmatrix}-4&2\\2&6\end{pmatrix}$ on $\ell_4^2$ neither $-4$ nor $6$ appears to be a star-centre, although $W(T)$ is star-shaped by Theorem~\ref{thm:lp2-star}; the same happens at both diagonal entries of the matrix of Example~\ref{ex:mt-matrix}. (ii) Acyclic support alone does not appear to suffice for a star-centre at a middle diagonal entry: for the upper triangular matrix
+We record two numerical observations obtained by sampling dense grids in the coordinate parametrisation with local refinement; they are purely experimental and are not part of the Lean formalisation. First, carrying nonzero entries in both directions along an edge can prevent the diagonal entries themselves from acting as star-centres: for $T=\begin{pmatrix}-4&2\\2&6\end{pmatrix}$ on $\ell_4^2$, neither $-4$ nor $6$ appears to be a star-centre, even though $W(T)$ is star-shaped about an interior point of $[-4,6]$ by Theorem~\ref{thm:lp2-star}, and the same phenomenon occurs at both diagonal entries of the matrix $S$ in Example~\ref{ex:mt-matrix}. Second, acyclicity of the support digraph alone does not appear to make an intermediate diagonal entry a star-centre when $T_{AD}\ne0$: for the upper triangular matrix
 \[
 S=\begin{pmatrix}-4+i&0.7&-1.6i\\0&0&1.7\\0&0&-1+4i\end{pmatrix}
 \]
-on $\ell_{10}^3$, a point of a segment $[0,w]$ with $w\in W(S)$ was found at distance about $0.116$ from $W(S)$. By the reduction above, any such failure at a vertex lying on no cycle is visible on a $3\times3$ upper triangular compression.
+acting on $\ell_{10}^3$, a point on a segment $[0,w]$ with $w\in W(S)$ was found at distance approximately $0.116$ from $W(S)$. By the compression remark above, any failure of star-shapedness about a diagonal entry lying on no directed cycle is already witnessed on such a $3\times3$ upper triangular matrix.
 \end{remark}
 
 \section{Finiteness of $\CW_{n,p}$}\label{sec:finite}
 
+We now turn from the geometry of $W(T)$ to polynomial functional calculus bounds and prove Theorem~C, establishing that $\CW_{n,p}<\infty$ for every dimension $n$ and every exponent $1<p<\infty$.
+
 \begin{theorem}\label{thm:finite}
-Let $n\in\N$ and $1<p<\infty$. There is $C>0$ such that $\|f(T)\|_{p\to p}\le C\,\|f\|_{W(T)}$ for every $T\in\cL(\ell_p^n)$ and every polynomial $f$.
+Let $n\in\N$ and $1<p<\infty$. There exists a constant $C>0$ such that $\|f(T)\|_{p\to p}\le C\,\|f\|_{W(T)}$ for every $T\in\cL(\ell_p^n)$ and every polynomial $f$.
 \end{theorem}
 
-For the algebraic numerical range the corresponding statement is due to Kania \cite[Theorem~A]{Kania2026spectral}, who proves it for every unital submultiplicative norm on a matrix algebra, answering a question in \cite{Blazhko2025algebraic}. Our proof follows the same overall scheme (normalisation, compactness, splitting of separated eigenvalue clusters, induction on the degree), with one change: near a single limit eigenvalue we cannot use convex hulls, and we use instead closed curves in $W(T)$ that wind around the eigenvalue. The argument uses only that $E=\ell_p^n$ is a finite-dimensional complex normed space with a continuous map $x\mapsto J(x)$ assigning to each unit vector a norming functional; we write $\ip{y}{J(x)}=J(x)(y)$.
+For the algebraic numerical range $V(T)$, the analogous finiteness theorem was proved by Kania \cite[Theorem~A]{Kania2026spectral} for every unital submultiplicative norm on a matrix algebra, resolving a problem of Blazhko, Homza, Schwenninger, de Vries and Wojtylak \cite{Blazhko2025algebraic}. Our proof of Theorem~\ref{thm:finite} adopts the same macroscopic strategy: an induction on the degree of an annihilating polynomial across invariant subspaces, driven by affine normalisation, compactness, and B\'ezout splitting whenever the limit spectrum separates into two clusters. The crucial departure arises in the single-cluster case, where all eigenvalues coalesce to a single limit $\mu$. Because $W(T)$ need not be convex, one cannot invoke convex hulls to trap a disc around $\mu$. Instead, our affine normalisation forces the limit operator $S_0-\mu I$ to be nonzero and nilpotent, producing a length-two Jordan chain $S_0u=\mu u$, $S_0v=\mu v+u$. Perturbing $u$ by $te^{i\theta}v$ for small $t>0$ traces out closed curves inside the approximating spatial numerical ranges that wind once around $\mu$, allowing the maximum modulus principle to control the polynomials on a uniform disc $\{|z-\mu|\le t/4\}$. Notably, the argument requires no coordinate properties of $\ell_p^n$ beyond finite-dimensionality and continuity of a norming-functional selection $x\mapsto J(x)$ on the unit sphere of $E=\ell_p^n$; throughout this section we write $\ip{y}{J(x)}=J(x)(y)$.
 
 \subsection*{Set-up}
-Fix $\kappa\ge1$ such that every subspace $K\subset E$ is the range of an idempotent $P$ with $\|P\|\le\kappa$ (orthogonal projections for a Euclidean norm equivalent to $\|\cdot\|$). A \emph{configuration} is a pair $(P,S)$ of operators on $E$ with $P^2=P$, $\|P\|\le\kappa$ and $SP=PS=S$; it represents the operator $S|_{PE}$ on $PE$. Put
+To pass cleanly to invariant subspaces of varying dimension along convergent sequences, fix a projection constant $\kappa\ge1$ such that every linear subspace $K\subset E$ is the range of a linear idempotent $P\in\cL(E)$ with $\|P\|\le\kappa$ (for instance, by taking orthogonal projections with respect to an auxiliary Euclidean norm on $E$). We define a \emph{configuration} to be a pair $(P,S)$ of operators on $E$ satisfying $P^2=P$, $\|P\|\le\kappa$ and $SP=PS=S$, which encodes the compression $S|_{PE}$ acting on $PE$, and we set
 \[
 W(P,S)=\{\ip{Sy}{J(y)}:\ y\in PE,\ \|y\|=1\}.
 \]
-For $d\ge0$ let $(\mathrm H_d)$ be the statement: there is $C_d\ge0$ such that for every configuration $(P,S)$, every $\lambda\in\C^d$ with $\prod_{i<d}(S-\lambda_i)=0$ on $PE$, every polynomial $f$ with $|f|\le1$ on $W(P,S)$ and every $y\in PE$, we have $\|f(S)y\|\le C_d\|y\|$.
+For each integer $d\ge0$, consider the induction hypothesis $(\mathrm H_d)$: there exists a constant $C_d\ge0$ such that for every configuration $(P,S)$, every tuple $\lambda\in\C^d$ with $\prod_{i<d}(S-\lambda_i)=0$ on $PE$, every polynomial $f$ satisfying $|f|\le1$ on $W(P,S)$, and every $y\in PE$, one has $\|f(S)y\|\le C_d\|y\|$.
 
-Theorem~\ref{thm:finite} follows from $(\mathrm H_n)$: for $T\in\cL(E)$ take $P=I$, so that $W(I,T)=W(T)$, and an annihilating product of $n$ linear factors (Cayley--Hamilton), and apply $(\mathrm H_n)$ to $f/M$ for every $M>\|f\|_{W(T)}$. We prove $(\mathrm H_d)$ by induction; $(\mathrm H_0)$ holds with $C_0=0$ since then $PE=\{0\}$.
+Theorem~\ref{thm:finite} is an immediate consequence of $(\mathrm H_n)$: given $T\in\cL(E)$, take $P=I$ so that $W(I,T)=W(T)$, factor the characteristic polynomial of $T$ into $n$ linear factors by the Cayley--Hamilton theorem, and apply $(\mathrm H_n)$ to $f/M$ for every $M>\|f\|_{W(T)}$. We establish $(\mathrm H_d)$ by strong induction on $d$, noting that $(\mathrm H_0)$ holds trivially with $C_0=0$ because an empty product of operators is the identity, forcing $PE=\{0\}$.
 
-Two facts will be used. First, if $(P,S)$ is a configuration and $K\subset PE$ is an $S$-invariant subspace, choose an idempotent $P_1$ with range $K$ and $\|P_1\|\le\kappa$ and put $S_1=SP_1$; then $(P_1,S_1)$ is a configuration, $S_1=S$ on $K$, and $W(P_1,S_1)\subset W(P,S)$. Second, $W(P,S)$ is affine covariant: for $a\in\C$, $s>0$, $W(P,(S-a)P/s)=(W(P,S)-a)/s$.
+Two elementary properties of configurations will be used in the induction step. First, if $(P,S)$ is a configuration and $K\subset PE$ is an $S$-invariant subspace, choosing an idempotent $P_1$ onto $K$ with $\|P_1\|\le\kappa$ and setting $S_1=SP_1$ produces a new configuration $(P_1,S_1)$ that agrees with $S$ on $K$ and satisfies $W(P_1,S_1)\subset W(P,S)$. Second, $W(P,S)$ transforms covariantly under affine rescalings on $PE$: for any $a\in\C$ and $s>0$, $W(P,(S-a)P/s)=(W(P,S)-a)/s$.
 
 \subsection*{Two analytic lemmas}
+Before carrying out the compactness argument, we isolate the two elementary analytic estimates needed in the single-eigenvalue case: a winding-number maximum-principle bound inside a perturbed circle, and an operator-power decay estimate for an almost-nilpotent operator annihilated by a monic polynomial with small lower-order coefficients.
 
 \begin{lemma}\label{lem:loop}
-Let $\gamma:[0,2\pi]\to\C$ be continuous with $\gamma(2\pi)=\gamma(0)$ and $|\gamma(\theta)-(\mu+te^{i\theta})|\le t/2$ for all $\theta$, where $t>0$. If $h$ is a polynomial with $|h|\le M$ on $\gamma([0,2\pi])$, then $|h|\le M$ on $\{|z-\mu|\le t/4\}$.
+Let $\gamma:[0,2\pi]\to\C$ be a continuous closed curve ($\gamma(2\pi)=\gamma(0)$) satisfying $|\gamma(\theta)-(\mu+te^{i\theta})|\le t/2$ for all $\theta\in[0,2\pi]$, where $\mu\in\C$ and $t>0$. If $h$ is a polynomial with $|h|\le M$ on $\gamma([0,2\pi])$, then $|h(z)|\le M$ on the closed disc $\{z\in\C:|z-\mu|\le t/4\}$.
 \end{lemma}
 
 \begin{proof}
-Let $|z-\mu|\le t/4$. The homotopy $\gamma_s=(1-s)\gamma+s(\mu+te^{i\cdot})$, $s\in[0,1]$, consists of closed curves with $|\gamma_s(\theta)-z|\ge t-t/2-t/4>0$; hence the winding number of $\gamma$ about $z$ equals that of the circle, namely $1$. Consequently $z$ lies in a bounded component $G$ of $\C\setminus\gamma([0,2\pi])$ (the winding number vanishes on the unbounded component), and $\partial G\subset\gamma([0,2\pi])$. By the maximum principle $|h(z)|\le\max_{\partial G}|h|\le M$.
+Fix $z\in\C$ with $|z-\mu|\le t/4$. The straight-line homotopy $\gamma_s(\theta)=(1-s)\gamma(\theta)+s(\mu+te^{i\theta})$, $s\in[0,1]$, deforms $\gamma$ through closed curves satisfying $|\gamma_s(\theta)-z|\ge t-(1-s)(t/2)-t/4\ge t/4>0$ for all $\theta$. By homotopy invariance, the winding number of $\gamma$ around $z$ coincides with that of the circle $\theta\mapsto\mu+te^{i\theta}$, namely $1$. Because the winding number vanishes on the unbounded connected component of $\C\setminus\gamma([0,2\pi])$, the point $z$ belongs to a bounded component $G$ of $\C\setminus\gamma([0,2\pi])$, whose boundary $\partial G$ is contained in $\gamma([0,2\pi])$. Applying the maximum modulus principle to $h$ on $\overline G$ gives $|h(z)|\le\max_{\partial G}|h|\le M$.
 \end{proof}
 
-The formal proof of Lemma~\ref{lem:loop} avoids winding numbers: it inscribes a polygon in $\gamma$, uses an explicit primitive of $(h(w)^N-h(z)^N)/(w-z)$ and the principal logarithm along each edge, and takes $N$-th roots.
+In the Lean formalisation, Lemma~\ref{lem:loop} is proved without appealing to general winding-number machinery: one approximates $\gamma$ by an inscribed polygon, integrates $(h(w)^N-h(z)^N)/(w-z)$ explicitly along each edge using the principal logarithm, and lets $N\to\infty$ after taking $N$-th roots.
 
 \begin{lemma}\label{lem:taylor}
-Let $A$ be an operator on a normed space with $\|A\|\le2$, let $0<\rho\le1$, and suppose $A^d=\sum_{i<d}b_iA^i$ with $\sum_{i<d}|b_i|\rho^{i-d}\le1$. Then $\|A^j\|\le(2/\rho)^d\rho^j$ for all $j\ge0$.
+Let $A$ be a bounded operator on a normed space with $\|A\|\le2$, let $0<\rho\le1$, and suppose that $A^d=\sum_{i<d}b_iA^i$ with $\sum_{i<d}|b_i|\rho^{i-d}\le1$. Then $\|A^j\|\le(2/\rho)^d\rho^j$ for every integer $j\ge0$.
 \end{lemma}
 
 \begin{proof}
-Let $M_j=\rho^{-j}\|A^j\|$ and $L=(2/\rho)^d$. For $j<d$, $M_j\le(2/\rho)^j\le L$. For $j\ge d$, $A^j=\sum_{i<d}b_iA^{i+j-d}$ gives $M_j\le\sum_i|b_i|\rho^{i-d}M_{i+j-d}\le\max_{l<j}M_l$, and the claim follows by induction.
+Put $M_j=\rho^{-j}\|A^j\|$ and $L=(2/\rho)^d$. For $0\le j<d$, we have $M_j\le(2/\rho)^j\le L$ because $2/\rho\ge2$. For $j\ge d$, multiplying the recurrence by $A^{j-d}$ yields $A^j=\sum_{i<d}b_iA^{i+j-d}$, and therefore
+\[
+M_j\le\sum_{i<d}|b_i|\rho^{i-d}M_{i+j-d}\le\max_{l<j}M_l,
+\]
+from which $M_j\le L$ follows for all $j\ge0$ by strong induction.
 \end{proof}
 
 \subsection*{The induction step}
-Let $d\ge1$ and assume $(\mathrm H_{d'})$ for all $d'<d$. If $(\mathrm H_d)$ fails, there are configurations $(P_k,S_k)$, roots $\lambda^{(k)}\in\C^d$, polynomials $f_k$ with $|f_k|\le1$ on $W(P_k,S_k)$, and unit vectors $y_k\in P_kE$ with $\|f_k(S_k)y_k\|>k$.
+Fix $d\ge1$ and suppose that $(\mathrm H_{d'})$ holds for every $0\le d'<d$. Arguing by contradiction, assume that $(\mathrm H_d)$ fails. Then for each $k\in\N$ we can find a configuration $(P_k,S_k)$, a root tuple $\lambda^{(k)}\in\C^d$ with $\prod_{i<d}(S_k-\lambda_i^{(k)})=0$ on $P_kE$, a polynomial $f_k$ with $|f_k|\le1$ on $W(P_k,S_k)$, and a unit vector $y_k\in P_kE$ such that $\|f_k(S_k)y_k\|>k$.
 
-\emph{Normalisation.} Pick $a_k\in W(P_k,S_k)$. If $S_k=a_k$ on $P_kE$, then $f_k(S_k)y_k=f_k(a_k)y_k$ has norm at most $1$. Hence for large $k$ we have $s_k=\|(S_k-a_k)P_k\|>0$, and we replace $S_k$ by $(S_k-a_k)P_k/s_k$, the polynomial $f_k$ by $f_k(a_k+s_k\,\cdot)$, and $\lambda^{(k)}$ by $(\lambda^{(k)}-a_k)/s_k$. After this, $\|S_k\|=1$ and $0\in W(P_k,S_k)$. If some $\lambda^{(k)}_i$ is not an eigenvalue of $S_k|_{P_kE}$, then $S_k-\lambda_i^{(k)}$ is invertible on $P_kE$, the remaining $d-1$ factors annihilate $P_kE$, and $(\mathrm H_{d-1})$ bounds $\|f_k(S_k)y_k\|$; so we may assume that all $\lambda^{(k)}_i$ are eigenvalues, whence $|\lambda^{(k)}_i|\le1$.
+We first normalise the sequence $(P_k,S_k)$. Since $P_kE\ne\{0\}$, we may choose a point $a_k\in W(P_k,S_k)$. If $(S_k-a_k)P_k=0$, then $S_k=a_kI$ on $P_kE$ and $\|f_k(S_k)y_k\|=|f_k(a_k)|\le1$, which is impossible once $k\ge1$. Thus $s_k=\|(S_k-a_k)P_k\|>0$ for all $k\ge1$. Replacing $S_k$ by $(S_k-a_k)P_k/s_k$, $f_k$ by the rescaled polynomial $z\mapsto f_k(a_k+s_kz)$, and each $\lambda_i^{(k)}$ by $(\lambda_i^{(k)}-a_k)/s_k$ preserves all hypotheses while achieving $\|S_k\|=1$ and $0\in W(P_k,S_k)$. Moreover, if for infinitely many $k$ some coordinate $\lambda_i^{(k)}$ failed to be an eigenvalue of $S_k|_{P_kE}$, then $S_k-\lambda_i^{(k)}$ would be invertible on $P_kE$, the remaining $d-1$ linear factors would annihilate $P_kE$, and $(\mathrm H_{d-1})$ would yield $\|f_k(S_k)y_k\|\le C_{d-1}$, a contradiction. Passing to the tail of the sequence, we may therefore assume that every $\lambda_i^{(k)}$ is an eigenvalue of $S_k|_{P_kE}$, so that $|\lambda_i^{(k)}|\le\|S_k\|=1$.
 
-\emph{Compactness.} Passing to a subsequence, $P_k\to P_0$, $S_k\to S_0$, $\lambda^{(k)}\to\lambda^{(0)}$ and $y_k\to y_0$. Then $(P_0,S_0)$ is a configuration, $\|S_0\|=1$, $y_0\in P_0E$ is a unit vector, and $\prod_i(S_0-\lambda^{(0)}_i)=0$ on $P_0E$ (apply the identity for $k$ to $P_ky$, $y\in P_0E$, and let $k\to\infty$).
+By compactness of closed balls in finite dimensions, we may extract a subsequence (still indexed by $k$) along which $P_k\to P_0$, $S_k\to S_0$, $\lambda^{(k)}\to\lambda^{(0)}\in\C^d$, and $y_k\to y_0$. Clearly $(P_0,S_0)$ is a configuration with $\|S_0\|=1$, $y_0\in P_0E$ is a unit vector, and applying $\prod_{i<d}(S_k-\lambda_i^{(k)})P_ky=0$ to any $y\in P_0E$ and letting $k\to\infty$ shows that $\prod_{i<d}(S_0-\lambda_i^{(0)})=0$ on $P_0E$. We now distinguish two cases according to whether the limit tuple $\lambda^{(0)}$ splits or coalesces.
 
-\emph{Case 1: $\lambda^{(0)}$ has two distinct coordinates.} Split $\{0,\dots,d-1\}=I_1\sqcup I_2$, both nonempty, with $\lambda^{(0)}_i\ne\lambda^{(0)}_j$ for $i\in I_1$, $j\in I_2$, and let $g_{k,\nu}=\prod_{i\in I_\nu}(z-\lambda_i^{(k)})$. For large $k$ the polynomials $g_{k,1},g_{k,2}$ have disjoint root sets that stay apart, and the B\'ezout identity $a_kg_{k,1}+b_kg_{k,2}=1$ can be solved with $\deg a_k<|I_2|$, $\deg b_k<|I_1|$ and coefficients bounded in $k$ (they are obtained by inverting the Sylvester matrix, whose determinant, the resultant, stays away from $0$). Then $y_k=y_{k,1}+y_{k,2}$ with $y_{k,1}=b_k(S_k)g_{k,2}(S_k)y_k$ and $y_{k,2}=a_k(S_k)g_{k,1}(S_k)y_k$, $\|y_{k,\nu}\|\le C'$ for a constant $C'$, and $g_{k,\nu}(S_k)y_{k,\nu}=0$. The subspace $K_{k,\nu}=P_kE\cap\ker g_{k,\nu}(S_k)$ is $S_k$-invariant, and by the first fact of the set-up and $(\mathrm H_{|I_\nu|})$, $\|f_k(S_k)y_{k,\nu}\|\le C_{|I_\nu|}C'$. This bounds $\|f_k(S_k)y_k\|$, a contradiction.
+\emph{Case 1: $\lambda^{(0)}$ has at least two distinct coordinates.} Partition $\{0,\dots,d-1\}=I_1\sqcup I_2$ into two nonempty subsets such that $\lambda_i^{(0)}\ne\lambda_j^{(0)}$ whenever $i\in I_1$ and $j\in I_2$, and put $g_{k,\nu}(z)=\prod_{i\in I_\nu}(z-\lambda_i^{(k)})$ for $\nu\in\{1,2\}$. Because the limit polynomials $g_{0,1}$ and $g_{0,2}$ have disjoint root sets, their resultant is nonzero, so for all sufficiently large $k$ the Sylvester system for the B\'ezout identity $a_kg_{k,1}+b_kg_{k,2}=1$ admits unique polynomial solutions $a_k,b_k$ with $\deg a_k<|I_2|$, $\deg b_k<|I_1|$, and coefficients uniformly bounded in $k$. Decompose $y_k=y_{k,1}+y_{k,2}$ by setting $y_{k,1}=b_k(S_k)g_{k,2}(S_k)y_k$ and $y_{k,2}=a_k(S_k)g_{k,1}(S_k)y_k$. Since $\|S_k\|=1$ and the coefficients of $a_k,b_k,g_{k,1},g_{k,2}$ are uniformly bounded, there is a constant $C'$ independent of $k$ such that $\|y_{k,\nu}\|\le C'$ for $\nu\in\{1,2\}$, while $g_{k,\nu}(S_k)y_{k,\nu}=0$ because $g_{k,1}(S_k)g_{k,2}(S_k)=0$ on $P_kE$. Each subspace $K_{k,\nu}=P_kE\cap\ker g_{k,\nu}(S_k)$ is $S_k$-invariant and annihilated by $|I_\nu|<d$ linear factors, so passing to an idempotent configuration on $K_{k,\nu}$ and applying $(\mathrm H_{|I_\nu|})$ yields $\|f_k(S_k)y_{k,\nu}\|\le C_{|I_\nu|}C'$. Summing over $\nu=1,2$ bounds $\|f_k(S_k)y_k\|$ uniformly in $k$, contradicting $\|f_k(S_k)y_k\|>k$. (In the Lean formalisation, instead of appealing to continuity of the Sylvester inverse, this uniform bound on the B\'ezout splitting is obtained directly via a secondary compactness argument using the coprimality of $g_{0,1}$ and $g_{0,2}$.)
 
-\emph{Case 2: $\lambda^{(0)}=(\mu,\dots,\mu)$.} Then $(S_0-\mu)^d=0$ on $P_0E$. If $S_0=\mu$ on $P_0E$, take unit vectors $z_k\in P_kE$ with $\ip{S_kz_k}{J(z_k)}=0$ (normalisation); a limit point $z_0\in P_0E$ satisfies $\mu=\ip{S_0z_0}{J(z_0)}=0$ by continuity of $J$, so $S_0=S_0P_0=0$, contradicting $\|S_0\|=1$. Hence $S_0-\mu$ is a nonzero nilpotent operator on $P_0E$, and there are $u,v\in P_0E$ with $\|u\|=1$, $S_0u=\mu u$ and $S_0v=\mu v+u$ (take $y$ with $(S_0-\mu)y\ne0=(S_0-\mu)^2y$, $u=(S_0-\mu)y/\|(S_0-\mu)y\|$, $v=y/\|(S_0-\mu)y\|$).
+\emph{Case 2: $\lambda^{(0)}=(\mu,\dots,\mu)$ for a single $\mu\in\C$.} Here $(S_0-\mu)^d=0$ on $P_0E$. We claim first that $S_0-\mu$ cannot vanish identically on $P_0E$. Indeed, because $0\in W(P_k,S_k)$, for each $k$ there is a unit vector $z_k\in P_kE$ with $\ip{S_kz_k}{J(z_k)}=0$. Passing to a convergent subsequence $z_k\to z_0\in P_0E$ ($\|z_0\|=1$) and using the continuity of $J$ on the unit sphere gives $\ip{S_0z_0}{J(z_0)}=0$; if $S_0=\mu I$ on $P_0E$, this would force $\mu=0$ and hence $S_0=S_0P_0=0$, contradicting $\|S_0\|=1$. Consequently, $S_0-\mu$ is a nonzero nilpotent operator on $P_0E$. Choosing $y\in P_0E$ such that $(S_0-\mu)y\ne0$ while $(S_0-\mu)^2y=0$, and setting $u=(S_0-\mu)y/\|(S_0-\mu)y\|$ and $v=y/\|(S_0-\mu)y\|$, we obtain vectors $u,v\in P_0E$ with $\|u\|=1$, $S_0u=\mu u$ and $S_0v=\mu v+u$.
 
-For $\zeta\in\C$ small let $x_\zeta=(u+\zeta v)/\|u+\zeta v\|$. Then
+Now perturb $u$ in the direction of $v$: for small $\zeta\in\C$, consider the unit vector $x_\zeta=(u+\zeta v)/\|u+\zeta v\|\in P_0E$. A direct calculation gives
 \[
-\ip{S_0x_\zeta}{J(x_\zeta)}-\mu=\frac{\ip{(S_0-\mu)(u+\zeta v)}{J(x_\zeta)}}{\|u+\zeta v\|}=\zeta\,\frac{\ip{u}{J(x_\zeta)}}{\|u+\zeta v\|},
+\ip{S_0x_\zeta}{J(x_\zeta)}-\mu=\frac{\ip{(S_0-\mu)(u+\zeta v)}{J(x_\zeta)}}{\|u+\zeta v\|}=\zeta\,\frac{\ip{u}{J(x_\zeta)}}{\|u+\zeta v\|}.
 \]
-and $\ip{u}{J(x_\zeta)}/\|u+\zeta v\|\to\ip{u}{J(u)}=1$ as $\zeta\to0$. Fix $t>0$ so small that $|\ip{S_0x_\zeta}{J(x_\zeta)}-(\mu+\zeta)|\le t/4$ for $|\zeta|=t$. For large $k$ the vectors $P_k(u+te^{i\theta}v)$ are nonzero, and the closed curves
+Because $x_\zeta\to u$ and $J$ is continuous at $u$, the quotient $\ip{u}{J(x_\zeta)}/\|u+\zeta v\|$ tends to $\ip{u}{J(u)}=1$ as $\zeta\to0$. We may therefore fix a radius $t>0$ small enough that $|\ip{S_0x_\zeta}{J(x_\zeta)}-(\mu+\zeta)|\le t/4$ whenever $|\zeta|=t$. Since $P_k\to P_0$ and $u+\zeta v\ne0$ on $|\zeta|=t$, for all sufficiently large $k$ the projected vectors $P_k(u+te^{i\theta}v)$ are nonzero for every $\theta\in[0,2\pi]$, and the closed curves
 \[
 \gamma_k(\theta)=\ip{S_kx_{k,\theta}}{J(x_{k,\theta})},\qquad x_{k,\theta}=\frac{P_k(u+te^{i\theta}v)}{\|P_k(u+te^{i\theta}v)\|},
 \]
-lie in $W(P_k,S_k)$ and converge to $\theta\mapsto\ip{S_0x_{te^{i\theta}}}{J(x_{te^{i\theta}})}$ uniformly in $\theta$ (uniform continuity of $(S,x)\mapsto\ip{Sx}{J(x)}$ on compact sets). Hence $|\gamma_k(\theta)-(\mu+te^{i\theta})|\le t/2$ for large $k$, and Lemma~\ref{lem:loop} gives $|f_k|\le1$ on $\{|z-\mu|\le t/4\}$ for large $k$.
+lie inside $W(P_k,S_k)$. By uniform continuity of $(S,x)\mapsto\ip{Sx}{J(x)}$ on compact subsets, $\gamma_k(\theta)$ converges uniformly on $[0,2\pi]$ to $\ip{S_0x_{te^{i\theta}}}{J(x_{te^{i\theta}})}$. Hence $|\gamma_k(\theta)-(\mu+te^{i\theta})|\le t/2$ for all $\theta\in[0,2\pi]$ once $k$ is sufficiently large, and Lemma~\ref{lem:loop} implies that $|f_k(z)|\le1$ throughout the disc $\{z\in\C:|z-\mu|\le t/4\}$.
 
-Let $r=\min\{t/4,1\}$, $\rho=r/2$ and $A_k=(S_k-\mu)|_{P_kE}$; then $\|A_k\|\le1+|\mu|\le2$. Expanding $\prod_i(A_k-(\lambda^{(k)}_i-\mu))=0$ gives $A_k^d=\sum_{i<d}b_{k,i}A_k^i$ with $b_{k,i}\to0$, so the hypothesis of Lemma~\ref{lem:taylor} holds for large $k$. Writing $f_k(z)=\sum_jc_{k,j}(z-\mu)^j$, Cauchy's estimate gives $|c_{k,j}|\le r^{-j}$, and therefore
+To finish the proof, set $r=\min\{t/4,1\}$, $\rho=r/2\in(0,1/2]$, and $A_k=(S_k-\mu)|_{P_kE}$. Because $|\mu|\le1$ and $\|S_k\|=1$, we have $\|A_k\|\le2$. Expanding the annihilating relation $\prod_{i<d}(A_k-(\lambda_i^{(k)}-\mu))=0$ on $P_kE$ expresses $A_k^d=\sum_{i<d}b_{k,i}A_k^i$ with coefficients $b_{k,i}\to0$ as $k\to\infty$, so $\sum_{i<d}|b_{k,i}|\rho^{i-d}\le1$ for all large $k$, and Lemma~\ref{lem:taylor} furnishes the power bound $\|A_k^j\|\le(2/\rho)^d\rho^j$ for every $j\ge0$. Expanding $f_k(z)=\sum_jc_{k,j}(z-\mu)^j$, Cauchy's inequalities on $|z-\mu|=r$ give $|c_{k,j}|\le r^{-j}$, whence
 \[
-\|f_k(S_k)y_k\|\le\sum_j r^{-j}\|A_k^j\|\le(2/\rho)^d\sum_j2^{-j}=2(2/\rho)^d,
+\|f_k(S_k)y_k\|\le\sum_{j\ge0} r^{-j}\|A_k^j\|\le(2/\rho)^d\sum_{j\ge0}2^{-j}=2(2/\rho)^d
 \]
-a contradiction. This proves $(\mathrm H_d)$ and Theorem~\ref{thm:finite}.
-
-In the formal proof, Case~1 uses, instead of the continuity of B\'ezout coefficients, a second compactness argument based on the coprimality of the limit factors.
+for all large $k$. This contradicts $\|f_k(S_k)y_k\|>k$, completing the induction step for $(\mathrm H_d)$ and the proof of Theorem~\ref{thm:finite}.
 
 \section{Growth of Crouzeix-type constants}\label{sec:growth}
 
+Knowing from Theorem~\ref{thm:finite} that $\CW_{n,p}$ is finite for each $n$, we turn in this section to the quantitative growth problem raised in \cite[Question~4.18]{MullerTomilov2026lp}, where the natural dimensional scale is governed by the exponent $\alpha_p=|1/p-1/2|=\max\{1/p,1/q\}-1/2$. We prove the four parts of Theorem~D in turn: after recording an explicit Rudin--Shapiro lower bound, we treat general complex weighted shifts, determine the exact asymptotic constant for the unweighted truncated shift $S_n$, extend the $O(n^{\alpha_p})$ upper bound to bidiagonal matrices with controlled diagonal oscillation, and show that the all-ones strictly upper triangular matrix $U_n$ has uniformly bounded Crouzeix constant whenever $p\ne2$.
+
 \subsection{The lower bound}
-The following is the lower half of \cite[Proposition~4.16]{MullerTomilov2026lp} with the explicit constant $1/2$.
+We begin by recording the lower estimate of \cite[Proposition~4.16]{MullerTomilov2026lp} with the explicit numerical constant $1/2$, obtained by tracking the dyadic Rudin--Shapiro bound without loss.
 
 \begin{proposition}\label{prop:lower-half}
-If $n\ge1$ and $K\ge0$ satisfy $\CW(S_n)\le K$, then $n^{\alpha_p}\le2K$. In particular $\CW_{n,p}\ge n^{\alpha_p}/2$.
+If $n\ge1$ and $K\ge0$ satisfy $\CW(S_n)\le K$, then $n^{\alpha_p}\le2K$. In particular, $\CW_{n,p}\ge n^{\alpha_p}/2$.
 \end{proposition}
 
 \begin{proof}
-Let $P_0=Q_0=1$, $P_{s+1}(z)=P_s(z)+z^{2^s}Q_s(z)$, $Q_{s+1}(z)=P_s(z)-z^{2^s}Q_s(z)$ be the Rudin--Shapiro polynomials \cite{Rudin1959some}. By the parallelogram law $|P_s|^2+|Q_s|^2=2^{s+1}$ on $\T$, so $\|P_s\|_{\overline\D}\le\sqrt{2m}$ for $m=2^s$, and $P_s$ has $m$ coefficients $\pm1$ of degrees $0,\dots,m-1$. Choose $s$ with $n/2<m=2^s\le n$. Then $\|P_s(S_n)e_0\|_p=m^{1/p}$, and, by duality, $\|P_s(S_n)\|_{p\to p}=\|P_s(S_n)^*\|_{q\to q}\ge\|P_s(S_n)^*e_{m-1}\|_q=m^{1/q}$. Since $W(S_n)\subset\overline\D$ by Lemma~\ref{lem:elementary}(a),
+Define the Rudin--Shapiro polynomials \cite{Rudin1959some} recursively by $P_0(z)=Q_0(z)=1$ and
 \[
-m^{1/2+\alpha_p}=m^{\max\{1/p,1/q\}}\le\|P_s(S_n)\|\le K\|P_s\|_{\overline\D}\le K\sqrt{2m},
+P_{s+1}(z)=P_s(z)+z^{2^s}Q_s(z),\qquad Q_{s+1}(z)=P_s(z)-z^{2^s}Q_s(z).
 \]
-so $n^{\alpha_p}\le(2m)^{\alpha_p}\le\sqrt2\,2^{\alpha_p}K\le2K$, using $\alpha_p\le1/2$.
+By the parallelogram law, $|P_s(z)|^2+|Q_s(z)|^2=2^{s+1}$ for all $z\in\T$, so $\|P_s\|_{\overline\D}\le\sqrt{2m}$ where $m=2^s$, while $P_s$ has $m$ coefficients in $\{\pm1\}$ in degrees $0,\dots,m-1$. Given $n\ge1$, choose $s\ge0$ so that $n/2<m=2^s\le n$. Evaluating $P_s(S_n)$ at $e_0$ gives $\|P_s(S_n)e_0\|_p=m^{1/p}$, and testing the adjoint backward shift on $\ell_q^n$ at $e_{m-1}$ gives $\|P_s(S_n)\|_{p\to p}=\|P_s(S_n)^*\|_{q\to q}\ge\|P_s(S_n)^*e_{m-1}\|_q=m^{1/q}$. Because $W(S_n)\subset\overline\D$ by Lemma~\ref{lem:elementary}(a), it follows that
+\[
+m^{1/2+\alpha_p}=m^{\max\{1/p,1/q\}}\le\|P_s(S_n)\|_{p\to p}\le K\|P_s\|_{\overline\D}\le K\sqrt{2m}.
+\]
+Dividing by $\sqrt m$ and using $n<2m$ together with $\alpha_p\le1/2$, we conclude that $n^{\alpha_p}\le(2m)^{\alpha_p}\le\sqrt2\,2^{\alpha_p}K\le2K$.
 \end{proof}
 
 \subsection{Weighted shifts}
-For a weighted shift $S_w$ with $w_j\ge0$ and a window $j,j+1,\dots,j+k$ ($k\ge1$, $j+k\le n-1$) put
+Consider now an arbitrary complex weighted shift $S_w\in\cL(\ell_p^n)$. The proof of Theorem~D(i) combines two ingredients. First, after removing the phases of the weights by a diagonal unitary conjugation, testing $S_w$ on flat unimodular vectors supported on any contiguous coordinate window $\{j,j+1,\dots,j+k\}$ ($k\ge1$, $j+k\le n-1$) places a circle of radius
 \[
-\rho_{j,k}=\frac{w_j+\dots+w_{j+k-1}}{k+1}.
+\rho_{j,k}=\frac{w_j+\dots+w_{j+k-1}}{k+1}
 \]
+directly inside $W(S_w)$. Second, the arithmetic--geometric mean inequality shows that every window product $w_j\cdots w_{j+k-1}$ is controlled by $e\,\rho_{j,k}^k$, which is precisely the condition needed for the recursive diagonal similarity of Choi \cite{Choi2013proof} and Crouzeix--Greenbaum \cite[Lemma~1]{CrouzeixGreenbaum2025weighted} to compress all weights below $R=\max_{j,k}\rho_{j,k}$ while keeping the condition number of the similarity bounded by $e$.
 
 \begin{lemma}\label{lem:window}
-Let $w_j\ge0$.
+Let $w_0,\dots,w_{n-2}\ge0$.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item For every window, the circle $|z|=\rho_{j,k}$ lies in $W(S_w)$.
-\item $w_j\cdots w_{j+k-1}\le e\,\rho_{j,k}^k$.
+\item For every window $j,j+1,\dots,j+k$ ($k\ge1$, $j+k\le n-1$), the circle $|z|=\rho_{j,k}$ is contained in $W(S_w)$.
+\item One has $w_j\cdots w_{j+k-1}\le e\,\rho_{j,k}^k$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(a) For $|v|=1$ let $x_{j+m}=(k+1)^{-1/p}\overline v^{\,m}$ ($0\le m\le k$) and $x_l=0$ otherwise. Then $\|x\|_p=1$ and by \eqref{eq:pairing}
+To check (a), fix $v\in\T$ and define a vector $x\in\ell_p^n$ supported on the window by $x_{j+m}=(k+1)^{-1/p}\overline v^{\,m}$ for $0\le m\le k$, and $x_l=0$ elsewhere. Then $\|x\|_p=1$, and \eqref{eq:pairing} gives
 \[
 \ip{S_wx}{J(x)}=\sum_{l=j}^{j+k-1}w_l\,x_l\,\overline{x_{l+1}}|x_{l+1}|^{p-2}=\frac{1}{k+1}\sum_{l=j}^{j+k-1}w_l\,v=\rho_{j,k}v.
 \]
-(b) By the arithmetic-geometric mean inequality,
+For (b), the arithmetic--geometric mean inequality applied to the $k$ nonnegative numbers $w_j,\dots,w_{j+k-1}$ gives
 \[
-w_j\cdots w_{j+k-1}\le\Bigl(\frac{k+1}{k}\rho_{j,k}\Bigr)^k\le e\,\rho_{j,k}^k.\qedhere
+w_j\cdots w_{j+k-1}\le\Bigl(\frac{w_j+\dots+w_{j+k-1}}{k}\Bigr)^k=\Bigl(\frac{k+1}{k}\rho_{j,k}\Bigr)^k\le e\,\rho_{j,k}^k.\qedhere
 \]
 \end{proof}
 
-Part (a) is the computation with the flat vector $u_{\lambda,n}$ in the proof of \cite[Proposition~4.16]{MullerTomilov2026lp}, applied to a window.
+Notice that when $w\equiv1$ and the window is the full index set $\{0,\dots,n-1\}$, Lemma~\ref{lem:window}(a) reduces to the flat-vector calculation with $u_{\lambda,n}$ in the proof of \cite[Proposition~4.16]{MullerTomilov2026lp}.
 
 \begin{theorem}\label{thm:wshift}
 Let $n\ge1$ and $w_0,\dots,w_{n-2}\in\C$. Then
 \[
 \|f(S_w)\|_{p\to p}\le e\,n^{\alpha_p}\,\|f\|_{W(S_w)}\qquad\text{for every polynomial }f.
 \]
-Conversely, every $K\ge0$ with $\CW(S_w)\le K$ for all such $w$ satisfies $n^{\alpha_p}/2\le K$.
+Conversely, every constant $K\ge0$ satisfying $\CW(S_w)\le K$ for all such $w$ obeys $K\ge n^{\alpha_p}/2$.
 \end{theorem}
 
 \begin{proof}
-\emph{Phase gauge.} Put $u_0=1$ and $u_{j+1}=u_j\,w_j/|w_j|$ ($u_{j+1}=u_j$ if $w_j=0$), and $U=\diag(u_j)$. Then $S_wUe_j=u_jw_je_{j+1}=|w_j|u_{j+1}e_{j+1}=US_{|w|}e_j$, so $S_w=US_{|w|}U^*$, and by Lemma~\ref{lem:elementary}(c) we may assume $w_j\ge0$.
+We first eliminate the phases of the weights \cite{Shields1974weighted}. Define unimodular scalars inductively by $u_0=1$ and $u_{j+1}=u_j\,w_j/|w_j|$ when $w_j\ne0$, with $u_{j+1}=u_j$ when $w_j=0$, and put $U=\diag(u_0,\dots,u_{n-1})$. Then $S_wUe_j=u_jw_je_{j+1}=|w_j|u_{j+1}e_{j+1}=US_{|w|}e_j$ for $0\le j\le n-2$, so $S_w=US_{|w|}U^*$. By Lemma~\ref{lem:elementary}(c), both the spatial numerical range and the Crouzeix constant are invariant under $U$, so we may assume henceforth that $w_j\ge0$ for all $j$.
 
-\emph{Diagonal similarity.} Let $R=\max_{j,k}\rho_{j,k}$. If $R=0$ then $S_w=0$ and the claim is trivial. Otherwise define $\delta_0=1$ and $\delta_{j+1}=\max\{1,w_j\delta_j/R\}$. By induction, $\delta_j$ is the maximum of $1$ and of the numbers $w_i\cdots w_{j-1}/R^{j-i}$ ($i<j$), so $1\le\delta_j\le e$ by Lemma~\ref{lem:window}(b). With $\Delta=\diag(\delta_j)$ and $w'_j=w_j\delta_j/\delta_{j+1}\in[0,R]$ we have $S_w\Delta=\Delta S_{w'}$, hence $f(S_w)=\Delta f(S_{w'})\Delta^{-1}$.
+If $n=1$ or all $w_j$ vanish, then $S_w=0$ and $\|f(S_w)\|_{p\to p}=|f(0)|\le\|f\|_{W(S_w)}$. Assume therefore that $R=\max_{j,k}\rho_{j,k}>0$, and construct positive scaling factors recursively by setting $\delta_0=1$ and $\delta_{j+1}=\max\{1,w_j\delta_j/R\}$ for $0\le j\le n-2$. A straightforward induction shows that $\delta_j$ equals the maximum of $1$ and the ratios $w_i\cdots w_{j-1}/R^{j-i}$ over $0\le i<j$. Since $\rho_{i,j-i}\le R$, Lemma~\ref{lem:window}(b) implies $1\le\delta_j\le e$ for every $j$. Setting $\Delta=\diag(\delta_0,\dots,\delta_{n-1})$ and $w'_j=w_j\delta_j/\delta_{j+1}\in[0,R]$, we have $S_w\Delta=\Delta S_{w'}$ and hence $f(S_w)=\Delta f(S_{w'})\Delta^{-1}$ for every polynomial $f$.
 
-\emph{von Neumann.} On $\ell_2^n$, $\|S_{w'}\|_{2\to2}=\max_jw'_j\le R$. By Lemma~\ref{lem:window}(a) the circle $|z|=R$ lies in $W(S_w)$, so Lemma~\ref{lem:vN} gives $\|f(S_{w'})\|_{2\to2}\le\|f\|_{W(S_w)}$, and $\|f(S_w)\|_{2\to2}\le\|\Delta\|\|\Delta^{-1}\|\,\|f\|_{W(S_w)}\le e\,\|f\|_{W(S_w)}$. Lemma~\ref{lem:p2} completes the upper bound. The lower bound is Proposition~\ref{prop:lower-half} ($w\equiv1$).
+Turning to the Hilbert-space estimate on $\ell_2^n$, observe that $\|S_{w'}\|_{2\to2}=\max_jw'_j\le R$. Because the circle $|z|=R$ is contained in $W(S_w)$ by Lemma~\ref{lem:window}(a), Lemma~\ref{lem:vN} gives $\|f(S_{w'})\|_{2\to2}\le\|f\|_{W(S_w)}$, and therefore
+\[
+\|f(S_w)\|_{2\to2}\le\|\Delta\|_{2\to2}\|\Delta^{-1}\|_{2\to2}\,\|f(S_{w'})\|_{2\to2}\le e\,\|f\|_{W(S_w)}.
+\]
+Applying Lemma~\ref{lem:p2} yields $\|f(S_w)\|_{p\to p}\le e\,n^{\alpha_p}\|f\|_{W(S_w)}$. Finally, the lower bound $K\ge n^{\alpha_p}/2$ follows by testing $w\equiv1$ and invoking Proposition~\ref{prop:lower-half}.
 \end{proof}
 
-The similarity $\Delta$ is the one of Crouzeix and Greenbaum \cite[Lemma~1]{CrouzeixGreenbaum2025weighted}, which they describe as inspired by Choi \cite{Choi2013proof}; their estimates concern $W_2$ and do not apply directly, since in general $W_2(S_w)\not\subset W_p(S_w)$. The same diagonal unitary calibration of shifts is used in \cite{MullerTomilov2026invariant}. Using the Crouzeix--Palencia theorem \cite{CrouzeixPalencia2017} in place of von Neumann's inequality would give the weaker constant $e(1+\sqrt2)$.
+As noted in the Introduction, the diagonal similarity $\Delta$ is borrowed from Crouzeix and Greenbaum \cite[Lemma~1]{CrouzeixGreenbaum2025weighted} (motivated by Choi \cite{Choi2013proof}), where it was used on $\ell_2^n$; their Euclidean numerical-range inclusion does not transfer directly to $\ell_p^n$, because $W_2(S_w)$ is in general not contained in $W_p(S_w)$, and Lemma~\ref{lem:window}(a) provides the required spatial substitute. Notice also that the same diagonal unitary phase calibration of shifts appears in \cite{MullerTomilov2026invariant}, and that invoking von Neumann's inequality for the rescaled shift $S_{w'}$ rather than the Crouzeix--Palencia theorem \cite{CrouzeixPalencia2017} avoids an extraneous factor of $1+\sqrt2$.
 
 \subsection{The truncated shift}
-Let $\theta_n=\pi/(n+1)$ and $s_j=\sin((j+1)\theta_n)$, $0\le j\le n-1$. Then $s_j>0$, $s_{n-1-j}=s_j$, and
+For the unweighted truncated shift $S_n$, the factor $e$ in \cite[Proposition~4.16]{MullerTomilov2026lp} and Theorem~\ref{thm:wshift} originates from the abrupt cutoff of the flat test vector at the endpoints of $\{0,\dots,n-1\}$, which only reaches the circle of radius $(n-1)/n$ and forces a diagonal similarity of condition number $((n-1)/n)^{-(n-1)}\to e$. On $\ell_2^n$, it is classical (going back to Fej\'er) that the extreme numerical radius $\cos(\pi/(n+1))$ of $S_n$ is attained instead on a half-period sine profile that tapers smoothly to zero at both ends. Adapting this sine profile to $\ell_p^n$ by raising its amplitudes to the power $2/p$ inscribes a circle of radius $V_{n,p}\ge\cos(\pi/(n+1))$ inside $W_p(S_n)$ for every $1<p<\infty$, reducing the condition-number penalty to $(\cos(\pi/(n+1)))^{-(n-1)}=1+O(n^{-1})$.
+
+To carry this out, put $\theta_n=\pi/(n+1)$ and $s_j=\sin((j+1)\theta_n)$ for $0\le j\le n-1$. Then $s_j>0$, $s_{n-1-j}=s_j$, and the elementary trigonometric identity
 \begin{equation}\label{eq:sine}
-\sum_{j=0}^{n-2}s_js_{j+1}=\cos\theta_n\sum_{j=0}^{n-1}s_j^2 .
+\sum_{j=0}^{n-2}s_js_{j+1}=\cos\theta_n\sum_{j=0}^{n-1}s_j^2
 \end{equation}
-Indeed, with $\sigma_k=\sin(k\theta_n)$ we have $\sigma_0=\sigma_{n+1}=0$ and $\sigma_k(\sigma_{k-1}+\sigma_{k+1})=2\cos\theta_n\,\sigma_k^2$; summing over $1\le k\le n$ gives $2\sum_{k=1}^{n-1}\sigma_k\sigma_{k+1}=2\cos\theta_n\sum_{k=1}^n\sigma_k^2$.
+holds: indeed, writing $\sigma_k=\sin(k\theta_n)$ so that $\sigma_0=\sigma_{n+1}=0$, the product-to-sum formula gives $\sigma_k(\sigma_{k-1}+\sigma_{k+1})=2\cos\theta_n\,\sigma_k^2$, and summing over $1\le k\le n$ yields $2\sum_{k=1}^{n-1}\sigma_k\sigma_{k+1}=2\cos\theta_n\sum_{k=1}^n\sigma_k^2$.
 
 \begin{lemma}\label{lem:sine-circle}
-Let $n\ge2$ and
+Let $n\ge2$ and set
 \[
 V_{n,p}=\frac{\sum_{j=0}^{n-2}s_j^{2/p}s_{j+1}^{2-2/p}}{\sum_{j=0}^{n-1}s_j^2}.
 \]
-Then the circle $|z|=V_{n,p}$ lies in $W(S_n)$, and $V_{n,p}\ge\cos\theta_n$. Consequently the closed disc of radius $\cos\theta_n$ lies in $\conv W(S_n)$.
+Then the circle $|z|=V_{n,p}$ is contained in $W(S_n)$, and $V_{n,p}\ge\cos\theta_n$. In particular, the closed disc $\{z\in\C:|z|\le\cos\theta_n\}$ lies in $\conv W(S_n)$.
 \end{lemma}
 
 \begin{proof}
-For $|v|=1$ let $x_j=\overline v^{\,j}s_j^{2/p}/(\sum_ls_l^2)^{1/p}$. Then $\|x\|_p=1$ and
+Given $v\in\T$, define $x\in\ell_p^n$ by $x_j=\overline v^{\,j}s_j^{2/p}/(\sum_{l=0}^{n-1}s_l^2)^{1/p}$. Then $\|x\|_p=1$, and evaluating \eqref{eq:pairing} gives
 \[
-\ip{S_nx}{J(x)}=\sum_{j=0}^{n-2}x_j\,\overline{x_{j+1}}|x_{j+1}|^{p-2}=V_{n,p}\,v .
+\ip{S_nx}{J(x)}=\sum_{j=0}^{n-2}x_j\,\overline{x_{j+1}}|x_{j+1}|^{p-2}=V_{n,p}\,v,
 \]
-Let $a_j=s_j^{2/p}s_{j+1}^{2-2/p}$. By the symmetry $s_{n-1-j}=s_j$, $a_{n-2-j}=s_{j+1}^{2/p}s_j^{2-2/p}$, and with $\tau=(s_j/s_{j+1})^{2/p-1}$,
+showing that the circle $|z|=V_{n,p}$ lies in $W(S_n)$. To compare $V_{n,p}$ with $\cos\theta_n$, put $a_j=s_j^{2/p}s_{j+1}^{2-2/p}$ for $0\le j\le n-2$. Using the reflection symmetry $s_{n-1-j}=s_j$, we have $a_{n-2-j}=s_{j+1}^{2/p}s_j^{2-2/p}$, so pairing symmetric terms and setting $\tau=(s_j/s_{j+1})^{2/p-1}>0$ yields
 \[
 a_j+a_{n-2-j}=s_js_{j+1}(\tau+\tau^{-1})\ge2s_js_{j+1}.
 \]
-Summing over $j$ and using \eqref{eq:sine}, $2\sum_ja_j\ge2\cos\theta_n\sum_js_j^2$. The last statement follows since the disc of radius $\cos\theta_n\le V_{n,p}$ lies in the convex hull of the circle of radius $V_{n,p}$.
+Summing over $j$ and applying \eqref{eq:sine}, we obtain $2\sum_{j=0}^{n-2}a_j\ge2\cos\theta_n\sum_{j=0}^{n-1}s_j^2$, and therefore $V_{n,p}\ge\cos\theta_n$. Since $\conv W(S_n)$ contains the convex hull of the circle $|z|=V_{n,p}$, it contains the closed disc of radius $\cos\theta_n$.
 \end{proof}
 
-For $p=2$, $V_{n,2}=\cos\theta_n$, which is the radius of the disc $W_2(S_n)$; the vector of \cite[Proposition~4.16]{MullerTomilov2026lp} gives the smaller circle of radius $(n-1)/n$.
+When $p=2$, equality holds throughout and $V_{n,2}=\cos\theta_n$ is the familiar radius of the Euclidean disc $W_2(S_n)$, strictly larger than the flat-vector radius $(n-1)/n$ used in \cite[Proposition~4.16]{MullerTomilov2026lp}.
 
 \begin{theorem}\label{thm:trunc-upper}
 Let $n\ge2$. For every polynomial $f$,
 \[
 \|f(S_n)\|_{p\to p}\le(\cos\theta_n)^{-(n-1)}\,n^{\alpha_p}\,\|f\|_{W(S_n)},
 \]
-and $(\cos\theta_n)^{-(n-1)}\to1$; more precisely $1\le(\cos\theta_n)^{-(n-1)}\le\bigl(1-\frac{\pi^2}{2(n+1)}\bigr)^{-1}$ for $n\ge4$.
+and $(\cos\theta_n)^{-(n-1)}\to1$ as $n\to\infty$; more precisely, $1\le(\cos\theta_n)^{-(n-1)}\le\bigl(1-\frac{\pi^2}{2(n+1)}\bigr)^{-1}$ for all $n\ge4$.
 \end{theorem}
 
 \begin{proof}
-Let $\rho=\cos\theta_n\in(0,1)$ and $\Delta=\diag(\rho^{-j})_{j=0}^{n-1}$. Then $\Delta^{-1}S_n\Delta=\rho S_n$, so $f(S_n)=\Delta f(\rho S_n)\Delta^{-1}$ and $\|\Delta\|\|\Delta^{-1}\|=\rho^{-(n-1)}$ on $\ell_2^n$. Since $\|\rho S_n\|_{2\to2}=\rho$, Lemma~\ref{lem:vN} and the maximum principle give
+Put $\rho=\cos\theta_n\in(0,1)$ and let $\Delta=\diag(\rho^{-j})_{j=0}^{n-1}$. Since $\Delta^{-1}S_n\Delta=\rho S_n$, every polynomial $f$ satisfies $f(S_n)=\Delta f(\rho S_n)\Delta^{-1}$, while $\|\Delta\|_{2\to2}=\rho^{-(n-1)}$ and $\|\Delta^{-1}\|_{2\to2}=1$. On $\ell_2^n$ the operator $\rho S_n$ has norm $\rho$, so Lemma~\ref{lem:vN}, the maximum modulus principle, and Lemma~\ref{lem:sine-circle} give
 \[
-\|f(\rho S_n)\|_{2\to2}\le\sup_{|z|=\rho}|f(z)|\le\sup_{|z|=V_{n,p}}|f(z)|\le\|f\|_{W(S_n)},
+\|f(\rho S_n)\|_{2\to2}\le\sup_{|z|=\rho}|f(z)|\le\sup_{|z|=V_{n,p}}|f(z)|\le\|f\|_{W(S_n)}.
 \]
-by Lemma~\ref{lem:sine-circle}. Hence $\|f(S_n)\|_{2\to2}\le\rho^{-(n-1)}\|f\|_{W(S_n)}$, and Lemma~\ref{lem:p2} gives the bound. For the limit, $\cos x\ge1-x^2/2$ and Bernoulli's inequality give $\rho^{n-1}\ge1-\frac{(n-1)\pi^2}{2(n+1)^2}>1-\frac{\pi^2}{2(n+1)}$, which is positive for $n\ge4$.
+Thus $\|f(S_n)\|_{2\to2}\le\rho^{-(n-1)}\|f\|_{W(S_n)}$, and Lemma~\ref{lem:p2} supplies the factor $n^{\alpha_p}$. For the quantitative asymptotic estimate, combining $\cos x\ge1-x^2/2$ with Bernoulli's inequality yields
+\[
+\rho^{n-1}\ge\Bigl(1-\frac{\pi^2}{2(n+1)^2}\Bigr)^{n-1}\ge1-\frac{(n-1)\pi^2}{2(n+1)^2}>1-\frac{\pi^2}{2(n+1)},
+\]
+which is strictly positive whenever $n\ge4$, and tends to $1$ as $n\to\infty$.
 \end{proof}
 
-Since $W(S_n)\subset V_{n,p}(S_n)$, where $V_{n,p}(T)=V(T,\cL(\ell_p^n))$ in the notation of \cite{MullerTomilov2026lp}, the same bound holds with $\|f\|_{V_{n,p}(S_n)}$ on the right. The next lower bound is not part of the formalisation.
+Because $W(S_n)\subset\conv W(S_n)\subset V_{n,p}(S_n)$, where $V_{n,p}(T)=V(T,\cL(\ell_p^n))$ as in \cite{MullerTomilov2026lp}, Theorem~\ref{thm:trunc-upper} remains valid with $\|f\|_{\conv W(S_n)}$ or $\|f\|_{V_{n,p}(S_n)}$ on the right-hand side. Replacing the Rudin--Shapiro polynomials in Proposition~\ref{prop:lower-half} by Kahane's ultraflat unimodular polynomials provides a matching asymptotic lower bound; as remarked in the Introduction, this next deduction is not part of the Lean formalisation.
 
 \begin{theorem}\label{thm:trunc-lower}
-There are $\e_n\to0$ such that $\CW(S_n)\ge(1+\e_n)^{-1}n^{\alpha_p}$ for all $n\ge1$. Consequently
+There exists a sequence $\e_n\to0$ such that $\CW(S_n)\ge(1+\e_n)^{-1}n^{\alpha_p}$ for every $n\ge1$. Consequently,
 \[
 \lim_{n\to\infty}n^{-\alpha_p}\,\CW(S_n)=1,
 \]
-and the same holds with $W(S_n)$ replaced by $V_{n,p}(S_n)$ or by $\conv W(S_n)$.
+and the same limit holds when $W(S_n)$ is replaced by $\conv W(S_n)$ or by $V_{n,p}(S_n)$.
 \end{theorem}
 
 \begin{proof}
-By Kahane's theorem \cite{LpKahane1980ultraflat} there are $\e_n\to0$ and polynomials $f_n(z)=\sum_{k=0}^{n-1}a_kz^k$ with $|a_k|=1$ and $\sup_{\T}|f_n|\le(1+\e_n)\sqrt n$. As in the proof of Proposition~\ref{prop:lower-half}, $\|f_n(S_n)\|_{p\to p}\ge\max\{\|f_n(S_n)e_0\|_p,\|f_n(S_n)^*e_{n-1}\|_q\}=n^{1/2+\alpha_p}$, while $\|f_n\|_{V_{n,p}(S_n)}\le\|f_n\|_{\overline\D}\le(1+\e_n)\sqrt n$, since $V_{n,p}(S_n)\subset\overline\D$. As $W(S_n)\subset\conv W(S_n)\subset V_{n,p}(S_n)$, the lower bound holds for all three sets. The upper bound $(1+O(n^{-1}))n^{\alpha_p}$ holds for all three sets as well: for $W(S_n)$ and $V_{n,p}(S_n)$ by Theorem~\ref{thm:trunc-upper}, and for $\conv W(S_n)$ because $\|f\|_{W(S_n)}\le\|f\|_{\conv W(S_n)}$.
+By Kahane's ultraflat polynomial theorem \cite{LpKahane1980ultraflat}, there exist $\e_n\to0$ and polynomials $f_n(z)=\sum_{k=0}^{n-1}a_kz^k$ with unimodular coefficients $|a_k|=1$ satisfying $\sup_{z\in\T}|f_n(z)|\le(1+\e_n)\sqrt n$. Arguing as in the proof of Proposition~\ref{prop:lower-half}, testing $f_n(S_n)$ at $e_0$ and $f_n(S_n)^*$ at $e_{n-1}$ gives
+\begin{align*}
+\|f_n(S_n)\|_{p\to p}&\ge\max\bigl\{\|f_n(S_n)e_0\|_p,\|f_n(S_n)^*e_{n-1}\|_q\bigr\}\\
+&=n^{\max\{1/p,1/q\}}=n^{1/2+\alpha_p},
+\end{align*}
+whereas $\|f_n\|_{V_{n,p}(S_n)}\le\|f_n\|_{\overline\D}\le(1+\e_n)\sqrt n$ because $S_n$ is a contraction and hence $V_{n,p}(S_n)\subset\overline\D$. Since $W(S_n)\subset\conv W(S_n)\subset V_{n,p}(S_n)$, the lower bound $(1+\e_n)^{-1}n^{\alpha_p}$ holds for all three spectral constants, while Theorem~\ref{thm:trunc-upper} furnishes the common upper bound $(1+O(n^{-1}))n^{\alpha_p}$.
 \end{proof}
 
-Thus the constants $c$ and $e$ of \cite[Proposition~4.16]{MullerTomilov2026lp} can both be taken asymptotically equal to $1$.
+In particular, both the lower constant $c$ and the upper constant $e$ in \cite[Proposition~4.16]{MullerTomilov2026lp} can be taken asymptotically equal to $1$.
 
 \subsection{Bidiagonal matrices}
-Let $d=(d_0,\dots,d_{n-1})\in\C^n$, $w_j\ge0$, and $T=\diag(d)+S_w$.
+We next extend the weighted-shift bound to upper bidiagonal operators $T=\diag(d)+S_w$, where $d=(d_0,\dots,d_{n-1})\in\C^n$ and $w_j\ge0$, provided the oscillation of the diagonal entries does not exceed $1/n$ times the maximal window mean $R=\max_{j,k}\rho_{j,k}$ of the superdiagonal weights. Geometrically, modulating the flat window vector of Lemma~\ref{lem:window}(a) inscribes a circle $|z-c|=R$ in $W(T)$ centred at a convex combination $c$ of the diagonal entries, while running the diagonal similarity of Theorem~\ref{thm:wshift} at the slightly smaller threshold $R'=R(1-1/n)$ pays an extra factor of $e$ in condition number in exchange for a radial margin $R-R'=R/n$ wide enough to absorb the diagonal spread inside $W_2(\Delta^{-1}T\Delta)$.
 
 \begin{theorem}\label{thm:bidiag}
-Let $\delta\ge0$ with $|d_i-d_l|\le\delta$ for all $i,l$, and suppose that $n\delta\le\rho_{j,k}$ for some window. Then
+Let $T=\diag(d)+S_w\in\cL(\ell_p^n)$ with $w_j\ge0$. Suppose $\delta\ge0$ satisfies $|d_i-d_l|\le\delta$ for all $i,l$, and that $n\delta\le\rho_{j,k}$ for at least one window. Then
 \[
 \|f(T)\|_{p\to p}\le e^2(1+\sqrt2)\,n^{\alpha_p}\,\|f\|_{W(T)}\qquad\text{for every polynomial }f.
 \]
-Every constant admissible for all such $T$ (fixed $n\ge1$) is at least $n^{\alpha_p}/2$.
+Conversely, for fixed $n\ge1$, every constant admissible for all such bidiagonal matrices $T$ is at least $n^{\alpha_p}/2$.
 \end{theorem}
 
 \begin{proof}
-The lower bound follows from Proposition~\ref{prop:lower-half} ($d=0$, $w\equiv1$). For the upper bound we may assume $n\ge2$; let $R=\max\rho_{j,k}\ge n\delta$. If $R=0$, then $S_w=0$, $\delta=0$, $T=d_0I$, and $\|f(T)\|=|f(d_0)|\le\|f\|_{W(T)}$. Let $R>0$.
+The lower bound is immediate from Proposition~\ref{prop:lower-half} by setting $d=0$ and $w\equiv1$. For the upper bound we may assume $n\ge2$ and set $R=\max_{j,k}\rho_{j,k}\ge n\delta$. If $R=0$, then $S_w=0$ and $\delta=0$, so $T=d_0I$ and $\|f(T)\|_{p\to p}=|f(d_0)|\le\|f\|_{W(T)}$. Assume henceforth that $R>0$.
 
-\emph{Circles.} For a unit vector $x$ and $|u|=1$ let $x^u_m=u^mx_m$. Then
+First, given any unit vector $x\in\ell_p^n$ and $u\in\T$, let $x^u$ be the modulated unit vector with coordinates $x^u_m=u^mx_m$. A direct check with \eqref{eq:pairing} shows that
 \[
 \ip{\diag(d)x^u}{J(x^u)}=\ip{\diag(d)x}{J(x)},\qquad\ip{S_wx^u}{J(x^u)}=\overline u\,\ip{S_wx}{J(x)}.
-\] Applying this to the flat vector of Lemma~\ref{lem:window}(a) for a window with $\rho_{j,k}=R$ shows that the circle $|z-c|=R$ lies in $W(T)$, where $c=(k+1)^{-1}\sum_{m=0}^kd_{j+m}$ is a convex combination of the $d_i$. By the maximum principle $|f|\le M=\|f\|_{W(T)}$ on $\{|z-c|\le R\}$.
+\]
+Applying this modulation to the flat unit vector supported on a window where $\rho_{j,k}=R$ (as in Lemma~\ref{lem:window}(a)) shows that the circle $|z-c|=R$ lies inside $W(T)$, where $c=(k+1)^{-1}\sum_{m=0}^kd_{j+m}$ is the arithmetic mean of the diagonal entries on that window. By the maximum modulus principle, $|f(z)|\le M=\|f\|_{W(T)}$ on the closed disc $\{z\in\C:|z-c|\le R\}$.
 
-\emph{Similarity.} Let $R'=R(1-1/n)$ and define $\delta_j$ as in the proof of Theorem~\ref{thm:wshift} with $R'$ in place of $R$. By Lemma~\ref{lem:window}(b), $w_i\cdots w_{j-1}\le eR^{j-i}=e(n/(n-1))^{j-i}R'^{\,j-i}\le e^2R'^{\,j-i}$ for $j-i\le n-1$, so $1\le\delta_j\le e^2$. The diagonal matrix $\Delta=\diag(\delta_j)$ commutes with $\diag(d)$, and $\Delta^{-1}T\Delta=\diag(d)+S_{w'}$ with $0\le w'_j\le R'$.
+Next, put $R'=R(1-1/n)>0$ and define scaling weights $\delta_0,\dots,\delta_{n-1}$ exactly as in the proof of Theorem~\ref{thm:wshift}, with $R'$ replacing $R$. For $0\le i<j\le n-1$, Lemma~\ref{lem:window}(b) gives
+\[
+w_i\cdots w_{j-1}\le eR^{j-i}=e\Bigl(\frac{n}{n-1}\Bigr)^{j-i}(R')^{j-i}\le e^2(R')^{j-i},
+\]
+so $1\le\delta_j\le e^2$ for every $j$. The diagonal matrix $\Delta=\diag(\delta_0,\dots,\delta_{n-1})$ commutes with $\diag(d)$ and satisfies $\Delta^{-1}T\Delta=\diag(d)+S_{w'}$ with rescaled weights $0\le w'_j\le R'$.
 
-\emph{Crouzeix--Palencia.} For $y\in\ell_2^n$ with $\|y\|_2=1$, $\ip{\diag(d)y}{y}=\sum|y_i|^2d_i$ is a convex combination of the $d_i$, hence within $\delta$ of $c$, and $|\ip{S_{w'}y}{y}|\le R'$. Thus $W_2(\Delta^{-1}T\Delta)\subset\{|z-c|\le\delta+R'\}\subset\{|z-c|\le R\}$, because $\delta\le R/n$. By the Crouzeix--Palencia theorem \cite{CrouzeixPalencia2017}, $\|f(\Delta^{-1}T\Delta)\|_{2\to2}\le(1+\sqrt2)M$, hence $\|f(T)\|_{2\to2}\le e^2(1+\sqrt2)M$, and Lemma~\ref{lem:p2} completes the proof.
+Finally, on $\ell_2^n$, any Euclidean unit vector $y$ has $\ip{\diag(d)y}{y}=\sum_i|y_i|^2d_i$ in the convex hull of $\{d_0,\dots,d_{n-1}\}$, which lies within distance $\delta$ of $c$, while $|\ip{S_{w'}y}{y}|\le\|S_{w'}\|_{2\to2}\le R'$. Because $\delta\le R/n=R-R'$, it follows that $W_2(\Delta^{-1}T\Delta)\subset\{z\in\C:|z-c|\le\delta+R'\}\subset\{z\in\C:|z-c|\le R\}$. Applying the Crouzeix--Palencia theorem \cite{CrouzeixPalencia2017} on $\ell_2^n$ yields $\|f(\Delta^{-1}T\Delta)\|_{2\to2}\le(1+\sqrt2)M$, whence $\|f(T)\|_{2\to2}\le e^2(1+\sqrt2)M$, and Lemma~\ref{lem:p2} completes the proof.
 \end{proof}
 
 \begin{remark}
-Since $W_2(\Delta^{-1}T\Delta)$ lies in a disc, the factor $1+\sqrt2$ can be replaced by $2$ using the theorem of Okubo and Ando \cite{Okubo1975constants}; this refinement is not formalised. The oscillation condition $n\max|d_i-d_l|\le\max\rho_{j,k}$ is a genuine restriction, and it is not known whether $\CW(T)\le C_pn^{\alpha_p}$ for all bidiagonal $T$.
+Because $W_2(\Delta^{-1}T\Delta)$ is enclosed in a disc on which $|f|\le M$, the factor $1+\sqrt2$ in Theorem~\ref{thm:bidiag} can be sharpened to $2$ by appealing to the $2$-dilation theorem of Okubo and Ando \cite{Okubo1975constants}; this refinement is not formalised, and the Lean statement keeps the factor $1+\sqrt2$. Note also that the small-oscillation hypothesis $n\max_{i,l}|d_i-d_l|\le\max_{j,k}\rho_{j,k}$ is genuinely restrictive, and whether $\CW(T)\le C_pn^{\alpha_p}$ holds for arbitrary bidiagonal matrices remains open.
 \end{remark}
 
 \subsection{The upper triangular all-ones matrix}
-Let $\kappa_p=(1/q)^{1/q}(1/p)^{1/p}$. By strict concavity of the logarithm, $\kappa_p\ge1/2$ with equality only for $p=2$; put $\delta_p=\kappa_p-1/2$.
+All shift examples examined so far exhibit the maximal growth rate $n^{\alpha_p}$ when $p\ne2$. It is instructive to contrast them with the strictly upper triangular all-ones matrix $U_n\in\cL(\ell_p^n)$, which is also nilpotent of index $n$ (indeed, $U_n=S_n+S_n^2+\dots+S_n^{n-1}$), yet behaves quite differently. Set $\kappa_p=(1/q)^{1/q}(1/p)^{1/p}$. By strict concavity of the logarithm, $\kappa_p\ge1/2$, with equality if and only if $p=2$; thus $\delta_p=\kappa_p-1/2$ is strictly positive whenever $p\ne2$. If we split $\{0,\dots,n-1\}$ into two nearly equal blocks of lengths $N_1,N_2\approx n/2$ and test $U_n$ on a step vector assigning $\ell_p$-mass $1/q$ to the first block and $1/p$ to the second, with a variable relative phase $e^{i\varphi}$, the cross-block pairing produces a circle $|z-A|=R$ in $W(U_n)$ whose radius $R\ge\kappa_pN$ strictly overtakes its centre $A\le N/2$ by $\delta_pN$. Consequently, $W(U_n)$ surrounds the origin at distance at least $\delta_pN$, and Cauchy's estimates for the Taylor coefficients of $f$ at $0$ balance the binomial norm growth $\|U_n^k\|_{p\to p}\le\binom{n-1}{k}$ uniformly in $n$.
 
 \begin{lemma}\label{lem:circle-upper}
-Let $N_1,N_2\ge1$, $c_1,c_2>0$ with $N_1c_1^p+N_2c_2^p=1$, and
+Let $N_1,N_2\ge1$ and let $c_1,c_2>0$ satisfy $N_1c_1^p+N_2c_2^p=1$. Put
 \[
 A=c_1^p\binom{N_1}{2}+c_2^p\binom{N_2}{2},\qquad R=N_1N_2\,c_1^{p-1}c_2 .
 \]
-Then the circle $|z-A|=R$ lies in $W(U_{N_1+N_2})$. If $A<R$, then
+Then the circle $|z-A|=R$ lies in $W(U_{N_1+N_2})$. If moreover $A<R$, then
 \[
 \CW(U_{N_1+N_2})\le\frac{R}{R-A}\Bigl(1+\frac1{R-A}\Bigr)^{N_1+N_2-1}.
 \]
 \end{lemma}
 
 \begin{proof}
-Let $x=(c_1,\dots,c_1,c_2e^{i\varphi},\dots,c_2e^{i\varphi})$ with blocks of lengths $N_1$ and $N_2$; then $\|x\|_p=1$. For $j<N_1$, $(U_nx)_j=(N_1-1-j)c_1+N_2c_2e^{i\varphi}$, and for $j\ge N_1$, $(U_nx)_j=(N_1+N_2-1-j)c_2e^{i\varphi}$. By \eqref{eq:pairing},
+Put $n=N_1+N_2$. For $\varphi\in\R$, consider the block-constant vector $x=(c_1,\dots,c_1,c_2e^{i\varphi},\dots,c_2e^{i\varphi})\in\ell_p^n$ with block lengths $N_1$ and $N_2$, which satisfies $\|x\|_p=1$. One computes $(U_nx)_j=(N_1-1-j)c_1+N_2c_2e^{i\varphi}$ for $0\le j<N_1$, and $(U_nx)_j=(n-1-j)c_2e^{i\varphi}$ for $N_1\le j<n$. Substituting into \eqref{eq:pairing} gives
 \[
-\ip{U_nx}{J(x)}=c_1^p\binom{N_1}{2}+N_1N_2c_1^{p-1}c_2e^{i\varphi}+c_2^p\binom{N_2}{2}=A+Re^{i\varphi}.
+\ip{U_nx}{J(x)}=c_1^p\binom{N_1}{2}+N_1N_2c_1^{p-1}c_2e^{i\varphi}+c_2^p\binom{N_2}{2}=A+Re^{i\varphi},
 \]
-Now let $|f|\le M$ on $W(U_n)$, $n=N_1+N_2$, and write $f(z)=\sum_kf_kz^k$. Since $|A|<R$, Cauchy's formula on the circle $|z-A|=R$, on which $|z|\ge R-A$, gives $|f_k|\le MR(R-A)^{-k-1}$. The matrix $U_n^k$ has nonnegative entries with row sums $\binom{n-1-i}{k}$ and column sums $\binom{j}{k}$, so by the Schur test $\|U_n^k\|_{p\to p}\le\binom{n-1}{k}$. As $U_n^n=0$,
+so the circle $|z-A|=R$ is contained in $W(U_n)$.
+
+Suppose now that $A<R$, let $f(z)=\sum_{k\ge0}f_kz^k$ be a polynomial satisfying $|f|\le M$ on $W(U_n)$, and integrate $f(z)z^{-k-1}$ around the circle $|z-A|=R$. Because every point on this circle has $|z|\ge R-A>0$, Cauchy's integral formula yields $|f_k|\le MR(R-A)^{-k-1}$ for all $k\ge0$. On the other hand, $U_n^k$ has nonnegative entries with $i$-th row sum $\binom{n-1-i}{k}\le\binom{n-1}{k}$ and $j$-th column sum $\binom{j}{k}\le\binom{n-1}{k}$, so interpolation between $\ell_1^n$ and $\ell_\infty^n$ (the Schur test) gives $\|U_n^k\|_{p\to p}\le\binom{n-1}{k}$. Since $U_n^n=0$, summing over $0\le k\le n-1$ gives
 \[
 \|f(U_n)\|_{p\to p}\le\sum_{k=0}^{n-1}\frac{MR}{(R-A)^{k+1}}\binom{n-1}{k}=\frac{MR}{R-A}\Bigl(1+\frac1{R-A}\Bigr)^{n-1}.\qedhere
 \]
 \end{proof}
 
 \begin{theorem}\label{thm:upperones}
-Let $p\ne2$. Then $\CW(U_n)\le\kappa_p\delta_p^{-1}e^{2/\delta_p}$ for all $n\ge1$. In particular, there is no $c>0$ with $\CW(U_n)\ge c\,n^{\alpha_p}$ for all $n$.
+Let $p\ne2$. Then $\CW(U_n)\le\kappa_p\delta_p^{-1}e^{2/\delta_p}$ for every $n\ge1$. In particular, there is no constant $c>0$ such that $\CW(U_n)\ge c\,n^{\alpha_p}$ for all $n\ge1$.
 \end{theorem}
 
 \begin{proof}
-For $n=1$, $U_1=0$, $W(U_1)=\{0\}$ and $\CW(U_1)=1\le\kappa_p\delta_p^{-1}e^{2/\delta_p}$. Let $n=N+N'$ with $N\ge1$ and $N'\in\{N,N+1\}$, and apply Lemma~\ref{lem:circle-upper} with $c_1^p=(1/q)/N$, $c_2^p=(1/p)/N'$. Then
+When $n=1$, we have $U_1=0$, $W(U_1)=\{0\}$, and $\CW(U_1)=1\le\kappa_p\delta_p^{-1}e^{2/\delta_p}$. Assume now that $n\ge2$, write $n=N+N'$ with $N\ge1$ and $N'\in\{N,N+1\}$, and apply Lemma~\ref{lem:circle-upper} with $c_1^p=(1/q)/N$ and $c_2^p=(1/p)/N'$. Direct evaluation gives
 \[
-A=\frac{N-1/q}{2}\ \text{if }N'=N+1,\qquad A=\frac{N-1}{2}\ \text{if }N'=N,
+A=\frac{N-1/q}{2}\quad\text{when }N'=N+1,\qquad A=\frac{N-1}{2}\quad\text{when }N'=N,
 \]
-so $A\le N/2$, and
+so $A\le N/2$ in both parities, while
 \[
-R=NN'\Bigl(\frac{1/q}{N}\Bigr)^{1/q}\Bigl(\frac{1/p}{N'}\Bigr)^{1/p}=\kappa_pN^{1/p}N'^{\,1/q}\ge\kappa_pN .
+R=NN'\Bigl(\frac{1/q}{N}\Bigr)^{1/q}\Bigl(\frac{1/p}{N'}\Bigr)^{1/p}=\kappa_pN^{1/p}(N')^{1/q}\ge\kappa_pN .
 \]
-Hence $R-A\ge\delta_pN>0$, $R/(R-A)\le\kappa_p/\delta_p$ (equivalent to $\kappa_pA\le R/2$, which follows from $A\le N/2\le R/(2\kappa_p)$), and $(1+1/(R-A))^{n-1}\le\exp((n-1)/(\delta_pN))\le e^{2/\delta_p}$ since $n-1\le2N$.
+Consequently, $R-A\ge(\kappa_p-1/2)N=\delta_pN>0$. Since $A\le N/2\le R/(2\kappa_p)$, one checks that $R/(R-A)\le\kappa_p/\delta_p$, and because $n-1\le2N$, we also have
+\[
+\Bigl(1+\frac1{R-A}\Bigr)^{n-1}\le\exp\Bigl(\frac{n-1}{\delta_pN}\Bigr)\le e^{2/\delta_p}.
+\]
+Lemma~\ref{lem:circle-upper} therefore yields $\CW(U_n)\le\kappa_p\delta_p^{-1}e^{2/\delta_p}$.
 \end{proof}
 
-The constant is far from optimal (for $p=4$ it is about $e^{29}$), and it blows up as $p\to2$, although $\CW(U_n)\le1+\sqrt2$ for $p=2$ by \cite{CrouzeixPalencia2017}; this is an artefact of the method. In the formalisation the bound is stated with $\max\{\kappa_p\delta_p^{-1}e^{2/\delta_p},1+\sqrt2\}$, which is the same number, and the case $n=1$ is treated via $W_2(U_n)\subset W_p(U_n)$ and the Crouzeix--Palencia theorem.
+The explicit constant $\kappa_p\delta_p^{-1}e^{2/\delta_p}$ is of course far from sharp (for $p=4$ it is roughly $e^{31}$), and it diverges as $p\to2$ even though $\CW(U_n)\le1+\sqrt2$ at $p=2$ by \cite{CrouzeixPalencia2017}; this blow-up is merely an artefact of relying solely on the radial excess $\delta_pN$ around the origin. In the Lean formalisation, the uniform upper bound is written as $\max\{\kappa_p\delta_p^{-1}e^{2/\delta_p},1+\sqrt2\}$, which equals $\kappa_p\delta_p^{-1}e^{2/\delta_p}$, and the trivial case $n=1$ is discharged via the inclusion $W_2(U_1)\subset W_p(U_1)$ and the Crouzeix--Palencia theorem.
 
 \begin{remark}[Similarity methods]
-In the proofs above, the identity $f(T)=\Delta f(\Delta^{-1}T\Delta)\Delta^{-1}$ is used on $\ell_2^n$, and one pays the factor $n^{\alpha_p}$ of Lemma~\ref{lem:p2}. Factoring instead through the mixed norms $\ell_p^n\to\ell_2^n\to\ell_2^n\to\ell_p^n$ does not help: $\|\Delta\|_{2\to p}\|\Delta^{-1}\|_{p\to2}\ge n^{\alpha_p}$ for every invertible $\Delta$, by the Banach--Mazur distance between $\ell_p^n$ and $\ell_2^n$ \cite{Gurarii1968distances} (also formalised). The content of such a reduction lies in an inclusion such as $W_2(\Delta^{-1}T\Delta)\subset W_p(T)$, or in substitutes such as the circles used above.
+In Theorems~\ref{thm:wshift}, \ref{thm:trunc-upper} and~\ref{thm:bidiag}, the similarity identity $f(T)=\Delta f(\Delta^{-1}T\Delta)\Delta^{-1}$ is applied on $\ell_2^n$, after which Lemma~\ref{lem:p2} introduces the dimensional penalty $n^{\alpha_p}$. One might wonder whether factoring directly through mixed operator norms $\ell_p^n\to\ell_2^n\to\ell_2^n\to\ell_p^n$ could reduce this exponent. It cannot: for every invertible operator $\Delta$ on $\C^n$, the mixed condition number satisfies $\|\Delta\|_{2\to p}\|\Delta^{-1}\|_{p\to2}\ge n^{\alpha_p}$, as follows immediately from the known Banach--Mazur distance between $\ell_p^n$ and $\ell_2^n$ \cite{Gurarii1968distances} (this lower bound is also formalised in Lean). Any saving over $n^{\alpha_p}$, as occurs for $U_n$ in Theorem~\ref{thm:upperones}, must therefore come from $W_p(T)$ being substantially larger than $W_2(\Delta^{-1}T\Delta)$ rather than from a better change of basis alone.
 \end{remark}
 
 \section{Open problems}\label{sec:open}
 
-By Theorem~\ref{thm:trunc-lower}, $\liminf_n n^{-\alpha_p}\CW_{n,p}\ge1$. The following question on the asymptotic constant in \cite[Question~4.18]{MullerTomilov2026lp} remains open.
+We close by collecting the main questions left open by our results. First, Theorem~\ref{thm:trunc-lower} shows that $\liminf_{n\to\infty} n^{-\alpha_p}\CW_{n,p}\ge1$. Whether the corresponding upper limit is finite is precisely \cite[Question~4.18]{MullerTomilov2026lp}, and if it is finite, Theorem~\ref{thm:trunc-upper} raises the sharper question of its exact asymptotic value.
 
-\begin{problem}[asymptotic constant in Question~4.18 of \cite{MullerTomilov2026lp}]\label{prob:Lambda}
-Let $1<p<\infty$, $p\ne2$, and
+\begin{problem}[Asymptotic constant in Question~4.18 of \cite{MullerTomilov2026lp}]\label{prob:Lambda}
+Let $1<p<\infty$ with $p\ne2$, and put
 \[
 \Lambda(p)=\limsup_{n\to\infty}n^{-\alpha_p}\,\CW_{n,p}\in[1,\infty].
 \]
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item Is $\Lambda(p)=1$, i.e.\ is the truncated shift asymptotically extremal? As a first step, determine
+\item Is $\Lambda(p)<\infty$, and if so, does $\Lambda(p)=1$, meaning that the unweighted truncated shift $S_n$ is asymptotically extremal among all operators on $\ell_p^n$? As a concrete testing ground, determine the weighted-shift constant
 \[
 \Lambda_{\mathrm{ws}}(p)=\limsup_{n\to\infty}n^{-\alpha_p}\sup_{w\in\C^{n-1}}\CW(S_w)\in[1,e],
 \]
-where the bounds $1\le\Lambda_{\mathrm{ws}}(p)\le e$ follow from Theorems~\ref{thm:trunc-lower} and~\ref{thm:wshift}. Is $\Lambda_{\mathrm{ws}}(p)=1$?
-\item Find a geometric condition on the size of $\conv W_p(T_n)$ relative to $W_2(T_n)$, for a sequence $T_n\in\cL(\ell_p^n)$, that separates bounded constants (as for $U_n$, Theorem~\ref{thm:upperones}) from the maximal growth $\CW(T_n)\asymp n^{\alpha_p}$ (as for $S_n$).
+where the enclosure $1\le\Lambda_{\mathrm{ws}}(p)\le e$ follows from Theorems~\ref{thm:trunc-lower} and~\ref{thm:wshift}. In particular, is $\Lambda_{\mathrm{ws}}(p)=1$?
+\item Find an intrinsic geometric criterion comparing $\conv W_p(T_n)$ with $W_2(T_n)$, for a sequence of operators $T_n\in\cL(\ell_p^n)$, that distinguishes uniformly bounded constants $\sup_n\CW(T_n)<\infty$ (as for $U_n$ in Theorem~\ref{thm:upperones}) from maximal polynomial growth $\CW(T_n)\asymp n^{\alpha_p}$ (as for $S_n$).
 \end{enumerate}
 \end{problem}
 
-Finiteness of $\Lambda(p)$ is \cite[Question~4.18]{MullerTomilov2026lp} itself and remains open; Theorem~\ref{thm:finite} gives finiteness of each $\CW_{n,p}$ but no information on its growth. We also recall that star-shapedness of $W(T)$ for general $T\in\cL(\ell_p^n)$, $n\ge3$, $p\ne2$, remains open \cite{MullerTomilov2026lp}; Section~\ref{sec:graphs} and Remark~\ref{rem:numerical} suggest that a star-centre, if it exists, need not lie among the diagonal entries.
+We stress once more that finiteness of $\Lambda(p)$ is \cite[Question~4.18]{MullerTomilov2026lp} itself and remains open: Theorem~\ref{thm:finite} guarantees $\CW_{n,p}<\infty$ for each individual dimension $n$, but its compactness proof yields no quantitative control as $n\to\infty$. Likewise, on the geometric side, whether $W(T)$ is star-shaped for every operator $T\in\cL(\ell_p^n)$ when $n\ge3$ and $p\ne2$ remains open \cite{MullerTomilov2026lp}; the digraph reductions of Section~\ref{sec:graphs} together with the numerical examples of Remark~\ref{rem:numerical} indicate that any general star-centre construction in dimension $n\ge3$ must look beyond the diagonal entries of $T$.
 
 \appendix
 
 \section{Formalised statements}\label{app:lean}
 
-All identifiers below lie in the namespace \lean{OperatorTheoryNotes}; the first component is the Lean module. The formal statements use $W(T)$ in the coordinate form \eqref{eq:pairing} (\lean{spatialRangeN}, \lean{spatialRange}, \lean{lpSpatialRange}) or in the Banach-space form (\lean{lumerNumericalRange}, \lean{spatialNumericalRange}), and express \eqref{eq:WK} either as an operator-norm inequality or, equivalently, in terms of $p$-th powers of $\ell_p$-norms (\lean{HasWBoundFor}; the equivalence is \lean{TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm}).
+\begingroup\sloppy
+Every Lean declaration listed below resides in the namespace \lean{OperatorTheoryNotes}, with its first dotted component indicating the enclosing Lean module. Depending on context, the formalised statements represent $W(T)$ either through the coordinate pairing \eqref{eq:pairing}, using \lean{spatialRangeN}, \lean{spatialRange} and \lean{lpSpatialRange}, or in Lumer's Banach-space formulation, using \lean{lumerNumericalRange} and \lean{spatialNumericalRange}, and express the Crouzeix bound \eqref{eq:WK} either directly in terms of operator norms or in the equivalent $p$-th power form \lean{HasWBoundFor} (whose equivalence with the operator-norm inequality is recorded as \lean{TruncatedShiftAsymptoticOne.hasWBoundFor_iff_opNorm}).
+\par\endgroup
 
 {\footnotesize
 \begin{longtable}{p{0.19\textwidth}p{0.75\textwidth}}
@@ -791,7 +856,7 @@ Theorem~\ref{thm:source-sink} & \lean{TreeGraphStarShaped.starConvex_spatialRang
 Theorem~\ref{thm:forest} & \lean{TreeGraphStarShaped.spatialRangeN_eq_diskHull},\newline \lean{TreeGraphStarShaped.convex_spatialRangeN_of_forest}\\
 Theorem~\ref{thm:bipartite} & \lean{BipartiteAndTridiagonalStarShaped.starConvex_of_isBipartite}\\
 Theorem~\ref{thm:cut} & \lean{AcyclicStarShaped.starConvex_spatialRangeN_of_cut}\\
-Infinite index sets & \lean{TreeGraphStarShaped.starConvex_lpSpatialRange_of_source},\newline \lean{BipartiteAndTridiagonalStarShaped.starConvex_lpSpatialRange}\\
+Infinite index sets & \lean{TreeGraphStarShaped.starConvex_lpSpatialRange_of_source},\newline \lean{TreeGraphStarShaped.starConvex_lpSpatialRange_of_sink},\newline \lean{BipartiteAndTridiagonalStarShaped.starConvex_lpSpatialRange}\\
 Theorem~\ref{thm:finite} & \lean{LpSpatialRangeAllDimComplete.crouzeix_spatialRange_lp_finite_all_dim}\\
 Lemma~\ref{lem:loop} & \lean{LpSpatialRangeAllDimComplete.norm_eval_le_of_near_circle}\\
 $\CV_{n,p}<\infty$ \cite{Kania2026spectral} & \lean{LpAlgebraRangeAllDimComplete.crouzeix_algebraRange_lp_finite_all_dim}\\

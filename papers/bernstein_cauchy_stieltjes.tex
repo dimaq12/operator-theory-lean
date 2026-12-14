@@ -7,7 +7,7 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\renewcommand{\UrlBreaks}{\do\.\do\_}
+\renewcommand{\UrlBreaks}{\do\.\do\_\do\-\do\/}
 \Urlmuskip=0mu plus 1mu
 \emergencystretch=2em
 \newcommand{\lean}[1]{\path{#1}}
@@ -43,333 +43,552 @@
 
 \title[Bernstein functions and generalised Stieltjes transforms]{Power conjugations of Bernstein functions and products of generalised Stieltjes transforms}
 
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\urladdr{https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean}
+
 \subjclass[2020]{Primary: 44A15, 47A60; Secondary: 30E20, 60E07}
 \keywords{Bernstein function, complete Bernstein function, L\'evy--Khintchine representation, sectorial operator, generalised Cauchy--Stieltjes transform, formal verification}
-\date{\today}
+\date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-For a Bernstein function $\psi$ and $\alpha\in(0,1)$ let
-$T_\alpha\psi(z):=\psi(z^\alpha)^{1/\alpha}$. It is known that $T_\alpha$ maps the Bernstein functions into
-themselves for $\alpha\le1/2$, and the case $\alpha\in(1/2,1)$ has been open. We show that
-$T_\alpha(1-e^{-z})$ is not a Bernstein function for all $\alpha<1$ sufficiently close to $1$; the
-proof is a first-order perturbation at $\alpha=1$ combined with one explicit inequality, which is
-verified in Lean~4. We also show that, on every Banach space with a conditional basis, the class
-$\cF_X$ of Batty, Gomilko and Tomilov of functions preserving sectoriality is not closed under
-geometric means, answering their Remark~4.5(1) for such spaces. Finally, for the generalised
-Cauchy transforms $\cC_\alpha[\mu]$ we prove that for all even orders $(2k,2l)$ and all
-$\mu_1\in\cM^+_{2k}(\R)$, $\mu_2\in\cM^+_{2l}(\R)$ there is $\nu\in\cM^+_{2k+2l}(\R)$ with
-$\cC_{2k}[\mu_1]\cC_{2l}[\mu_2]=\cC_{2k+2l}[\nu]$; this statement is formalised in Lean~4. Together with a
-positivity result for $\alpha_1+\alpha_2<1$ and the negative results of Gomilko and Tomilov on the
-line $\alpha_1+\alpha_2=1$, this leads to a conjectural description of the pairs of orders for which
-products of positive generalised Cauchy transforms are again positive transforms.
+We study three questions concerning integral representations by positive measures and permanence
+properties in the holomorphic functional calculus of sectorial operators. First, for a Bernstein
+function $\psi$ and $\alpha\in(0,1)$, consider the power conjugation
+$T_\alpha\psi(z):=\psi(z^\alpha)^{1/\alpha}$. While $T_\alpha$ is known to map the class $\BF$ of
+Bernstein functions into itself for $\alpha\in(0,1/2]$, whether this permanence persists for
+$\alpha\in(1/2,1)$ has remained open. We prove that $T_\alpha(1-e^{-z})$ fails to be a Bernstein
+function for all $\alpha<1$ sufficiently close to $1$, by combining a first-order perturbation
+expansion at $\alpha=1$ with an explicit integral inequality verified in Lean~4. Second, on every
+complex Banach space $X$ admitting a conditional basis, we show that the class $\cF_X$ of Batty,
+Gomilko and Tomilov of functions preserving sectoriality is not closed under geometric means,
+answering in the negative a question posed in Remark~4.5(1) of their paper for such spaces. Third,
+for the generalised Cauchy transforms $\cC_\alpha[\mu]$ of positive Borel measures on $\R$, we
+prove that for all even orders $(2k,2l)$ and all $\mu_1\in\cM^+_{2k}(\R)$, $\mu_2\in\cM^+_{2l}(\R)$
+there exists $\nu\in\cM^+_{2k+2l}(\R)$ satisfying
+$\cC_{2k}[\mu_1]\cC_{2l}[\mu_2]=\cC_{2k+2l}[\nu]$, a statement formalised in Lean~4. Together with
+a positivity result for $\alpha_1+\alpha_2<1$ and the negative results of Gomilko and Tomilov along
+the critical line $\alpha_1+\alpha_2=1$, this leads to a conjectural description of all pairs of
+orders for which products of positive generalised Cauchy transforms are again positive transforms.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
+Integral representations driven by positive measures---such as the L\'evy--Khintchine formula for
+Bernstein functions, the Stieltjes representation of complete Bernstein functions, and generalised
+Stieltjes and Cauchy transforms on the real line---play a central role in functional calculus and
+subordination theory \cite{GomilkoTomilov2015Subordination,BattyGomilkoTomilov2017Resolvent,GomilkoTomilov2025Stieltjes}.
+When one applies natural algebraic or scaling operations such as power conjugations, geometric means
+or pointwise products, positivity of the representing measure or preservation of sectoriality often
+persists in restricted parameter regimes or on structured subclasses, while its validity in full
+generality leads to delicate boundary questions. The purpose of the present paper is to settle two
+open permanence problems of this kind for Bernstein functions and sectorial operators, and to
+establish positive and negative regimes for products of generalised Cauchy transforms of positive
+measures.
+
 \subsection{Bernstein functions}
-A function $\psi:(0,\infty)\to[0,\infty)$ is a Bernstein function, $\psi\in\BF$, if it is
-$C^\infty$ and $\psi'$ is completely monotone, $\psi'\in\CM$. Equivalently \cite[Theorem~3.2]{SchillingSongVondracek2012},
-$\psi$ has the L\'evy--Khintchine representation
+Recall that a smooth function $\psi:(0,\infty)\to[0,\infty)$ is called a \emph{Bernstein function},
+written $\psi\in\BF$, if its derivative $\psi'$ is completely monotone ($\psi'\in\CM$), that is,
+$(-1)^n\psi^{(n+1)}(t)\ge0$ for all $t>0$ and $n\ge0$. By a classical consequence of Bernstein's
+theorem \cite[Theorem~3.2]{SchillingSongVondracek2012}, $\psi\in\BF$ if and only if $\psi$ admits
+the L\'evy--Khintchine representation
 \begin{multline}\label{LK}
 \psi(z)=a+bz+\int_{(0,\infty)}(1-e^{-tz})\,\nu(dt),\\ a,b\ge0,\qquad \int_{(0,\infty)}\min(1,t)\,\nu(dt)<\infty,
 \end{multline}
-with L\'evy measure $\nu$. Every $\psi\in\BF$ extends holomorphically to $\C_+:=\{\Re z>0\}$, and
-we identify $\psi$ with this extension. The class $\CBF$ of complete Bernstein functions consists of
-those $\psi\in\BF$ whose L\'evy measure has a completely monotone density; equivalently
-$\psi(z)=a+bz+\int_{(0,\infty)}\frac{z}{z+s}\,\sigma(ds)$ with $\int(1+s)^{-1}\sigma(ds)<\infty$
-\cite[Theorem~6.2]{SchillingSongVondracek2012}. A non-zero $\psi\in\BF$ is special,
-$\psi\in\SBF$, if $z/\psi(z)\in\BF$.
+for a unique positive Borel measure $\nu$ on $(0,\infty)$, called the L\'evy measure of $\psi$.
+Formula \eqref{LK} extends every $\psi\in\BF$ holomorphically to the right half-plane
+$\C_+:=\{z\in\C:\Re z>0\}$, and throughout the paper we identify $\psi$ with this holomorphic
+extension. An important subclass with richer complex-analytic structure is the class $\CBF$ of
+\emph{complete Bernstein functions}, consisting of those $\psi\in\BF$ whose L\'evy measure possesses
+a completely monotone density with respect to Lebesgue measure. Equivalently, $\psi\in\CBF$ if and
+only if it admits the Stieltjes representation
+$\psi(z)=a+bz+\int_{(0,\infty)}\frac{z}{z+s}\,\sigma(ds)$ for $a,b\ge0$ and a positive Borel
+measure $\sigma$ on $(0,\infty)$ satisfying $\int_{(0,\infty)}(1+s)^{-1}\sigma(ds)<\infty$
+\cite[Theorem~6.2]{SchillingSongVondracek2012}, in which case $\psi$ extends holomorphically to
+$\C\setminus(-\infty,0]$ and preserves the upper half-plane. Intermediate between $\CBF$ and $\BF$
+is the class $\SBF$ of \emph{special Bernstein functions}, comprising those non-zero $\psi\in\BF$
+for which the conjugate function $z/\psi(z)$ also belongs to $\BF$.
 
-For $\alpha\in(0,1)$ and $\psi\in\BF$ put
+In the study of fractional powers of sectorial operators and subordination of holomorphic
+semigroups, one is naturally led to the power conjugation operator defined for $\alpha\in(0,1)$ and
+$\psi\in\BF$ by
 \[
-T_\alpha\psi(z):=\psi(z^\alpha)^{1/\alpha},\qquad z\in\C_+,
+T_\alpha\psi(z):=\psi(z^\alpha)^{1/\alpha},\qquad z\in\C_+
 \]
-(denoted $h_\alpha$ in \cite[Proposition~3.3]{BattyGomilkoTomilov2017Resolvent}). Then
-$T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(0,1/2]$
-\cite[Appendix]{GomilkoTomilov2015Subordination}, \cite[Proposition~3.3(2)]{BattyGomilkoTomilov2017Resolvent};
-$T_\alpha(\SBF)\subseteq\SBF$ and $T_\alpha(\CBF)\subseteq\CBF$ for all $\alpha\in(0,1)$
-\cite[Appendix]{GomilkoTomilov2015Subordination}, \cite[Proposition~3.11]{BattyGomilkoTomilov2017Resolvent}.
-Whether $T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1)$ was asked in
-\cite[Appendix]{GomilkoTomilov2015Subordination} and in
-\cite{BattyGomilkoTomilov2017Resolvent} (paragraph after Proposition~3.3); it was described as
-open in \cite[Remark~2.14]{KhorLi2026Bernstein}.
+(denoted by $h_\alpha$ in \cite[Proposition~3.3]{BattyGomilkoTomilov2017Resolvent}). Gomilko and
+Tomilov proved in \cite[Appendix]{GomilkoTomilov2015Subordination} (see also
+\cite[Proposition~3.3(2)]{BattyGomilkoTomilov2017Resolvent}) that
+$T_\alpha(\BF)\subseteq\BF$ whenever $\alpha\in(0,1/2]$, whereas the smaller classes $\SBF$ and
+$\CBF$ are invariant under $T_\alpha$ across the entire interval $\alpha\in(0,1)$:
+$T_\alpha(\SBF)\subseteq\SBF$ and $T_\alpha(\CBF)\subseteq\CBF$
+\cite[Appendix]{GomilkoTomilov2015Subordination},
+\cite[Proposition~3.11]{BattyGomilkoTomilov2017Resolvent}. Whether the full class $\BF$ satisfies
+$T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1)$ was explicitly posed in
+\cite[Appendix]{GomilkoTomilov2015Subordination} and reiterated in
+\cite[Section~3, after Proposition~3.3]{BattyGomilkoTomilov2017Resolvent}; it was again noted as
+an open question in the recent work of Khor and Li \cite[Remark~2.14]{KhorLi2026Bernstein}.
 
 \subsection{Sectorial operators}
-Let $X$ be a complex Banach space. For $\omega\in[0,\pi)$, $\Sect_X(\omega)$ denotes the closed,
-densely defined operators $A$ with $\sigma(A)\subseteq\overline{\Sigma_\omega}$ and
-$\sup\{\|\lambda(\lambda-A)^{-1}\|:\lambda\notin\overline{\Sigma_\theta}\}<\infty$ for every $\theta\in(\omega,\pi)$,
-where $\Sigma_\theta=\{z\ne0:|\arg z|<\theta\}$ and $\Sigma_0=(0,\infty)$ \cite{Haase2006}. As in
-\cite{BattyGomilkoTomilov2017Resolvent}, $\NPp$ is the set of holomorphic functions on $\C_+$ that map
-$\Sigma_\theta$ into $\Sigma_\theta$ for every $\theta\in[0,\pi/2)$, and $\cF_X$ is the set of
-$f\in\NPp$ such that $f(A)\in\Sect_X(\omega)$ whenever $\omega\in[0,\pi/2)$, $A\in\Sect_X(\omega)$ and
-$A$ has dense range. By \cite[Proposition~4.4]{BattyGomilkoTomilov2017Resolvent}, $\cF_X$ is closed under
-$f\mapsto1/f$, sums and compositions, and \cite[Remark~4.5(1)]{BattyGomilkoTomilov2017Resolvent} states:
-``we do not know whether $(fg)^{1/2}$ is necessarily in $\cF_X$''.
+Let $X$ be a complex Banach space. For an angle $\omega\in[0,\pi)$, we denote by $\Sect_X(\omega)$
+the class of closed, densely defined linear operators $A$ on $X$ whose spectrum satisfies
+$\sigma(A)\subseteq\overline{\Sigma_\omega}$ and for which
+$\sup\{\|\lambda(\lambda-A)^{-1}\|:\lambda\notin\overline{\Sigma_\theta}\}<\infty$ for every
+$\theta\in(\omega,\pi)$, where $\Sigma_\theta:=\{z\in\C\setminus\{0\}:|\arg z|<\theta\}$ for
+$\theta\in(0,\pi]$ and $\Sigma_0:=(0,\infty)$; see \cite{Haase2006} for background on sectorial
+operators and their extended holomorphic functional calculus. When $\omega\in[0,\pi/2)$, the
+condition $A\in\Sect_X(\omega)$ means precisely that $-A$ generates a sectorially bounded
+holomorphic $C_0$-semigroup on $X$ of angle $\pi/2-\omega$.
+
+Following Batty, Gomilko and Tomilov \cite{BattyGomilkoTomilov2017Resolvent}, we write $\NPp$ for
+the class of \emph{positive Nevanlinna--Pick functions}, namely those holomorphic functions on
+$\C_+$ that map $\C_+$ into $\C_+$ and $(0,\infty)$ into $(0,\infty)$, or equivalently preserve
+every sector $\Sigma_\theta$ with $\theta\in[0,\pi/2)$. A central object of
+\cite[Section~4]{BattyGomilkoTomilov2017Resolvent} is the subclass $\cF_X\subseteq\NPp$ consisting
+of all $f\in\NPp$ such that $f(A)\in\Sect_X(\omega)$ whenever $\omega\in[0,\pi/2)$ and
+$A\in\Sect_X(\omega)$ has dense range in $X$. It was shown in
+\cite{BattyGomilkoTomilov2017Resolvent} that $\cF_X$ contains $\BF$ as well as geometric means of
+Bernstein functions on any Banach space $X$, while algebraically $\cF_X$ is closed under reciprocals
+$f\mapsto1/f$, sums and compositions \cite[Proposition~4.4]{BattyGomilkoTomilov2017Resolvent}. In
+\cite[Remark~4.5(1)]{BattyGomilkoTomilov2017Resolvent} the authors observed, however, that ``we do
+not know whether $(fg)^{1/2}$ is necessarily in $\cF_X$'' whenever $f,g\in\cF_X$.
 
 \subsection{Generalised Cauchy transforms}
-Following \cite{GomilkoTomilov2025Stieltjes}, for $\alpha>0$ let $\cM^+_\alpha(\R)$ be the set of positive
-Borel measures $\mu$ on $\R$ with $\int_\R(1+|t|)^{-\alpha}\mu(dt)<\infty$, and let
+Our third topic arises from the multiplicative theory of generalised Stieltjes and Cauchy
+transforms developed by Gomilko and Tomilov \cite{GomilkoTomilov2025Stieltjes}. For positive
+measures supported on the half-line $[0,\infty)$, a classical theorem of Hirschman and Widder (see
+\cite[Section~1]{GomilkoTomilov2025Stieltjes}) states that the product of two generalised Stieltjes transforms of orders $\alpha_1,\alpha_2>0$ is always
+a generalised Stieltjes transform of a positive measure of order $\alpha_1+\alpha_2$. Extending
+this framework to measures on the whole real line reveals markedly different behaviour. Following
+\cite{GomilkoTomilov2025Stieltjes}, for $\alpha>0$ let $\cM^+_\alpha(\R)$ denote the cone of
+positive Borel measures $\mu$ on $\R$ satisfying $\int_\R(1+|t|)^{-\alpha}\mu(dt)<\infty$, and
+define the \emph{generalised Cauchy transform} of order $\alpha$ by
 \[
-\cC_\alpha[\mu](z):=\int_\R\frac{\mu(dt)}{(z+t)^\alpha},\qquad z\in\C^+:=\{\Im z>0\}.
+\cC_\alpha[\mu](z):=\int_\R\frac{\mu(dt)}{(z+t)^\alpha},\qquad z\in\C^+:=\{w\in\C:\Im w>0\},
 \]
-Gomilko and Tomilov \cite[Section~8.2]{GomilkoTomilov2025Stieltjes} note that it is ``not, in general,
-clear whether there always exists a $\mu\in\cM^+_{\alpha_1+\alpha_2}(\R)$ such that
-$\cC_{\alpha_1}[\mu_1]\cC_{\alpha_2}[\mu_2]=\cC_{\alpha_1+\alpha_2}[\mu]$'' for
-$\mu_j\in\cM^+_{\alpha_j}(\R)$. Let $\mathcal U$ be the set of pairs $(\alpha_1,\alpha_2)\in(0,\infty)^2$ for
-which such a $\mu$ exists for all $\mu_1,\mu_2$. They proved $(1,1)\notin\mathcal U$
-\cite[Theorem~7.8, Example~7.9]{GomilkoTomilov2025Stieltjes} and gave a criterion on the line
+where $(z+t)^\alpha$ is defined via the principal branch of the power function on
+$\C\setminus(-\infty,0]$. Although the product $\cC_{\alpha_1}[\mu_1]\cC_{\alpha_2}[\mu_2]$ can
+always be represented as $\cC_{\alpha_1+\alpha_2}[\mu]$ for a complex Radon measure $\mu$
+\cite[Theorem~7.6]{GomilkoTomilov2025Stieltjes}, positivity is no longer automatic when $\mu_1$ and $\mu_2$ carry mass on opposite half-axes. In
+\cite[Section~8.2]{GomilkoTomilov2025Stieltjes}, Gomilko and Tomilov observed that for general
+$\alpha_1,\alpha_2>0$ and $\mu_j\in\cM^+_{\alpha_j}(\R)$ ($j=1,2$) it is ``not, in general, clear
+whether there always exists a $\mu\in\cM^+_{\alpha_1+\alpha_2}(\R)$ such that
+$\cC_{\alpha_1}[\mu_1]\cC_{\alpha_2}[\mu_2]=\cC_{\alpha_1+\alpha_2}[\mu]$''. Let
+$\mathcal U\subseteq(0,\infty)^2$ denote the set of pairs $(\alpha_1,\alpha_2)$ for which such a
+positive representing measure $\mu\in\cM^+_{\alpha_1+\alpha_2}(\R)$ exists for all
+$\mu_1\in\cM^+_{\alpha_1}(\R)$ and $\mu_2\in\cM^+_{\alpha_2}(\R)$. Gomilko and Tomilov proved that
+$(1,1)\notin\mathcal U$ \cite[Theorem~7.8, Example~7.9]{GomilkoTomilov2025Stieltjes} and derived a
+necessary and sufficient integrability condition for positivity along the line
 $\alpha_1+\alpha_2=1$ \cite[Theorem~7.10]{GomilkoTomilov2025Stieltjes}.
 
-\subsection{Results}
-\begin{enumerate}[(a)]
-\item Theorem~\ref{thm:bf}: there is $\alpha_1<1$ such that $T_\alpha(1-e^{-z})\notin\BF$ for
-$\alpha\in(\alpha_1,1)$. Numerically, the threshold is close to $0.9601$ (Remark~\ref{rem:num}).
-\item Theorem~\ref{thm:geom}: if $X$ has a conditional basis, there are $f,g\in\cF_X$ with
-$(fg)^{1/2}\notin\cF_X$.
-\item Theorem~\ref{thm:even}: $(2\N_+)^2\subseteq\mathcal U$, where $\N_+=\{1,2,\dots\}$.
-Proposition~\ref{prop:triangle}: $\{\alpha_1+\alpha_2<1\}\subseteq\mathcal U$.
-Proposition~\ref{prop:segment}: $\mathcal U\cap\{\alpha_1+\alpha_2=1\}=\emptyset$ (from
-\cite{GomilkoTomilov2025Stieltjes}).
-\end{enumerate}
-Section~\ref{sec:open} states the corresponding open problems.
+\subsection{Main results}
+In Section~\ref{sec:bf} we answer in the negative the question of whether $T_\alpha(\BF)\subseteq\BF$
+for all $\alpha\in(1/2,1)$, open since \cite{GomilkoTomilov2015Subordination,BattyGomilkoTomilov2017Resolvent}
+(see also \cite[Remark~2.14]{KhorLi2026Bernstein}). The natural candidate to examine is the
+extremal exponential Bernstein function $\psi(z)=1-e^{-z}$, corresponding to a single unit atom
+$\nu=\delta_1$ in \eqref{LK}: because $\psi$ lies outside $\SBF$ (and hence outside $\CBF$), it is
+not covered by the permanence results available on $(0,1)$, and raising $\psi$ to a power
+$1/\alpha>1$ generates negative binomial atoms at $2,3,\dots$ that must be compensated by the inner
+subordination $z\mapsto z^\alpha$. Rather than inverting the Laplace transform of $(T_\alpha\psi)'$
+directly for $\alpha<1$, we expand $T_\alpha\psi$ to first order at the endpoint $\alpha=1$ and
+test it against a continuous linear functional $\Phi$ defined as a finite differential operator at
+$z=60$ associated with the nonnegative polynomial $\Pi(s)=(s-1)^2s^{120}$. By Bernstein's theorem,
+$\Phi(h)\ge0$ for every $h\in\BF$, while the double root of $\Pi$ at $s=1$ forces $\Phi(\psi)=0$ and
+annihilates the primary atom of the first variation $g=\partial_\alpha(T_\alpha\psi)|_{\alpha=1}$.
+As a result, the derivative $\left.\frac{d}{d\alpha}\Phi(T_\alpha\psi)\right|_{\alpha=1}=\Phi(g)$
+reduces to a positive series over the harmonic atoms $k\ge2$ minus one explicit continuous integral,
+and a single elementary factorial inequality (Lemma~\ref{lem:cert}) yields $\Phi(g)>0$. Thus
+$\Phi(T_\alpha\psi)<0$ for all $\alpha<1$ sufficiently close to $1$, establishing the existence of
+$\alpha_1\in(1/2,1)$ such that $T_\alpha(1-e^{-z})\notin\BF$ for every $\alpha\in(\alpha_1,1)$
+(Theorem~\ref{thm:bf}). Uncertified numerical evaluations of the L\'evy density indicate that this
+breakdown sets in near $\alpha\approx0.9601$ (Remark~\ref{rem:num}).
+
+In Section~\ref{sec:geom} we turn to Remark~4.5(1) of \cite{BattyGomilkoTomilov2017Resolvent}
+concerning geometric means in $\cF_X$. Because $\cF_X$ contains $\CBF$ and is closed under taking
+reciprocals, any pair of complete Bernstein functions $f,h\in\CBF$ produces elements
+$f,1/h\in\cF_X$ whose geometric mean is $\psi_\star=(f/h)^{1/2}\in\NPp$. By constructing $f$ and $h$
+as Stieltjes series supported on alternating super-exponential scales $S_j=2^{4^j}$, we force the
+ratio $f(t)/h(t)$ to oscillate unboundedly between $0$ and $\infty$ along $(0,\infty)$, so that
+$\psi_\star(t)$ has no limit in $[0,\infty]$ as $t\to\infty$ (Lemma~\ref{lem:geom}). Whenever $X$
+admits a conditional basis---which holds in particular for $X=\ell^2$, and indeed for every
+infinite-dimensional Banach space with a basis \cite{Singer1970Bases}---\cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent}
+supplies an operator $A\in\Sect_X(0)$ with dense range for which $-\psi_\star(A)$ fails to generate
+a $C_0$-semigroup. Consequently $\psi_\star\notin\cF_X$, showing that $\cF_X$ is not closed under
+geometric means on any Banach space with a conditional basis (Theorem~\ref{thm:geom}).
+
+In Section~\ref{sec:cauchy} we investigate the positivity set $\mathcal U$ for products of
+generalised Cauchy transforms, where we write $\N_+:=\{1,2,\dots\}$. Our main positive result shows
+that all pairs of positive even integers belong to $\mathcal U$, that is,
+$(2\N_+)^2\subseteq\mathcal U$ (Theorem~\ref{thm:even}). The proof combines the classical
+Feynman--Beta representation of $(z+s)^{-2k}(z+t)^{-2l}$ on regions where $s$ and $t$ cannot
+straddle $[-1,1]$ with an ``outer'' representation supported on the complementary rays outside the
+segment $[s,t]$ when $s$ and $t$ have opposite signs and large magnitude; the passage to the
+complementary rays relies on Cauchy annihilation of polynomials of degree at most $2k+2l-2$ against
+$(z+\tau)^{-2k-2l}$ together with the odd parity of the exponents $2k-1$ and $2l-1$, which restores
+positivity of the kernel weights while keeping the $\cM^+_{2k+2l}(\R)$-mass under control when the
+segment $[s,t]$ passes through the origin. Complementing this discrete family, we show in Proposition~\ref{prop:triangle} that
+the open triangle of small orders satisfies $\{\alpha_1+\alpha_2<1\}\subseteq\mathcal U$: here the
+complexified Feynman--Beta kernel takes values in a sector of half-angle
+$\pi(\alpha_1+\alpha_2)/2<\pi/2$, allowing a direct real-part estimate of its
+$\cM^+_{\alpha_1+\alpha_2}(\R)$-mass via \cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes}. By
+contrast, specialising the logarithmic examples and criterion of
+\cite[Theorem~7.10, Example~7.13]{GomilkoTomilov2025Stieltjes} shows that positivity fails
+everywhere along the boundary segment, $\mathcal U\cap\{\alpha_1+\alpha_2=1\}=\emptyset$
+(Proposition~\ref{prop:segment}). Together with $(1,1)\notin\mathcal U$ and the sign-obstruction
+calculations recorded in Remark~\ref{rem:obstr}, these results shape a sharp conjectural phase
+diagram for $\mathcal U$, namely $\mathcal U\cap\{\alpha_1+\alpha_2\ge1\}=(2\N_+)^2$. We formulate
+this conjecture and the accompanying open problems on power conjugations and generalised Cauchy
+transforms in Section~\ref{sec:open}.
 
 \subsection{Formalisation}
-Statements marked with a Lean identifier are proved in Lean~4 (version 4.36.0)
-\cite{deMouraUllrich2021P34} with Mathlib \cite{Mathlib2020P34}; the identifiers are listed in
-Appendix~\ref{app:lean} together with their modules (in the text we give only the declaration names), and live in the namespace \lean{OperatorTheoryNotes.<Module>}. The
-formalisation does not define the class $\BF$; for Theorems~\ref{thm:bf} and~\ref{thm:geom} only the
-finite and function-theoretic ingredients are formalised, and the remaining steps are proved on
-paper below. Theorem~\ref{thm:even} is formalised completely, at the level of measures.
-The Lean sources are available at \url{https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean} (companion library: \url{https://github.com/dimaq12/operator-theory-lean}).
+A substantial part of the finite, function-theoretic and measure-theoretic arguments in this paper
+has been formalised in the Lean~4 theorem prover (version 4.36.0) \cite{deMouraUllrich2021P34}
+using Mathlib \cite{Mathlib2020P34}. To keep the mathematical exposition uncluttered, all Lean
+module and declaration names are collected in Appendix~\ref{app:lean}; every identifier lives in the
+namespace \lean{OperatorTheoryNotes.<Module>}, except \lean{lkarp_real_phase_eq_one_iff_even_int},
+which lives directly in \lean{OperatorTheoryNotes}. Let us indicate clearly
+the division of labour between the machine-checked proofs and the paper arguments. The formalisation
+does not define the class $\BF$ or formalise Bernstein's theorem; for Theorems~\ref{thm:bf}
+and~\ref{thm:geom} the explicit analytical inequalities, the coefficient identities behind the
+atomic series expansions and the oscillation bounds of Lemma~\ref{lem:geom} are formalised in
+Lean~4, while the perturbation step at $\alpha=1$ and the continuous integral in
+Lemma~\ref{lem:Phig} are proved on paper below, and the Banach-space sectoriality results are
+quoted from \cite{BattyGomilkoTomilov2017Resolvent} without formalisation. By contrast,
+Theorem~\ref{thm:even} on even-order generalised Cauchy transforms is formalised completely at the
+level of Borel measures on $\R$. The Lean sources are available at
+\url{https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean}, with supporting material in the
+companion repository \url{https://github.com/dimaq12/operator-theory-lean}.
 
 \section{Power conjugation of the extremal ray}\label{sec:bf}
 
-Throughout this section $\psi(z):=1-e^{-z}$, so that $\psi\in\BF$ with $\nu=\delta_1$ in \eqref{LK}.
-Since $\psi\in\NPp$, $T_\alpha\psi\in\NPp$ \cite[Proposition~2.1(2)]{BattyGomilkoTomilov2017Resolvent}.
+Throughout this section we fix the exponential Bernstein function $\psi(z):=1-e^{-z}$, which has
+L\'evy--Khintchine representation \eqref{LK} with $a=b=0$ and L\'evy measure $\nu=\delta_1$. Since
+$\psi\in\BF\subseteq\NPp$, its power conjugation $T_\alpha\psi$ belongs to $\NPp$ for every
+$\alpha\in(0,1)$ by \cite[Proposition~2.1(2)]{BattyGomilkoTomilov2017Resolvent}; our goal is to
+show that $(T_\alpha\psi)'$ fails to be completely monotone when $\alpha<1$ is close to $1$.
 
 \subsection{A positive functional}
-Let $h\in\BF$. By Bernstein's theorem there is a positive measure $\sigma$ on $[0,\infty)$ with
-$h'(z)=\int e^{-zs}\sigma(ds)$, so that $(-1)^jh^{(j+1)}(z)=\int s^je^{-zs}\sigma(ds)$ for $z>0$. For
-$m>0$ and a real polynomial $\Pi(s)=\sum_ja_js^j$ put
+To detect a departure from $\BF$ near $\alpha=1$ without inverting the Laplace transform of
+$(T_\alpha\psi)'$, we construct a finite-order differential functional at a fixed point $m>0$ that
+is nonnegative on $\BF$ and vanishes at $\psi$. Let $h\in\BF$. By Bernstein's theorem there exists
+a positive Borel measure $\sigma$ on $[0,\infty)$ such that
+$h'(z)=\int_{[0,\infty)}e^{-zs}\,\sigma(ds)$, whence
+$(-1)^jh^{(j+1)}(z)=\int_{[0,\infty)}s^je^{-zs}\,\sigma(ds)$ for all $z>0$ and $j\ge0$. Given
+$m>0$ and a real polynomial $\Pi(s)=\sum_ja_js^j$, we define
 \begin{equation}\label{Phi}
 \Phi(h):=\sum_ja_j(-1)^jh^{(j+1)}(m)=\int_{[0,\infty)}\Pi(s)e^{-ms}\,\sigma(ds).
 \end{equation}
-If $\Pi\ge0$ on $[0,\infty)$, then $\Phi(h)\ge0$ for every $h\in\BF$. We take
+Whenever $\Pi(s)\ge0$ for all $s\in[0,\infty)$, positivity of $\sigma$ immediately yields
+$\Phi(h)\ge0$ for every $h\in\BF$. We choose the parameters
 \[
 m=60,\qquad \Pi(s)=(s-1)^2s^{120},
 \]
-so that $\Pi(s)e^{-60s}=(s-1)^2Q(s)$ with $Q(s):=s^{120}e^{-60s}$.
-The definition \eqref{Phi} makes sense for every function $g$ holomorphic near $m$. If
-$g(z)=\int e^{-zs}\rho(ds)$ for a real measure $\rho$ with $\int(1+s)^{122}e^{-(m-\delta)s}|\rho|(ds)<\infty$
-for some $\delta>0$, then differentiation under the integral gives
-\begin{equation}\label{PhiLaplace}
-\Phi(g)=-\int K(s)\,\rho(ds),\qquad K(s):=s\,\Pi(s)e^{-ms}=s(s-1)^2Q(s).
-\end{equation}
-In particular $\Phi(e^{-s\,\cdot})=-K(s)$ and, differentiating in $s$, $\Phi(z\mapsto ze^{-sz})=K'(s)$.
-Note $K(1)=K'(1)=0$.
+so that $\Pi(s)e^{-60s}=(s-1)^2Q(s)$ with $Q(s):=s^{120}e^{-60s}$. The rationale behind this
+choice is twofold: the factor $(s-1)^2$ annihilates the unit atom of $\psi'(z)=e^{-z}$ at $s=1$ to
+second order, while the weight $Q(s)$ attains its maximum on $(0,\infty)$ at $s=120/60=2$, sharply
+concentrating mass at the first harmonic atom $s=2$.
 
-\begin{lemma}[\lean{integral_test_weight_lt}]\label{lem:cert}
+Note that the differential expression in \eqref{Phi} is well defined for every function $g$
+holomorphic in a neighbourhood of $m$. In particular, if $g(z)=\int_{[0,\infty)}e^{-zs}\,\rho(ds)$
+is the Laplace transform of a signed real Borel measure $\rho$ satisfying
+$\int_{[0,\infty)}(1+s)^{122}e^{-(m-\delta)s}|\rho|(ds)<\infty$ for some $\delta>0$, then
+differentiating under the integral sign yields
+\begin{equation}\label{PhiLaplace}
+\Phi(g)=-\int_{[0,\infty)}K(s)\,\rho(ds),\qquad K(s):=s\,\Pi(s)e^{-ms}=s(s-1)^2Q(s).
+\end{equation}
+Specialising \eqref{PhiLaplace} to point masses gives $\Phi(e^{-s\,\cdot})=-K(s)$, and
+differentiating with respect to the parameter $s$ gives $\Phi(z\mapsto ze^{-sz})=K'(s)$. Because
+$\Pi$ has a double root at $s=1$, we have $K(1)=K'(1)=0$.
+
+The concentration of the weight $Q$ around $s=2$ is captured by the following elementary integral
+inequality, which ensures that the contribution at $s=2$ strictly dominates the continuous tail
+arising in the first variation.
+
+\begin{lemma}\label{lem:cert}
 $\displaystyle\int_1^\infty sQ(s)\,ds<Q(2)$.
 \end{lemma}
 \begin{proof}
-We have
+Extending the domain of integration to $(0,\infty)$ gives
 \[
-\int_1^\infty sQ(s)\,ds\le\int_0^\infty s^{121}e^{-60s}\,ds=\frac{121!}{60^{122}},
+\int_1^\infty sQ(s)\,ds\le\int_0^\infty s^{121}e^{-60s}\,ds=\frac{121!}{60^{122}}.
 \]
-and the inequality $121!\,(2.7182818286)^{120}<60^{122}\,2^{120}$ is checked by exact arithmetic.
-Since $e<2.7182818286$, this gives $121!/60^{122}<2^{120}e^{-120}=Q(2)$.
+Exact integer arithmetic confirms the inequality $121!\,(2.7182818286)^{120}<60^{122}\,2^{120}$.
+Since $e<2.7182818286$, it follows that $121!/60^{122}<2^{120}e^{-120}=Q(2)$.
 \end{proof}
 
 \subsection{The first variation}
-For $z>0$ put $h_\alpha(z):=T_\alpha\psi(z)$ and $g:=\partial_\alpha h_\alpha|_{\alpha=1}$. Since
-$\psi(z^\alpha)$ is close to $\psi(60)>0$ for $(\alpha,z)$ near $(1,60)$, the function
-$(\alpha,z)\mapsto h_\alpha(z)$ is holomorphic in both variables near $(1,60)$, and mixed partial
-derivatives commute. A direct computation gives
+For $z>0$ and $\alpha\in(0,1]$, set $h_\alpha(z):=T_\alpha\psi(z)=\psi(z^\alpha)^{1/\alpha}$ and
+denote its first variation at $\alpha=1$ by $g(z):=\partial_\alpha h_\alpha(z)|_{\alpha=1}$. Since
+$\psi(60)=1-e^{-60}>0$, the quantity $\psi(z^\alpha)$ remains bounded away from zero for
+$(\alpha,z)$ in a complex neighbourhood of $(1,60)$; consequently
+$(\alpha,z)\mapsto h_\alpha(z)=\exp\bigl(\alpha^{-1}\log\psi(z^\alpha)\bigr)$ is jointly
+holomorphic near $(1,60)$, and partial derivatives in $\alpha$ and $z$ commute. Differentiating
+$h_\alpha(z)$ with respect to $\alpha$ at $\alpha=1$ gives
 \begin{equation}\label{g}
 g(z)=ze^{-z}\log z-\psi(z)\log\psi(z).
 \end{equation}
 
-\begin{lemma}[\lean{entropy_atom_coeff}, \lean{comb_closed}, \lean{comb_neg}]\label{lem:comb}
-For $\Re z>0$,
+To evaluate $\Phi(g)$, we represent the two terms on the right-hand side of \eqref{g} separately.
+We begin with the atomic expansion of the entropic term $-\psi\log\psi$.
+
+\begin{lemma}\label{lem:comb}
+For every $z\in\C_+$,
 \[
--\psi(z)\log\psi(z)=e^{-z}-\sum_{k\ge2}\frac{e^{-kz}}{k(k-1)} .
+-\psi(z)\log\psi(z)=e^{-z}-\sum_{k\ge2}\frac{e^{-kz}}{k(k-1)}.
 \]
-Thus $-\psi\log\psi$ is the Laplace transform of $\delta_1-\sum_{k\ge2}\delta_k/(k(k-1))$, a real measure with
-negative atoms at $2,3,\dots$ of total mass $-1$.
+In particular, $-\psi\log\psi$ is the Laplace transform of the signed real measure
+$\delta_1-\sum_{k\ge2}\delta_k/(k(k-1))$, which carries negative atoms at $2,3,\dots$ of total
+mass $-1$.
 \end{lemma}
 \begin{proof}
-With $x=e^{-z}$, $(1-x)\log(1-x)=-(1-x)\sum_{k\ge1}x^k/k=-x+\sum_{k\ge2}x^k\bigl(\frac1{k-1}-\frac1k\bigr)$, and
-$\frac1{k-1}-\frac1k=\frac1{k(k-1)}$; the masses telescope
-(\lean{comb_telescope}).
+Setting $x=e^{-z}$, so that $|x|<1$ on $\C_+$, the power series of $\log(1-x)$ yields
+\[
+(1-x)\log(1-x)=-(1-x)\sum_{k\ge1}\frac{x^k}{k}
+=-x+\sum_{k\ge2}x^k\Bigl(\frac1{k-1}-\frac1k\Bigr).
+\]
+Since $\frac1{k-1}-\frac1k=\frac1{k(k-1)}$, the displayed expansion follows, and the negative
+atomic weights telescope to $-\sum_{k\ge2}\bigl(\frac1{k-1}-\frac1k\bigr)=-1$.
 \end{proof}
 
+Combining Lemma~\ref{lem:comb} with an integral representation for $z\log z$ allows us to compute
+$\Phi(g)$ in closed form in terms of $Q$.
+
 \begin{lemma}\label{lem:Phig}
-$\Phi(g)=\sum_{k\ge2}(k-1)Q(k)-\int_1^\infty sQ(s)\,ds$.
+$\displaystyle\Phi(g)=\sum_{k\ge2}(k-1)Q(k)-\int_1^\infty sQ(s)\,ds$.
 \end{lemma}
 \begin{proof}
-By Lemma~\ref{lem:comb} and \eqref{PhiLaplace},
-$\Phi(-\psi\log\psi)=-K(1)+\sum_{k\ge2}K(k)/(k(k-1))=\sum_{k\ge2}(k-1)Q(k)$, since
-$K(k)/(k(k-1))=(k-1)Q(k)$ (\lean{atom_weight}).
-For the first term in \eqref{g} we use, for $\Re z>0$,
+Applying \eqref{PhiLaplace} to the rapidly converging atomic representation of Lemma~\ref{lem:comb}
+and recalling that $K(1)=0$ and $K(k)/(k(k-1))=k(k-1)^2Q(k)/(k(k-1))=(k-1)Q(k)$, we obtain
 \[
-z\log z=z+\int_0^\infty\bigl(e^{-zt}-1+zte^{-t}\bigr)\frac{dt}{t^2};
+\Phi(-\psi\log\psi)=-K(1)+\sum_{k\ge2}\frac{K(k)}{k(k-1)}=\sum_{k\ge2}(k-1)Q(k).
 \]
-both sides vanish as $z\to0^+$ and have derivative $1+\log z$, because
-$\log z=\int_0^\infty(e^{-t}-e^{-zt})\,dt/t$. Multiplying by $e^{-z}$,
+To handle the first term $ze^{-z}\log z$ in \eqref{g}, we start from the identity
+\[
+z\log z=z+\int_0^\infty\bigl(e^{-zt}-1+zte^{-t}\bigr)\frac{dt}{t^2},\qquad z\in\C_+;
+\]
+indeed, for real $z>0$ both sides vanish as $z\to0^+$ and share the derivative $1+\log z$ by
+Frullani's integral $\log z=\int_0^\infty(e^{-t}-e^{-zt})\,dt/t$. Multiplying through by $e^{-z}$
+gives
 \[
 ze^{-z}\log z=ze^{-z}+\int_0^\infty\bigl(e^{-z(1+t)}-e^{-z}+te^{-t}ze^{-z}\bigr)\frac{dt}{t^2}.
 \]
-The integrand is $O(t^2)$ as $t\to0$, together with its $z$-derivatives, locally uniformly in $z$, and
-is $O(t^{-2})$ as $t\to\infty$, so $\Phi$ may be applied under the integral sign. With
-$\Phi(e^{-s\,\cdot})=-K(s)$, $\Phi(ze^{-sz})=K'(s)$ and $K(1)=K'(1)=0$ we obtain
+Near $t=0$ the parenthetical integrand and each of its $z$-derivatives are $O(t^2)$ locally
+uniformly in $z\in\C_+$, while as $t\to\infty$ the integrand decays as $O(t^{-2})$ together with
+its $z$-derivatives near $z=60$. We may therefore apply the finite differential operator $\Phi$
+under the integral sign. Using $\Phi(e^{-s\,\cdot})=-K(s)$, $\Phi(z\mapsto ze^{-sz})=K'(s)$ and
+the vanishing conditions $K(1)=K'(1)=0$, we find that
 \begin{align*}
 \Phi(ze^{-z}\log z)&=K'(1)+\int_0^\infty\bigl(-K(1+t)+K(1)+te^{-t}K'(1)\bigr)\frac{dt}{t^2}\\
-&=-\int_1^\infty\frac{K(s)}{(s-1)^2}\,ds=-\int_1^\infty sQ(s)\,ds .\qedhere
+&=-\int_1^\infty\frac{K(s)}{(s-1)^2}\,ds=-\int_1^\infty sQ(s)\,ds.
 \end{align*}
+Adding the two contributions yields the claimed formula for $\Phi(g)$.
 \end{proof}
 
+We can now establish our first main theorem.
+
 \begin{thm}\label{thm:bf}
-There is $\alpha_1\in(1/2,1)$ such that $T_\alpha(1-e^{-z})\notin\BF$ for all $\alpha\in(\alpha_1,1)$.
+There exists $\alpha_1\in(1/2,1)$ such that $T_\alpha(1-e^{-z})\notin\BF$ for all
+$\alpha\in(\alpha_1,1)$.
 \end{thm}
 \begin{proof}
-Let $\phi(\alpha):=\Phi(h_\alpha)$. Since $\Phi$ involves finitely many $z$-derivatives at $z=60$,
-$\phi$ is differentiable at $\alpha=1$ with $\phi'(1)=\Phi(g)$. We have $h_1=\psi$, $h_1'=e^{-z}$,
-$\sigma=\delta_1$, so $\phi(1)=\Pi(1)e^{-60}=0$. By Lemma~\ref{lem:Phig}, since all terms $(k-1)Q(k)$
-are nonnegative, and by Lemma~\ref{lem:cert},
+Define $\phi(\alpha):=\Phi(h_\alpha)$ for $\alpha$ in a neighbourhood of $1$. Because $\Phi$ is a
+finite linear combination of $z$-derivatives evaluated at $z=60$ and $(\alpha,z)\mapsto h_\alpha(z)$
+is holomorphic near $(1,60)$, the function $\phi$ is differentiable at $\alpha=1$ with derivative
+$\phi'(1)=\Phi(g)$. At $\alpha=1$ we have $h_1=\psi$ and $h_1'(z)=e^{-z}$, corresponding to
+$\sigma=\delta_1$ in \eqref{Phi}, so that $\phi(1)=\Pi(1)e^{-60}=0$. Since $(k-1)Q(k)\ge0$ for all
+$k\ge2$, retaining only the $k=2$ term in Lemma~\ref{lem:Phig} and invoking Lemma~\ref{lem:cert}
+yields
 \[
-\phi'(1)\ge Q(2)-\int_1^\infty sQ(s)\,ds>0
+\phi'(1)\ge Q(2)-\int_1^\infty sQ(s)\,ds>0.
 \]
-(\lean{first_order_coefficient_pos}). Hence
-$\phi(\alpha)<0$ for $\alpha<1$ close to $1$. If $h_\alpha\in\BF$, then $\phi(\alpha)\ge0$ by
-\eqref{Phi}. Hence $h_\alpha\notin\BF$ for these $\alpha$.
+Consequently, $\phi(\alpha)<0$ for all $\alpha<1$ sufficiently close to $1$. On the other hand,
+\eqref{Phi} implies that $\phi(\alpha)=\Phi(h_\alpha)\ge0$ whenever $h_\alpha\in\BF$. Thus there
+exists $\alpha_1\in(1/2,1)$ such that $h_\alpha\notin\BF$ for all $\alpha\in(\alpha_1,1)$.
 \end{proof}
 
 \begin{rem}\label{rem:num}
-The functional $\Phi$ detects the failure only for $\alpha$ close to $1$; numerically, for
-$\alpha>0.996$. A numerical computation of the L\'evy density of $T_\alpha\psi$ (by series and
-quadrature for one-sided stable densities, with independent checks of the Laplace transform)
-indicates that the density is nonnegative on $[0.05,40]$ for $\alpha\le0.9600$ and takes negative
-values, near $s\approx2.74$, for $\alpha\ge0.9601$. These computations are not certified. For sums of two
-atoms, $(1-e^{-z})+c(1-e^{-Mz})$ for several values of $(c,M)$, the computed densities remain
-positive up to $\alpha=0.96$.
+The polynomial functional $\Phi$ with $m=60$ detects the sign failure only very close to $1$,
+namely for $\alpha>0.996$ numerically. A direct numerical evaluation of the L\'evy density of
+$T_\alpha\psi$---computed via series expansions and quadrature against one-sided stable densities,
+and cross-checked against the Laplace transform---indicates that the density remains nonnegative on
+$[0.05,40]$ for $\alpha\le0.9600$, and first becomes negative near $s\approx2.74$ for
+$\alpha\ge0.9601$. We emphasise that these numerical computations are not certified. For two-atom
+Bernstein functions $(1-e^{-z})+c(1-e^{-Mz})$ tested across several parameter pairs $(c,M)$, the
+numerically computed L\'evy densities remain positive up to $\alpha=0.96$.
 \end{rem}
 
-\begin{rem}[\lean{binomCoeff_neg}]
-For $\beta\in(0,1)$ the coefficients of $(1-x)^\beta=\sum_kb_kx^k$ satisfy $b_k<0$ for $k\ge1$. Hence
-$\frac{d}{dz}\psi(z)^{1+\beta}=(1+\beta)\sum_kb_ke^{-(k+1)z}$ is the Laplace transform of a measure
-with negative atoms at $2,3,\dots$, so $\psi^{1/\alpha}\notin\BF$ for every $\alpha\in(0,1)$; the
-substitution $z\mapsto z^\alpha$ in $T_\alpha$ has to compensate these atoms.
+\begin{rem}\label{rem:binom}
+It is instructive to note why the outer power alone does not preserve $\BF$ for this $\psi$: for $\beta\in(0,1)$, the
+binomial coefficients in $(1-x)^\beta=\sum_{k\ge0}b_kx^k$ satisfy $b_k<0$ for every $k\ge1$. Hence
+\[
+\frac{d}{dz}\psi(z)^{1+\beta}=(1+\beta)\sum_{k\ge0}b_ke^{-(k+1)z}
+\]
+is the Laplace transform of a signed measure carrying negative atoms at $2,3,\dots$, so that
+$\psi^{1/\alpha}\notin\BF$ for every $\alpha\in(0,1)$. In forming
+$T_\alpha\psi(z)=\psi(z^\alpha)^{1/\alpha}$, the inner subordination $z\mapsto z^\alpha$ must
+compensate these negative atoms; this compensation succeeds for $\alpha\in(0,1/2]$, but ceases to
+suffice as $\alpha\uparrow1$.
 \end{rem}
 
-\begin{rem}[\lean{oneMinusExp_not_special_bernstein}]
-The route through special Bernstein functions is not available for $\psi$: the function
-$z/(1-e^{-z})$ is analytic at $0$ with Taylor expansion $1+z/2+z^2/12+\dots$, so its second
-derivative at $0^+$ is positive, whereas Bernstein functions are concave. Hence $\psi\notin\SBF$.
-The formal statement shows that the second Taylor coefficient, determined by the inversion
-recurrence, equals $1/12$.
+\begin{rem}\label{rem:sbf}
+Notice also that the permanence theorem $T_\alpha(\SBF)\subseteq\SBF$ for $\alpha\in(0,1)$ does not
+apply to $\psi(z)=1-e^{-z}$. Indeed, the conjugate function $z/(1-e^{-z})$ is analytic at the
+origin with Taylor expansion $1+z/2+z^2/12+\dots$, so its second derivative at $0^+$ is positive
+(in the formalised statement, the second Taylor coefficient determined by the power-series inversion
+recurrence equals $1/12$), whereas every Bernstein function is concave on $(0,\infty)$. Thus
+$z/\psi(z)\notin\BF$, that is, $\psi\notin\SBF$.
 \end{rem}
 
 \section{Geometric means of functions preserving sectoriality}\label{sec:geom}
 
-Let $S_j:=2^{4^j}$, so that $S_{j+1}=S_j^4$, and define
+To test whether the sectoriality-preserving class $\cF_X$ of Batty, Gomilko and Tomilov
+\cite{BattyGomilkoTomilov2017Resolvent} is closed under geometric means, observe that one cannot
+obtain a counterexample simply by taking two Bernstein functions, since $(f_1f_2)^{1/2}\in\cF_X$ on
+every Banach space $X$ whenever $f_1,f_2\in\BF$ \cite[Theorem~1.2]{BattyGomilkoTomilov2017Resolvent}.
+However, $\cF_X$ contains $\CBF$ and is closed under reciprocals
+\cite[Proposition~4.4, Corollary~4.15]{BattyGomilkoTomilov2017Resolvent}, so for any
+$f,h\in\CBF$ both $f$ and $1/h$ lie in $\cF_X$, and their geometric mean is $(f/h)^{1/2}$. By
+spacing the Stieltjes atoms of $f$ and $h$ along alternating super-exponential scales, we construct
+such a ratio whose values on $(0,\infty)$ oscillate unboundedly as $t\to\infty$.
+
+Specifically, set $S_j:=2^{4^j}$ for $j\ge0$, so that $S_{j+1}=S_j^4$, and define
 \begin{gather*}
 f(z):=1+\sum_{m\ge0}\frac{S_{2m}\,z}{z+S_{2m}^2},\qquad
 h(z):=1+\sum_{m\ge0}\frac{S_{2m+1}\,z}{z+S_{2m+1}^2},\\
-\psi_\star(z):=\Bigl(\frac{f(z)}{h(z)}\Bigr)^{1/2},
+\psi_\star(z):=\Bigl(\frac{f(z)}{h(z)}\Bigr)^{1/2},\qquad z\in\C_+,
 \end{gather*}
-with the principal branch of the square root.
+where we take the principal branch of the square root.
 
-\begin{lemma}[\lean{geometric_mean_npPlus_without_limit}]\label{lem:geom}
-The series converge locally uniformly on $\C_+$, and for $\Re z>0$ the values $f(z)$, $h(z)$ lie in
-the closed sector $\{w:|\arg w|\le|\arg z|\}$, with $\Re f(z),\Re h(z)\ge1$. Consequently
-$\psi_\star$ is holomorphic on $\C_+$, $\psi_\star(\Sigma_\theta)\subseteq\Sigma_\theta$ for
-$\theta\in[0,\pi/2)$, so $\psi_\star\in\NPp$. Moreover
+\begin{lemma}\label{lem:geom}
+The series defining $f$ and $h$ converge locally uniformly on $\C_+$, and for every $z\in\C_+$ the
+values $f(z)$ and $h(z)$ lie in the closed sector $\{w\in\C:|\arg w|\le|\arg z|\}$ and satisfy
+$\Re f(z)\ge1$ and $\Re h(z)\ge1$. Consequently $\psi_\star$ is holomorphic on $\C_+$ and satisfies
+$\psi_\star(\Sigma_\theta)\subseteq\Sigma_\theta$ for every $\theta\in[0,\pi/2)$, so that
+$\psi_\star\in\NPp$. Moreover, for every $n\ge0$,
 \[
 \frac{f}{h}\bigl(S_{2n+2}^2\bigr)\ge\frac{S_{2n+1}^3}{8},\qquad
 \frac{f}{h}\bigl(S_{2n+1}^2\bigr)\le\frac{8}{S_{2n}^3},
 \]
-so $\psi_\star(t)$ has no limit in $[0,\infty]$ as $t\to\infty$.
+and therefore $\psi_\star(t)$ has no limit in $[0,\infty]$ as $t\to\infty$.
 \end{lemma}
 \begin{proof}
-For $c>0$ and $\Re z>0$, $\arg\frac{cz}{z+c^2}=\arg z-\arg(z+c^2)$ lies between $0$ and $\arg z$, and
-$|cz/(z+c^2)|\le c|z|/c^2$, so the series converge and their sums lie in the convex closed sector
-$|\arg w|\le|\arg z|$; this sector contains $1$ and lies in $\{\Re w\ge0\}$, hence $\Re f,\Re h\ge1$.
-Then $f/h$ lies in $|\arg w|\le2|\arg z|<\pi$ and $\psi_\star(z)$ in $|\arg w|\le|\arg z|$.
+For any $c>0$ and $z\in\C_+$, the argument $\arg\frac{cz}{z+c^2}=\arg z-\arg(z+c^2)$ lies between
+$0$ and $\arg z$, while $\bigl|cz/(z+c^2)\bigr|\le c|z|/c^2=|z|/c$. Since
+$\sum_{j\ge0}S_j^{-1}<\infty$, both series converge locally uniformly on $\C_+$ and their sums lie
+in the convex closed sector $\{w\in\C:|\arg w|\le|\arg z|\}$. Because this sector contains $1$ and
+is contained in $\{\Re w\ge0\}$, we have $\Re f(z)\ge1$ and $\Re h(z)\ge1$. Hence the quotient
+$f(z)/h(z)$ lies in $\{w\in\C\setminus\{0\}:|\arg w|\le2|\arg z|<\pi\}$, and taking the principal
+square root places $\psi_\star(z)$ in $\{w\in\C:|\arg w|\le|\arg z|\}$, proving that
+$\psi_\star\in\NPp$.
 
-For real $t\ge0$ and a sequence $\sigma$ with $\sigma_0\ge1$, $\sigma_{k+1}\ge2\sigma_k$, put
-$F_\sigma(t)=1+\sum_k\sigma_kt/(t+\sigma_k^2)$. Each term is at most $\min(\sigma_k,t/\sigma_k)$ and
-equals $\sigma_n/2$ at $t=\sigma_n^2$; hence $F_\sigma(\sigma_n^2)\ge1+\sigma_n/2$ and
-$F_\sigma(t)\le1+2\sigma_n+2t/\sigma_{n+1}$ for all $t\ge0$ and $n$. Apply this with
-$\sigma=(S_{2m})$ and $(S_{2m+1})$: at $t=S_{2n+2}^2=S_{2n+1}^8$ we get
-$f(t)\ge S_{2n+1}^4/2$ and $h(t)\le1+2S_{2n+1}+2S_{2n+1}^8/S_{2n+1}^{16}\le4S_{2n+1}$; at
-$t=S_{2n+1}^2=S_{2n}^8$, $h(t)\ge S_{2n}^4/2$ and $f(t)\le4S_{2n}$.
+To establish the oscillation bounds on $(0,\infty)$, consider any sequence $\sigma=(\sigma_k)_{k\ge0}$
+of real numbers satisfying $\sigma_0\ge1$ and $\sigma_{k+1}\ge2\sigma_k$, and put
+$F_\sigma(t):=1+\sum_{k\ge0}\sigma_kt/(t+\sigma_k^2)$ for $t\ge0$. Each summand is bounded above by
+$\min(\sigma_k,t/\sigma_k)$ and equals $\sigma_n/2$ at $t=\sigma_n^2$. Splitting the sum at index
+$n$ and using the geometric bounds $\sum_{k=0}^n\sigma_k\le2\sigma_n$ and
+$\sum_{k=n+1}^\infty\sigma_k^{-1}\le2/\sigma_{n+1}$, we obtain
+\[
+F_\sigma(\sigma_n^2)\ge1+\frac{\sigma_n}{2},\qquad
+F_\sigma(t)\le1+2\sigma_n+\frac{2t}{\sigma_{n+1}}
+\]
+for all $t\ge0$ and $n\ge0$. Applying these estimates to $\sigma=(S_{2m})_{m\ge0}$ and
+$\sigma=(S_{2m+1})_{m\ge0}$ in turn, we find at $t=S_{2n+2}^2=S_{2n+1}^8$ that
+$f(t)\ge S_{2n+1}^4/2$ while
+$h(t)\le1+2S_{2n+1}+2S_{2n+1}^8/S_{2n+1}^{16}\le4S_{2n+1}$, which yields the first ratio bound.
+Symmetrically, at $t=S_{2n+1}^2=S_{2n}^8$ we have $h(t)\ge S_{2n}^4/2$ and $f(t)\le4S_{2n}$, giving
+the second bound and showing that $\psi_\star(t)$ has no limit in $[0,\infty]$ as $t\to\infty$.
 \end{proof}
+
+Combining Lemma~\ref{lem:geom} with the conditional-basis criterion of Batty, Gomilko and Tomilov
+\cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} yields our second main theorem.
 
 \begin{thm}\label{thm:geom}
 Let $X$ be a complex Banach space with a conditional basis. Then $f$ and $1/h$ belong to $\cF_X$,
-and $\psi_\star=(f\cdot(1/h))^{1/2}\notin\cF_X$. In particular $\cF_X$ is not closed under geometric
-means; this holds for $X=\ell^2$.
+and $\psi_\star=(f\cdot(1/h))^{1/2}\notin\cF_X$. In particular, $\cF_X$ is not closed under
+geometric means; this holds in particular for $X=\ell^2$.
 \end{thm}
 \begin{proof}
-The functions $f$ and $h$ are complete Bernstein functions: they have the form
-$1+\int\frac{z}{z+s}\sigma(ds)$ with $\sigma=\sum_jS_j\delta_{S_j^2}$ (even, respectively odd, $j$), and
-$\int(1+s)^{-1}\sigma(ds)<\infty$. By \cite[Corollary~4.15]{BattyGomilkoTomilov2017Resolvent},
-$\varphi(A)\in\Sect_X(\omega)$ for $\varphi\in\CBF$ and $A\in\Sect_X(\omega)$, so $f,h\in\cF_X$, and
-$1/h\in\cF_X$ by \cite[Proposition~4.4]{BattyGomilkoTomilov2017Resolvent}. By Lemma~\ref{lem:geom},
-$\psi_\star\in\NPp$ and $\psi_\star(\infty)$ does not exist in $[0,\infty]$. By
-\cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} there is $A\in\Sect_X(0)$ with dense range such
-that $-\psi_\star(A)$ does not generate a $C_0$-semigroup. If $\psi_\star(A)$ belonged to
-$\Sect_X(0)$, then $-\psi_\star(A)$ would generate a bounded holomorphic semigroup. Hence
-$\psi_\star\notin\cF_X$. Every infinite-dimensional Banach space with a basis has a conditional basis
-\cite{Singer1970Bases}; in particular $\ell^2$ does.
+Both $f$ and $h$ are complete Bernstein functions, since they admit Stieltjes representations of the
+form $1+\int_{(0,\infty)}\frac{z}{z+s}\,\sigma(ds)$ with discrete measures
+$\sigma=\sum_jS_j\delta_{S_j^2}$ (summed over even and odd $j$, respectively) satisfying
+$\int_{(0,\infty)}(1+s)^{-1}\sigma(ds)<\infty$. By
+\cite[Corollary~4.15]{BattyGomilkoTomilov2017Resolvent}, $\varphi(A)\in\Sect_X(\omega)$ whenever
+$\varphi\in\CBF$ and $A\in\Sect_X(\omega)$, so $f,h\in\cF_X$, and consequently $1/h\in\cF_X$ by
+\cite[Proposition~4.4]{BattyGomilkoTomilov2017Resolvent}. By Lemma~\ref{lem:geom}, we have
+$\psi_\star\in\NPp$ while $\psi_\star(\infty)$ fails to exist in $[0,\infty]$. Applying
+\cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} produces an operator $A\in\Sect_X(0)$ with
+dense range such that $-\psi_\star(A)$ does not generate a $C_0$-semigroup. If $\psi_\star(A)$
+belonged to $\Sect_X(0)$, then $-\psi_\star(A)$ would generate a bounded holomorphic semigroup, a
+contradiction. Hence $\psi_\star\notin\cF_X$. Finally, every infinite-dimensional Banach space with
+a basis admits a conditional basis \cite{Singer1970Bases}; in particular $\ell^2$ does.
 \end{proof}
 
-\begin{rem}
-The two scalar steps of the proof of \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} are
-also formalised: the choice of an increasing sequence $t_n\to\infty$ with $e^{-\psi_\star(t_n)}$
-prescribed in $\{2c_1,2c_2\}$ (\lean{exists_levels_exp_neg_psi}),
-and the identity $g(A)=(c_1+c_2)I+(c_2-c_1)B$, which transfers the unboundedness of a sign multiplier
-$B$ to the diagonal operator $g(A)$
-(\lean{unbounded_multiplier_of_unbounded_signs}). The
-statement that complete Bernstein functions belong to $\cF_X$ and Proposition~4.6 of
-\cite{BattyGomilkoTomilov2017Resolvent} are not formalised. Theorem~\ref{thm:geom} is an
-application of that proposition; it does not settle Remark~4.5(1) for Banach spaces in which every
-basis is unconditional, or for spaces without a basis.
+\begin{rem}\label{rem:prop46}
+In addition to Lemma~\ref{lem:geom}, the two scalar steps in the proof of
+\cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} are also formalised in Lean~4 (see
+Appendix~\ref{app:lean}): the selection of a strictly increasing sequence $t_n\to\infty$ with
+$e^{-\psi_\star(t_n)}$ prescribed in $\{2c_1,2c_2\}$, and the operator identity
+$g(A)=(c_1+c_2)I+(c_2-c_1)B$ transferring the unboundedness of a sign multiplier $B$ to the
+diagonal operator $g(A)$. By contrast, the inclusion $\CBF\subseteq\cF_X$ and the Banach-space
+statement of \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} are not formalised. Note also
+that Theorem~\ref{thm:geom} is an application of that proposition; it does not settle
+\cite[Remark~4.5(1)]{BattyGomilkoTomilov2017Resolvent} for Banach spaces in which every basis is
+unconditional, or for spaces without a basis.
 \end{rem}
 
 \section{Products of generalised Cauchy transforms}\label{sec:cauchy}
 
+To represent the product $\cC_{\alpha_1}[\mu_1](z)\,\cC_{\alpha_2}[\mu_2](z)$ of two generalised
+Cauchy transforms by a positive measure of order $\alpha_1+\alpha_2$, one seeks to express each
+elementary product $(z+s)^{-\alpha_1}(z+t)^{-\alpha_2}$ as an integral against
+$(z+\tau)^{-\alpha_1-\alpha_2}$ with a nonnegative kernel whose $\cM^+_{\alpha_1+\alpha_2}(\R)$-mass
+is controlled by $(1+|s|)^{-\alpha_1}(1+|t|)^{-\alpha_2}$. When $s$ and $t$ lie on the same side of
+the origin, the classical Feynman--Beta integral over the segment between $s$ and $t$ provides such
+a kernel; when $s$ and $t$ have opposite signs and large magnitude, however, the segment $[s,t]$
+passes through the origin and the Feynman--Beta mass blows up relative to
+$(1+|s|)^{-\alpha_1}(1+|t|)^{-\alpha_2}$. We show first that for all pairs of even integer orders
+this obstacle can be bypassed by shifting the integration to the exterior rays $\R\setminus[s,t]$.
+
 \subsection{Even orders}
-\begin{thm}[\lean{exists_cauchyTransform_even_mul_even_eq}]\label{thm:even}
-Let $k,l\ge1$. For all $\mu_1\in\cM^+_{2k}(\R)$ and $\mu_2\in\cM^+_{2l}(\R)$ there is
-$\nu\in\cM^+_{2k+2l}(\R)$ such that, for every $z\in\C^+$, all three integrals converge absolutely and
+\begin{thm}\label{thm:even}
+Let $k,l\ge1$. For all $\mu_1\in\cM^+_{2k}(\R)$ and $\mu_2\in\cM^+_{2l}(\R)$ there exists
+$\nu\in\cM^+_{2k+2l}(\R)$ such that, for every $z\in\C^+$, all three integrals converge absolutely
+and
 \[
 \cC_{2k}[\mu_1](z)\,\cC_{2l}[\mu_2](z)=\cC_{2k+2l}[\nu](z).
 \]
 \end{thm}
 
-Write $a=p+1=2k$, $b=q+1=2l$, so that $p,q$ are odd, $N:=a+b$, and
-$c_{p,q}:=(p+q+1)!/(p!\,q!)=B(a,b)^{-1}$. For real $s,t$ and $u\in\R$ put $\tau_u:=us+(1-u)t$.
+Throughout the proof of Theorem~\ref{thm:even}, we write $a=p+1=2k$ and $b=q+1=2l$, so that $p,q\ge1$
+are odd integers, $N:=a+b=2k+2l$, and $c_{p,q}:=(p+q+1)!/(p!\,q!)=B(a,b)^{-1}$. For $s,t\in\R$ and
+$u\in\R$ we set $\tau_u:=us+(1-u)t$.
 
-\begin{lemma}[\lean{integral_polynomial_mul_inv_pow_eq_zero}]\label{lem:annih}
-If $\Pi$ is a complex polynomial of degree at most $N-2$ and $\Im z>0$, then
+The key observation enabling the passage from the interval $[0,1]$ to its complement
+$\R\setminus[0,1]$ is that rational integrands with denominator $(z+\tau)^N$ and polynomial
+numerator of degree at most $N-2$ integrate to zero along the real line.
+
+\begin{lemma}\label{lem:annih}
+If $\Pi$ is a complex polynomial of degree at most $N-2$ and $z\in\C^+$, then
 $\int_\R\Pi(\tau)(z+\tau)^{-N}\,d\tau=0$, the integral converging absolutely.
 \end{lemma}
 \begin{proof}
-Writing $\tau^j=((z+\tau)-z)^j$ reduces the claim to $\int_\R(z+\tau)^{-n}\,d\tau=0$ for $n\ge2$, which
-holds because $(z+\tau)^{1-n}/(1-n)$ is a primitive that tends to $0$ at $\pm\infty$.
+Expanding each monomial as $\tau^j=((z+\tau)-z)^j$ reduces the assertion to
+$\int_\R(z+\tau)^{-n}\,d\tau=0$ for integers $n\ge2$, which holds immediately because
+$(z+\tau)^{1-n}/(1-n)$ is a global primitive on $\R$ that vanishes at $\pm\infty$.
 \end{proof}
 
-\begin{lemma}[\lean{integral_feynIntegrand}, \lean{outer_param}]\label{lem:feyn}
-Let $\Im z>0$ and $s,t\in\R$. Then
+Applying Lemma~\ref{lem:annih} to the polynomial $u\mapsto u^p(1-u)^q$ of degree $p+q=N-2$ yields
+two alternative positive representations of $(z+s)^{-a}(z+t)^{-b}$.
+
+\begin{lemma}\label{lem:feyn}
+Let $z\in\C^+$ and $s,t\in\R$. Then
 \begin{equation}\label{feyn}
 \int_0^1c_{p,q}u^p(1-u)^q(z+\tau_u)^{-N}\,du=(z+s)^{-a}(z+t)^{-b}.
 \end{equation}
-If $s\ne t$, then also
+If $s\ne t$, then one also has the exterior representation
 \begin{equation}\label{outer}
 (z+s)^{-a}(z+t)^{-b}=\int_0^\infty\frac{c_{p,q}v^p(1+v)^q\,dv}{(z+t+v(t-s))^N}
 +\int_0^\infty\frac{c_{p,q}v^q(1+v)^p\,dv}{(z+s+v(s-t))^N},
@@ -377,86 +596,122 @@ If $s\ne t$, then also
 where both integrands are nonnegative multiples of $(z+\tau)^{-N}$.
 \end{lemma}
 \begin{proof}
-Both sides of \eqref{feyn} are rational functions of $z$ that are holomorphic off the segment
-$[-\max(s,t),-\min(s,t)]$, and for real $z>-\min(s,t)$ the identity is the Beta integral
-$\int_0^1u^{a-1}(1-u)^{b-1}(uX+(1-u)Y)^{-a-b}du=B(a,b)X^{-a}Y^{-b}$, $X,Y>0$ (substitute
-$y=uX/(uX+(1-u)Y)$). By uniqueness of analytic continuation, \eqref{feyn} holds for $\Im z>0$.
+Both sides of \eqref{feyn} are rational functions of $z$ that are holomorphic outside the real
+segment $[-\max(s,t),-\min(s,t)]$. For real $z>-\min(s,t)$, setting $X=z+s>0$ and $Y=z+t>0$ reduces
+\eqref{feyn} to the classical Beta identity
+$\int_0^1u^{a-1}(1-u)^{b-1}(uX+(1-u)Y)^{-a-b}\,du=B(a,b)X^{-a}Y^{-b}$ (obtained via the substitution
+$y=uX/(uX+(1-u)Y)$). By uniqueness of analytic continuation, \eqref{feyn} remains valid for all
+$z\in\C^+$.
 
-For $s\ne t$, the integrand $u\mapsto c_{p,q}u^p(1-u)^q(z+\tau_u)^{-N}$ is $O(u^{-2})$ at $\pm\infty$, and
-in the variable $\tau=\tau_u$ it is a polynomial of degree $p+q=N-2$ times $(z+\tau)^{-N}$. By
-Lemma~\ref{lem:annih} its integral over $\R$ vanishes, so the integral over $[0,1]$ equals minus the
-integrals over $(-\infty,0)$ and $(1,\infty)$. Substituting $u=-v$, resp.\ $u=1+v$, and using that
-$p$, resp.\ $q$, is odd, one gets \eqref{outer}: for $u=-v$, $u^p(1-u)^q=-v^p(1+v)^q$ and
-$\tau_u=t+v(t-s)$; for $u=1+v$, $u^p(1-u)^q=-v^q(1+v)^p$ and $\tau_u=s+v(s-t)$.
+Assume now that $s\ne t$. As $|u|\to\infty$, the function
+$u\mapsto c_{p,q}u^p(1-u)^q(z+\tau_u)^{-N}$ decays as $O(u^{-2})$, and under the affine change of
+variables $\tau=\tau_u$ its numerator is a polynomial in $\tau$ of degree $p+q=N-2$. By
+Lemma~\ref{lem:annih} its integral over $\R$ vanishes, so the integral over $[0,1]$ equals minus
+the sum of the integrals over $(-\infty,0)$ and $(1,\infty)$. Substituting $u=-v$ on $(-\infty,0)$
+and $u=1+v$ on $(1,\infty)$, and exploiting the fact that $p$ and $q$ are both odd, we recover
+\eqref{outer}: for $u=-v$ we have $u^p(1-u)^q=-v^p(1+v)^q$ and $\tau_u=t+v(t-s)$, whereas for
+$u=1+v$ we have $u^p(1-u)^q=-v^q(1+v)^p$ and $\tau_u=s+v(s-t)$, so both minus signs cancel.
 \end{proof}
 
-\begin{lemma}[\lean{feynman_norm_integral_le}, \lean{outer_norm_integral_le}]\label{lem:mass}
-Let $w(\tau):=(1+|\tau|)^{-1}$.
+We next verify that the Feynman kernel \eqref{feyn} has controlled $\cM^+_N(\R)$-mass whenever $s$
+and $t$ do not straddle $[-1,1]$, while the exterior kernel \eqref{outer} has controlled
+$\cM^+_N(\R)$-mass whenever one coordinate lies below $-1$ and the other above $1$.
+
+\begin{lemma}\label{lem:mass}
+Set $w(\tau):=(1+|\tau|)^{-1}$ for $\tau\in\R$.
 \begin{enumerate}[(i)]
 \item If $s,t\ge-1$ or $s,t\le1$, then
-$\int_0^1c_{p,q}u^p(1-u)^qw(\tau_u)^N\,du\le4^Nw(s)^aw(t)^b$.
+\[
+\int_0^1c_{p,q}u^p(1-u)^qw(\tau_u)^N\,du\le4^Nw(s)^aw(t)^b.
+\]
 \item If $s<-1$ and $t>1$, then
 \begin{align*}
 \int_0^\infty c_{p,q}v^p(1+v)^qw(t+v(t-s))^N\,dv&\le\frac{c_{p,q}}{p+1}w(s)^aw(t)^b,\\
-\int_0^\infty c_{p,q}v^q(1+v)^pw(s+v(s-t))^N\,dv&\le\frac{c_{p,q}}{q+1}w(s)^aw(t)^b.
+\int_0^\infty c_{p,q}v^q(1+v)^pw(s+v(s-t))^N\,dv&\le\frac{c_{p,q}}{q+1}w(s)^aw(t)^b,
 \end{align*}
-The case $s>1$, $t<-1$ is symmetric.
-\item For $\Im z>0$ and $\tau\in\R$, $1+|\tau|\le\kappa(z)|z+\tau|$ with
+and the symmetric bounds hold when $s>1$ and $t<-1$.
+\item For every $z\in\C^+$ and $\tau\in\R$, one has $1+|\tau|\le\kappa(z)|z+\tau|$ with
 $\kappa(z):=1+(1+|\Re z|)/\Im z$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(i) Let $s,t\ge-1$ and $x_u:=1+\tau_u=u(1+s)+(1-u)(1+t)\ge0$. Then $1+|\tau_u|\ge(1+x_u)/2$, and
-$1+x_u=u(2+s)+(1-u)(2+t)$, so by the Beta integral the left side is at most
-$2^N(2+s)^{-a}(2+t)^{-b}$. Since $2+s\ge(1+|s|)/2$ for $s\ge-1$, the bound follows. The case
+(i) Suppose first that $s,t\ge-1$ and put $x_u:=1+\tau_u=u(1+s)+(1-u)(1+t)\ge0$ for $u\in[0,1]$.
+Then $1+|\tau_u|\ge(1+x_u)/2$ with $1+x_u=u(2+s)+(1-u)(2+t)$, so evaluating the real Beta integral
+shows that the left-hand side is bounded by $2^N(2+s)^{-a}(2+t)^{-b}$. Since $2+r\ge(1+|r|)/2$ for
+every $r\ge-1$, the factor $2^N$ combines with $2^{a+b}=2^N$ to yield $4^Nw(s)^aw(t)^b$. The case
 $s,t\le1$ follows by the reflection $\tau\mapsto-\tau$.
-(ii) Put $P:=1+t$ and $R:=t-s$, so $R\ge P$ and $R\ge1+|s|$. Then $1+|t+v(t-s)|=P+vR\ge(1+v)P$,
-hence $(1+v)^q(P+vR)^{-N}\le P^{-q}(P+vR)^{-(p+2)}$, and
-$\int_0^\infty v^p(P+vR)^{-(p+2)}dv=((p+1)PR^{p+1})^{-1}$ (\lean{outer_aux_integral}).
-Since $P=1+|t|$, this gives the first bound. For the second, $1+|s+v(s-t)|=P'+vR$ with $P':=1+|s|$, $R\ge P'$ and $R\ge1+|t|$, and the same computation applies with $p$ and $q$ interchanged.
-(iii) $|z+\tau|\ge\Im z$ and $|z+\tau|\ge|\tau|-|\Re z|$.
+
+(ii) Assume $s<-1$ and $t>1$, and set $P:=1+t=1+|t|$ and $R:=t-s$, so that $R\ge P$ and
+$R\ge1+|s|$. For $v\ge0$ we have $1+|t+v(t-s)|=P+vR\ge(1+v)P$, whence
+$(1+v)^q(P+vR)^{-N}\le P^{-q}(P+vR)^{-(p+2)}$. Integrating in $v$ gives
+\[
+\int_0^\infty v^p(P+vR)^{-(p+2)}\,dv=\frac{1}{(p+1)PR^{p+1}},
+\]
+which combines with $P=1+|t|$ and $R\ge1+|s|$ to give the first estimate in (ii). For the second
+integral, $1+|s+v(s-t)|=P'+vR$ with $P':=1+|s|$, $R\ge P'$ and $R\ge1+|t|$, so the same calculation
+applies with the roles of $p$ and $q$ interchanged.
+
+(iii) This follows immediately from the elementary inequalities $|z+\tau|\ge\Im z$ and
+$|z+\tau|\ge|\tau|-|\Re z|$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:even}]
-Let $D:=\{(s,t):s,t\ge-1\}\cup\{(s,t):s,t\le1\}$; its complement consists of the pairs with one
-coordinate $<-1$ and the other $>1$. Define the positive measure $\nu$ by
+Partition $\R^2$ into $D:=\{(s,t)\in\R^2:s,t\ge-1\}\cup\{(s,t)\in\R^2:s,t\le1\}$ and its complement
+$D^c$, which consists of pairs with one coordinate strictly less than $-1$ and the other strictly
+greater than $1$. Define a positive Borel measure $\nu$ on $\R$ by setting, for every Borel
+function $\varphi:\R\to[0,\infty)$,
 \begin{multline*}
-\int\varphi\,d\nu=\iint_D\int_0^1\varphi(\tau_u)\,c_{p,q}u^p(1-u)^q\,du\,\mu_1(ds)\mu_2(dt)\\
+\int_\R\varphi\,d\nu=\iint_D\int_0^1\varphi(\tau_u)\,c_{p,q}u^p(1-u)^q\,du\,\mu_1(ds)\mu_2(dt)\\
 +\iint_{D^c}\int_0^\infty\varphi(t+v(t-s))\,c_{p,q}v^p(1+v)^q\,dv\,\mu_1(ds)\mu_2(dt)\\
-+\iint_{D^c}\int_0^\infty\varphi(s+v(s-t))\,c_{p,q}v^q(1+v)^p\,dv\,\mu_1(ds)\mu_2(dt)
++\iint_{D^c}\int_0^\infty\varphi(s+v(s-t))\,c_{p,q}v^q(1+v)^p\,dv\,\mu_1(ds)\mu_2(dt).
 \end{multline*}
-for Borel $\varphi\ge0$ (\lean{evenHybridMeasure}). By
-Lemma~\ref{lem:mass}(i),(ii), $\int w^N\,d\nu\le C_{p,q}\int w^a\,d\mu_1\int w^b\,d\mu_2<\infty$, so
-$\nu\in\cM^+_N(\R)$ (\lean{evenHybridMeasure_integrable_weight}). For
-$\Im z>0$, Lemma~\ref{lem:mass}(iii) gives $|z+\tau|^{-N}\le\kappa(z)^Nw(\tau)^N$, so all integrals in
+Applying this definition to $\varphi=w^N$ and using Lemma~\ref{lem:mass}(i) on $D$ and
+Lemma~\ref{lem:mass}(ii) on $D^c$ yields
+$\int_\R w^N\,d\nu\le C_{p,q}\bigl(\int_\R w^a\,d\mu_1\bigr)\bigl(\int_\R w^b\,d\mu_2\bigr)<\infty$,
+so that $\nu\in\cM^+_N(\R)$. Furthermore, for any fixed $z\in\C^+$, Lemma~\ref{lem:mass}(iii) gives
+$|z+\tau|^{-N}\le\kappa(z)^Nw(\tau)^N$, ensuring absolute convergence of all iterated integrals when
+we substitute \eqref{feyn} on $D$ and \eqref{outer} on $D^c$ into
 \[
-\cC_a[\mu_1](z)\cC_b[\mu_2](z)=\iint(z+s)^{-a}(z+t)^{-b}\,\mu_1(ds)\mu_2(dt)
+\cC_a[\mu_1](z)\,\cC_b[\mu_2](z)=\iint_{\R^2}(z+s)^{-a}(z+t)^{-b}\,\mu_1(ds)\mu_2(dt).
 \]
-converge absolutely after inserting \eqref{feyn} on $D$ and \eqref{outer} on $D^c$. Fubini's theorem
-yields $\cC_a[\mu_1]\cC_b[\mu_2]=\cC_N[\nu]$ (\lean{cauchyTransform_mul_evenHybrid}).
+An application of Fubini's theorem therefore gives $\cC_a[\mu_1](z)\,\cC_b[\mu_2](z)=\cC_N[\nu](z)$.
 \end{proof}
 
-\begin{rem}
-For odd $p$ or $q$ the weights in \eqref{outer} change sign, and the mechanism fails. Positive
-representing measures are not unique: at $(2,2)$ the Feynman density $6(\tau-s)(t-\tau)(t-s)^{-3}$ on
-$[s,t]$ and the outer density $6(\tau-s)(\tau-t)(t-s)^{-3}$ off $[s,t]$ both represent
-$(z+s)^{-2}(z+t)^{-2}$, and they differ by a quadratic polynomial
-(\lean{outerDensity_ne_feynmanDensity}). The Feynman measure alone need not lie
-in $\cM^+_4$; for $\mu_1=|s|^{1/2}\mathbf 1_{s\le-1}ds$ and $\mu_2=t^{1/2}\mathbf 1_{t\ge1}dt$ its density is
-infinite at $0$, which is why the outer representation is used on $D^c$.
+\begin{rem}\label{rem:nonuniq}
+Notice why evenness of both orders $a=2k$ and $b=2l$ is essential for the proof: if either $a$ or
+$b$ were odd, the corresponding exponent $p=a-1$ or $q=b-1$ would be even, so one of the weights in
+\eqref{outer} would acquire a negative sign. Observe also that positive representing measures in
+$\cM^+_{2k+2l}(\R)$ are far from unique: already at $(a,b)=(2,2)$ with $s<t$, the Feynman density
+$6(\tau-s)(t-\tau)(t-s)^{-3}\mathbf 1_{[s,t]}(\tau)$ supported on $[s,t]$ and the exterior density
+$6(\tau-s)(\tau-t)(t-s)^{-3}\mathbf 1_{\R\setminus[s,t]}(\tau)$ supported outside $[s,t]$ both
+represent $(z+s)^{-2}(z+t)^{-2}$, since their difference is the quadratic polynomial
+$-6(\tau-s)(\tau-t)(t-s)^{-3}$ annihilated by $(z+\tau)^{-4}$. Moreover, the Feynman kernel alone
+does not suffice globally: for $\mu_1(ds)=|s|^{1/2}\mathbf 1_{s\le-1}\,ds\in\cM^+_2(\R)$ and
+$\mu_2(dt)=t^{1/2}\mathbf 1_{t\ge1}\,dt\in\cM^+_2(\R)$, the resulting Feynman density diverges at
+$\tau=0$ and fails to belong to $\cM^+_4(\R)$, which explains why the hybrid switch to the exterior
+representation on $D^c$ is indispensable.
 \end{rem}
 
-\begin{rem}[\lean{lkarp_real_phase_eq_one_iff_even_int}]
-The lifting $\cC_\alpha(\cM^+_\alpha(\R))\subseteq\cC_{\alpha+2}(\cM^+_{\alpha+2}(\R))$ of
+\begin{rem}\label{rem:lift}
+The distinguished role of even integer shifts already appears in the single-transform lifting theory
+of Gomilko and Tomilov: the inclusion
+$\cC_\alpha(\cM^+_\alpha(\R))\subseteq\cC_{\alpha+2}(\cM^+_{\alpha+2}(\R))$ of
 \cite[Corollary~7.15]{GomilkoTomilov2025Stieltjes} rests on
-\cite[Proposition~7.14]{GomilkoTomilov2025Stieltjes}, in which a positive measure supported in
-$(-\infty,0]$ satisfies $\cC_\alpha[\nu_1]=e^{i\pi\beta}\cC_{\alpha+\beta}[\nu_2]$ with $\nu_2\ge0$. The phase
-factor equals $1$ if and only if $\beta\in2\Z$.
+\cite[Proposition~7.14]{GomilkoTomilov2025Stieltjes}, according to which any positive measure
+$\nu_1\in\cM^+_\alpha(\R)$ supported in $(-\infty,0]$ satisfies
+$\cC_\alpha[\nu_1]=e^{i\pi\beta}\cC_{\alpha+\beta}[\nu_2]$ for an explicit positive measure
+$\nu_2\in\cM^+_{\alpha+\beta}(\R)$. Here the phase factor $e^{i\pi\beta}$ equals $1$ if and only if
+$\beta\in2\Z$.
 \end{rem}
 
 \subsection{Small orders and the line \texorpdfstring{$\alpha_1+\alpha_2=1$}{alpha1+alpha2=1}}
-\begin{prop}[\lean{feynman_kernel_bound}, \lean{feynman_mass_bound}]\label{prop:triangle}
-Let $\alpha_1,\alpha_2>0$ with $\alpha:=\alpha_1+\alpha_2<1$. Then for all real $s,t$,
+When the total order $\alpha=\alpha_1+\alpha_2$ is strictly smaller than $1$, no exterior shift is
+required: because the values $(1+i\tau)^{-\alpha}$ remain confined to a closed sector of half-angle
+$\pi\alpha/2<\pi/2$ in $\C_+$, taking real parts in the complexified Feynman--Beta identity yields a
+global $\cM^+_\alpha(\R)$-mass bound valid for all $(s,t)\in\R^2$.
+
+\begin{prop}\label{prop:triangle}
+Let $\alpha_1,\alpha_2>0$ satisfy $\alpha:=\alpha_1+\alpha_2<1$. Then for all $s,t\in\R$,
 \begin{multline*}
 \cos\frac{\pi\alpha}2\int_0^1u^{\alpha_1-1}(1-u)^{\alpha_2-1}(1+|\tau_u|)^{-\alpha}\,du\\
 \le B(\alpha_1,\alpha_2)\,2^{\alpha/2}(1+|s|)^{-\alpha_1}(1+|t|)^{-\alpha_2}.
@@ -464,127 +719,164 @@ Let $\alpha_1,\alpha_2>0$ with $\alpha:=\alpha_1+\alpha_2<1$. Then for all real 
 Consequently $(\alpha_1,\alpha_2)\in\mathcal U$.
 \end{prop}
 \begin{proof}
-For real $x$ and $\alpha\le1$, $(1+ix)^{-\alpha}$ lies in the sector $|\arg w|\le\pi\alpha/2$, so for an integrable
-function $F$ with values in this sector $\cos(\pi\alpha/2)\int|F|\le\Re\int F\le|\int F|$. The complex Feynman
-identity $\int_0^1u^{\alpha_1-1}(1-u)^{\alpha_2-1}(1+i\tau_u)^{-\alpha}du=B(\alpha_1,\alpha_2)(1+is)^{-\alpha_1}(1+it)^{-\alpha_2}$
-(\lean{feynman_identity_complex}, proved by analytic continuation in the
-parameter $c$ of $1+c\tau$) and $|(1+ix)^{-\alpha}|=(1+x^2)^{-\alpha/2}\ge(1+|x|)^{-\alpha}$,
-$(1+s^2)^{-1/2}\le\sqrt2(1+|s|)^{-1}$ give the inequality.
+For every $x\in\R$ and $\alpha\in(0,1)$, the complex power $(1+ix)^{-\alpha}$ lies in the sector
+$|\arg w|\le\pi\alpha/2$; hence any integrable function $F$ taking values in this sector satisfies
+$\cos(\pi\alpha/2)\int|F|\le\Re\int F\le\bigl|\int F\bigr|$. Applying this estimate to the complex
+Feynman--Beta identity
+\[
+\int_0^1u^{\alpha_1-1}(1-u)^{\alpha_2-1}(1+i\tau_u)^{-\alpha}\,du
+=B(\alpha_1,\alpha_2)(1+is)^{-\alpha_1}(1+it)^{-\alpha_2}
+\]
+(which follows from the positive real case by analytic continuation in the complex parameter $c$ of
+$1+c\tau$) and using the elementary bounds
+$|(1+ix)^{-\alpha}|=(1+x^2)^{-\alpha/2}\ge(1+|x|)^{-\alpha}$ and
+$(1+r^2)^{-1/2}\le\sqrt2\,(1+|r|)^{-1}$ yields the stated inequality.
 
-Let $\mu_j\in\cM^+_{\alpha_j}(\R)$. The substitution $\tau=\tau_u$ turns the functionals
-$J_{\alpha_1,\alpha_2}[\mu_1,\mu_2]$ and $J_{\alpha_2,\alpha_1}[\mu_2,\mu_1]$ of
-\cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} into integrals of the left-hand side above over
-$\{s<t\}$ and $\{s>t\}$ against $\mu_1(ds)\mu_2(dt)$. By the inequality both are finite, and
-\cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} yields a positive $\mu\in\cM^+_\alpha(\R)$ with
+Now let $\mu_j\in\cM^+_{\alpha_j}(\R)$ ($j=1,2$). The affine change of variable $\tau=\tau_u$
+rewrites the two functionals $J_{\alpha_1,\alpha_2}[\mu_1,\mu_2]$ and
+$J_{\alpha_2,\alpha_1}[\mu_2,\mu_1]$ of \cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} as the
+integrals over $\{s<t\}$ and $\{s>t\}$, against $\mu_1(ds)\mu_2(dt)$, of the $u$-integral on the
+left-hand side of our inequality (that is, of the left-hand side divided by $\cos(\pi\alpha/2)$). By the inequality just proved, both integrals are finite, and
+\cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} therefore furnishes a positive measure
+$\mu\in\cM^+_\alpha(\R)$ satisfying
 $\cC_{\alpha_1}[\mu_1]\cC_{\alpha_2}[\mu_2]=\cC_\alpha[\mu]$.
 \end{proof}
 
-The last step, the representation theorem \cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes}, is not
-formalised; the formal statement \lean{feynman_mass_bound} is the finiteness
-of the $\cM^+_\alpha$-mass of the Feynman measure.
+We record that the final invocation of the representation theorem
+\cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} in the proof above is not formalised in Lean~4; what
+is formalised is the complex Feynman--Beta identity together with the resulting finiteness of the
+$\cM^+_\alpha(\R)$-mass of the Feynman measure (see Appendix~\ref{app:lean}).
+
+Along the boundary line $\alpha_1+\alpha_2=1$ of the small-order triangle, the sectorial factor
+$\cos(\pi\alpha/2)$ vanishes, and positivity fails at every point of the segment as a direct
+consequence of the criterion and examples of Gomilko and Tomilov \cite{GomilkoTomilov2025Stieltjes}.
 
 \begin{prop}[Gomilko--Tomilov]\label{prop:segment}
-For every $\alpha\in(0,1)$, $(\alpha,1-\alpha)\notin\mathcal U$.
+For every $\alpha\in(0,1)$, one has $(\alpha,1-\alpha)\notin\mathcal U$.
 \end{prop}
 \begin{proof}
-For $\mu_1(dt)=\mathbf 1_{(-\infty,-e)}(t)|t|^{\alpha-1}\log^{-3/2}|t|\,dt\in\cM^+_\alpha(\R)$ and
-$\mu_2(dt)=\mathbf 1_{(e,\infty)}(t)t^{-\alpha}\log^{-3/2}t\,dt\in\cM^+_{1-\alpha}(\R)$, that is,
-$\delta_1=\delta_2=1/2$ in \cite[Example~7.13]{GomilkoTomilov2025Stieltjes}, the criterion
-\cite[Theorem~7.10]{GomilkoTomilov2025Stieltjes} fails, because $\delta_1+\delta_2\le1$. Hence no
-$\mu\in\cM^+_1(\R)$ satisfies $\cC_\alpha[\mu_1]\cC_{1-\alpha}[\mu_2]=\cC_1[\mu]$.
+Consider the positive measures $\mu_1\in\cM^+_\alpha(\R)$ and $\mu_2\in\cM^+_{1-\alpha}(\R)$ defined
+by
+\begin{gather*}
+\mu_1(dt):=\mathbf 1_{(-\infty,-e)}(t)|t|^{\alpha-1}\log^{-3/2}|t|\,dt,\\
+\mu_2(dt):=\mathbf 1_{(e,\infty)}(t)t^{-\alpha}\log^{-3/2}t\,dt,
+\end{gather*}
+corresponding to the parameter choice $\delta_1=\delta_2=1/2$ in
+\cite[Example~7.13]{GomilkoTomilov2025Stieltjes}. Because $\delta_1+\delta_2\le1$, the necessary
+and sufficient integrability criterion of \cite[Theorem~7.10]{GomilkoTomilov2025Stieltjes} is
+violated, so no positive measure $\mu\in\cM^+_1(\R)$ can satisfy
+$\cC_\alpha[\mu_1]\cC_{1-\alpha}[\mu_2]=\cC_1[\mu]$.
 \end{proof}
 
 \begin{rem}[Orders with $1<\alpha_1+\alpha_2$]\label{rem:obstr}
-We indicate, without complete proofs, why we expect $(\alpha_1,\alpha_2)\notin\mathcal U$ for
-$\alpha_1+\alpha_2>1$ off the even lattice. Let $0<a<\alpha_1$, $0<b<\alpha_2$ with $\kappa:=a+b\in(1,2)$; such
-$a,b$ exist when $\alpha_1+\alpha_2>1$ (\lean{exists_obstruction_exponents}). For
-$\mu_1=|s|^{a-1}\mathbf 1_{s<0}ds$, $\mu_2=t^{b-1}\mathbf 1_{t>0}dt$, homogeneity shows that the product is
-represented by the real measure $A|\tau|^{\kappa-1}\mathbf 1_{\tau<0}d\tau+B\tau^{\kappa-1}\mathbf 1_{\tau>0}d\tau$ with
-$A=T\sin(\pi a)/\sin(\pi\kappa)$, $B=T\sin(\pi b)/\sin(\pi\kappa)$, $T>0$
-(\lean{cone_coefficients_identity}); one of $A,B$ is negative
-(\lean{cone_coefficient_neg}), and no affine function can restore positivity
-(\lean{not_affine_dominates_rpow}). If real representing measures were known
-to be unique modulo polynomial densities of degree $<\alpha_1+\alpha_2-1$, this would exclude every pair
-with $1<\alpha_1+\alpha_2\le3$. For $\alpha_1,\alpha_2\le2<3<\alpha_1+\alpha_2$, $(\alpha_1,\alpha_2)\ne(2,2)$, a
-renormalised lacunary construction leads to a profile
-$H(x)=g(x)\mathbf 1_{[-1,1]}(x)-T_2g(x)$, $g(x)=(1-x)^{\alpha_1-1}(1+x)^{\alpha_2-1}$, with $T_2g$ the
-second-order Taylor polynomial, and $H(1)<0$ or $H(-1)<0$
-(\lean{renormalized_profile_neg}), while $H\ge0$ off $(-1,1)$ at the corner
-$(2,2)$ (\lean{renormalized_profile_corner_nonneg}). Neither the
-uniqueness modulo polynomials nor the asymptotics of the renormalised sums are proved here, and
-further triangles have only been examined numerically.
+Let us indicate, without complete proofs, why we expect $(\alpha_1,\alpha_2)\notin\mathcal U$ for
+all pairs satisfying $\alpha_1+\alpha_2>1$ outside the even lattice $(2\N_+)^2$. Whenever
+$\alpha_1+\alpha_2>1$, one can choose exponents $0<a<\alpha_1$ and $0<b<\alpha_2$ such that
+$\kappa:=a+b\in(1,2)$. For the homogeneous power-law measures
+$\mu_1(ds)=|s|^{a-1}\mathbf 1_{s<0}\,ds\in\cM^+_{\alpha_1}(\R)$ and
+$\mu_2(dt)=t^{b-1}\mathbf 1_{t>0}\,dt\in\cM^+_{\alpha_2}(\R)$, scaling homogeneity shows that the
+product $\cC_{\alpha_1}[\mu_1]\cC_{\alpha_2}[\mu_2]$ is represented at order $\alpha_1+\alpha_2$ by
+the signed real measure
+$A|\tau|^{\kappa-1}\mathbf 1_{\tau<0}\,d\tau+B\tau^{\kappa-1}\mathbf 1_{\tau>0}\,d\tau$ with
+coefficients $A=T\sin(\pi a)/\sin(\pi\kappa)$ and $B=T\sin(\pi b)/\sin(\pi\kappa)$ for some $T>0$.
+Because $\kappa\in(1,2)$, at least one of $A$ and $B$ is strictly negative, and since
+$\kappa-1\in(0,1)$ no affine polynomial density can restore positivity on $\R$. If real representing
+measures in $\cM_{\alpha_1+\alpha_2}(\R)$ were known to be unique modulo polynomial densities of
+degree strictly less than $\alpha_1+\alpha_2-1$, this obstruction would exclude every pair with
+$1<\alpha_1+\alpha_2\le3$.
+
+In the next triangle $\alpha_1,\alpha_2\le2<3<\alpha_1+\alpha_2$ with $(\alpha_1,\alpha_2)\ne(2,2)$,
+a renormalised lacunary construction produces a limiting profile
+$H(x)=g(x)\mathbf 1_{[-1,1]}(x)-T_2g(x)$, where $g(x)=(1-x)^{\alpha_1-1}(1+x)^{\alpha_2-1}$ and
+$T_2g$ denotes its second-order Taylor polynomial at $0$; one checks that $H(1)<0$ or $H(-1)<0$
+whenever $(\alpha_1,\alpha_2)\ne(2,2)$, whereas $H\ge0$ outside $(-1,1)$ at the even corner $(2,2)$.
+Neither the uniqueness of representing measures modulo polynomials nor the asymptotics of the
+renormalised sums are proved here, and further triangles have only been examined numerically.
 \end{rem}
 
 \section{Open problems}\label{sec:open}
 
+The results of Sections~\ref{sec:bf} and~\ref{sec:cauchy} naturally suggest two threshold and
+classification problems, which we record here along with the corresponding conjectures.
+
 \begin{problem}[Power conjugation]\label{op5a}
-Let $\alpha_*:=\sup\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$. By
+Define $\alpha_*:=\sup\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$. By
 \cite{GomilkoTomilov2015Subordination,BattyGomilkoTomilov2017Resolvent} and Theorem~\ref{thm:bf},
-$1/2\le\alpha_*<1$.
+one has $1/2\le\alpha_*<1$.
 \begin{enumerate}[(i)]
-\item Certify rigorously (for instance by interval arithmetic) that the L\'evy measure of
-$T_\alpha(1-e^{-z})$ is not positive for some $\alpha<0.97$.
-\item Prove that $T_\alpha(\BF)\subseteq\BF$ for $\alpha\in(1/2,1/2+\ep)$ for some $\ep>0$, or show that
-$\alpha_*=1/2$.
+\item Certify rigorously (for instance via validated interval arithmetic) that the L\'evy measure of
+$T_\alpha(1-e^{-z})$ fails to be positive for some explicit $\alpha<0.97$.
+\item Prove that $T_\alpha(\BF)\subseteq\BF$ on $(1/2,1/2+\ep)$ for some $\ep>0$, or else prove
+that $\alpha_*=1/2$.
 \end{enumerate}
 \end{problem}
 
 \begin{conj}[Extremal ray]\label{conj5a}
-$\alpha_*=\alpha_0:=\sup\{\alpha:T_\alpha(1-e^{-z})\in\BF\}$, and numerically $\alpha_0\approx0.9601$. In
-particular the threshold $1/2$ is not sharp.
+One has $\alpha_*=\alpha_0:=\sup\{\alpha\in(0,1):T_\alpha(1-e^{-z})\in\BF\}$, with numerical value
+$\alpha_0\approx0.9601$. In particular, the known threshold $1/2$ is not sharp.
 \end{conj}
 
-Since $T_\alpha T_\beta=T_{\alpha\beta}$, the set $\{\alpha:T_\alpha(\BF)\subseteq\BF\}$ is a multiplicative
-semigroup containing $(0,1/2]$; it is not known to be an interval, which is why $\alpha_*$ is defined
-as a supremum.
+Observe that since $T_\alpha\circ T_\beta=T_{\alpha\beta}$, the set
+$\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$ forms a multiplicative subsemigroup of $(0,1)$
+containing $(0,1/2]$; it is not currently known whether this set is an interval, which is why
+$\alpha_*$ is defined above as a supremum.
 
 \begin{problem}[Products of generalised Cauchy transforms]\label{op5b}
-Determine $\mathcal U$. By Theorem~\ref{thm:even} and Propositions~\ref{prop:triangle}
-and~\ref{prop:segment},
+Determine the positivity set $\mathcal U\subseteq(0,\infty)^2$. Summarising Theorem~\ref{thm:even},
+Propositions~\ref{prop:triangle} and~\ref{prop:segment}, and
+\cite[Theorem~7.8, Example~7.9]{GomilkoTomilov2025Stieltjes}, we currently know that
 \begin{gather*}
-\{(\alpha_1,\alpha_2):\alpha_1+\alpha_2<1\}\cup(2\N_+)^2\subseteq\mathcal U,\\
+\{(\alpha_1,\alpha_2)\in(0,\infty)^2:\alpha_1+\alpha_2<1\}\cup(2\N_+)^2\subseteq\mathcal U,\\
 \mathcal U\cap\{\alpha_1+\alpha_2=1\}=\emptyset,\qquad(1,1)\notin\mathcal U.
 \end{gather*}
 \end{problem}
 
 \begin{conj}\label{conj5b}
-$\mathcal U\cap\{\alpha_1+\alpha_2\ge1\}=(2\N_+)^2$, that is,
+$\mathcal U\cap\{\alpha_1+\alpha_2\ge1\}=(2\N_+)^2$, or equivalently,
 $\mathcal U=\{\alpha_1+\alpha_2<1\}\cup(2\N_+)^2$.
 \end{conj}
 
-The first step towards Conjecture~\ref{conj5b} would be the uniqueness statement in
-Remark~\ref{rem:obstr}. The smallest open cases are $(1,2)$, $(3,3)$ and non-integer pairs with
-$\alpha_1+\alpha_2>1$.
+A natural first step towards Conjecture~\ref{conj5b} would be to establish the uniqueness modulo
+polynomials of real representing measures noted in Remark~\ref{rem:obstr}. The smallest open
+integer cases are $(1,2)$ and $(3,3)$; all non-integer pairs satisfying $\alpha_1+\alpha_2>1$ are
+also open.
 
 \appendix
 \section{Formalised statements}\label{app:lean}
 
-All identifiers are in the namespace \lean{OperatorTheoryNotes.<Module>}; the module is given first.
+All declarations reside in \lean{OperatorTheoryNotes.<Module>}, except
+\lean{lkarp_real_phase_eq_one_iff_even_int}, which resides directly in \lean{OperatorTheoryNotes}
+(its module \lean{CauchyStieltjesPhaseDiagram} is listed for location only). In each row of the table below, the
+module name is given first, followed by the corresponding Lean~4 identifiers.
 
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.75\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.73\textwidth}}
 \textbf{Statement} & \textbf{Module and identifier}\\ \hline\endhead
 Lemma~\ref{lem:cert} & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{integral_test_weight_lt}, \lean{integral_Ioi_zero_eq}, \lean{factorial_bound}\\
 Lemma~\ref{lem:comb} & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{entropy_atom_coeff}; \lean{KolmogorovLevySokal}: \lean{comb_closed}, \lean{comb_neg}, \lean{comb_telescope}\\
 Lemma~\ref{lem:Phig} (atoms) & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{atom_weight}\\
 Theorem~\ref{thm:bf} (last step) & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{first_order_coefficient_pos}\\
-Remarks after Thm.~\ref{thm:bf} & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{binomCoeff_neg}; \lean{BernsteinPhaseAndSectorialMean}: \lean{oneMinusExp_not_special_bernstein}, \lean{taylor_b2}\\
+Remarks~\ref{rem:binom}, \ref{rem:sbf} & \lean{BernsteinPowerSubstitutionCounterexample}: \lean{binomCoeff_neg}; \lean{BernsteinPhaseAndSectorialMean}: \lean{oneMinusExp_not_special_bernstein}, \lean{taylor_b2}\\
 Lemma~\ref{lem:geom} & \lean{SectorialGeometricMeanCounterexample}: \lean{geometric_mean_npPlus_without_limit}, \lean{fC_mem_sector}, \lean{ratio_lower_even}, \lean{ratio_upper_odd}, \lean{psi_no_limit_at_top}\\
-Remark after Thm.~\ref{thm:geom} & \lean{SectorialGeometricMeanCounterexample}: \lean{exists_levels_exp_neg_psi}, \lean{unbounded_multiplier_of_unbounded_signs}\\
-Theorem~\ref{thm:even} & \lean{CauchyProductAllEvenCorners}: \lean{exists_cauchyTransform_even_mul_even_eq}, \lean{cauchyTransform_mul_evenHybrid}, \lean{evenHybridMeasure_integrable_weight}\\
+Remark~\ref{rem:prop46} & \lean{SectorialGeometricMeanCounterexample}: \lean{exists_levels_exp_neg_psi}, \lean{unbounded_multiplier_of_unbounded_signs}\\
+Theorem~\ref{thm:even} & \lean{CauchyProductAllEvenCorners}: \lean{exists_cauchyTransform_even_mul_even_eq}, \lean{evenHybridMeasure}, \lean{cauchyTransform_mul_evenHybrid}, \lean{evenHybridMeasure_integrable_weight}\\
 Lemma~\ref{lem:annih} & \lean{CauchyProductAllEvenCorners}: \lean{integral_polynomial_mul_inv_pow_eq_zero}\\
 Lemma~\ref{lem:feyn} & \lean{CauchyProductAllEvenCorners}: \lean{integral_feynIntegrand}, \lean{integral_feynIntegrand_eq_zero}, \lean{ray_right}, \lean{ray_left}, \lean{outer_param}\\
 Lemma~\ref{lem:mass} & \lean{CauchyProductAllEvenCorners}: \lean{feynman_norm_integral_le}, \lean{outer_norm_integral_le}, \lean{outer_aux_integral}; \lean{CauchyProductEvenLattice}: \lean{one_add_abs_le}\\
-Remarks in Section~\ref{sec:cauchy} & \lean{CauchyProductEvenLattice}: \lean{outerDensity_ne_feynmanDensity}, \lean{cauchyTransform_two_mul_two_hybrid}; \lean{CauchyStieltjesPhaseDiagram}: \lean{lkarp_real_phase_eq_one_iff_even_int}\\
-Prop.~\ref{prop:triangle} & \lean{CauchyProductPositivity}: \lean{feynman_kernel_bound}, \lean{feynman_mass_bound}, \lean{feynman_identity_complex}\\
+Remarks~\ref{rem:nonuniq}, \ref{rem:lift} & \lean{CauchyProductEvenLattice}: \lean{outerDensity_ne_feynmanDensity}, \lean{cauchyTransform_two_mul_two_hybrid}; \lean{CauchyStieltjesPhaseDiagram}: \lean{lkarp_real_phase_eq_one_iff_even_int}\\
+Proposition~\ref{prop:triangle} & \lean{CauchyProductPositivity}: \lean{feynman_kernel_bound}, \lean{feynman_mass_bound}, \lean{feynman_identity_complex}\\
 Remark~\ref{rem:obstr} & \lean{CauchyProductPositivity}: \lean{exists_obstruction_exponents}, \lean{cone_coefficients_identity}, \lean{cone_coefficient_neg}, \lean{not_affine_dominates_rpow}; \lean{CauchyProductCompleteQuadrant}: \lean{renormalized_profile_neg}, \lean{renormalized_profile_corner_nonneg}\\
 \end{longtable}
 
-Not formalised: the class $\BF$ and Bernstein's theorem; the identification of $\Phi(g)$ in
-Lemma~\ref{lem:Phig} (only the atom weights and the inequality of Lemma~\ref{lem:cert} are formal);
-the inclusion $\CBF\subseteq\cF_X$ and \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent};
-\cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes}; Proposition~\ref{prop:segment}, which is due to
-Gomilko and Tomilov; the uniqueness and asymptotic statements in Remark~\ref{rem:obstr}; and all
-numerical observations.
+For clarity of scope, we list the ingredients that are not formalised in Lean~4: the definition of
+the class $\BF$ and Bernstein's theorem; the continuous-integral evaluation of $\Phi(g)$ in
+Lemma~\ref{lem:Phig} and the differentiability step at $\alpha=1$ in Theorem~\ref{thm:bf} (only the
+atomic weights, Lemma~\ref{lem:cert} and the positivity of the resulting lower bound are formalised);
+the operator-theoretic inclusion $\CBF\subseteq\cF_X$ and
+\cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent}; the representation theorem
+\cite[Theorem~7.1]{GomilkoTomilov2025Stieltjes} used at the end of Proposition~\ref{prop:triangle};
+Proposition~\ref{prop:segment}, which is due to Gomilko and Tomilov; the uniqueness and asymptotic
+claims discussed in Remark~\ref{rem:obstr}; and all numerical observations in Remark~\ref{rem:num}
+and Section~\ref{sec:open}.
 
 \bibliographystyle{amsplain}
 \bibliography{refs_34,extra_refs_34}
