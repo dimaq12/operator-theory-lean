@@ -1,8 +1,8 @@
 # Operator theory in Lean 4
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24958343.svg)](https://doi.org/10.5281/zenodo.24958343)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25173375.svg)](https://doi.org/10.5281/zenodo.25173375)
 
-Author: Dmitry Serikov (dmitry.serikoff@gmail.com). Repository: https://github.com/dimaq12/operator-theory-lean · Zenodo archive: https://doi.org/10.5281/zenodo.24958343
+Author: Dmitry Serikov (dmitry.serikoff@gmail.com) · Repository: https://github.com/dimaq12/operator-theory-lean · Zenodo DOI: [10.5281/zenodo.25173375](https://doi.org/10.5281/zenodo.25173375) (all versions: [10.5281/zenodo.24958342](https://doi.org/10.5281/zenodo.24958342))
 
 The Lean 4 library `OperatorTheoryNotes` with the formalisations accompanying four papers on
 operator theory and a list of open problems. Topics: the von Neumann inequality on the
