@@ -95,7 +95,7 @@ are called \emph{numerical}; they are not certified and are offered strictly as 
 or conjectures.
 The formal proofs belong to the Lean library \textsf{OperatorTheoryNotes};
 the declarations quoted below are listed by their full names.
-The Lean sources are available at \url{https://github.com/dimaq12/operator-theory-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173375}).
+The Lean sources are available at \url{https://github.com/dimaq12/operator-theory-lean} (archived at \url{https://doi.org/10.5281/zenodo.24958342}).
 
 \subsection*{Overview}
 \begin{center}
@@ -206,9 +206,8 @@ below $12.11$, and decide whether $\sup_dC_{\mathrm{War}}(3;d,2)<\sup_dC_{\mathr
 \item \emph{(Rank-three sufficiency.)} Does equality $C_{\mathrm{War}}(3;d,3)=C(3,d)$ hold for every
 degree $d\ge 1$? If not, find the smallest degree $d$ with $C_{\mathrm{War}}(3;d,3)<C(3,d)$.
 Independently of the answer, decide rigorously whether the strict inequality
-$C_{\mathrm{War}}(3;3,4)>C_{\mathrm{War}}(3;3,3)$, suggested by the floating-point computations
-below, holds; since $C_{\mathrm{War}}(3;3,4)\le C(3,3)$, an affirmative answer would show that
-rank-three sufficiency fails in some degree $d\le3$.
+$C_{\mathrm{War}}(3;3,4)>C_{\mathrm{War}}(3;3,3)$ holds; since $C_{\mathrm{War}}(3;3,4)\le C(3,3)$, an affirmative answer would show that
+rank-three sufficiency fails in degree $3$.
 \item In the quadratic case $d=2$, does $C(3,2)$ already coincide with $C_{\mathrm{War}}(3;2,2)$, so
 that the quadratic tridisc constant is attained on four-dimensional graded models with Hilbert
 function $(1,2,1)$?
@@ -225,10 +224,10 @@ $T_1,T_2,T_3$ does not reduce the tridisc supremum norm to the bidisc. Note also
 standard flat-limit compactness argument (on paper) shows that taking Waring rank $\le r$ or border
 rank $\le r$ produces the same supremum $C_{\mathrm{War}}(3;d,r)$.
 Concerning~(b), in floating-point computations (not certified) on the Gorenstein models $A_F$
-themselves, at $d=3$ a rank-four Gorenstein functional gives $1.25458$ against $1.25419$ for the
-best rank-three one found; at $d=4,5,6$ the differences are below $6\cdot10^{-5}$ and within the
-convergence error of the solver. This suggests, without proving it, that already
-$C_{\mathrm{War}}(3;3,4)>C_{\mathrm{War}}(3;3,3)$ may hold.
+themselves, the best value found at $d=3$ is $1.25788$, attained by a functional of rank three; at
+$d=4,5,6$ the differences between ranks three and four are below $6\cdot10^{-5}$ and within the
+convergence error of the solver. We see no numerical evidence for
+$C_{\mathrm{War}}(3;3,4)>C_{\mathrm{War}}(3;3,3)$.
 \end{remark}
 
 \subsection{Problem 2: homogeneous versus inhomogeneous ratios}
@@ -346,8 +345,8 @@ from Kania's theorem and is proved by a separate compactness argument, which we 
 case $p=2$, where Crouzeix's theorem bounds $\mathcal C^W_{n,2}$ independently of $n$, M\"uller and
 Tomilov proved that for the $n$-dimensional truncated shift $S_n$ one has
 $c\,n^{\alpha_p}\le\mathcal C^W(S_n)\le e\,n^{\alpha_p}$ \cite[Prop.~4.16]{MullerTomilov2026lp}, and
-asked in \cite[Question~4.18]{MullerTomilov2026lp} for the growth of $\mathcal C^W_{n,p}$ as
-$n\to\infty$.
+asked in \cite[Question~4.18]{MullerTomilov2026lp} whether the constants of both types (for the
+algebraic and, more strongly, for the spatial numerical range) are bounded by $C_pn^{\alpha_p}$.
 
 Our motivating result sharpens the upper factor $e$ for the truncated shift $S_n$ to $1+O(1/n)$;
 combined with the lower bound in Theorem~\ref{thm:shift}(b), also formalized in Lean, it gives the
@@ -409,13 +408,14 @@ the question whether any matrix on $\ell_p^n$ can grow faster than $S_n$.
 \begin{problem}[The asymptotic constant in M\"uller--Tomilov's Question~4.18]\label{prob:3}
 For $1<p<\infty$ with $p\ne2$, define
 $\Lambda(p)=\limsup_{n\to\infty} n^{-\alpha_p}\mathcal C^W_{n,p}$; by Theorem~\ref{thm:shift}(b),
-$\Lambda(p)\in[1,\infty]$.
+$\Lambda(p)\ge1$; in fact $\Lambda(p)\ge m^{1/m}>1$ with $m=\min\{p,q\}$, $1/p+1/q=1$: for $p<2$ the shift
+with weights $(p^{1/p},1,\dots,1)$ has $W_p(S_w)\subseteq\overline\D$ by Young's inequality, while
+$\norm{f(S_w)}$ gains the factor $p^{1/p}$ (for $p>2$ put $q^{1/q}$ last; argument on paper). So the
+unweighted truncated shift is not asymptotically extremal.
 \begin{enumerate}[label=(\alph*)]
-\item Is $\Lambda(p)<\infty$ for every $p\in(1,\infty)\setminus\{2\}$, and if so, does
-$\Lambda(p)=1$ hold---meaning that the unweighted truncated shift is asymptotically extremal among
-all $n\times n$ operators on $\ell_p^n$?
+\item Is $\Lambda(p)<\infty$ for every $p\in(1,\infty)\setminus\{2\}$?
 \item As an intermediate benchmark, determine the weighted-shift constant
-$\Lambda_{\mathrm{ws}}(p)=\limsup_{n\to\infty} n^{-\alpha_p}\sup_{w\in\C^{n-1}}\mathcal C^W(S_w)\in[1,e]$.
+$\Lambda_{\mathrm{ws}}(p)=\limsup_{n\to\infty} n^{-\alpha_p}\sup_{w\in\C^{n-1}}\mathcal C^W(S_w)\in[m^{1/m},e]$.
 \item Formulate a geometric criterion comparing the size of $\conv W_p(T_n)$ with the Hilbert-space
 numerical range $W_2(T_n)$ that distinguishes operator families with dimension-free bounds---such as
 the upper-triangular all-ones matrices $U_n$ of \cite{MullerTomilov2026lp}, which satisfy
@@ -479,9 +479,9 @@ $(e^{-tA})_{t\ge0}$ on a Hilbert space (with bound $M=\sup_{t\ge 0}\norm{e^{-tA}
 it would remove the factor $\log(2n+1)$ from the error estimate of
 \cite[Thm.~1.5]{GomilkoTomilov2024Rational}, giving
 $\norm{e^{-tA}x-r_{[n,n+1]}(tA)x}\le C_sM^2(t/n)^s\norm{A^sx}$; this would answer both questions
-posed by Gomilko and Tomilov in \cite{GomilkoTomilov2024Rational}. Numerical quadrature indicates that the derivative
-seminorm in $\mathcal B_0(\C_+)$ stabilizes near $1.25$, $1.08$, and $1.03$ for $k=1,2,3$ without
-any growth in $n$ (numerical, not certified). On general Banach spaces, an analogous open problem is to determine the
+posed by Gomilko and Tomilov in \cite{GomilkoTomilov2024Rational}, who singled out the bound for $k=1$
+and noted that it is ``out of reach'' at the moment \cite[after Lemma~2.13]{GomilkoTomilov2024Rational}. Numerical quadrature indicates that the derivative
+seminorm in $\mathcal B_0(\C_+)$ grows slowly from $1.22$ to about $1.3$ for $k=1$ and stays near $1.06$ and $1.02$ for $k=2,3$ (numerical, not certified). On general Banach spaces, an analogous open problem is to determine the
 exact asymptotic growth in $n$ of the total-variation norm of $r_{[n,n+k]}$ in the Hille--Phillips
 algebra of Laplace--Stieltjes transforms: for $k=1$, the results of Egert and Rozendaal
 \cite{Egert2013Convergence} correspond to a loss of at most $n^{1/2}$, and it remains open whether
@@ -533,7 +533,7 @@ together with the smoothness of $T_\alpha(1-e^{-z})$ on $(0,\infty)$, which make
 derivatives the classical ones
 (\lean{OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hasDerivAt_iteratedDeriv_powerSubst}),
 Bernstein's theorem is quoted, and the sign itself, the enclosure
-$\Phi_{m,q}\in-1.9194\cdot10^{52}\pm2\cdot10^{40}$, is established in the midpoint-radius interval
+$\Phi_{m,q}\in-1.91939924296\cdot10^{52}\pm2\cdot10^{40}$, is established in the midpoint-radius interval
 arithmetic of Arb \cite{Johansson2017Arb} and checked independently with the interval arithmetic of
 \texttt{mpmath}. Since the set of admissible $\alpha$ is not known to be an interval, this does not
 by itself bound $\alpha_*$; whether $T_\alpha(\BF)\subseteq\BF$ for some $\alpha\in(1/2,1)$ remains
@@ -551,13 +551,13 @@ else prove that $\alpha_*=1/2$.
 \end{enumerate}
 \end{problem}
 
-\begin{conjecture}[Extremality of $1-e^{-z}$]\label{conj:5a}
-One has $\alpha_*=\alpha_0:=\sup\{\alpha\in(0,1):T_\alpha(1-e^{-z})\in\BF\}$. Uncertified
+\begin{remark}[The ray $1-e^{-z}$ is not extremal]\label{conj:5a}
+Put $\alpha_0:=\sup\{\alpha\in(0,1):T_\alpha(1-e^{-z})\in\BF\}$. Uncertified
 numerical evaluation of the L\'evy density gives $\alpha_0\approx0.96006$: the L\'evy density
-of $T_\alpha(1-e^{-z})$ first becomes negative near $s\approx2.74$, whereas for several two-atom
-Bernstein functions $(1-e^{-z})+c(1-e^{-Mz})$ the computed L\'evy densities remain positive up to
-$\alpha=0.96$. In particular, the known threshold $1/2$ would not be sharp.
-\end{conjecture}
+of $T_\alpha(1-e^{-z})$ first becomes negative near $s\approx2.74$, whereas for
+$1-e^{-z}+z/100$ the L\'evy density is already negative at $\alpha=0.96$ (about $-6.67\cdot10^{-5}/\alpha$ at
+$s=2.76$). So $\alpha_*$ is expected to be strictly smaller than $\alpha_0$.
+\end{remark}
 
 \noindent Since $T_\alpha T_\beta=T_{\alpha\beta}$, the set of admissible $\alpha$ is a
 multiplicative semigroup containing $(0,1/2]$; whether it is an interval is not known.

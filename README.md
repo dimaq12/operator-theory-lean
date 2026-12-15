@@ -46,7 +46,7 @@ needed for one paper: [tridisc-von-neumann-lean](https://github.com/dimaq12/trid
 | $\sup_n C(3,n) \le 12.11$ | `TridiskImprovedConstantAndBridge.norm_triOp_le_improved_numeric` |
 | one $C_0$-semigroup breaking all diagonal Padé schemes | `BesovRationalReproducingAndInfinitePade.single_hilbert_semigroup_diagonal_pade_unbounded_all_orders` |
 | renewal reciprocals: weak $L^3$, and not $L^3$ for some aperiodic $F$ | `RenewalWeakLThreeAndContinuousTime.weakLThree_and_not_memLp_three` |
-| near-resonance sets: $|E_\varepsilon| \le 8\arctan(\varepsilon/(2-\varepsilon))$ | `RenewalSublevelEndpointAndAperiodicity.volume_norm_one_sub_le_eight_arctan` |
+| near-resonance sets: $\lvert E_\varepsilon\rvert \le 8\arctan(\varepsilon/(2-\varepsilon))$ | `RenewalSublevelEndpointAndAperiodicity.volume_norm_one_sub_le_eight_arctan` |
 
 All names are in the namespace `OperatorTheoryNotes`. The module names
 `HorocycleConditionalBasis` and `DiagonalPadeInstabilityAndHorocycleBarrier` are historical:

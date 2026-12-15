@@ -302,7 +302,7 @@ estimates for the regularised Cauchy kernel together with the dominated-converge
 tail, and the final domination of polynomial corrections), while the Stieltjes inversion in
 Lemma~\ref{lem:uniq} and the measure-level assembly of the lacunary example are proved on paper;
 the precise division is described after the proof of Theorem~\ref{thm:lattice}. The Lean sources are available at
-\url{https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173381}), with supporting material in the companion repository \url{https://github.com/dimaq12/operator-theory-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173375}).
+\url{https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173380}), with supporting material in the companion repository \url{https://github.com/dimaq12/operator-theory-lean} (archived at \url{https://doi.org/10.5281/zenodo.24958342}).
 
 \section{Power conjugation of the extremal ray}\label{sec:bf}
 
@@ -462,9 +462,10 @@ one-sided $\alpha$-stable density. We computed $p_\alpha$ in two independent way
 convergent series with adaptively increased precision and by the positive Kanter--Zolotarev
 integral, at $80$ and $110$ significant digits, discarding the tail in $n$ by an explicit bound.
 The two methods agree to more than $78$ digits at every point we report. The density is
-nonnegative on the grid $[0.05,40]$ for $\alpha\le0.9600$; it has two zones of negativity for
-$\alpha$ near $0.97$, around $s\approx1.8$--$1.95$ and around $s\approx2.74$, and the second one
-persists longest. A bisection in $\alpha$ restricted to $s\in[2,4.2]$ locates the sign change at
+nonnegative on the grid $[0.05,40]$ for $\alpha\le0.9600$; as $\alpha$
+increases past the threshold, zones of negativity appear near $s\approx2.74$, then near $s\approx1.8$ and
+$s\approx3.75,\ 4.7,\dots$ (at $\alpha=0.97$ there are at least six); the one near $s\approx2.74$ persists
+longest as $\alpha$ decreases. A bisection in $\alpha$ restricted to $s\in[2,4.2]$ locates the sign change at
 \[
 \alpha_0(1-e^{-z})\in[0.9600594,\,0.9600617];
 \]
@@ -475,8 +476,8 @@ nothing, and the computation does not use interval arithmetic. For the two-atom 
 functions $(1-e^{-z})+c(1-e^{-Mz})$ with $(c,M)\in\{(1,2),(0.3,2),(3,2),(0.5,5),(0.1,3),(10,3),
 (0.03,2)\}$ the first observed negativity occurs at approximately $\alpha=0.9787$, $0.9768$,
 $0.9741$, $0.9753$, $0.9652$, $0.9652$ and $0.9657$ respectively, and all seven densities are
-positive on the grid for $\alpha\in\{0.9,0.95,0.955,0.96\}$; none of the tested functions breaks
-down before $1-e^{-z}$. These thresholds are upper estimates based on the violations found on a
+positive on the grid for $\alpha\in\{0.9,0.95,0.955,0.96\}$; none of these seven functions breaks
+down before $1-e^{-z}$, but small jumps and drifts do (Remark~\ref{rem:drift}). These thresholds are upper estimates based on the violations found on a
 coarse grid. Finally, the Hankel test of Proposition~\ref{prop:hankel} with the $25$ derivatives
 $g',\dots,g^{(25)}$ at $m=15$ detects the failure only for $\alpha\ge0.9744$, and with
 $g',\dots,g^{(61)}$ at $m=45/2$ only for $\alpha\ge0.9647$ (numerically; see
@@ -491,7 +492,8 @@ binomial coefficients in $(1-x)^\beta=\sum_{k\ge0}b_kx^k$ satisfy $b_k<0$ for ev
 \frac{d}{dz}\psi(z)^{1+\beta}=(1+\beta)\sum_{k\ge0}b_ke^{-(k+1)z}
 \]
 is the Laplace transform of a signed measure carrying negative atoms at $2,3,\dots$, so that
-$\psi^{1/\alpha}\notin\BF$ for every $\alpha\in(0,1)$. In forming
+$\psi^{1/\alpha}\notin\BF$ for every $\alpha\in(0,1)$ (for every $\beta>0$ already $b_1=-\beta<0$, so the
+atom at $2$ is negative). In forming
 $T_\alpha\psi(z)=\psi(z^\alpha)^{1/\alpha}$, the inner subordination $z\mapsto z^\alpha$ must
 compensate these negative atoms; this compensation succeeds for $\alpha\in(0,1/2]$, but ceases to
 suffice as $\alpha\uparrow1$.
@@ -560,7 +562,7 @@ $4000$ bits. Since every Taylor coefficient of a truncated composition depends o
 many coefficients of its inputs, Arb returns rigorous enclosures of $g^{(k)}(m_0)/k!$ for
 $k\le151$. Combining these with the exact integers $\sum_{i+j=n}q_iq_j$ yields the enclosure
 \[
-\Phi_{m_0,q}(g)\in\bigl[-1.9193992430\cdot10^{52}-2\cdot10^{40},\;-1.9193992430\cdot10^{52}+2\cdot10^{40}\bigr],
+\Phi_{m_0,q}(g)\in\bigl[-1.91939924296\cdot10^{52}-2\cdot10^{40},\;-1.91939924296\cdot10^{52}+2\cdot10^{40}\bigr],
 \]
 an interval contained in $(-\infty,0)$. An independent implementation of the same
 computation in the interval arithmetic of \texttt{mpmath}, based on the recurrences for the
@@ -690,10 +692,10 @@ statement of \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent} are not fo
 by a theorem of Pe{\l}czy{\'n}ski and Singer \cite{PelczynskiSinger1964}, every
 infinite-dimensional Banach space with a Schauder basis also has a conditional basis,
 Theorem~\ref{thm:geom} answers \cite[Remark~4.5(1)]{BattyGomilkoTomilov2017Resolvent} in the
-negative for every infinite-dimensional complex Banach space with a Schauder basis. The question
-remains open for infinite-dimensional Banach spaces without a Schauder basis (for instance,
-non-separable spaces, or separable spaces failing the approximation property), and more generally
-it remains open to classify the infinite-dimensional Banach spaces $X$ for which $\cF_X$ is closed
+negative for every infinite-dimensional complex Banach space with a Schauder basis. The same
+conclusion holds whenever $X=Y\oplus Z$ with $Y$ having a conditional basis: take $A=A_0\oplus I$ with
+$A_0$ on $Y$ from \cite[Proposition~4.6]{BattyGomilkoTomilov2017Resolvent}. This covers, for example,
+non-separable Hilbert spaces. It remains open to classify the infinite-dimensional Banach spaces $X$ for which $\cF_X$ is closed
 under geometric means.
 \end{rem}
 
@@ -1189,14 +1191,15 @@ uses the integrality of the order twice (in the conjugation step and in the diff
 order $N-1$), and for non-integer total order we do not know a substitute.
 
 In the next triangle $\alpha_1,\alpha_2\le2<3<\alpha_1+\alpha_2$ with $(\alpha_1,\alpha_2)\ne(2,2)$,
-the lacunary measures of Theorem~\ref{thm:lattice}, with $a,b$ replaced by $\alpha_1,\alpha_2$,
-produce after renormalisation a limiting profile
+the diagonal pairs of atoms in the lacunary measures of Theorem~\ref{thm:lattice}, with $a,b$ replaced by
+$\alpha_1,\alpha_2$, contribute after renormalisation the profile
 $H(x)=g(x)\mathbf 1_{[-1,1]}(x)-T_2g(x)$, where $g(x)=(1-x)^{\alpha_1-1}(1+x)^{\alpha_2-1}$ and
 $T_2g$ denotes its second-order Taylor polynomial at $0$; one checks that $H(1)<0$ or $H(-1)<0$
 whenever $(\alpha_1,\alpha_2)\ne(2,2)$, whereas $H\ge0$ outside $(-1,1)$ at the even corner $(2,2)$.
 At integer orders this profile is exactly the collapsed profile $H_{a,b}$ described before
 Theorem~\ref{thm:lattice}, and no asymptotics are needed. For non-integer orders, neither the
 uniqueness of representing measures modulo polynomials nor the asymptotics of the renormalised sums
+(in which, for $\varepsilon_n=n^{-2}$, pairs with one atom at a much larger scale dominate the diagonal ones)
 are proved here, and further triangles have only been examined numerically.
 \end{rem}
 
@@ -1219,10 +1222,12 @@ that $\alpha_*=1/2$.
 \end{enumerate}
 \end{problem}
 
-\begin{conj}[Extremal ray]\label{conj5a}
-One has $\alpha_*=\alpha_0:=\sup\{\alpha\in(0,1):T_\alpha(1-e^{-z})\in\BF\}$, with numerical value
-$\alpha_0\approx0.96006$ (Remark~\ref{rem:num}). In particular, the known threshold $1/2$ is not sharp.
-\end{conj}
+\begin{rem}[The ray $1-e^{-z}$ is not extremal]\label{rem:drift}
+Put $\alpha_0:=\sup\{\alpha\in(0,1):T_\alpha(1-e^{-z})\in\BF\}\approx0.96006$ (Remark~\ref{rem:num}). One
+might expect $\alpha_*=\alpha_0$, but the numerical evidence is against it: for
+$\psi(z)=1-e^{-z}+z/100$ and $\alpha=0.96$ the L\'evy density of $T_\alpha\psi$ at $s=2.76$ equals about
+$-6.67\cdot10^{-5}/\alpha$, so that $\alpha_*$ is expected to be strictly smaller than $\alpha_0$.
+\end{rem}
 
 Observe that since $T_\alpha\circ T_\beta=T_{\alpha\beta}$, the set
 $\{\alpha\in(0,1):T_\alpha(\BF)\subseteq\BF\}$ forms a multiplicative subsemigroup of $(0,1)$
